@@ -4,6 +4,7 @@ import {
   Bot, Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check 
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
+import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface Message {
@@ -57,10 +58,15 @@ export function AITutorPage() {
   const [subject, setSubject] = useState<EngineeringSubject>('عام');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = scrollRef.current;
+    if (!el) return;
+    const last = messages[messages.length - 1];
+    const node = last?.sender === 'ai' && messages.length > 1 ? el.querySelector<HTMLElement>(`[data-msg="${last.id}"]`) : null;
+    // A long answer starts at its top so it can be read from the beginning; everything else sticks to the bottom.
+    el.scrollTo({ top: node ? Math.max(0, node.offsetTop - 12) : el.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading]);
 
   const handleSend = async (textToSend?: string, mode: AiMode = 'mechatronics') => {
@@ -117,31 +123,31 @@ export function AITutorPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-2 sm:px-4 py-4 space-y-4" dir="rtl">
+    <div className="max-w-5xl mx-auto px-0 sm:px-4 py-0 sm:py-4 space-y-3 sm:space-y-4" dir="rtl">
       {/* Header */}
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="flex items-center justify-between bg-card border border-border/80 p-4 sm:p-6 rounded-3xl shadow-xl"
+        className="flex items-center justify-between gap-2 bg-card border border-border/80 p-3 sm:p-6 rounded-2xl sm:rounded-3xl shadow-md sm:shadow-xl"
       >
-        <div className="flex items-center gap-3">
-          <div className="relative p-3 rounded-2xl bg-primary/10 text-primary">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="relative shrink-0 p-2.5 sm:p-3 rounded-2xl bg-primary/10 text-primary">
             <Bot className="h-7 w-7" />
             <Sparkles className="h-3 w-3 text-amber-500 absolute top-1 right-1 animate-spin" style={{ animationDuration: '4s' }} />
           </div>
           <div>
-            <h1 className="text-lg sm:text-2xl font-black text-foreground">
+            <h1 className="whitespace-nowrap text-lg sm:text-2xl font-black text-foreground">
               حنكش 🤖
             </h1>
-            <p className="text-xs text-muted-foreground">
+            <p className="hidden sm:block text-xs text-muted-foreground">
               مساعد طلاب DTU: أي سؤال، أي مادة
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <select value={subject} onChange={(event) => setSubject(event.target.value as EngineeringSubject)} aria-label="اختار المادة" className="rounded-xl border border-border bg-background px-2 py-2 text-xs text-foreground"><option value="عام">اختار المادة</option>{SUBJECTS.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}</select>
-          {messages.length > 1 && <button onClick={handleClearChat} className="flex items-center gap-1.5 rounded-xl bg-muted/50 px-3 py-2 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer" title="مسح المحادثة"><Trash2 className="h-4 w-4" /><span className="hidden sm:inline">مسح المحادثة</span></button>}
+          <select value={subject} onChange={(event) => setSubject(event.target.value as EngineeringSubject)} aria-label="اختار المادة" className="min-h-[44px] max-w-[8rem] sm:max-w-none rounded-xl border border-border bg-background px-2 py-2 text-sm text-foreground"><option value="عام">اختار المادة</option>{SUBJECTS.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}</select>
+          {messages.length > 1 && <button onClick={handleClearChat} className="flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-muted/50 px-3 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer" title="مسح المحادثة"><Trash2 className="h-4 w-4" /><span className="hidden sm:inline">مسح المحادثة</span></button>}
         </div>
       </motion.div>
 
@@ -150,13 +156,14 @@ export function AITutorPage() {
         initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-3xl shadow-2xl flex flex-col h-[650px] overflow-hidden"
+        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl shadow-lg sm:shadow-2xl flex flex-col h-[calc(100dvh-15.5rem)] min-h-[340px] sm:h-[650px] overflow-hidden"
       >
         {/* Messages Scroll Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-4">
           {messages.map((msg) => (
             <div
               key={msg.id}
+              data-msg={msg.id}
               className={`flex items-start gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}
             >
               {/* Avatar */}
@@ -172,20 +179,20 @@ export function AITutorPage() {
 
               {/* Message Bubble */}
               <div
-                className={`group relative max-w-[85%] sm:max-w-[75%] p-4 rounded-3xl space-y-1 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
+                className={`group relative max-w-[85%] sm:max-w-[75%] px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'bg-primary text-primary-foreground rounded-tr-none font-medium shadow-md'
-                    : msg.error ? 'bg-destructive/10 text-destructive border border-destructive/30 rounded-tl-none shadow-xs' : 'bg-muted/60 text-foreground border border-border/60 rounded-tl-none shadow-xs'
+                    ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap shadow-md'
+                    : msg.error ? 'bg-destructive/10 text-destructive border border-destructive/30 rounded-tr-none shadow-xs' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none shadow-xs'
                 }`}
               >
-                <div>{msg.text}</div>
+                {msg.sender === 'ai' ? <ChatMarkdown text={msg.text} /> : <div>{msg.text}</div>}
 
                 <div className="flex items-center justify-between gap-4 pt-1 text-[10px] opacity-70">
                   <span className="font-mono">{msg.time}</span>
                   {msg.sender === 'ai' && (
                     <button
                       onClick={() => handleCopyText(msg.text, msg.id)}
-                      className="hover:text-primary transition-colors cursor-pointer flex items-center gap-1"
+                      className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
                       title="نسخ النص"
                     >
                       {copiedId === msg.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
@@ -205,7 +212,6 @@ export function AITutorPage() {
             </div>
           )}
 
-          <div ref={messagesEndRef} />
         </div>
 
         {/* Templates Prompt Bar */}
@@ -235,21 +241,25 @@ export function AITutorPage() {
         )}
 
         {/* Input Bar */}
-        <div className="p-3 sm:p-4 bg-card border-t border-border/60 flex items-center gap-2">
+        <div className="p-2.5 sm:p-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-card border-t border-border/60 flex items-center gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
             maxLength={4000}
-            className="flex-1 bg-background border border-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-inner"
+            enterKeyHint="send"
+            placeholder="اكتب سؤالك هنا..."
+            aria-label="اكتب سؤالك"
+            className="min-w-0 flex-1 h-11 bg-background border border-border rounded-2xl px-4 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-inner"
           />
           <button
             onClick={() => handleSend()}
             disabled={isLoading || !input.trim()}
-            className="h-11 px-5 rounded-2xl bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50 transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer"
+            aria-label="إرسال"
+            className="h-11 min-w-[44px] px-3 sm:px-5 rounded-2xl bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50 transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
-            <span>إرسال</span>
+            <span className="hidden sm:inline">إرسال</span>
             <Send className="h-4 w-4 rtl:rotate-180" />
           </button>
         </div>

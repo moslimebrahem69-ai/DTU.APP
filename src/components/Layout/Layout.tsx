@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Bot } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
 import { BackgroundAnimation } from '../Animations/BackgroundAnimation';
@@ -55,6 +55,18 @@ export function Layout({ children }: LayoutProps) {
           {children}
         </div>
       </main>
+
+      {location.pathname !== '/ai-tutor' && !location.pathname.startsWith('/admin') && (
+        <button
+          type="button"
+          onClick={() => navigate('/ai-tutor')}
+          aria-label="اسأل حنكش"
+          className="fixed z-30 left-4 bottom-[max(1rem,env(safe-area-inset-bottom))] flex h-14 items-center gap-2 rounded-full bg-primary px-4 text-primary-foreground shadow-xl active:scale-95 transition-transform cursor-pointer"
+        >
+          <Bot className="h-6 w-6" />
+          <span className="text-sm font-bold">اسأل حنكش</span>
+        </button>
+      )}
     </div>
   );
 }
