@@ -7,7 +7,7 @@ import { systemInstruction } from './_knowledge.js';
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 10;
-const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
 const GROQ_MODEL = 'llama-3.1-8b-instant';
 
 // Best-effort per-instance throttle. Serverless instances are recycled, so this
@@ -49,6 +49,7 @@ async function callGemini({ apiKey, models, instruction, history, message }) {
   });
 
   let lastError = 'gemini_unavailable';
+  let sawRateLimit = false;
   for (const model of models) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
@@ -71,7 +72,8 @@ async function callGemini({ apiKey, models, instruction, history, message }) {
         // Model not available on this key/tier -> try the next one.
         if (res.status === 404 || /NOT_FOUND|not found|not supported/i.test(msg)) continue;
         if (res.status === 400 && /API key/i.test(msg)) return { error: 'bad_key', detail: msg };
-        if (res.status === 429) return { error: 'rate_limited', detail: msg };
+        // Rate limited on this model: remember it and try the next one.
+        if (res.status === 429) { sawRateLimit = true; continue; }
         if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
         continue;
       }
@@ -96,7 +98,7 @@ async function callGemini({ apiKey, models, instruction, history, message }) {
       clearTimeout(timer);
     }
   }
-  return { error: 'upstream', detail: lastError };
+  return { error: sawRateLimit ? 'rate_limited' : 'upstream', detail: lastError };
 }
 
 async function callGroq({ apiKey, instruction, history, message }) {
@@ -198,16 +200,25 @@ export default async function handler(req, res) {
   const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
   const groqKey = (process.env.GROQ_API_KEY || '').trim();
 
-  let result;
+  if (!geminiKey && !groqKey) {
+    return res.status(503).json({ ok: false, code: 'no_key', message: FAILURE_TEXT.no_key });
+  }
+
+  let result = null;
   if (geminiKey) {
     const models = (process.env.GEMINI_MODEL || '').trim()
       ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
       : GEMINI_MODELS;
     result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
-  } else if (groqKey) {
-    result = await callGroq({ apiKey: groqKey, instruction, history, message });
-  } else {
-    return res.status(503).json({ ok: false, code: 'no_key', message: FAILURE_TEXT.no_key });
+  }
+
+  // Gemini failed (rate limited, down, bad key) and a Groq key exists: use Groq.
+  if ((!result || result.error) && groqKey) {
+    if (result && result.error) {
+      console.error('[api/chat] gemini failed, falling back to groq:', result.error, result.detail);
+    }
+    const groqResult = await callGroq({ apiKey: groqKey, instruction, history, message });
+    if (!groqResult.error || !result) result = groqResult;
   }
 
   if (result.error) {
