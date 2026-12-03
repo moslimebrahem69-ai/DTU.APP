@@ -23,6 +23,7 @@ const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ defa
 // Lazy Loading لصفحات قسم الاختبارات الإلكترونية
 const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
 const CourseExamsPage = lazy(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
+const GPAPage = lazy(() => import('./pages/GPAPage').then(m => ({ default: m.GPAPage })));
 const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
 
 // مكون شاشة التحميل
@@ -150,6 +151,7 @@ function App() {
               <Route path="/study-plan" element={<StudyPlanPage />} />
               <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/ai-tutor" element={<AITutorPage />} />
+              <Route path="/gpa" element={<GPAPage />} />
               <Route path="/admin" element={<AdminDashboard />} />
               {/* مسارات قسم الاختبارات الإلكترونية */}
               <Route path="/exams" element={<ExamsPage />} />

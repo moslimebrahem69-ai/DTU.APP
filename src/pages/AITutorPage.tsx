@@ -49,7 +49,7 @@ export function AITutorPage() {
     {
       id: 'welcome-msg',
       sender: 'ai',
-      text: 'أهلاً بيك في حنكش 🤖\nاسألني أي حاجة: شرح هندسي، رياضة، برمجة، خطة مذاكرة، أو سؤال عن الجامعة والتطبيق. ولو سألتني معلومة رسمية مش عندي دليل عليها، هقولك مش متأكد وأوجهك للمصدر الصح.',
+      text: 'أهلاً بيك في حنكش\nاسألني أي حاجة: شرح هندسي، رياضة، برمجة، خطة مذاكرة، أو سؤال عن الجامعة والتطبيق. ولو سألتني معلومة رسمية مش عندي دليل عليها، هقولك مش متأكد وأوجهك للمصدر الصح.',
       time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -116,7 +116,7 @@ export function AITutorPage() {
       {
         id: 'welcome-msg',
         sender: 'ai',
-        text: 'تم إعادة ضبط المحادثة. كيف يمكنني مساعدتك في دراستك الآن؟ 🚀',
+        text: 'تم إعادة ضبط المحادثة. كيف يمكنني مساعدتك في دراستك الآن؟',
         time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
       }
     ]);
@@ -137,7 +137,7 @@ export function AITutorPage() {
           </div>
           <div>
             <h1 className="whitespace-nowrap text-lg sm:text-2xl font-black text-foreground">
-              حنكش 🤖
+              حنكش
             </h1>
             <p className="hidden sm:block text-xs text-muted-foreground">
               مساعد طلاب DTU: أي سؤال، أي مادة

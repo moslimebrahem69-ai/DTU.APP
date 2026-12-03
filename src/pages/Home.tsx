@@ -22,8 +22,15 @@ import {
   ShieldCheck,
   Loader2,
   Bell,
-  BellRing
+  BellRing,
+  Hand,
+  Calculator,
+  ThumbsUp,
+  Heart,
+  Flame,
+  Library
 } from 'lucide-react';
+import { ExamCountdown } from '../components/Home/ExamCountdown';
 import { useTheme } from '../contexts/ThemeContext';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { supabase } from '../lib/supabase';
@@ -68,22 +75,34 @@ const YEAR_FILTER_OPTIONS = [
   { id: 'year3', label: 'الفرقة 3' },
 ];
 
-const REACTION_BUTTONS: Array<{ key: ReactionKey; emoji: string; label: string }> = [
-  { key: 'like', emoji: '👍', label: 'تمام' },
-  { key: 'heart', emoji: '❤️', label: 'شكراً' },
-  { key: 'fire', emoji: '🔥', label: 'عاش' },
+const REACTION_BUTTONS: Array<{ key: ReactionKey; Icon: typeof ThumbsUp; label: string }> = [
+  { key: 'like', Icon: ThumbsUp, label: 'تمام' },
+  { key: 'heart', Icon: Heart, label: 'شكراً' },
+  { key: 'fire', Icon: Flame, label: 'عاش' },
 ];
 
 const sections = [
   {
     id: 'ai-tools',
     titleKey: 'aiTools',
-    desc: 'أدوات ذكية للتلخيص والبحث',
+    customTitle: 'مواقع AI',
+    desc: 'دليل 100+ موقع AI خارجي (غير حنكش)',
     count: '100+',
-    icon: Bot,
+    icon: Library,
     gradient: 'from-amber-500 to-rose-500',
     bgLight: 'bg-amber-500/20 text-amber-800 dark:text-amber-200 border-amber-500/40',
     route: '/ai-tools'
+  },
+  {
+    id: 'gpa',
+    titleKey: 'gpa',
+    customTitle: 'حاسبة المعدل',
+    desc: 'احسب معدل الترم والتراكمي',
+    count: 'جديد',
+    icon: Calculator,
+    gradient: 'from-indigo-500 to-violet-600',
+    bgLight: 'bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border-indigo-500/40',
+    route: '/gpa'
   },
   {
     id: 'youtube',
@@ -490,7 +509,7 @@ export function Home() {
             <span>لوحة التحكم الرئيسية</span>
           </div>
           <h1 className="text-lg sm:text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
-            أهلاً بيك يا صديقي <span className="inline-block animate-bounce">👋</span>
+            أهلاً بيك يا صديقي <Hand className="h-5 w-5 sm:h-6 sm:w-6 text-amber-500 animate-bounce" aria-hidden="true" />
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-md font-medium">
             كل الأدوات، المحاضرات، والاختبارات اللي تساعدك تذاكر وتتميز بكل سهولة.
@@ -514,7 +533,7 @@ export function Home() {
             </span>
           )}
           <span className="hidden sm:inline text-[10px] text-muted-foreground font-semibold">
-            التحديث الأخير نشط 🚀
+            التحديث الأخير نشط
           </span>
         </div>
       </motion.div>
@@ -631,7 +650,7 @@ export function Home() {
                             }`}
                             title={btn.label}
                           >
-                            <span>{btn.emoji}</span>
+                            <btn.Icon className="h-4 w-4" />
                             <span>{count}</span>
                           </button>
                         );
@@ -747,6 +766,8 @@ export function Home() {
         </div>
       )}
 
+      <ExamCountdown />
+
       {/* AI assistant entry */}
       <motion.button
         type="button"
@@ -758,7 +779,7 @@ export function Home() {
         <div className="shrink-0 rounded-2xl bg-white/20 p-3"><Bot className="h-7 w-7" /></div>
         <div className="min-w-0 flex-1">
           <div className="text-base sm:text-lg font-black">اسأل حنكش</div>
-          <div className="text-xs sm:text-sm text-white/85">مساعد ذكي بيشرح المواد ويحل معاك ويراجع قبل الامتحان</div>
+          <div className="text-xs sm:text-sm text-white/85">مساعد ذكي جوه التطبيق: اسأله واتكلم معاه يشرح ويحل ويراجع معاك</div>
         </div>
         <ChevronLeft className="h-6 w-6 shrink-0" />
       </motion.button>
