@@ -15,29 +15,33 @@ interface Message {
   error?: boolean;
 }
 
-const TEMPLATE_PROMPTS = [
-  { icon: BookOpen, title: 'Explain Topic', prompt: 'Explain PID controller from basics with a practical mechatronics example.' },
-  { icon: Wrench, title: 'Solve Problem', prompt: 'Solve this hydraulic cylinder problem step by step: pressure = 100 bar, bore diameter = 50 mm. Find the extension force.' },
-  { icon: Sparkles, title: 'Generate Quiz', prompt: 'اعمللي 10 أسئلة MCQ عن PLC مع الإجابات في النهاية.' },
-  { icon: BookOpen, title: 'Create Flashcards', prompt: 'أنشئ Flashcards مختصرة لمراجعة أساسيات Pneumatics.' },
+const TEMPLATE_PROMPTS: Array<{ icon: typeof BookOpen; title: string; prompt: string; mode: AiMode }> = [
+  { icon: BookOpen, title: 'اشرح موضوع', mode: 'explain', prompt: 'اشرح لي الـ PID controller من الأساسيات مع مثال عملي من الميكاترونكس.' },
+  { icon: Wrench, title: 'حل مسألة', mode: 'solve', prompt: 'حل لي المسألة دي خطوة بخطوة: أسطوانة هيدروليك ضغطها 100 بار وقطرها 50 مم. احسب قوة الدفع.' },
+  { icon: Sparkles, title: 'اختبار سريع', mode: 'quiz', prompt: 'اعمللي 10 أسئلة MCQ عن PLC مع الإجابات في النهاية.' },
+  { icon: BookOpen, title: 'بطاقات مراجعة', mode: 'flashcards', prompt: 'أنشئ Flashcards مختصرة لمراجعة أساسيات Pneumatics.' },
   {
     icon: Code,
-    title: 'تصحيح وشرح كود C++ / Matlab',
+    title: 'شرح كود C++ / Matlab',
+    mode: 'explain',
     prompt: 'عندي مشكلة في كود التحكم، اشرح لي طريقة استخدام الأراي (Arrays) في C++ للتحكم في الحساسات بأسلوب بسيط.'
   },
   {
     icon: Cpu,
-    title: 'تطبيقات PLC والـ Ladder Diagram',
+    title: 'PLC والـ Ladder',
+    mode: 'explain',
     prompt: 'اشرح لي الفرق بين الـ Latch والـ Unlatch في برمجة الـ PLC مع مثال عملي لتشغيل محرك.'
   },
   {
     icon: Wrench,
-    title: 'أساسيات النيوماتيك والهيدروليك',
+    title: 'نيوماتيك وهيدروليك',
+    mode: 'explain',
     prompt: 'اشرح لي المكونات الأساسية لدائرة هيدروليكية بسيطة ووظيفة كل صمام (Valves).'
   },
   {
     icon: Calendar,
-    title: 'توليد خطة مذاكرة للأسبوع',
+    title: 'خطة مذاكرة للأسبوع',
+    mode: 'explain',
     prompt: 'اقترح لي خطة مذاكرة متوازنة لمواد الفرقة الثانية ميكاترونكس (PLC، هيدروليك، تحكم بالحاسبات).'
   }
 ];
@@ -216,23 +220,20 @@ export function AITutorPage() {
 
         {/* Templates Prompt Bar */}
         {messages.length < 3 && (
-          <div className="p-3 bg-muted/20 border-t border-border/40 overflow-x-auto no-scrollbar">
+          <div className="shrink-0 p-2.5 bg-muted/20 border-t border-border/40 overflow-x-auto no-scrollbar">
             <div className="flex gap-2">
               {TEMPLATE_PROMPTS.map((tp, i) => {
                 const Icon = tp.icon;
                 return (
                   <button
                     key={i}
-                    onClick={() => handleSend(tp.prompt, tp.title === 'Generate Quiz' ? 'quiz' : tp.title === 'Create Flashcards' ? 'flashcards' : tp.title === 'Solve Problem' ? 'solve' : 'explain')}
-                    className="flex items-center gap-2 p-2.5 rounded-2xl bg-background border border-border/60 hover:border-primary text-right text-xs transition-all shrink-0 cursor-pointer hover:shadow-md max-w-[240px]"
+                    onClick={() => handleSend(tp.prompt, tp.mode)}
+                    className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-2xl bg-background border border-border/60 hover:border-primary text-right text-sm transition-all shrink-0 cursor-pointer hover:shadow-md whitespace-nowrap"
                   >
-                    <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
+                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary shrink-0">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <div className="truncate">
-                      <div className="font-bold text-foreground truncate">{tp.title}</div>
-                      <div className="text-[10px] text-muted-foreground truncate">{tp.prompt}</div>
-                    </div>
+                    <span className="font-bold text-foreground">{tp.title}</span>
                   </button>
                 );
               })}
@@ -241,7 +242,7 @@ export function AITutorPage() {
         )}
 
         {/* Input Bar */}
-        <div className="p-2.5 sm:p-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-card border-t border-border/60 flex items-center gap-2">
+        <div className="shrink-0 p-2.5 sm:p-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-card border-t border-border/60 flex items-center gap-2">
           <input
             type="text"
             value={input}
