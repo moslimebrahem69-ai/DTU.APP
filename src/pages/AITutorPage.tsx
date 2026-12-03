@@ -182,7 +182,7 @@ export function AITutorPage() {
                 className={`group relative max-w-[85%] sm:max-w-[75%] px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
                   msg.sender === 'user'
                     ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap shadow-md'
-                    : msg.error ? 'bg-destructive/10 text-destructive border border-destructive/30 rounded-tr-none shadow-xs' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none shadow-xs'
+                    : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none shadow-xs' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none shadow-xs'
                 }`}
               >
                 {msg.sender === 'ai' ? <ChatMarkdown text={msg.text} /> : <div>{msg.text}</div>}
