@@ -134,3 +134,20 @@ src/
 محمد إبراهيم - [edu.box.media@gmail.com](mailto:edu.box.media@gmail.com)
 مسلم ابراهيم 
 الإصدار 2.0
+## مساعد الطلاب (حنكش) — الذكاء الاصطناعي
+
+الصفحة `/ai-tutor` بتبعت السؤال على `POST /api/chat` (Vercel Serverless Function في مجلد `api/`).
+السيرفر هو اللي بيكلم الموديل، فالمفتاح مش بيظهر في المتصفح.
+
+### الإعداد
+
+1. اعمل مفتاح مجاني من https://aistudio.google.com/apikey
+2. في Vercel: Settings → Environment Variables → أضف `GEMINI_API_KEY` (Production + Preview) ثم Save.
+3. اعمل Redeploy.
+
+اختياري: `GEMINI_MODEL` لتثبيت موديل معين، أو `GROQ_API_KEY` كمسار احتياطي على السيرفر.
+
+### محتوى الإجابات
+
+- `api/_knowledge.js`: معلومات الجامعة الموثقة (من dtu.edu.eg وصفحة الوزارة) + خريطة صفحات التطبيق + قواعد صارمة (ما يألفش مواعيد أو درجات أو لوائح، ويقول «مش متأكد» ويوجّه للمصدر الرسمي).
+- حدّث المعلومات دي لما تتغير، وراجعها كل ترم.
