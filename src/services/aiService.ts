@@ -4,15 +4,20 @@ export interface ChatMessage { role: 'user' | 'assistant'; content: string; }
 export interface EngineeringCalculation { title: string; steps: string[]; result: string; }
 export interface AssistantResponse { ok: boolean; text: string; calculation?: EngineeringCalculation; }
 
-// قراءة المفتاح بمرونة من جميع البيئات
-const GROQ_API_KEY = (
-  import.meta.env.VITE_GROQ_API_KEY || 
-  import.meta.env.VITE_OPENAI_API_KEY || 
-  (typeof window !== 'undefined' && (window as any).VITE_GROQ_API_KEY) || 
-  ''
+// المسار الأساسي: سيرفر صغير على Vercel (api/chat) بيحتفظ بالمفتاح بعيد عن المتصفح.
+// VITE_GROQ_API_KEY بيفضل موجود كخيار احتياطي للتشغيل المحلي أو استضافة ستاتيك.
+const CHAT_ENDPOINT = (import.meta.env.VITE_CHAT_ENDPOINT || '/api/chat').trim();
+
+const DIRECT_GROQ_KEY = (
+ import.meta.env.VITE_GROQ_API_KEY ||
+ (typeof window !== 'undefined' && (window as any).VITE_GROQ_API_KEY) ||
+ ''
 ).trim();
 
-// الموديل النشط والمستقر بـ Groq
+function appLanguage(): string {
+ return typeof window !== 'undefined' ? (localStorage.getItem('dtu-language') || 'ar') : 'ar';
+}
+
 const MODEL = 'llama-3.1-8b-instant';
 
 const MODE_GUIDANCE: Record<AiMode, string> = {
@@ -67,39 +72,90 @@ function ohmsLaw(prompt: string): EngineeringCalculation | null {
 export function calculateEngineeringProblem(prompt: string) { return hydraulicForce(prompt) || ohmsLaw(prompt) || undefined; }
 function unavailable() { return `مش قادر أوصل لسيرفر الذكاء الاصطناعي دلوقتي 😅 تأكد من إضافة VITE_GROQ_API_KEY في إعدادات البيئة.`; }
 
+interface ChatEndpointResponse {
+ ok?: boolean;
+ text?: string;
+ message?: string;
+ code?: string;
+}
+
+async function askServer(payload: Record<string, unknown>): Promise<{ ok: boolean; text: string; unavailable?: boolean }> {
+ let response: Response;
+ try {
+  response = await fetch(CHAT_ENDPOINT, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(payload),
+  });
+ } catch {
+  return { ok: false, text: '', unavailable: true };
+ }
+
+ const data = (await response.json().catch(() => null)) as ChatEndpointResponse | null;
+
+ // في التطوير المحلي (vite dev) مفيش /api، فبنرجع للمسار الاحتياطي بدل ما نعرض خطأ.
+ if (response.status === 404 || response.status === 405) {
+  return { ok: false, text: '', unavailable: true };
+ }
+
+ if (!response.ok || !data?.ok) {
+  return { ok: false, text: data?.message || 'مش قادر أرد دلوقتي. جرب تاني بعد شوية.' };
+ }
+
+ const text = (data.text || '').trim();
+ return text ? { ok: true, text } : { ok: false, text: 'ما رجّعش إجابة المرة دي. جرّب تاني.' };
+}
+
+async function askGroqDirect(userPrompt: string, history: ChatMessage[], mode: AiMode, subject: EngineeringSubject, calculation?: EngineeringCalculation) {
+ const messages = [
+  { role: 'system', content: instructions(mode, subject, calculation) },
+  ...history.slice(-6),
+  { role: 'user', content: userPrompt.trim() },
+ ];
+
+ const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${DIRECT_GROQ_KEY}` },
+  body: JSON.stringify({ model: MODEL, messages, temperature: 0.7, max_tokens: 700 }),
+ });
+
+ const data = await response.json().catch(() => null);
+ if (!response.ok) return { ok: false, text: `${unavailable()}${data?.error?.message ? ` (${data.error.message})` : ''}` };
+ const text = data?.choices?.[0]?.message?.content?.trim();
+ return text ? { ok: true, text } : { ok: false, text: 'ما رجّعش إجابة المرة دي. جرّب تاني يا صاحبي.' };
+}
+
 export async function askDTUAssistant(userPrompt: string, history: ChatMessage[] = [], mode: AiMode = 'chat', subject: EngineeringSubject = 'عام'): Promise<AssistantResponse> {
-  if (userPrompt.trim().length > 4000) return { ok: false, text: 'الرسالة طويلة شوية. ابعتها على أجزاء عشان أركز معاك كويس.' };
-  
-  if (!GROQ_API_KEY) {
-    return { ok: false, text: 'برجاء إضافة VITE_GROQ_API_KEY في إعدادات Vercel أو ملف .env أولاً.' };
+ if (userPrompt.trim().length > 4000) return { ok: false, text: 'الرسالة طويلة شوية. ابعتها على أجزاء عشان أركز معاك كويس.' };
+
+ const calculation = calculateEngineeringProblem(userPrompt);
+
+ const server = await askServer({
+  message: userPrompt.trim(),
+  history: history.slice(-10),
+  mode,
+  subject,
+  lang: appLanguage(),
+  calculation,
+ });
+
+ if (server.ok) return { ok: true, text: server.text, calculation };
+
+ if (server.unavailable) {
+  if (!DIRECT_GROQ_KEY) {
+   return {
+    ok: false,
+    text: 'المساعد محتاج يتظبط على السيرفر: GEMINI_API_KEY في إعدادات Vercel. (أو VITE_GROQ_API_KEY للتشغيل المحلي)',
+    calculation,
+   };
   }
-
-  const calculation = calculateEngineeringProblem(userPrompt);
-  const messages = [
-    { role: 'system', content: instructions(mode, subject, calculation) },
-    ...history.slice(-6),
-    { role: 'user', content: userPrompt.trim() }
-  ];
-
   try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${GROQ_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages,
-        temperature: 0.7,
-        max_tokens: 500
-      })
-    });
+   const fallback = await askGroqDirect(userPrompt, history, mode, subject, calculation);
+   return { ...fallback, calculation };
+  } catch {
+   return { ok: false, text: unavailable(), calculation };
+  }
+ }
 
-    const data = await response.json().catch(() => null);
-    if (!response.ok) return { ok: false, text: `${unavailable()}${data?.error?.message ? ` (${data.error.message})` : ''}`, calculation };
-    
-    const text = data?.choices?.[0]?.message?.content?.trim();
-    return text ? { ok: true, text, calculation } : { ok: false, text: 'حنكش ما رجّعش إجابة المرة دي. جرّب تاني يا صاحبي.', calculation };
-  } catch { return { ok: false, text: unavailable(), calculation }; }
+ return { ok: false, text: server.text || 'حصل خطأ. جرب تاني.', calculation };
 }

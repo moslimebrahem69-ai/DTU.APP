@@ -1,0 +1,225 @@
+// POST /api/chat  ->  { ok, text, model, provider }
+//
+// Serverless endpoint for the DTU assistant. The model key lives in Vercel
+// environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
+// reaches the browser.
+import { systemInstruction } from './_knowledge.js';
+
+const MAX_MESSAGE_CHARS = 4000;
+const MAX_HISTORY_MESSAGES = 10;
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+const GROQ_MODEL = 'llama-3.1-8b-instant';
+
+// Best-effort per-instance throttle. Serverless instances are recycled, so this
+// only stops a single client from hammering one warm instance.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 30;
+const hits = new Map();
+
+function throttled(ip) {
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > RATE_WINDOW_MS) {
+    hits.set(ip, { start: now, count: 1 });
+    if (hits.size > 5000) hits.clear();
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_MAX;
+}
+
+function cleanHistory(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .filter((m) => m && typeof m.content === 'string' && m.content.trim())
+    .filter((m) => m.role === 'user' || m.role === 'assistant')
+    .slice(-MAX_HISTORY_MESSAGES)
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content.slice(0, MAX_MESSAGE_CHARS) }],
+    }));
+}
+
+async function callGemini({ apiKey, models, instruction, history, message }) {
+  const contents = [...history, { role: 'user', parts: [{ text: message }] }];
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: instruction }] },
+    contents,
+    generationConfig: { temperature: 0.6, maxOutputTokens: 1200, topP: 0.95 },
+  });
+
+  let lastError = 'gemini_unavailable';
+  for (const model of models) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body,
+          signal: controller.signal,
+        }
+      );
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        const status = data?.error?.status || '';
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        lastError = `${model}: ${msg}`;
+        // Model not available on this key/tier -> try the next one.
+        if (res.status === 404 || /NOT_FOUND|not found|not supported/i.test(msg)) continue;
+        if (res.status === 400 && /API key/i.test(msg)) return { error: 'bad_key', detail: msg };
+        if (res.status === 429) return { error: 'rate_limited', detail: msg };
+        if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
+        continue;
+      }
+
+      const blockReason = data?.promptFeedback?.blockReason;
+      if (blockReason) return { error: 'blocked', detail: blockReason };
+
+      const text = (data?.candidates?.[0]?.content?.parts || [])
+        .filter((p) => p && p.text && p.thought !== true)
+        .map((p) => p.text)
+        .join('')
+        .trim();
+
+      if (!text) {
+        lastError = `${model}: empty response`;
+        continue;
+      }
+      return { text, model, provider: 'gemini' };
+    } catch (err) {
+      lastError = `${model}: ${err?.name === 'AbortError' ? 'timeout' : String(err)}`;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return { error: 'upstream', detail: lastError };
+}
+
+async function callGroq({ apiKey, instruction, history, message }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        temperature: 0.6,
+        max_tokens: 900,
+        messages: [
+          { role: 'system', content: instruction },
+          ...history.map((m) => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
+          { role: 'user', content: message },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const msg = data?.error?.message || `HTTP ${res.status}`;
+      if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
+      if (res.status === 429) return { error: 'rate_limited', detail: msg };
+      return { error: 'upstream', detail: msg };
+    }
+    const text = data?.choices?.[0]?.message?.content?.trim();
+    return text ? { text, model: GROQ_MODEL, provider: 'groq' } : { error: 'upstream', detail: 'empty response' };
+  } catch (err) {
+    return { error: 'upstream', detail: err?.name === 'AbortError' ? 'timeout' : String(err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const FAILURE_TEXT = {
+  bad_key: 'مفتاح الـ AI مش مقبول. صاحب التطبيق لازم يتأكد من GEMINI_API_KEY في إعدادات Vercel.',
+  rate_limited: 'الأسئلة كتير دلوقتي والخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
+  blocked: 'مش قادر أرد على السؤال ده. جرّب تعيد صياغته.',
+  upstream: 'مش قادر أوصل لموديل الذكاء الاصطناعي دلوقتي. جرب تاني بعد شوية.',
+  no_key: 'المساعد لسه مش متظبط: مفتاح GEMINI_API_KEY مش مضاف في إعدادات Vercel.',
+  server: 'حصل خطأ عندي. جرب تاني بعد شوية.',
+};
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    return res.status(204).end();
+  }
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    return res.status(405).json({ ok: false, code: 'method_not_allowed', message: 'استخدم POST.' });
+  }
+
+  const ip =
+    (req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim() ||
+    req.socket?.remoteAddress ||
+    'unknown';
+  if (throttled(ip)) {
+    return res.status(429).json({ ok: false, code: 'rate_limited', message: FAILURE_TEXT.rate_limited });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = null;
+    }
+  }
+  if (!body || typeof body !== 'object') {
+    return res.status(400).json({ ok: false, code: 'bad_request', message: 'الطلب مش مفهوم.' });
+  }
+
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  if (!message) {
+    return res.status(400).json({ ok: false, code: 'bad_request', message: 'اكتب سؤالك الأول.' });
+  }
+  if (message.length > MAX_MESSAGE_CHARS) {
+    return res.status(400).json({
+      ok: false,
+      code: 'too_long',
+      message: 'الرسالة طويلة شوية. ابعتها على أجزاء عشان أركز معاك.',
+    });
+  }
+
+  const history = cleanHistory(body.history);
+  const instruction = systemInstruction({
+    mode: typeof body.mode === 'string' ? body.mode : 'chat',
+    subject: typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام',
+    lang: body.lang === 'en' ? 'en' : 'ar',
+    calculation: body.calculation && typeof body.calculation === 'object' ? body.calculation : undefined,
+  });
+
+  const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
+  const groqKey = (process.env.GROQ_API_KEY || '').trim();
+
+  let result;
+  if (geminiKey) {
+    const models = (process.env.GEMINI_MODEL || '').trim()
+      ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
+      : GEMINI_MODELS;
+    result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+  } else if (groqKey) {
+    result = await callGroq({ apiKey: groqKey, instruction, history, message });
+  } else {
+    return res.status(503).json({ ok: false, code: 'no_key', message: FAILURE_TEXT.no_key });
+  }
+
+  if (result.error) {
+    const status = result.error === 'bad_key' ? 502 : result.error === 'rate_limited' ? 429 : 502;
+    // Detail is logged for the owner, never sent to the student.
+    console.error('[api/chat]', result.error, result.detail);
+    return res.status(status).json({
+      ok: false,
+      code: result.error,
+      message: FAILURE_TEXT[result.error] || FAILURE_TEXT.server,
+    });
+  }
+
+  return res.status(200).json({ ok: true, text: result.text, model: result.model, provider: result.provider });
+}
