@@ -747,6 +747,22 @@ export function Home() {
         </div>
       )}
 
+      {/* AI assistant entry */}
+      <motion.button
+        type="button"
+        onClick={() => navigate('/ai-tutor')}
+        whileTap={{ scale: 0.98 }}
+        className="relative w-full overflow-hidden rounded-3xl bg-gradient-to-l from-primary to-indigo-600 p-4 sm:p-5 text-right text-white shadow-lg flex items-center gap-4 cursor-pointer"
+        aria-label="افتح حنكش مساعد الدراسة"
+      >
+        <div className="shrink-0 rounded-2xl bg-white/20 p-3"><Bot className="h-7 w-7" /></div>
+        <div className="min-w-0 flex-1">
+          <div className="text-base sm:text-lg font-black">اسأل حنكش</div>
+          <div className="text-xs sm:text-sm text-white/85">مساعد ذكي بيشرح المواد ويحل معاك ويراجع قبل الامتحان</div>
+        </div>
+        <ChevronLeft className="h-6 w-6 shrink-0" />
+      </motion.button>
+
       {/* Grid Sections */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
         {sections.map((section, index) => (
