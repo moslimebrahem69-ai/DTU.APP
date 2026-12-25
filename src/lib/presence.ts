@@ -84,6 +84,7 @@ export interface PresenceStats {
 export function usePresenceStats(enabled: boolean) {
   const [stats, setStats] = useState<PresenceStats | null>(null);
   const [ready, setReady] = useState(false);
+  const [errorText, setErrorText] = useState<string | null>(null);
 
   useEffect(() => {
     if (!enabled) return;
@@ -93,9 +94,11 @@ export function usePresenceStats(enabled: boolean) {
       const { data, error } = await supabase.rpc("presence_stats");
       if (!alive) return;
       if (error) {
+        setErrorText(error.message || "read failed");
         setReady(true);
         return;
       }
+      setErrorText(null);
       const row = Array.isArray(data) ? data[0] : data;
       if (row) {
         setStats({ live: Number(row.live ?? 0), peak: Number(row.peak ?? 0) });
@@ -111,5 +114,5 @@ export function usePresenceStats(enabled: boolean) {
     };
   }, [enabled]);
 
-  return { stats, ready };
+  return { stats, ready, errorText };
 }
