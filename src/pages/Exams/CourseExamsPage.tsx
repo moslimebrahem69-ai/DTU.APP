@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { RowsSkeleton } from '../../components/Common/Skeleton';
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EXAMS_DATA, ExamItem } from "../../data/examsData";
+import { isDriveUrl, openInNewTab } from "../../utils/urlHelper";
 import {
   collegeData,
   year1MechatronicsCourses,
@@ -87,6 +89,31 @@ export function CourseExamsPage() {
   const [dynamicExams, setDynamicExams] = useState<UnifiedExamItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeHtmlExam, setActiveHtmlExam] = useState<UnifiedExamItem | null>(null);
+  const examFrameRef = useRef<HTMLIFrameElement | null>(null);
+
+  /**
+   * الاختبار نفسه بيتعرض جوه iframe. الاختبارات اللي فيها لينكات Google Drive
+   * كانت بتفتح تاب جديد بيورّث الـsandbox، ودرايف بيرفض يشتغل جواه
+   * (refused to connect). الحل: الفريم بيسمح للتاب الجديد إنه يهرب من الـsandbox،
+   * وأي لينك درايف بنمسكه بنفسنا ونفتحه في تاب نضيف.
+   */
+  const handleExamFrameLoad = useCallback(() => {
+    const doc = examFrameRef.current?.contentDocument;
+    if (!doc) return;
+
+    doc.addEventListener(
+      "click",
+      (event) => {
+        const anchor = (event.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+        if (!anchor) return;
+        const href = anchor.getAttribute("href") || "";
+        if (!isDriveUrl(href)) return;
+        event.preventDefault();
+        openInNewTab(href);
+      },
+      true
+    );
+  }, []);
 
   const yearObj = collegeData.find((y: Year) => y.id === yearId);
   const deptObj = yearObj?.departments.find((d: Department) => d.id === deptId);
@@ -296,6 +323,9 @@ export function CourseExamsPage() {
       )}
 
       {/* Full-Screen Interactive HTML Exam Player */}
+      {/* البوابة على body: شاشة الاختبار الكاملة لازم تغطي الهيدر كمان،
+          وإحنا جوه main اللي عنده z-index خاص بيه. */}
+      {createPortal(
       <AnimatePresence>
         {activeHtmlExam && activeHtmlExam.htmlCode && (
           <motion.div
@@ -312,6 +342,11 @@ export function CourseExamsPage() {
                 <p className="text-[11px] text-muted-foreground">
                   {courseObj?.name || "نظام الاختبارات التفاعلية"}
                 </p>
+                {(activeHtmlExam.htmlCode || "").includes("drive.google.com") && (
+                  <p className="mt-0.5 text-[10px] text-muted-foreground">
+                    لينكات Google Drive جوه الاختبار بتفتح في تاب جديد — جوجل مش بتسمح بعرضها جوه التطبيق.
+                  </p>
+                )}
               </div>
               <button
                 type="button"
@@ -326,13 +361,17 @@ export function CourseExamsPage() {
               <iframe
                 srcDoc={activeHtmlExam.htmlCode}
                 title={activeHtmlExam.title}
-                sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"
+                sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin"
+                ref={examFrameRef}
+                onLoad={handleExamFrameLoad}
                 className="w-full h-full border-0"
               />
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </div>
   );
 }
