@@ -28,6 +28,7 @@ import {
   Clock,
   TrendingUp,
   ArrowLeft,
+  FolderKanban,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
 import { TrainingBanner } from '../components/Home/TrainingBanner';
@@ -85,14 +86,32 @@ const REACTION_BUTTONS: Array<{ key: ReactionKey; Icon: typeof ThumbsUp; label: 
   { key: 'fire', Icon: Flame, label: 'عاش' },
 ];
 
-/* الأدوات الستة — نفس المسارات الموجودة في التطبيق */
-const tools = [
+interface HomeTool {
+  id: string;
+  title: string;
+  icon: typeof BookOpen;
+  route: string;
+  /** صف كامل تحت التلاتة: الأداة الجديدة بتتعرض لوحدها عشان تبان */
+  wide?: boolean;
+  note?: string;
+}
+
+/* أدوات الرئيسية — نفس المسارات الموجودة في التطبيق */
+const tools: HomeTool[] = [
   { id: 'college', title: 'المقررات', icon: BookOpen, route: '/college' },
   { id: 'ai-tools', title: 'مواقع AI', icon: Sparkles, route: '/ai-tools' },
   { id: 'youtube', title: 'يوتيوب', icon: Youtube, route: '/youtube' },
   { id: 'exams', title: 'الاختبارات', icon: FileCheck2, route: '/exams' },
   { id: 'platforms', title: 'المنصات', icon: GraduationCap, route: '/platforms' },
   { id: 'timer', title: 'المؤقت', icon: Timer, route: '/timer' },
+  {
+    id: 'projects',
+    title: 'مشروعي',
+    icon: FolderKanban,
+    route: '/projects',
+    wide: true,
+    note: 'المكونات والتكلفة والمهام',
+  },
 ];
 
 const DAY_LABEL: Record<string, string> = {
@@ -682,10 +701,15 @@ export function Home() {
               key={tool.id}
               type="button"
               onClick={() => navigate(tool.route)}
-              className="flex items-center justify-center gap-1.5 bg-card py-3 cursor-pointer"
+              className={`flex items-center gap-1.5 bg-card py-3 cursor-pointer ${
+                tool.wide ? 'col-span-3 justify-start px-3' : 'justify-center'
+              }`}
             >
               <tool.icon className="h-[15px] w-[15px] shrink-0 text-sub" />
               <span className="text-label font-medium text-sub">{tool.title}</span>
+              {tool.wide && tool.note && (
+                <span className="ms-auto text-micro text-muted-ink">{tool.note}</span>
+              )}
             </button>
           ))}
         </div>
