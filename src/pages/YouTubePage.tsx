@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { GraduationCap, Play, Video } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { youtubeCategories } from '../data/youtubeChannels';
 import youtubeFeed from '../data/youtubeVideos.json';
+import youtubeCatalogue from '../data/youtubeCourses.json';
 import { useTheme } from '../contexts/ThemeContext';
+import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { openInNewTab, openSmartLink } from '../utils/urlHelper';
 
 interface FeedVideo {
@@ -28,11 +30,32 @@ interface FeedChannel {
   videos: FeedVideo[];
 }
 
+interface Course {
+  id: string;
+  title: string;
+  channel: string;
+  dept: string;
+  subject: string;
+  videos: number;
+  url: string;
+}
+
 const CHANNELS = (youtubeFeed as { channels: FeedChannel[] }).channels;
+const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
 const PAGE_SIZE = 24;
 const nf = new Intl.NumberFormat('ar-EG');
 
-/** جمع عربي صحيح: ساعة / ساعتين / ٣ ساعات / ١٥ ساعة. */
+const DEPARTMENTS = [
+  { id: 'all', name: 'كل الأقسام' },
+  { id: 'mechatronics', name: 'ميكاترونكس' },
+  { id: 'hvac', name: 'تبريد وتكييف' },
+  { id: 'autotronics', name: 'أوتوترونكس' },
+  { id: 'manufacturing', name: 'اسطمبات وتصنيع' },
+  { id: 'renewable', name: 'طاقة متجددة' },
+  { id: 'it', name: 'تكنولوجيا المعلومات' },
+  { id: 'general', name: 'لكل الأقسام' },
+];
+
 function arabicCount(count: number, one: string, two: string, few: string, many: string) {
   if (count === 1) return one;
   if (count === 2) return two;
@@ -60,9 +83,13 @@ function viewsLabel(views: number | null) {
 
 export function YouTubePage() {
   const { animationsEnabled } = useTheme();
+  const { profile } = useStudentProfile();
+  const [tab, setTab] = useState<'videos' | 'courses'>('videos');
   const [searchTerm, setSearchTerm] = useState('');
+  // العربي هو الافتراضي: الطالب بيفتح الصفحة يلاقي محتوى بلغته.
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [languageFilter, setLanguageFilter] = useState('both');
+  const [languageFilter, setLanguageFilter] = useState('ar');
+  const [deptFilter, setDeptFilter] = useState('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
 
@@ -81,17 +108,31 @@ export function YouTubePage() {
     });
   }, [searchTerm, categoryFilter, languageFilter]);
 
-  /** كل الفيديوهات مرتّبة من الأحدث، زي الصفحة الرئيسية في يوتيوب. */
+  /** العربي الأول، وبعدين الأحدث — الترتيب نفسه اللي الطالب متوقعه. */
   const videos = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    return filteredChannels
-      .flatMap((channel) =>
-        channel.videos
-          .filter((video) => !term || video.title.toLowerCase().includes(term) || channel.name.toLowerCase().includes(term))
-          .map((video) => ({ video, channel }))
-      )
-      .sort((a, b) => new Date(b.video.published).getTime() - new Date(a.video.published).getTime());
+    const rows = filteredChannels.flatMap((channel) =>
+      channel.videos
+        .filter((video) => !term || video.title.toLowerCase().includes(term) || channel.name.toLowerCase().includes(term))
+        .map((video) => ({ video, channel }))
+    );
+    return rows.sort((a, b) => {
+      const aAr = a.channel.language === 'ar' ? 0 : 1;
+      const bAr = b.channel.language === 'ar' ? 0 : 1;
+      if (aAr !== bAr) return aAr - bAr;
+      return new Date(b.video.published).getTime() - new Date(a.video.published).getTime();
+    });
   }, [filteredChannels, searchTerm]);
+
+  const courses = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    return COURSES.filter((course) => {
+      const matchesDept = deptFilter === 'all' || course.dept === deptFilter;
+      if (!matchesDept) return false;
+      if (!term) return true;
+      return course.title.toLowerCase().includes(term) || course.subject.toLowerCase().includes(term);
+    });
+  }, [searchTerm, deptFilter]);
 
   const shown = videos.slice(0, visible);
 
@@ -100,131 +141,223 @@ export function YouTubePage() {
       <header className="mb-3">
         <h1 className="text-head font-bold text-ink">يوتيوب</h1>
         <p className="mt-0.5 text-label text-muted-ink">
-          آخر فيديوهات القنوات التعليمية في كل التخصصات. اضغط على أي فيديو يتفرج جوه التطبيق.
+          فيديوهات وكورسات بالعربي لكل أقسام الكلية، من قنوات حقيقية على يوتيوب.
         </p>
       </header>
 
-      <SearchAndFilter
-        searchTerm={searchTerm}
-        onSearchChange={(value) => {
-          setSearchTerm(value);
-          setVisible(PAGE_SIZE);
-        }}
-        category={categoryFilter}
-        onCategoryChange={(value) => {
-          setCategoryFilter(value);
-          setVisible(PAGE_SIZE);
-        }}
-        categories={youtubeCategories}
-        showLanguageFilter={true}
-        languageFilter={languageFilter}
-        onLanguageFilterChange={(value) => {
-          setLanguageFilter(value);
-          setVisible(PAGE_SIZE);
-        }}
-      />
-
-      <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {shown.map(({ video, channel }, index) => (
-          <motion.button
-            key={`${channel.channelId}-${video.videoId}`}
+      {/* التابين */}
+      <div className="mb-3 flex gap-1 rounded-full border border-hair bg-card p-1">
+        {[
+          { id: 'videos' as const, label: 'فيديوهات', Icon: Video },
+          { id: 'courses' as const, label: 'كورسات', Icon: GraduationCap },
+        ].map(({ id, label, Icon }) => (
+          <button
+            key={id}
             type="button"
-            onClick={() =>
-              openSmartLink(`https://www.youtube.com/watch?v=${video.videoId}`, video.title, () =>
-                setSelectedItem({
-                  url: `https://www.youtube.com/watch?v=${video.videoId}`,
-                  title: video.title,
-                  vertical: video.vertical === true,
-                })
-              )
-            }
-            initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.01, 0.25) : 0 }}
-            className="group text-start cursor-pointer"
+            onClick={() => {
+              setTab(id);
+              setVisible(PAGE_SIZE);
+            }}
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full text-label font-semibold transition-colors ${
+              tab === id ? 'bg-brand text-brand-ink' : 'text-sub'
+            }`}
           >
-            {/* المصغّرة الحقيقية للفيديو */}
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-hair bg-brand-tint">
-              <img
-                src={video.thumbnail}
-                alt=""
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <span className="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/10">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-black/55 opacity-0 transition-opacity group-hover:opacity-100">
-                  <Play className="ms-0.5 h-4 w-4 fill-white text-white" />
-                </span>
-              </span>
-            </div>
-
-            {/* بيانات الفيديو زي كارت يوتيوب */}
-            <div className="mt-2 flex items-start gap-2">
-              <img
-                src={channel.avatar}
-                alt=""
-                loading="lazy"
-                className="h-8 w-8 shrink-0 rounded-full border border-hair object-cover"
-              />
-              <span className="min-w-0">
-                <span className="line-clamp-2 block text-body font-semibold leading-snug text-ink">{video.title}</span>
-                <span className="mt-0.5 block truncate text-micro text-sub">{channel.name}</span>
-                <span className="block truncate text-micro text-muted-ink">
-                  {viewsLabel(video.views)}
-                  {video.views !== null && ' · '}
-                  {timeAgo(video.published)}
-                </span>
-              </span>
-            </div>
-          </motion.button>
+            <Icon className="h-4 w-4" />
+            {label}
+          </button>
         ))}
       </div>
 
-      {videos.length === 0 && (
-        <div className="py-12 text-center">
-          <p className="text-label text-muted-ink">مفيش فيديوهات مطابقة للبحث.</p>
-        </div>
-      )}
+      {tab === 'videos' ? (
+        <>
+          <SearchAndFilter
+            searchTerm={searchTerm}
+            onSearchChange={(value) => {
+              setSearchTerm(value);
+              setVisible(PAGE_SIZE);
+            }}
+            category={categoryFilter}
+            onCategoryChange={(value) => {
+              setCategoryFilter(value);
+              setVisible(PAGE_SIZE);
+            }}
+            categories={youtubeCategories}
+            showLanguageFilter={true}
+            languageFilter={languageFilter}
+            onLanguageFilterChange={(value) => {
+              setLanguageFilter(value);
+              setVisible(PAGE_SIZE);
+            }}
+          />
 
-      {visible < videos.length && (
-        <div className="mt-5 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setVisible((count) => count + PAGE_SIZE)}
-            className="rounded-full border border-hair bg-card px-4 py-2 text-label font-semibold text-ink"
-          >
-            عرض المزيد ({nf.format(videos.length - visible)})
-          </button>
-        </div>
-      )}
-
-      {/* القنوات لسه موجودة، بس تحت الفيديوهات */}
-      {filteredChannels.length > 0 && (
-        <section className="mt-8">
-          <div className="mb-2 flex items-baseline justify-between">
-            <h2 className="text-title font-bold text-ink">القنوات</h2>
-            <span className="text-micro text-muted-ink">{nf.format(filteredChannels.length)} قناة</span>
-          </div>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-            {filteredChannels.map((channel) => (
-              <button
-                key={channel.channelId}
+          <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {shown.map(({ video, channel }, index) => (
+              <motion.button
+                key={`${channel.channelId}-${video.videoId}`}
                 type="button"
-                onClick={() => openInNewTab(channel.url)}
-                className="flex w-28 shrink-0 flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-2 py-3 text-center"
+                onClick={() =>
+                  openSmartLink(`https://www.youtube.com/watch?v=${video.videoId}`, video.title, () =>
+                    setSelectedItem({
+                      url: `https://www.youtube.com/watch?v=${video.videoId}`,
+                      title: video.title,
+                      vertical: video.vertical === true,
+                    })
+                  )
+                }
+                initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.01, 0.25) : 0 }}
+                className="group text-start cursor-pointer"
               >
-                <img
-                  src={channel.avatar}
-                  alt=""
-                  loading="lazy"
-                  className="h-11 w-11 rounded-full border border-hair object-cover"
-                />
-                <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-ink">{channel.name}</span>
-                <span className="text-[9px] text-muted-ink">{nf.format(channel.videos.length)} فيديو</span>
+                <div className="relative aspect-video overflow-hidden rounded-xl border border-hair bg-brand-tint">
+                  <img
+                    src={video.thumbnail}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/10">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-black/55 opacity-0 transition-opacity group-hover:opacity-100">
+                      <Play className="ms-0.5 h-4 w-4 fill-white text-white" />
+                    </span>
+                  </span>
+                </div>
+
+                <div className="mt-2 flex items-start gap-2">
+                  <img
+                    src={channel.avatar}
+                    alt=""
+                    loading="lazy"
+                    className="h-8 w-8 shrink-0 rounded-full border border-hair object-cover"
+                  />
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 block text-body font-semibold leading-snug text-ink">{video.title}</span>
+                    <span className="mt-0.5 block truncate text-micro text-sub">{channel.name}</span>
+                    <span className="block truncate text-micro text-muted-ink">
+                      {viewsLabel(video.views)}
+                      {video.views !== null && ' · '}
+                      {timeAgo(video.published)}
+                    </span>
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+
+          {videos.length === 0 && (
+            <div className="py-12 text-center">
+              <p className="text-label text-muted-ink">مفيش فيديوهات مطابقة للبحث.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setLanguageFilter('both');
+                  setCategoryFilter('all');
+                  setSearchTerm('');
+                }}
+                className="mt-2 rounded-full border border-hair bg-card px-3 py-1.5 text-micro font-semibold text-brand"
+              >
+                شوف كل اللغات
+              </button>
+            </div>
+          )}
+
+          {visible < videos.length && (
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisible((count) => count + PAGE_SIZE)}
+                className="rounded-full border border-hair bg-card px-4 py-2 text-label font-semibold text-ink"
+              >
+                عرض المزيد ({nf.format(videos.length - visible)})
+              </button>
+            </div>
+          )}
+
+          {filteredChannels.length > 0 && (
+            <section className="mt-8">
+              <div className="mb-2 flex items-baseline justify-between">
+                <h2 className="text-title font-bold text-ink">القنوات</h2>
+                <span className="text-micro text-muted-ink">{nf.format(filteredChannels.length)} قناة</span>
+              </div>
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                {filteredChannels.map((channel) => (
+                  <button
+                    key={channel.channelId}
+                    type="button"
+                    onClick={() => openInNewTab(channel.url)}
+                    className="flex w-28 shrink-0 flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-2 py-3 text-center"
+                  >
+                    <img
+                      src={channel.avatar}
+                      alt=""
+                      loading="lazy"
+                      className="h-11 w-11 rounded-full border border-hair object-cover"
+                    />
+                    <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-ink">{channel.name}</span>
+                    <span className="text-[9px] text-muted-ink">{nf.format(channel.videos.length)} فيديو</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
+            {DEPARTMENTS.map((dept) => (
+              <button
+                key={dept.id}
+                type="button"
+                onClick={() => setDeptFilter(dept.id)}
+                className={`shrink-0 rounded-full border px-3 py-1.5 text-micro font-semibold ${
+                  deptFilter === dept.id ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'
+                }`}
+              >
+                {dept.name}
+                {profile?.deptId === dept.id ? ' •' : ''}
               </button>
             ))}
           </div>
-        </section>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {courses.map((course, index) => (
+              <motion.button
+                key={course.id}
+                type="button"
+                onClick={() => openSmartLink(course.url, course.title, () =>
+                  setSelectedItem({ url: course.url, title: course.title, vertical: false })
+                )}
+                initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.01, 0.25) : 0 }}
+                className="flex flex-col gap-2 rounded-xl border border-hair bg-card p-3 text-start"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand">
+                    {course.subject}
+                  </span>
+                  <span className="shrink-0 text-[10px] text-muted-ink">
+                    {nf.format(course.videos)} فيديو
+                  </span>
+                </div>
+                <span className="line-clamp-2 text-body font-semibold leading-snug text-ink">{course.title}</span>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="truncate text-micro text-sub">@{course.channel}</span>
+                  <span className="flex shrink-0 items-center gap-1 text-micro font-semibold text-brand">
+                    <Play className="h-3 w-3 fill-brand text-brand" />
+                    افتح الكورس
+                  </span>
+                </span>
+              </motion.button>
+            ))}
+          </div>
+
+          {courses.length === 0 && (
+            <div className="py-12 text-center">
+              <p className="text-label text-muted-ink">مفيش كورسات في القسم ده لسه.</p>
+            </div>
+          )}
+        </>
       )}
 
       {selectedItem && (

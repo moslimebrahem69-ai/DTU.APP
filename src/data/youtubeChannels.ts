@@ -12,45 +12,33 @@ export interface YouTubeChannel {
 
 export const youtubeCategories = {
   mechatronics: {
-    name: 'تكنولوجيا الميكاترونيكس والروبوتات',
+    name: 'ميكاترونكس والروبوتكس',
     iconName: 'Cpu'
   },
   hvac: {
-    name: 'تكنولوجيا التبريد والتكييف (HVAC)',
-    iconName: 'Snowflake'
-  },
-  molds_cnc: {
-    name: 'تصنيع الاسطمبات والـ CNC والـ CAD/CAM',
-    iconName: 'Wrench'
+    name: 'تبريد وتكييف',
+    iconName: 'Wind'
   },
   autotronics: {
-    name: 'تكنولوجيا الأوتوترونيكس والسيارات',
+    name: 'أوتوترونكس وسيارات',
     iconName: 'Car'
   },
-  renewable_energy: {
-    name: 'تكنولوجيا الطاقة المتجددة والشمسية',
-    iconName: 'Sun'
+  manufacturing: {
+    name: 'اسطمبات وتصنيع (CNC و CAD)',
+    iconName: 'Box'
   },
-  it_networking: {
-    name: 'تكنولوجيا المعلومات والشبكات والسيبراني',
-    iconName: 'Server'
+  renewable: {
+    name: 'طاقة متجددة',
+    iconName: 'Zap'
   },
-  academic_math_physics: {
-    name: 'الرياضيات والفيزياء والتأسيس الهندسي',
-    iconName: 'Calculator'
+  it: {
+    name: 'تكنولوجيا المعلومات والبرمجة',
+    iconName: 'Network'
   },
-  programming: {
-    name: 'البرمجة وتطوير البرمجيات',
-    iconName: 'Code'
+  general: {
+    name: 'لكل الأقسام: إنجليزي ورياضيات ومهارات',
+    iconName: 'BookOpen'
   },
-  design_cad: {
-    name: 'التصميم الهندسي والـ 3D Modeling',
-    iconName: 'Layers'
-  },
-  study_productivity: {
-    name: 'مهارات المذاكرة وتطوير الذات واللغات',
-    iconName: 'GraduationCap'
-  }
 };
 
 export const youtubeChannelsData: YouTubeChannel[] = [
@@ -149,7 +137,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Titans of CNC Instructional',
     description: 'أكبر قناة لتعليم تشغيل ماكينات الـ CNC، برمجة الـ G-Code، وتصنيع القوالب والاسطمبات.',
     url: 'https://www.youtube.com/@TITANSofCNC',
-    category: 'molds_cnc',
+    category: 'manufacturing',
     language: 'en',
     tags: ['cnc', 'gcode', 'milling', 'lathe', 'cad-cam'],
     iconName: 'Wrench'
@@ -159,7 +147,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'NYC CNC',
     description: 'تعليم برنامج Fusion 360، الـ CAM Milling، واستراتيجيات التشغيل الميكانيكي.',
     url: 'https://www.youtube.com/@nyccnc',
-    category: 'molds_cnc',
+    category: 'manufacturing',
     language: 'en',
     tags: ['fusion360', 'cam', 'machining', 'cnc'],
     iconName: 'Wrench'
@@ -169,7 +157,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'MOHAMED ABOUSALAH',
     description: 'تعلّم الماستركام (Mastercam) بالعربي: الخراطة، الـ 5 axis، وتعويض الأدوات خطوة بخطوة.',
     url: 'https://www.youtube.com/@cncprosolutions',
-    category: 'molds_cnc',
+    category: 'manufacturing',
     language: 'ar',
     tags: ['cnc', 'mastercam', 'lathe', '5-axis'],
     iconName: 'Wrench'
@@ -219,7 +207,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Solar Energy International (SEI)',
     description: 'دروس معتمدة لشرح طاقة الخلايا الشمسية (PV Systems)، الإنفرترات، والربط بالشبكة.',
     url: 'https://www.youtube.com/@solarenergyvideo',
-    category: 'renewable_energy',
+    category: 'renewable',
     language: 'en',
     tags: ['solar', 'pv', 'inverters', 'renewable'],
     iconName: 'Sun'
@@ -229,7 +217,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'م. عبدالكريم أبوسل | الطاقة الشمسية',
     description: 'كورس PVsyst من الصفر: اختيار موقع المشروع، زاوية الميلان، وتصميم منظومة الطاقة الشمسية.',
     url: 'https://www.youtube.com/@abdalkareemabusal',
-    category: 'renewable_energy',
+    category: 'renewable',
     language: 'ar',
     tags: ['solar', 'pvsyst', 'design', 'renewable'],
     iconName: 'Sun'
@@ -239,7 +227,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Wind Energy Institute',
     description: 'شرح مبادئ توربينات الرياح، المحولات، وديناميكا الهواء لتوليد الطاقة الكهربائية.',
     url: 'https://www.youtube.com/@WindEnergyTech',
-    category: 'renewable_energy',
+    category: 'renewable',
     language: 'en',
     tags: ['wind', 'turbine', 'green-energy'],
     iconName: 'Sun'
@@ -249,7 +237,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'NetworkChuck',
     description: 'طريقة ممتعة وتطبيقية لتعلم الشبكات (CCNA)، اللينكس (Linux)، والسيبراني.',
     url: 'https://www.youtube.com/@NetworkChuck',
-    category: 'it_networking',
+    category: 'it',
     language: 'en',
     tags: ['ccna', 'networking', 'linux', 'python'],
     iconName: 'Server'
@@ -259,7 +247,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'شبكات بالعربي',
     description: 'سلسلة نشأة الشبكات وتطورها: الإنترنت من الكابل للشاشة، الراوتر من الداخل، وARP.',
     url: 'https://www.youtube.com/@Shabakat.Belarabi',
-    category: 'it_networking',
+    category: 'it',
     language: 'ar',
     tags: ['networking', 'internet', 'routers', 'protocols'],
     iconName: 'Server'
@@ -269,7 +257,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'David Bombal',
     description: 'تطبيقات شبكات عملي، استخدام Packet Tracer, GNS3, وإتقان أوامر الشبكات.',
     url: 'https://www.youtube.com/@DavidBombal',
-    category: 'it_networking',
+    category: 'it',
     language: 'en',
     tags: ['gns3', 'cisco', 'python', 'security'],
     iconName: 'Server'
@@ -279,7 +267,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: '3Blue1Brown',
     description: 'أفضل قناة لتخيل الجبر الخطي، التفاضل والتكامل، والرياضيات بمرئيات ثلاثية الأبعاد.',
     url: 'https://www.youtube.com/@3blue1brown',
-    category: 'academic_math_physics',
+    category: 'general',
     language: 'en',
     tags: ['calculus', 'linear-algebra', 'visual-math'],
     iconName: 'Calculator'
@@ -289,7 +277,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'The Organic Chemistry Tutor',
     description: 'مساعد الامتحانات الأول في حل المسائل خطوة بخطوة للفيزياء، الرياضيات، والكيمياء.',
     url: 'https://www.youtube.com/@TheOrganicChemistryTutor',
-    category: 'academic_math_physics',
+    category: 'general',
     language: 'en',
     tags: ['physics', 'algebra', 'chemistry', 'step-by-step'],
     iconName: 'Calculator'
@@ -299,7 +287,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Physics Girl',
     description: 'تجارب ورسومات تفاعلية تشرح مفاهيم الكهرومغناطيسية والفيزياء التطبيقية.',
     url: 'https://www.youtube.com/@physicsgirl',
-    category: 'academic_math_physics',
+    category: 'general',
     language: 'en',
     tags: ['physics', 'experiments', 'science'],
     iconName: 'Calculator'
@@ -309,7 +297,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Elzero Web School',
     description: 'الأولى عربياً في تعليم البرمجة، تطوير المواقع، وتأسيس علوم الحاسب.',
     url: 'https://www.youtube.com/@ElzeroWebSchool',
-    category: 'programming',
+    category: 'it',
     language: 'ar',
     tags: ['programming', 'javascript', 'html', 'css', 'python'],
     iconName: 'Code'
@@ -319,7 +307,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'freeCodeCamp.org',
     description: 'كورسات كاملة بالساعات لجميع لغات البرمجة والذكاء الاصطناعي مجاناً.',
     url: 'https://www.youtube.com/@freecodecamp',
-    category: 'programming',
+    category: 'it',
     language: 'en',
     tags: ['programming', 'free', 'courses', 'full-course'],
     iconName: 'Code'
@@ -329,7 +317,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Edu Box',
     description: 'قناة تعليمية شاملة لمهارات البرمجة، التكنولوجيا، ومشاريع الطلاب.',
     url: 'https://youtube.com/@edubox-education?si=4D-kchpjhIjf5H2Y',
-    category: 'programming',
+    category: 'it',
     language: 'ar',
     tags: ['programming', 'education', 'technology'],
     iconName: 'Code'
@@ -339,7 +327,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Traversy Media',
     description: 'شروحات واضحة لتطوير الـ Frontend وBackend وبناء المشاريع.',
     url: 'https://www.youtube.com/@TraversyMedia',
-    category: 'programming',
+    category: 'it',
     language: 'en',
     tags: ['web', 'fullstack', 'tutorials'],
     iconName: 'Code'
@@ -349,7 +337,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'The Net Ninja',
     description: 'قوائم تشغيل مرتبة ومقسمة لتعلم اللغات والإطارات البرمجية الحديثة.',
     url: 'https://www.youtube.com/@NetNinja',
-    category: 'programming',
+    category: 'it',
     language: 'en',
     tags: ['web', 'javascript', 'tutorials'],
     iconName: 'Code'
@@ -359,7 +347,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Fireship',
     description: 'شرح التقنيات واللغات في 100 ثانية بأسلوب سريع وممتع جداً للمبرمجين.',
     url: 'https://www.youtube.com/@Fireship',
-    category: 'programming',
+    category: 'it',
     language: 'en',
     tags: ['code', 'quick', 'tech'],
     iconName: 'Code'
@@ -369,7 +357,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Hesham Ahmed',
     description: 'كورس SolidWorks 2026 بالعربي من الصفر: النمذجة، الأنماط، والمرايا مع تمارين محلولة.',
     url: 'https://www.youtube.com/@enghesham2011',
-    category: 'design_cad',
+    category: 'manufacturing',
     language: 'ar',
     tags: ['solidworks', 'cad', '3d-modeling', 'exercises'],
     iconName: 'Layers'
@@ -379,7 +367,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Autodesk AutoCAD Learning',
     description: 'دورة الرسم الهندسي والمعماري للـ 2D والـ 3D باستخدام AutoCAD.',
     url: 'https://www.youtube.com/@autocad',
-    category: 'design_cad',
+    category: 'manufacturing',
     language: 'en',
     tags: ['autocad', '2d', 'drawing', 'engineering'],
     iconName: 'Layers'
@@ -389,7 +377,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'BlenderGuru',
     description: 'احتراف النمذجة وإخراج التصاميم ثلاثية الأبعاد والإضاءة.',
     url: 'https://www.youtube.com/@blenderguru',
-    category: 'design_cad',
+    category: 'manufacturing',
     language: 'en',
     tags: ['blender', '3d', 'render', 'design'],
     iconName: 'Layers'
@@ -399,7 +387,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Ali Abdaal',
     description: 'استراتيجيات مثبتة علمياً للمذاكرة الفعالة، تنظيم الوقت، والإنتاجية الدراسية.',
     url: 'https://www.youtube.com/@aliabdaal',
-    category: 'study_productivity',
+    category: 'general',
     language: 'en',
     tags: ['study', 'productivity', 'time-management'],
     iconName: 'GraduationCap'
@@ -409,7 +397,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'دروس أونلاين - Ahmed Abou Zaid',
     description: 'نصائح مذاكرة، تعلم اللغة الإنجليزية، وإدارة وقتك خلال سنوات الكلية.',
     url: 'https://www.youtube.com/@DroosOnline4u',
-    category: 'study_productivity',
+    category: 'general',
     language: 'ar',
     tags: ['study', 'english', 'productivity'],
     iconName: 'GraduationCap'
@@ -419,7 +407,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'Thomas Frank',
     description: 'نصائح تنظيم المذاكرة باستخدام Notion، تحسين التركيز، والتغلب على التسويف.',
     url: 'https://www.youtube.com/@Thomasfrank',
-    category: 'study_productivity',
+    category: 'general',
     language: 'en',
     tags: ['notion', 'study-habits', 'focus'],
     iconName: 'GraduationCap'
@@ -429,9 +417,59 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     name: 'zAmericanEnglish',
     description: 'أشهر قناة لتعليم واستيعاب اللغة الإنجليزية للتقارير والأبحاث للطلاب.',
     url: 'https://www.youtube.com/@zAmericanEnglish',
-    category: 'study_productivity',
+    category: 'general',
     language: 'ar',
     tags: ['english', 'learning', 'speaking'],
     iconName: 'GraduationCap'
+  },
+  {
+    id: '100',
+    name: 'NeuroMech',
+    description: 'ميكاترونكس بالعربي مع أحمد حسن: الإلكترونيات من الصفر، الدايود والمقاومة، ومسار تعلّم الميكاترونكس.',
+    url: 'https://www.youtube.com/@NeuroMech-d2j',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['mechatronics', 'electronics', 'basics', 'arabic'],
+    iconName: 'Cpu'
+  },
+  {
+    id: '101',
+    name: 'KroNton Robotics & AI',
+    description: 'روبوتكس بالعربي: ROS 2 من البداية، بناء الخرائط بـ SLAM، والتنقّل الذاتي مع Nav2.',
+    url: 'https://www.youtube.com/@KroNtonRobotics',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['robotics', 'ros2', 'slam', 'navigation'],
+    iconName: 'Bot'
+  },
+  {
+    id: '102',
+    name: 'أردوينو تينكركاد بالعربي',
+    description: 'مشاريع أردوينو بالعربي: دراجة ذاتية التوازن، عجلة رد الفعل، ومحاكاة Tinkercad خطوة بخطوة.',
+    url: 'https://www.youtube.com/@ArduinoTinkercad',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['arduino', 'tinkercad', 'embedded', 'projects'],
+    iconName: 'Cpu'
+  },
+  {
+    id: '103',
+    name: 'ميكانيكا ببساطة',
+    description: 'ميكانيكا التصميم بالعربي: الإنكودر والتغذية الراجعة، الحركة، وأعطال الماكينات بشرح مبسّط.',
+    url: 'https://www.youtube.com/@mecha-basata',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['mechanics', 'encoders', 'design', 'machines'],
+    iconName: 'Cog'
+  },
+  {
+    id: '104',
+    name: 'Arabic Developer',
+    description: 'إلكترونيات وتحكم بالعربي: ESP32، المحركات الخطوية، ومشاريع روبوتات عملية.',
+    url: 'https://www.youtube.com/@ArabicDeveloper',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['embedded', 'esp32', 'steppers', 'robotics'],
+    iconName: 'Cpu'
   }
 ];

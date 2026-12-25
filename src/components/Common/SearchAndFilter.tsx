@@ -53,6 +53,9 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   it_networking: Network,
   academic_reports: FileText,
   programming: Code2,
+  manufacturing: Box,
+  it: Network,
+  general: BookOpen,
 };
 // cSpell:enable
 

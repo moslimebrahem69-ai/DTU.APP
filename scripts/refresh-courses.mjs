@@ -1,0 +1,206 @@
+#!/usr/bin/env node
+/**
+ * Refresh the course catalogue used by the «كورسات» tab.
+ *
+ *   npm run refresh:courses
+ *
+ * A course here is a real YouTube playlist from a channel the app already
+ * trusts. For each source channel the script reads the channel's playlists
+ * pages (popular first, then newest), then opens every playlist to confirm it
+ * still exists, to read its real title and video count, and to check that the
+ * playlist really belongs to that channel. Anything off topic is dropped.
+ *
+ * Output: src/data/youtubeCourses.json (committed, because the browser cannot
+ * call youtube.com cross-origin). Node 18+, no dependencies.
+ */
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUTPUT = join(ROOT, 'src/data/youtubeCourses.json');
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const MAX_PER_CHANNEL = 20;
+const MIN_VIDEOS = 5;
+const DENY = /آراء|أسئلة|متابعين|q&a|testimonial|ترشيحات/i;
+
+/** channel handle, department, and the subjects its playlists may serve. */
+const SOURCES = [
+  {
+    handle: 'ElzeroWebSchool',
+    dept: 'it',
+    subjects: [
+      { re: /html/i, subject: 'HTML وبناء صفحات الويب' },
+      { re: /css/i, subject: 'CSS وتنسيق الواجهات' },
+      { re: /java\s*script|javascript|\bjs\b/i, subject: 'JavaScript' },
+      { re: /react/i, subject: 'React' },
+      { re: /node/i, subject: 'Node.js' },
+      { re: /c\+\+/i, subject: 'C++ (مادة البرمجة)' },
+      { re: /python/i, subject: 'Python' },
+      { re: /git/i, subject: 'Git وإدارة النسخ' },
+      { re: /php/i, subject: 'PHP وقواعد البيانات' },
+    ],
+  },
+  {
+    handle: 'Shabakat.Belarabi',
+    dept: 'it',
+    subjects: [{ re: /شبك|انترنت|إنترنت|راوتر|network|ccna|arp/i, subject: 'الشبكات' }],
+  },
+  {
+    handle: 'PLCinArabic',
+    dept: 'mechatronics',
+    subjects: [{ re: /plc|tia|تحكم|hmi/i, subject: 'المتحكم المنطقي المبرمج (PLC)' }],
+  },
+  {
+    handle: 'HydraulicsArabic',
+    dept: 'mechatronics',
+    subjects: [{ re: /هيدرول|نيومات|صمام|مضخ|hydraul|pneum|valve|pump/i, subject: 'تطبيقات النيوماتيك والهيدروليك' }],
+  },
+  {
+    handle: 'NeuroMech-d2j',
+    dept: 'mechatronics',
+    subjects: [{ re: /ميكاترون|electronics|الكترون|arduino|اردوينو|control|تحكم/i, subject: 'أساسيات الميكاترونكس والإلكترونيات' }],
+  },
+  {
+    handle: 'KroNtonRobotics',
+    dept: 'mechatronics',
+    subjects: [{ re: /ros|robot|روبوت|slam|nav2/i, subject: 'Robotics' }],
+  },
+  {
+    handle: 'Mr.Mohamed-Technology',
+    dept: 'mechatronics',
+    subjects: [{ re: /plc|كنترول|تحكم|كلاسيك|حماي/i, subject: 'التحكم الآلي والكلاسيك كنترول' }],
+  },
+  {
+    handle: 'hvacbl3raby',
+    dept: 'hvac',
+    subjects: [{ re: /تبريد|تكييف|شيلر|ضاغط|hvac|chiller/i, subject: 'التبريد والتكييف' }],
+  },
+  {
+    handle: 'AlaaAutoElectric',
+    dept: 'autotronics',
+    subjects: [{ re: /سيار|كهرب|تكييف|محرك|auto/i, subject: 'كهرباء السيارات' }],
+  },
+  {
+    handle: 'enghesham2011',
+    dept: 'manufacturing',
+    subjects: [
+      { re: /سوليد|solidworks/i, subject: '3D CAD (SolidWorks)' },
+      { re: /nx/i, subject: 'Siemens NX' },
+      { re: /اوتوكاد|autocad/i, subject: 'AutoCAD' },
+    ],
+  },
+  {
+    handle: 'cncprosolutions',
+    dept: 'manufacturing',
+    subjects: [{ re: /cnc|mastercam|خراط|ماستركام|تصنيع/i, subject: 'CNC Technology' }],
+  },
+  {
+    handle: 'ZAmericanEnglish',
+    dept: 'general',
+    subjects: [{ re: /english|انجل|انجليز|grammar|vocab|listening|speaking/i, subject: 'انجليزي لكل الأقسام' }],
+  },
+];
+
+const get = async (url) => {
+  const response = await fetch(url, {
+    headers: { 'user-agent': UA, 'accept-language': 'ar,en;q=0.8' },
+    redirect: 'follow',
+  });
+  return { status: response.status, text: await response.text() };
+};
+
+const decode = (value) =>
+  value
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+/** Playlist ids from both the popular and the newest playlist shelf. */
+async function playlistsOf(handle) {
+  const ids = [];
+  for (const suffix of ['?view=1&sort=p', '?view=1&sort=dd']) {
+    const { status, text } = await get(`https://www.youtube.com/@${handle}/playlists${suffix}`);
+    if (status !== 200) continue;
+    const re = /"playlistId":"(PL[\w-]{30,})"/g;
+    let match;
+    while ((match = re.exec(text))) {
+      if (!ids.includes(match[1])) ids.push(match[1]);
+    }
+    if (ids.length >= MAX_PER_CHANNEL * 2) break;
+  }
+  return ids;
+}
+
+/** Real title, video count and owner of a playlist, straight from its page. */
+async function readPlaylist(playlistId) {
+  const { status, text } = await get(`https://www.youtube.com/playlist?list=${playlistId}`);
+  if (status !== 200) return null;
+  const title = decode((text.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '').trim();
+  const owner = (text.match(/"canonicalBaseUrl":"\/(@[\w.-]+)"/) || [])[1] || '';
+  const countMatch =
+    text.match(/"stats":\[\{"runs":\[\{"text":"([^"]+)"/) ||
+    text.match(/"videoCountText":\{"runs":\[\{"text":"([^"]+)"/) ||
+    text.match(/([0-9,]+)\s*(?:فيديو|videos)/);
+  const videos = Number(String(countMatch?.[1] ?? '').replace(/[^\d]/g, '')) || 0;
+  if (!title || title.endsWith('YouTube')) return null;
+  return { title, owner, videos };
+}
+
+async function main() {
+  const courses = [];
+  const skipped = [];
+
+  for (const source of SOURCES) {
+    const ids = (await playlistsOf(source.handle)).slice(0, MAX_PER_CHANNEL);
+    if (ids.length === 0) {
+      skipped.push({ handle: source.handle, reason: 'no playlists on the channel page' });
+      continue;
+    }
+    for (const playlistId of ids) {
+      const info = await readPlaylist(playlistId);
+      if (!info) {
+        skipped.push({ handle: source.handle, playlistId, reason: 'playlist page had no title' });
+        continue;
+      }
+      if (info.owner && info.owner.toLowerCase() !== `@${source.handle.toLowerCase()}`) {
+        skipped.push({ handle: source.handle, playlistId, reason: `owned by ${info.owner}` });
+        continue;
+      }
+      if (DENY.test(info.title)) {
+        skipped.push({ handle: source.handle, playlistId, reason: 'not a course' });
+        continue;
+      }
+      const subject = source.subjects.find((entry) => entry.re.test(info.title));
+      if (!subject) {
+        skipped.push({ handle: source.handle, playlistId, reason: `off topic: ${info.title.slice(0, 40)}` });
+        continue;
+      }
+      if (info.videos < MIN_VIDEOS) {
+        skipped.push({ handle: source.handle, playlistId, reason: `only ${info.videos} videos` });
+        continue;
+      }
+      courses.push({
+        id: playlistId,
+        title: info.title,
+        channel: source.handle,
+        dept: source.dept,
+        subject: subject.subject,
+        videos: info.videos,
+        url: `https://www.youtube.com/playlist?list=${playlistId}`,
+      });
+    }
+  }
+
+  const payload = { generatedAt: new Date().toISOString(), source: 'scripts/refresh-courses.mjs', courses, skipped };
+  await writeFile(OUTPUT, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  console.log(`${courses.length} courses -> ${OUTPUT}`);
+  for (const s of skipped) console.log(`  skipped ${s.handle} ${s.playlistId ?? ''} - ${s.reason}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

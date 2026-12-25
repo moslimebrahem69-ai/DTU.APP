@@ -22,3 +22,19 @@ in the JSON, so the page simply leaves them out instead of showing a broken
 card. Fix the channel URL in `src/data/youtubeChannels.ts` and run it again.
 
 Node 18 or newer, no dependencies. Commit the regenerated JSON.
+
+## refresh-courses.mjs
+
+The «كورسات» tab reads `src/data/youtubeCourses.json`: one entry per real
+YouTube playlist, with the department and subject it serves.
+
+```bash
+npm run refresh:courses
+```
+
+For each source channel in the script it reads the channel's playlist shelves
+(popular first, then newest), then opens every playlist to confirm it exists and
+to read its real title, video count and owner. A playlist is kept only when it
+belongs to that channel, its title matches one of the channel's subjects, and it
+has at least five videos. Everything dropped is listed under `skipped` in the
+JSON, with the reason.

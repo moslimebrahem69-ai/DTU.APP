@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "refresh:youtube": "node scripts/refresh-youtube.mjs"
+    "refresh:youtube": "node scripts/refresh-youtube.mjs",
+    "refresh:courses": "node scripts/refresh-courses.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
