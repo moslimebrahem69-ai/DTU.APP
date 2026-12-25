@@ -31,9 +31,9 @@ interface DayGroup {
 /** جدول الطالب الحقيقي: أقرب أيام فيها محاضرات أو سكاشن لسكشنه. */
 function nextDays(section: number, now = new Date()): DayGroup[] {
   const groups: DayGroup[] = [];
-  const nowMin = now.getHours() * 60 + now.getMinutes();
 
-  for (let offset = 0; offset <= 9 && groups.length < 3; offset++) {
+  // بنبدأ من بكرة: «النهاردة» معروضة فوقها في خطها الزمني، وتكرارها هنا زحمة على الفاضي.
+  for (let offset = 1; offset <= 10 && groups.length < 3; offset++) {
     const date = new Date(now);
     date.setDate(now.getDate() + offset);
     const idx = date.getDay();
@@ -47,14 +47,13 @@ function nextDays(section: number, now = new Date()): DayGroup[] {
         const begin = period ? to24(period.time.split(' - ')[0]) : { h: 9, m: 0 };
         return { item, start: begin.h * 60 + begin.m, period };
       })
-      .filter((entry) => !(offset === 0 && entry.start <= nowMin))
       .sort((a, b) => a.start - b.start)
       .slice(0, 3);
 
     if (items.length === 0) continue;
 
     groups.push({
-      label: offset === 0 ? 'النهاردة' : offset === 1 ? 'بكرة' : DAYS_MAP.find((d) => d.key === day)?.label || day,
+      label: offset === 1 ? 'بكرة' : DAYS_MAP.find((d) => d.key === day)?.label || day,
       dateLabel: new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' }).format(date),
       items: items.map(({ item, period }) => ({
         id: item.id,
