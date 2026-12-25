@@ -250,7 +250,7 @@ export function DynamicMaterials({
                       trackView(item.id);
                       setActiveMedia(item);
                     }}
-                    className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
                   >
                     {kind === "video" ? (
                       <>
@@ -268,7 +268,7 @@ export function DynamicMaterials({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackView(item.id)}
-                    className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 shrink-0"
+                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0"
                   >
                     {item.file_url.includes("supabase") ? (
                       <>

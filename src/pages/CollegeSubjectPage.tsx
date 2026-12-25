@@ -6,7 +6,7 @@ import {
   ArrowLeft,
   ExternalLink,
   FileText,
-  BookOpen,
+  FileCheck2,
   ClipboardList,
   StickyNote,
   FolderOpen,
@@ -29,17 +29,17 @@ const materialIcons: Record<string, React.ComponentType<{ className?: string }>>
   lectures: FileText,
   sheets: ClipboardList,
   sections: Layers,
-  exams: BookOpen,
+  exams: FileCheck2,
   notes: StickyNote,
 };
 
-/** عدد الملفات بالعربي الصح: ملف واحد، ملفين، ٥ ملفات، ١٥ ملف */
+/** عدد الروابط بالعربي الصح: رابط واحد، رابطين، ٥ روابط، ١٥ رابط */
 function countLabel(n: number): string {
   const num = n.toLocaleString('ar-EG');
-  if (n === 1) return 'ملف واحد';
-  if (n === 2) return 'ملفين';
-  if (n >= 3 && n <= 10) return `${num} ملفات`;
-  return `${num} ملف`;
+  if (n === 1) return 'رابط واحد';
+  if (n === 2) return 'رابطين';
+  if (n >= 3 && n <= 10) return `${num} روابط`;
+  return `${num} رابط`;
 }
 
 /** تقسيم روابط المادة: ملفات / امتحانات سابقة / نسخ قديمة */
@@ -172,7 +172,7 @@ export function CollegeSubjectPage() {
         {exams.length > 0 && (
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
-              <BookOpen className="h-3 w-3" />
+              <FileCheck2 className="h-3 w-3" />
               الامتحانات السابقة
               <span className="font-bold tabular-nums opacity-70">
                 {exams.length.toLocaleString('ar-EG')}
@@ -234,9 +234,9 @@ export function CollegeSubjectPage() {
       </motion.div>
 
       <Tabs defaultValue="semester1" className="w-full">
-        <TabsList className="mb-3 grid h-8 w-full grid-cols-2 p-0.5">
-          <TabsTrigger value="semester1" className="text-[11.5px]">الترم الأول</TabsTrigger>
-          <TabsTrigger value="semester2" className="text-[11.5px]">الترم الثاني</TabsTrigger>
+        <TabsList className="mb-3 grid h-9 w-full grid-cols-2 rounded-xl border border-hair bg-accent/40 p-0.5">
+          <TabsTrigger value="semester1" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الأول</TabsTrigger>
+          <TabsTrigger value="semester2" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الثاني</TabsTrigger>
         </TabsList>
 
         <TabsContent value="semester1">
