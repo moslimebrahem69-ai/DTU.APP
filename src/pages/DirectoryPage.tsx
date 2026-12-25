@@ -53,12 +53,15 @@ function EntryCard({ item }: { item: Entry }) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="text-title font-bold leading-snug text-ink">{item.name}</h3>
-          <div className="mt-0.5 flex items-center gap-1 text-label text-sub">
-            <MapPin className="h-3 w-3 shrink-0 text-muted-ink" />
-            <span className="truncate">
+          <div className="mt-0.5 flex items-start gap-1 text-label text-sub">
+            <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-muted-ink" />
+            <span className="min-w-0 break-words">
               {item.area}
               {item.area && item.city ? ' · ' : ''}
               {item.city}
+              {item.address && item.address !== item.area && (
+                <span className="mt-0.5 block text-micro text-muted-ink">{item.address}</span>
+              )}
             </span>
           </div>
         </div>
