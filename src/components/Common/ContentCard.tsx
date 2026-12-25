@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Copy, Share2, Star } from 'lucide-react';
+import { SiteLogo } from './SiteLogo';
+import { openSmartLink } from '../../utils/urlHelper';
 import { motion, Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
@@ -32,13 +34,14 @@ export function ContentCard({
   const { elementRef, isIntersecting } = useIntersectionObserver();
   const [showInternalModal, setShowInternalModal] = useState(false);
 
+  // بيحاول يعرض جوه التطبيق لو الموقع بيسمح، وإلا بيفتحه في تاب جديد
   const handleOpenLink = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (onOpen) {
-      onOpen(url, title);
-    } else {
-      window.open(url, '_self');
-    }
+    openSmartLink(
+      url,
+      title,
+      onOpen ? (item) => onOpen(item.url, item.title) : () => setShowInternalModal(true)
+    );
   };
 
   const handleCopyLink = async () => {
@@ -102,20 +105,23 @@ export function ContentCard({
 
         {/* Header Section */}
         <div className="flex justify-between items-start gap-2 mb-2">
-          <motion.h2 
-            className="font-black text-foreground text-sm sm:text-base leading-snug relative z-10"
-            whileHover={animationsEnabled ? { x: 2 } : undefined}
-          >
-            {title}
-          </motion.h2>
+          <div className="flex min-w-0 items-center gap-2">
+            <SiteLogo url={url} name={title} size={32} />
+            <motion.h2
+              className="min-w-0 text-sm font-bold leading-snug text-ink sm:text-base relative z-10"
+              whileHover={animationsEnabled ? { x: 2 } : undefined}
+            >
+              {title}
+            </motion.h2>
+          </div>
 
           <div className="flex items-center gap-1 shrink-0">
             {paid !== undefined && (
               <span 
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold relative z-10 flex items-center gap-0.5 ${
-                  paid 
-                    ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40'
-                    : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-500/40'
+                className={`flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold relative z-10 ${
+                  paid
+                    ? 'border-amber-500/25 bg-amber-500/10 text-amber-700'
+                    : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'
                 }`}
               >
                 {paid && <Star className="h-2.5 w-2.5" />}
@@ -125,7 +131,7 @@ export function ContentCard({
 
             {language && (
               <span 
-                className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/20 text-blue-800 dark:text-blue-200 relative z-10 border border-blue-500/40"
+                className="rounded-full border border-hair bg-canvas px-1.5 py-0.5 text-[9px] font-medium text-muted-ink relative z-10"
               >
                 {language === 'ar' ? t('arabic') : language === 'en' ? t('english') : t('both')}
               </span>
@@ -134,7 +140,7 @@ export function ContentCard({
         </div>
         
         {/* Description Section */}
-        <p className="text-muted-foreground text-xs sm:text-sm mb-3 line-clamp-2 leading-relaxed relative z-10 font-medium">
+        <p className="mb-3 line-clamp-2 text-label leading-relaxed text-sub relative z-10">
           {description}
         </p>
         

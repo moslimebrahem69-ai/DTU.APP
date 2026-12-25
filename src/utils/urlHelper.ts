@@ -1,4 +1,4 @@
-export type LinkType = 'drive_folder' | 'drive_file' | 'youtube' | 'external';
+export type LinkType = 'drive_folder' | 'drive_file' | 'youtube' | 'vimeo' | 'google_doc' | 'external';
 
 export interface ProcessedUrl {
   type: LinkType;
@@ -7,6 +7,26 @@ export interface ProcessedUrl {
   isEmbeddable: boolean;
 }
 
+/**
+ * المواقع اللي بتسمح بالعرض جوه iframe فعلاً.
+ * أي حاجة تانية بتترفض (X-Frame-Options / frame-ancestors) وبتطلع شاشة
+ * "refused to connect" فاضية، عشان كده بنفتحها في تاب جديد بدل ما نعرضها.
+ */
+const extractYouTubeId = (url: string): string | null => {
+  const patterns = [
+    /[?&]v=([A-Za-z0-9_-]{6,})/,
+    /youtu\.be\/([A-Za-z0-9_-]{6,})/,
+    /youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/,
+    /youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/,
+    /youtube\.com\/live\/([A-Za-z0-9_-]{6,})/,
+  ];
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+    if (match) return match[1];
+  }
+  return null;
+};
+
 export const processUrlForEmbed = (url: string): ProcessedUrl => {
   if (!url) return { type: 'external', embedUrl: '', originalUrl: '', isEmbeddable: false };
 
@@ -14,25 +34,20 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
     const urlObj = new URL(url);
     const hostname = urlObj.hostname.toLowerCase();
 
-    // 1. Google Drive Folders (تعديل الرابط بطريقة سليمة لتجنب 403)
+    // 1. مجلدات Google Drive
     if (url.includes('drive.google.com/drive/folders/') || url.includes('drive.google.com/open?id=')) {
-      let folderId = '';
-      if (url.includes('/folders/')) {
-        folderId = url.split('/folders/')[1]?.split('?')[0];
-      } else {
-        folderId = url.split('id=')[1]?.split('&')[0];
-      }
-
+      const folderId = url.includes('/folders/')
+        ? url.split('/folders/')[1]?.split('?')[0]
+        : url.split('id=')[1]?.split('&')[0];
       return {
         type: 'drive_folder',
-        // استخدام رابط المعاينة المباشر للمجلدات أو تحويله للعرض العام
         embedUrl: `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`,
         originalUrl: url,
         isEmbeddable: true,
       };
     }
 
-    // 2. Google Drive Files (PDFs, Docs)
+    // 2. ملفات Google Drive
     if (url.includes('drive.google.com/file/d/')) {
       const fileId = url.split('/file/d/')[1]?.split('/')[0];
       return {
@@ -43,31 +58,86 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
       };
     }
 
-    // 3. YouTube Videos
+    // 3. مستندات Google (Docs / Sheets / Slides)
+    if (hostname === 'docs.google.com') {
+      const preview = url.replace(/\/(edit|view)(\?[^#]*)?(#.*)?$/, '/preview');
+      return {
+        type: 'google_doc',
+        embedUrl: preview,
+        originalUrl: url,
+        isEmbeddable: preview !== url,
+      };
+    }
+
+    // 4. يوتيوب — فيديو أو قائمة تشغيل
     if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
-      if (url.includes('watch?v=')) {
-        const videoId = url.split('v=')[1]?.split('&')[0];
+      const videoId = extractYouTubeId(url);
+      if (videoId) {
         return {
           type: 'youtube',
-          embedUrl: `https://www.youtube.com/embed/${videoId}`,
+          embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0`,
           originalUrl: url,
           isEmbeddable: true,
         };
       }
-      if (url.includes('youtu.be/')) {
-        const videoId = url.split('youtu.be/')[1]?.split('?')[0];
+      const listId = urlObj.searchParams.get('list');
+      if (listId) {
         return {
           type: 'youtube',
-          embedUrl: `https://www.youtube.com/embed/${videoId}`,
+          embedUrl: `https://www.youtube.com/embed/videoseries?list=${listId}`,
           originalUrl: url,
           isEmbeddable: true,
         };
       }
     }
 
-    // المواقع الأخرى (مثل إدراك وChatPDF التي ترفض الـ iframe) نتركها لتفتح عبر زر الانتقال السريع
+    // 5. Vimeo
+    if (hostname.includes('vimeo.com')) {
+      const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (match) {
+        return {
+          type: 'vimeo',
+          embedUrl: `https://player.vimeo.com/video/${match[1]}`,
+          originalUrl: url,
+          isEmbeddable: true,
+        };
+      }
+    }
+
+    // أي موقع تاني: مش مضمون إنه يقبل العرض جوه التطبيق
     return { type: 'external', embedUrl: url, originalUrl: url, isEmbeddable: false };
-  } catch (e) {
+  } catch {
     return { type: 'external', embedUrl: url, originalUrl: url, isEmbeddable: false };
+  }
+};
+
+/** فتح في تاب جديد — بيمنع الشاشة الفاضية اللي كانت بتطلع جوه التطبيق. */
+export function openInNewTab(url: string) {
+  const opened = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!opened) window.location.assign(url);
+}
+
+/**
+ * لو الموقع بيقبل العرض جوه التطبيق نعرضه في المودال،
+ * ولو بيرفض نفتحه في تاب جديد على طول.
+ */
+export function openSmartLink(
+  url: string,
+  title: string,
+  onEmbed: (item: { url: string; title: string }) => void
+) {
+  const processed = processUrlForEmbed(url);
+  if (processed.isEmbeddable && processed.embedUrl) {
+    onEmbed({ url: processed.originalUrl || url, title });
+    return;
+  }
+  openInNewTab(processed.originalUrl || url);
+}
+
+export const getHostname = (url: string): string => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
   }
 };

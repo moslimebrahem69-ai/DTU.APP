@@ -1,11 +1,24 @@
-import React, { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { ArrowUpLeft } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
-import { ContentCard } from '../components/Common/ContentCard';
+import { SiteLogo } from '../components/Common/SiteLogo';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { learningPlatformsData, learningPlatformCategories } from '../data/learningPlatforms';
 import { useTheme } from '../contexts/ThemeContext';
+import { openSmartLink } from '../utils/urlHelper';
+
+const LANGUAGE_LABEL: Record<string, string> = {
+  ar: 'عربي',
+  en: 'إنجليزي',
+  both: 'عربي وإنجليزي',
+};
+
+const categoryName = (key: string) => {
+  const category = (learningPlatformCategories as Record<string, { name: string }>)[key];
+  return category?.name ?? key;
+};
 
 export function LearningPlatformsPage() {
   const { t } = useTranslation();
@@ -14,50 +27,33 @@ export function LearningPlatformsPage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [languageFilter, setLanguageFilter] = useState('both');
   const [paidFilter, setPaidFilter] = useState('both');
-
-  // حالة التحكم بالمعاينة داخل المودال
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string } | null>(null);
 
   const filteredPlatforms = useMemo(() => {
-    return learningPlatformsData.filter(platform => {
-      const matchesSearch = platform.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                            platform.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                            platform.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-      
+    return learningPlatformsData.filter((platform) => {
+      const matchesSearch =
+        platform.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        platform.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        platform.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()));
       const matchesCategory = categoryFilter === 'all' || platform.category === categoryFilter;
-      
-      const matchesLanguage = languageFilter === 'both' || 
-                              platform.language === languageFilter || 
-                              platform.language === 'both';
-      
-      const matchesPaid = paidFilter === 'both' || 
-                          (paidFilter === 'free' && !platform.paid) ||
-                          (paidFilter === 'paid' && platform.paid);
-
+      const matchesLanguage =
+        languageFilter === 'both' || platform.language === languageFilter || platform.language === 'both';
+      const matchesPaid =
+        paidFilter === 'both' ||
+        (paidFilter === 'free' && !platform.paid) ||
+        (paidFilter === 'paid' && platform.paid);
       return matchesSearch && matchesCategory && matchesLanguage && matchesPaid;
     });
   }, [searchTerm, categoryFilter, languageFilter, paidFilter]);
 
-  const handleOpenViewer = (url: string, title: string) => {
-    setSelectedItem({ url, title });
-  };
-
-  const handleCloseViewer = () => {
-    setSelectedItem(null);
-  };
-
   return (
-    <div className="pb-12 px-3 sm:px-0">
-      <motion.div
-        initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-        animate={{ y: 0, opacity: 1 }}
-        className="mb-6 text-right"
-      >
-        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-1.5">{t('learningPlatforms')}</h1>
-        <p className="text-xs sm:text-sm text-muted-foreground">
-          منصات التعلم الإلكتروني المميزة محلياً وعالمياً
+    <div className="pb-10">
+      <header className="mb-3">
+        <h1 className="text-head font-bold text-ink">{t('learningPlatforms')}</h1>
+        <p className="mt-0.5 text-label text-muted-ink">
+          منصات تعلّم محلية وعالمية، بلوجوها وكل حاجة عنها في مكان واحد.
         </p>
-      </motion.div>
+      </header>
 
       <SearchAndFilter
         searchTerm={searchTerm}
@@ -73,39 +69,60 @@ export function LearningPlatformsPage() {
         onPaidFilterChange={setPaidFilter}
       />
 
-      {/* تم تعديل الـ Grid ليعرض كارت واحد في الموبايل (grid-cols-1) ليكون مريح وواضح تماماً، و3 أعمدة في الشاشات الكبيرة */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredPlatforms.map((platform, index) => (
-          <ContentCard
+          <motion.article
             key={platform.id}
-            title={platform.name}
-            description={platform.description}
-            url={platform.url}
-            paid={platform.paid}
-            language={platform.language}
-            category={platform.category}
-            index={index}
-            onOpen={handleOpenViewer}
-          />
+            initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.02, 0.3) : 0 }}
+            className="flex flex-col rounded-2xl border border-hair bg-card p-3"
+          >
+            <div className="flex items-start gap-2.5">
+              <SiteLogo url={platform.url} name={platform.name} size={40} />
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-body font-bold text-ink">{platform.name}</h2>
+                <p className="mt-0.5 truncate text-micro text-muted-ink">{categoryName(platform.category)}</p>
+              </div>
+              <span
+                className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${
+                  platform.paid ? 'bg-amber-500/12 text-amber-700' : 'bg-emerald-500/12 text-emerald-700'
+                }`}
+              >
+                {platform.paid ? 'مدفوع' : 'مجاني'}
+              </span>
+            </div>
+
+            <p className="mt-2 line-clamp-2 text-label leading-relaxed text-sub">{platform.description}</p>
+
+            <div className="mt-2.5 flex items-center gap-1.5 border-t border-hair pt-2.5">
+              <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-medium text-muted-ink">
+                {LANGUAGE_LABEL[platform.language] ?? platform.language}
+              </span>
+              <button
+                type="button"
+                onClick={() => openSmartLink(platform.url, platform.name, setSelectedItem)}
+                className="ms-auto flex h-8 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
+              >
+                زيارة
+                <ArrowUpLeft className="h-3 w-3" />
+              </button>
+            </div>
+          </motion.article>
         ))}
       </div>
 
       {filteredPlatforms.length === 0 && (
-        <motion.div
-          initial={animationsEnabled ? { opacity: 0 } : {}}
-          animate={{ opacity: 1 }}
-          className="text-center py-12"
-        >
-          <p className="text-sm text-muted-foreground">لم يتم العثور على منصات تطابق البحث</p>
-        </motion.div>
+        <div className="py-12 text-center">
+          <p className="text-label text-muted-ink">مفيش منصات مطابقة للبحث.</p>
+        </div>
       )}
 
-      {/* المودال الشامل لمعاينة وعرض المنصة */}
       {selectedItem && (
         <UniversalViewerModal
           url={selectedItem.url}
           title={selectedItem.title}
-          onClose={handleCloseViewer}
+          onClose={() => setSelectedItem(null)}
         />
       )}
     </div>
