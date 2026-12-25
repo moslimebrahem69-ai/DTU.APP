@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
+import { usePresenceStats } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import {
   Lock,
@@ -41,6 +42,7 @@ import {
   Send,
   ShieldCheck,
   CalendarDays,
+  Radio,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Session } from "@supabase/supabase-js";
@@ -221,6 +223,7 @@ export function AdminDashboard() {
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
   const [fetchingData, setFetchingData] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const { stats: presence, ready: presenceReady } = usePresenceStats(Boolean(session));
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterYear, setFilterYear] = useState("all");
@@ -1134,6 +1137,47 @@ export function AdminDashboard() {
             >
               <LogOut className="w-4 h-4" /> تسجيل خروج
             </button>
+          </div>
+        </div>
+
+        {/* عدّاد الحضور المباشر — أرقام مجمّعة فقط */}
+        <div className="bg-card p-4 sm:p-5 rounded-3xl border border-border/50">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            <div className="grid grid-cols-2 gap-4 sm:flex sm:items-center sm:gap-8 min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                  <Radio className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                  <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500">
+                    <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping" />
+                  </span>
+                </div>
+                <div className="min-w-0 text-right">
+                  <p className="text-[11px] sm:text-xs text-muted-foreground font-medium flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="sm:hidden">دلوقتي</span>
+                    <span className="hidden sm:inline">على المنصة دلوقتي</span>
+                    <span className="hidden sm:inline text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">
+                      مباشر
+                    </span>
+                  </p>
+                  <p className="text-2xl sm:text-3xl font-black tabular-nums leading-tight">
+                    {presence ? presence.live : presenceReady ? "—" : "…"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="hidden sm:block w-px self-stretch bg-border/50" />
+
+              <div className="min-w-0 text-right border-s border-border/50 ps-4 sm:border-0 sm:ps-0">
+                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium whitespace-nowrap">أعلى رقم النهاردة</p>
+                <p className="text-2xl sm:text-3xl font-black tabular-nums leading-tight text-primary">
+                  {presence ? presence.peak : presenceReady ? "—" : "…"}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-muted-foreground/80 sm:ms-auto leading-relaxed">
+              عدّ مجهول بالكامل: من غير أسماء أو إيميلات أو أجهزة. التبويب المقفول بيخرج من العدّ خلال 90 ثانية.
+            </p>
           </div>
         </div>
 

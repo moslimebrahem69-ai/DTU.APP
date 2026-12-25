@@ -10,6 +10,7 @@ import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
 import { PageSkeleton } from './components/Common/Skeleton';
 import { supabase } from './lib/supabase';
+import { usePresenceHeartbeat } from './lib/presence';
 import { showPlatformNotification, subscribeToPushNotifications } from './lib/notifications';
 import './lib/i18n';
 
@@ -80,6 +81,7 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
 
 function AppContent() {
   const { profile } = useStudentProfile();
+  usePresenceHeartbeat();
   const [appIsReady, setAppIsReady] = useState(() => {
     return sessionStorage.getItem('dtu_loaded') === 'true';
   });
