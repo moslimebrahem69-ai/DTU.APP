@@ -13,7 +13,9 @@ import {
   Network, 
   FileText, 
   Code2,
-  Folder
+  Folder,
+  Cog,
+  Bot
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MOTION, EASE_OUT, STAGGER_STEP } from '../../lib/motion';
@@ -47,6 +49,10 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   all: Grid,
   study_tools: BookOpen,
   mechatronics: Cpu,
+  mech_fundamentals: BookOpen,
+  mech_automation: Cog,
+  mech_electronics: Cpu,
+  mech_robotics: Bot,
   hvac: Wind,
   molds_dies: Box,
   autotronics: Car,
