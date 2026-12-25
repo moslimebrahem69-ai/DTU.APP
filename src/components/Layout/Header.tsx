@@ -397,6 +397,12 @@ export function Header() {
       icon: Timer,
       desc: "مؤقت بومودورو للتركيز",
     },
+    {
+      path: "/prompts",
+      label: "برومبتات لينكدإن",
+      icon: Sparkles,
+      desc: "برومبتات جاهزة لبوست و About ونقاط خبرة",
+    },
   ];
 
   if (isTimerFullscreen) {

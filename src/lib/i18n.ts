@@ -13,6 +13,7 @@ const resources = {
       youtubeChannels: "قنوات يوتيوب",
       learningPlatforms: "منصات التعلم",
       freelance: "الفريلانس والشغل",
+      prompts: "برومبتات لينكدإن",
       collegeSubjects: "الماتريال",
       studyTimer: "تايمر الدراسة",
       
@@ -139,6 +140,7 @@ const resources = {
       youtubeChannels: "YouTube Channels",
       learningPlatforms: "Learning Platforms", 
       freelance: "Freelance and Work",
+      prompts: "LinkedIn Prompts",
       collegeSubjects: "Material",
       studyTimer: "Study Timer",
       
