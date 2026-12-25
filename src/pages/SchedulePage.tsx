@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
@@ -34,9 +34,9 @@ function clock(hhmm: string): { hm: string; suffix: string } {
   const { h, m } = to24(hhmm);
   const suffix = h >= 12 && h < 24 ? 'م' : 'ص';
   const hour12 = h % 12 === 0 ? 12 : h % 12;
-  // الدقايق كمان بأرقام عربية، وإلا الساعة تطلع عربية والدقيقة لاتينية.
-  const mm = arNum(m).padStart(2, '٠');
-  return { hm: `${arNum(hour12)}:${mm}`, suffix };
+  // الساعة بأرقام لاتينية: الصفر العربي نقطة بتختفي على 12px، والوقت بيتقرا غلط.
+  const mm = String(m).padStart(2, '0');
+  return { hm: `${hour12}:${mm}`, suffix };
 }
 
 /** بداية أول فترة ونهاية آخر فترة في الحصة. */
@@ -99,7 +99,7 @@ function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
               <span dir="ltr" className="tnum">{times.start.hm}</span>{' '}
               <span className="text-label font-bold text-sub">{times.start.suffix}</span>
             </div>
-            <div className="mt-0.5 whitespace-nowrap text-label leading-tight text-sub">
+            <div className="mt-0.5 whitespace-nowrap text-label font-medium leading-tight text-sub">
               <span dir="ltr" className="tnum">{times.end.hm}</span>{' '}
               <span>{times.end.suffix}</span>
             </div>
@@ -162,6 +162,19 @@ export function SchedulePage() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const scheduleRef = useRef<HTMLDivElement>(null);
+  const daysRef = useRef<HTMLDivElement>(null);
+  const [daysOverflow, setDaysOverflow] = useState(false);
+
+  // لما الأيام تزيد عن العرض (320 مثلاً) بنطفي آخر بكسلات الشريط عشان يبان إن فيه كمان
+  useEffect(() => {
+    const el = daysRef.current;
+    if (!el) return;
+    const check = () => setDaysOverflow(el.scrollWidth - el.clientWidth > 4);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const todayKey = (): DayKey => {
     const idx = new Date().getDay();
@@ -294,24 +307,35 @@ export function SchedulePage() {
       {/* شريط الأيام: التحكم الأساسي */}
       <div className="sticky top-14 z-10 -mx-0.5 bg-background/95 px-0.5 py-1 backdrop-blur">
         <div className="flex items-center gap-1">
-          <div className="flex flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            ref={daysRef}
+            className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            style={
+              daysOverflow
+                ? {
+                    maskImage: 'linear-gradient(to left, #000 90%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to left, #000 90%, transparent 100%)',
+                  }
+                : undefined
+            }
+          >
             <button
               type="button"
               onClick={() => setSelectedDay('ALL')}
-              className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
+              className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2 text-label font-semibold transition-colors cursor-pointer ${
                 selectedDay === 'ALL'
                   ? 'border-ink bg-ink text-background'
                   : 'border-hair bg-card text-sub hover:border-brand/40'
               }`}
             >
-              كل الأيام
+              الكل
             </button>
             {DAYS_MAP.map((d) => (
               <button
                 key={d.key}
                 type="button"
                 onClick={() => setSelectedDay(d.key as DayKey)}
-                className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
+                className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2 text-label font-semibold transition-colors cursor-pointer ${
                   selectedDay === d.key
                     ? 'border-brand bg-brand text-brand-ink'
                     : 'border-hair bg-card text-sub hover:border-brand/40'
@@ -324,7 +348,7 @@ export function SchedulePage() {
           <button
             type="button"
             onClick={() => setSelectedDay(todayKey())}
-            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-brand transition-colors hover:border-brand/40 cursor-pointer"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] border border-hair bg-card px-1.5 text-label font-semibold text-brand transition-colors hover:border-brand/40 cursor-pointer"
           >
             <CalendarDays className="h-3 w-3" />
             اليوم
