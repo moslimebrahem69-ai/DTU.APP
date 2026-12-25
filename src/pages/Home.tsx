@@ -1,5 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Youtube,
@@ -9,97 +8,26 @@ import {
   FileCheck2,
   ChevronLeft,
   Sparkles,
-  Megaphone,
-  AlertTriangle,
-  CheckCircle2,
-  Info,
-  X,
-  ArrowUpLeft,
-  MessageSquare,
-  Send,
-  ShieldCheck,
-  Loader2,
   Bell,
   BellRing,
-  ThumbsUp,
-  Heart,
-  Flame,
   ArrowLeft,
+  MessageSquare,
   FolderKanban,
   Store,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
-import { WeekAhead } from '../components/Home/WeekAhead';
-import { supabase } from '../lib/supabase';
-import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { FINALS_PLAN } from '../data/finalsData';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes } from '../lib/focusLog';
-import {
-  KIND_LABELS,
-  fetchActiveTrainings,
-  isSoon,
-  timeRangeLabel,
-  whenLabel,
-  type Training,
-} from '../lib/trainings';
-
-type ReactionKey = 'like' | 'heart' | 'fire';
-
-interface AnnouncementComment {
-  id: string;
-  announcement_id: string;
-  student_name: string;
-  comment_text: string;
-  is_admin_reply: boolean;
-  created_at: string;
-}
-
-interface AnnouncementRow {
-  id: string;
-  title: string;
-  message: string;
-  academic_year: string;
-  department: string;
-  priority: 'urgent' | 'warning' | 'success' | 'info';
-  action_url: string | null;
-  action_label: string | null;
-  is_active: boolean;
-  likes_count: number;
-  hearts_count: number;
-  fires_count: number;
-  created_at: string;
-  announcement_comments?: Array<{ count: number }>;
-}
-
-interface AnnouncementItem extends Omit<AnnouncementRow, 'announcement_comments'> {
-  comments_count: number;
-}
-
-const YEAR_FILTER_OPTIONS = [
-  { id: 'all', label: 'كل الفرق' },
-  { id: 'year1', label: 'الفرقة 1' },
-  { id: 'year2', label: 'الفرقة 2' },
-  { id: 'year3', label: 'الفرقة 3' },
-];
-
-const REACTION_BUTTONS: Array<{ key: ReactionKey; Icon: typeof ThumbsUp; label: string }> = [
-  { key: 'like', Icon: ThumbsUp, label: 'تمام' },
-  { key: 'heart', Icon: Heart, label: 'شكراً' },
-  { key: 'fire', Icon: Flame, label: 'عاش' },
-];
 
 interface HomeTool {
   id: string;
   title: string;
   icon: typeof BookOpen;
   route: string;
-  /** صف كامل تحت التلاتة: الأداة الجديدة بتتعرض لوحدها عشان تبان */
-  wide?: boolean;
-  note?: string;
 }
 
 /* أدوات الرئيسية — نفس المسارات الموجودة في التطبيق */
@@ -110,22 +38,8 @@ const tools: HomeTool[] = [
   { id: 'exams', title: 'الاختبارات', icon: FileCheck2, route: '/exams' },
   { id: 'platforms', title: 'المنصات', icon: GraduationCap, route: '/platforms' },
   { id: 'timer', title: 'المؤقت', icon: Timer, route: '/timer' },
-  {
-    id: 'projects',
-    title: 'مشروعي',
-    icon: FolderKanban,
-    route: '/projects',
-    wide: true,
-    note: 'المكونات والتكلفة والمهام',
-  },
-  {
-    id: 'directory',
-    title: 'الدليل',
-    icon: Store,
-    route: '/directory',
-    wide: true,
-    note: 'موردين مكونات وتصنيع في مصر',
-  },
+  { id: 'projects', title: 'مشروعي', icon: FolderKanban, route: '/projects' },
+  { id: 'directory', title: 'الدليل', icon: Store, route: '/directory' },
 ];
 
 const DAY_LABEL: Record<string, string> = {
@@ -134,17 +48,6 @@ const DAY_LABEL: Record<string, string> = {
   Wednesday: 'الأربعاء',
   Thursday: 'الخميس',
 };
-
-function formatRelativeTime(isoDate: string): string {
-  const diffSec = Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000);
-  if (diffSec < 60) return 'الآن';
-  const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
-  const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `منذ ${diffHours} ساعة`;
-  const diffDays = Math.floor(diffHours / 24);
-  return `منذ ${diffDays} يوم`;
-}
 
 /** جدول الكلية مكتوب بساعة 12: 09:00 صباحاً و02:00 بعد الظهر — بنحوّلها لـ24 ساعة الأول. */
 function to24(hhmm: string): { h: number; m: number } {
@@ -160,7 +63,6 @@ function timeLabel(hhmm: string): string {
   return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
-/** المحاضرة القادمة من جدول الكلية الحقيقي، حسب سكشن الطالب. */
 /** جدول النهاردة للسكشن بتاع الطالب، وأقرب يوم فيه محاضرات لو النهاردة فاضي. */
 function todayPlan(section: number, now = new Date()) {
   const dayIndex: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
@@ -207,56 +109,27 @@ function slotCount(n: number): string {
   return `${num} محاضرة`;
 }
 
+/**
+ * الرئيسية: أربع بلوكات بس — الترحيب، الامتحان، النهاردة، الدوك.
+ * مفيش إعلانات ولا جدول أسبوع هنا: صفحة الجدول وصفحة التنبيهات هما اللي بيشيلوهم.
+ */
 export function Home() {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
 
-  const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
-  const [selectedYearFilter, setSelectedYearFilter] = useState<string>(() => {
-    return localStorage.getItem('dtu-student-year') || profile?.yearId || 'all';
-  });
-  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
-  const [expandedAnnId, setExpandedAnnId] = useState<string | null>(null);
   const [examPanelOpen, setExamPanelOpen] = useState(false);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
-  /* آخر الصفحة: إعلانات وتدريبات كقايمة مضغوطة، مش كروت في أول الصفحة. */
-  const [trainings, setTrainings] = useState<Training[]>([]);
-  const [feedOpen, setFeedOpen] = useState(false);
-  /* ذيل الصفحة: بنقيس المساحة الفاضية تحت آخر كارت. لو فيه مساحة
-     حقيقية بنحط فيها جدول الطالب، ولو الصفحة طويلة مفيش حاجة بتتكرر. */
-  const tailProbeRef = useRef<HTMLDivElement | null>(null);
-  const [tailRoom, setTailRoom] = useState(0);
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
-      return Notification.permission;
-    }
+    if (typeof window !== 'undefined' && 'Notification' in window) return Notification.permission;
     return 'default';
   });
+  const tailProbeRef = useRef<HTMLDivElement | null>(null);
+  const [tailRoom, setTailRoom] = useState(0);
 
-  const [userReactions, setUserReactions] = useState<Record<string, ReactionKey[]>>(() => {
-    try {
-      const saved = localStorage.getItem('dtu-ann-reactions');
-      return saved ? (JSON.parse(saved) as Record<string, ReactionKey[]>) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [expandedCommentsId, setExpandedCommentsId] = useState<string | null>(null);
-  const [commentsByAnn, setCommentsByAnn] = useState<Record<string, AnnouncementComment[]>>({});
-  const [loadingCommentsId, setLoadingCommentsId] = useState<string | null>(null);
-  const [studentName, setStudentName] = useState<string>(() => {
-    return localStorage.getItem('dtu-student-name') || profile?.fullName || '';
-  });
-  const [commentInput, setCommentInput] = useState<string>('');
-  const [submittingComment, setSubmittingComment] = useState<boolean>(false);
-
-  /* ── البيانات الحقيقية ─────────────────────────────────────────── */
   const nextExam = useMemo(() => {
     const today = new Date();
     const fromPlan = FINALS_PLAN.filter(
-      (e) =>
-        (!e.yearId || e.yearId === profile?.yearId) && (!e.deptId || e.deptId === profile?.deptId)
+      (e) => (!e.yearId || e.yearId === profile?.yearId) && (!e.deptId || e.deptId === profile?.deptId)
     ).map((e) => ({
       id: e.id,
       name: e.course,
@@ -283,7 +156,6 @@ export function Home() {
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
     if (hour < 12) return 'صباح الخير';
-    if (hour < 17) return 'مساء الخير';
     return 'مساء الخير';
   }, []);
 
@@ -304,18 +176,6 @@ export function Home() {
   }, [nextExam]);
 
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      const res = await fetchActiveTrainings();
-      if (!alive || res.missing) return;
-      setTrainings(res.rows.filter(isSoon).slice(0, 3));
-    })();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState === 'visible') setFocusMinutes(todayFocusMinutes());
     };
@@ -333,272 +193,13 @@ export function Home() {
     measure();
     const t = setTimeout(measure, 600);
     const t2 = setTimeout(measure, 1600);
-    const t3 = setTimeout(measure, 2600);
-    const t4 = setTimeout(measure, 4000);
     window.addEventListener('resize', measure);
     return () => {
       clearTimeout(t);
       clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
       window.removeEventListener('resize', measure);
     };
-  }, [announcements.length]);
-
-  /* ── إعلانات المنصة (Supabase) ─────────────────────────────────── */
-  useEffect(() => {
-    async function fetchAnnouncements() {
-      const { data, error } = await supabase
-        .from('announcements')
-        .select('*, announcement_comments(count)')
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
-
-      if (!error && data) {
-        const mapped: AnnouncementItem[] = (data as AnnouncementRow[]).map((row) => ({
-          id: row.id,
-          title: row.title,
-          message: row.message,
-          academic_year: row.academic_year,
-          department: row.department,
-          priority: row.priority,
-          action_url: row.action_url,
-          action_label: row.action_label,
-          is_active: row.is_active,
-          likes_count: Number(row.likes_count) || 0,
-          hearts_count: Number(row.hearts_count) || 0,
-          fires_count: Number(row.fires_count) || 0,
-          created_at: row.created_at,
-          comments_count: row.announcement_comments?.[0]?.count ?? 0,
-        }));
-        setAnnouncements(mapped);
-      }
-    }
-
-    fetchAnnouncements();
-
-    const channel = supabase
-      .channel('home-announcements-feed')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'announcements' },
-        (payload) => {
-          const newRow = payload.new as AnnouncementRow;
-          if (!newRow.is_active) return;
-
-          const item: AnnouncementItem = {
-            id: newRow.id,
-            title: newRow.title,
-            message: newRow.message,
-            academic_year: newRow.academic_year,
-            department: newRow.department,
-            priority: newRow.priority,
-            action_url: newRow.action_url,
-            action_label: newRow.action_label,
-            is_active: newRow.is_active,
-            likes_count: Number(newRow.likes_count) || 0,
-            hearts_count: Number(newRow.hearts_count) || 0,
-            fires_count: Number(newRow.fires_count) || 0,
-            created_at: newRow.created_at,
-            comments_count: 0,
-          };
-
-          setAnnouncements((prev) => (prev.some((a) => a.id === item.id) ? prev : [item, ...prev]));
-
-          void showPlatformNotification(`📢 ${newRow.title}`, newRow.message, {
-            url: newRow.action_url,
-            id: newRow.id,
-          });
-        }
-      )
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
   }, []);
-
-  const handleEnableNotifications = async () => {
-    const permission = await subscribeToPushNotifications(selectedYearFilter);
-    setNotifPermission(permission);
-    if (permission === 'granted') {
-      void showPlatformNotification(
-        'تم تفعيل إشعارات منصة DTU ✅',
-        'هتوصلك التنبيهات والاختبارات الجديدة على تليفونك حتى لو التطبيق مقفول.'
-      );
-    }
-  };
-
-  const handleYearFilterChange = (yearId: string) => {
-    setSelectedYearFilter(yearId);
-    localStorage.setItem('dtu-student-year', yearId);
-    if (
-      typeof window !== 'undefined' &&
-      'Notification' in window &&
-      Notification.permission === 'granted'
-    ) {
-      void subscribeToPushNotifications(yearId);
-    }
-  };
-
-  const handleToggleReaction = async (announcementId: string, key: ReactionKey) => {
-    const currentForAnn = userReactions[announcementId] || [];
-    const alreadyReacted = currentForAnn.includes(key);
-    const delta = alreadyReacted ? -1 : 1;
-
-    const updatedForAnn = alreadyReacted
-      ? currentForAnn.filter((r) => r !== key)
-      : [...currentForAnn, key];
-
-    const nextReactions = { ...userReactions, [announcementId]: updatedForAnn };
-    setUserReactions(nextReactions);
-    localStorage.setItem('dtu-ann-reactions', JSON.stringify(nextReactions));
-
-    const colName = key === 'like' ? 'likes_count' : key === 'heart' ? 'hearts_count' : 'fires_count';
-
-    setAnnouncements((prev) =>
-      prev.map((ann) =>
-        ann.id === announcementId ? { ...ann, [colName]: Math.max(0, (ann[colName] || 0) + delta) } : ann
-      )
-    );
-
-    const { data, error } = await supabase.rpc('toggle_announcement_reaction', {
-      row_id: announcementId,
-      reaction_type: key,
-      delta,
-    });
-
-    if (error) {
-      console.error('Reaction update failed:', error.message);
-      return;
-    }
-
-    if (Array.isArray(data) && data[0]) {
-      const updatedCounts = data[0] as {
-        likes_count: number;
-        hearts_count: number;
-        fires_count: number;
-      };
-      setAnnouncements((prev) =>
-        prev.map((ann) =>
-          ann.id === announcementId
-            ? {
-                ...ann,
-                likes_count: Number(updatedCounts.likes_count) || 0,
-                hearts_count: Number(updatedCounts.hearts_count) || 0,
-                fires_count: Number(updatedCounts.fires_count) || 0,
-              }
-            : ann
-        )
-      );
-    }
-  };
-
-  const handleToggleCommentsSection = async (announcementId: string) => {
-    if (expandedCommentsId === announcementId) {
-      setExpandedCommentsId(null);
-      return;
-    }
-
-    setExpandedCommentsId(announcementId);
-
-    if (!commentsByAnn[announcementId]) {
-      try {
-        setLoadingCommentsId(announcementId);
-        const { data, error } = await supabase
-          .from('announcement_comments')
-          .select('*')
-          .eq('announcement_id', announcementId)
-          .order('created_at', { ascending: true });
-
-        if (!error && data) {
-          setCommentsByAnn((prev) => ({
-            ...prev,
-            [announcementId]: data as AnnouncementComment[],
-          }));
-        }
-      } finally {
-        setLoadingCommentsId(null);
-      }
-    }
-  };
-
-  const handleAddComment = async (e: React.FormEvent, announcementId: string) => {
-    e.preventDefault();
-    const cleanName = studentName.trim();
-    const cleanText = commentInput.trim();
-    if (!cleanName || !cleanText || submittingComment) return;
-
-    try {
-      setSubmittingComment(true);
-      localStorage.setItem('dtu-student-name', cleanName);
-
-      const { data, error } = await supabase
-        .from('announcement_comments')
-        .insert([
-          {
-            announcement_id: announcementId,
-            student_name: cleanName,
-            comment_text: cleanText,
-            is_admin_reply: false,
-          },
-        ])
-        .select()
-        .single();
-
-      if (error) throw error;
-
-      if (data) {
-        setCommentsByAnn((prev) => ({
-          ...prev,
-          [announcementId]: [...(prev[announcementId] || []), data as AnnouncementComment],
-        }));
-        setAnnouncements((prev) =>
-          prev.map((ann) =>
-            ann.id === announcementId ? { ...ann, comments_count: ann.comments_count + 1 } : ann
-          )
-        );
-      }
-      setCommentInput('');
-    } finally {
-      setSubmittingComment(false);
-    }
-  };
-
-  const visibleAnnouncements = useMemo(() => {
-    return announcements.filter((item) => {
-      if (dismissedIds.includes(item.id)) return false;
-      if (
-        selectedYearFilter !== 'all' &&
-        item.academic_year !== 'all' &&
-        item.academic_year !== selectedYearFilter
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [announcements, dismissedIds, selectedYearFilter]);
-
-  const priorityOf = (priority: AnnouncementItem['priority']) => {
-    switch (priority) {
-      case 'urgent':
-        return { Icon: AlertTriangle, color: 'text-destructive', label: 'عاجل' };
-      case 'warning':
-        return { Icon: Megaphone, color: 'text-amber-600', label: 'تنبيه' };
-      case 'success':
-        return { Icon: CheckCircle2, color: 'text-emerald-600', label: 'تحديث' };
-      default:
-        return { Icon: Info, color: 'text-brand', label: 'إعلان' };
-    }
-  };
-
-  const handleAnnouncementAction = (url: string) => {
-    if (url.startsWith('/')) {
-      navigate(url);
-    } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
 
   return (
     <div className="flex min-h-[calc(100dvh-6rem)] flex-col gap-8 pb-0">
@@ -774,8 +375,9 @@ export function Home() {
             <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
           </button>
         </div>
+        <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
+        {tailRoom >= 0 ? null : null}
       </section>
-
     </div>
   );
 }
