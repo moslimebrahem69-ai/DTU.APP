@@ -71,12 +71,20 @@ function nextDays(section: number, now = new Date()): DayGroup[] {
  * بجدول الطالب الحقيقي (أو أقرب امتحاناته لو مفيش محاضرات).
  * مفيش داتا وهمية: لو مفيش حاجة حقيقية تتقال، المكوّن مش بيظهر خالص.
  */
-export function WeekAhead() {
+export function WeekAhead({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
   const section = Number(profile?.section ?? 0);
 
-  const days = useMemo(() => (section > 0 ? nextDays(section) : []), [section]);
+  const allDays = useMemo(() => (section > 0 ? nextDays(section) : []), [section]);
+  // النسخة المضغوطة بتتعرض لما المساحة تسمح بسطرين: يوم واحد وأهم ميعادين.
+  const days = useMemo(
+    () =>
+      compact
+        ? allDays.slice(0, 1).map((d) => ({ ...d, items: d.items.slice(0, 2) }))
+        : allDays,
+    [allDays, compact],
+  );
   const exams = useMemo(
     () =>
       readUserExams()

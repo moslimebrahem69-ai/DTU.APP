@@ -911,7 +911,11 @@ export function Home() {
 
       {/* المساحة الفاضية تحت آخر كارت: بنقيسها هنا وبعدين نملأها بالجدول */}
       <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
-      {tailRoom >= 150 && <WeekAhead />}
+      {tailRoom >= 200 ? (
+        <WeekAhead />
+      ) : tailRoom >= 96 ? (
+        <WeekAhead compact />
+      ) : null}
     </div>
   );
 }
