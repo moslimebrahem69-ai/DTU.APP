@@ -1,13 +1,14 @@
 import { useEffect, useState, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { MOTION, EASE_IN } from './lib/motion';
 import { Bot } from 'lucide-react';
 import { Layout } from './components/Layout/Layout';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { StudentProfileProvider, useStudentProfile } from './contexts/StudentProfileContext';
 import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
-import { LoadingSpinner } from './components/Common/LoadingSpinner';
+import { PageSkeleton } from './components/Common/Skeleton';
 import { supabase } from './lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from './lib/notifications';
 import './lib/i18n';
@@ -51,7 +52,7 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
     <motion.div 
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2, ease: "easeInOut" }}
+      transition={{ duration: MOTION.exit, ease: EASE_IN }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground select-none overflow-hidden"
     >
       
@@ -147,11 +148,7 @@ function AppContent() {
       {appIsReady && profile && (
       <Router>
         <Layout>
-          <Suspense fallback={
-            <div className="flex items-center justify-center min-h-[400px]">
-              <LoadingSpinner size="lg" />
-            </div>
-          }>
+          <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/ai-tools" element={<AIToolsPage />} />

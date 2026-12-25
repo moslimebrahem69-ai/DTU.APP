@@ -18,6 +18,20 @@
   --accent-hair: #DDE0FB;
   --track: #EDEEF2;
 
+  /* ── Motion · the one scale the whole app moves on ───────────────────
+     120 press · 180 hover · 240 enter · 320 sheet · 160 exit.
+     Two curves only: decelerate for things arriving, accelerate for
+     things leaving. No bounce, no elastic, no overshoot. A component that
+     needs a duration takes it from here, so pages cannot drift apart.    */
+  --dur-press: 120ms;
+  --dur-hover: 180ms;
+  --dur-enter: 240ms;
+  --dur-sheet: 320ms;
+  --dur-exit: 160ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 40ms;
+
   /* shadcn-compatible aliases, mapped onto the ramp above */
   --background: 220 18% 97%;
   --foreground: 220 17% 7%;
@@ -336,16 +350,11 @@ body {
   opacity: 0.7;
 }
 
-/* Loading skeleton */
+/* Loading skeleton — the shape of what is coming, on the app's own ramp */
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
   background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-[data-theme="dark"] .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
-  background-size: 200% 100%;
+  animation: loading 1.6s ease-in-out infinite;
 }
 
 @keyframes loading {
@@ -527,9 +536,9 @@ body, html {
   background-color: var(--dock-surface);
   box-shadow: var(--dock-near), var(--dock-far);
   transition:
-    transform 180ms ease-out,
-    box-shadow 180ms ease-out,
-    background-color 180ms ease-out;
+    transform var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
 [data-theme="dark"] .dock-tile,
@@ -561,7 +570,7 @@ body, html {
 .dock-tile:active {
   transform: translateY(0) scale(0.994);
   box-shadow: var(--dock-near-press), var(--dock-far-press);
-  transition-duration: 90ms;
+  transition-duration: var(--dur-press);
 }
 
 /* لو المستخدم طالب حركة أقل: العمق بيفضل، الحركة بتتشال. */
@@ -570,5 +579,97 @@ body, html {
   .dock-tile:hover,
   .dock-tile:active {
     transform: none;
+  }
+}
+
+/* ── Motion utilities ──────────────────────────────────────────────────
+   Everything that moves takes a class from here. No page invents its own
+   duration, delay or curve — those live in the tokens at the top. */
+@keyframes dtu-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dtu-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dtu-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes dtu-panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dtu-sheet-in {
+  from { opacity: 0; transform: translateY(var(--sheet-shift, 12px)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dtu-sheet-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(var(--sheet-shift, 12px)); }
+}
+
+/* A route change: one short fade with a few pixels of rise. Nothing that
+   makes navigation feel slower than it is. */
+.route-enter {
+  animation: dtu-rise var(--dur-enter) var(--ease-out) backwards;
+}
+
+/* Content that appears: the items rise a few tens of milliseconds apart,
+   capped at six so a long list does not ripple for a second. Applied only
+   on a page's first visit, never again on the way back. */
+.stagger > * {
+  animation: dtu-rise var(--dur-enter) var(--ease-out) backwards;
+}
+.stagger > :nth-child(2) { animation-delay: var(--stagger-step); }
+.stagger > :nth-child(3) { animation-delay: calc(var(--stagger-step) * 2); }
+.stagger > :nth-child(4) { animation-delay: calc(var(--stagger-step) * 3); }
+.stagger > :nth-child(5) { animation-delay: calc(var(--stagger-step) * 4); }
+.stagger > :nth-child(6) { animation-delay: calc(var(--stagger-step) * 5); }
+.stagger > :nth-child(n + 7) { animation-delay: calc(var(--stagger-step) * 6); }
+
+/* Sheets, dialogs and the in-app viewer share one entrance and one exit. */
+.dtu-overlay {
+  animation: dtu-fade var(--dur-enter) var(--ease-out) backwards;
+}
+.dtu-overlay[data-state="closed"] {
+  animation: dtu-fade-out var(--dur-exit) var(--ease-in) backwards;
+}
+.dtu-panel {
+  animation: dtu-panel-in var(--dur-sheet) var(--ease-out) backwards;
+}
+.dtu-sheet[data-state="open"] {
+  animation: dtu-sheet-in var(--dur-sheet) var(--ease-out) backwards;
+}
+.dtu-sheet[data-state="closed"] {
+  animation: dtu-sheet-out var(--dur-exit) var(--ease-in) backwards;
+}
+
+/* ── prefers-reduced-motion: no movement at all, opacity only ───────────
+   The app stays fully usable: things still appear and disappear, they just
+   do not travel, scale or bounce. */
+@media (prefers-reduced-motion: reduce) {
+  .route-enter,
+  .stagger > *,
+  .dtu-overlay,
+  .dtu-overlay[data-state="closed"],
+  .dtu-panel,
+  .dtu-sheet[data-state="open"],
+  .dtu-sheet[data-state="closed"] {
+    animation-name: dtu-fade !important;
+    animation-duration: var(--dur-enter) !important;
+    animation-delay: 0ms !important;
+    animation-timing-function: var(--ease-out) !important;
+    transform: none !important;
+  }
+
+  .skeleton {
+    animation: none !important;
   }
 }

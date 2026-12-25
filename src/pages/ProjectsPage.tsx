@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { RowsSkeleton } from '../components/Common/Skeleton';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { enterState, enterDone, enterTransition } from '../lib/motion';
 import { FolderKanban, Loader2, Phone, Plus, Wallet, X } from 'lucide-react';
 import {
   KIND_LABELS,
@@ -533,9 +535,7 @@ export function ProjectsPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-hair bg-card py-12 text-muted-ink">
-          <Loader2 className="h-5 w-5 animate-spin" />
-        </div>
+        <RowsSkeleton rows={3} />
       ) : missing ? (
         <div className="flex min-h-[calc(100dvh-14rem)] items-center justify-center">
         <div className="w-full rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
@@ -600,9 +600,9 @@ export function ProjectsPage() {
             {ordered.map((project, i) => (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.18, delay: Math.min(i * 0.03, 0.2) }}
+                initial={enterState}
+                animate={enterDone}
+                transition={enterTransition(i)}
                 className="h-full"
               >
                 <ProjectCard

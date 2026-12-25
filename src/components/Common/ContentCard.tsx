@@ -3,6 +3,7 @@ import { ExternalLink, Copy, Share2, Star } from 'lucide-react';
 import { SiteLogo } from './SiteLogo';
 import { openSmartLink } from '../../utils/urlHelper';
 import { motion, Variants } from 'framer-motion';
+import { enterTransition, hoverTransition } from '../../lib/motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui/button';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -68,28 +69,19 @@ export function ContentCard({
     }
   };
 
+  // نفس التوكنز بالظبط: ظهور من التوكنز، وهوف بمقدار واحد بس — من غير
+  // سبرينج ولا ظل ولا تكبير، عشان الكارت مايبقاش بيتحرك بلغة تانية.
   const combinedVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { opacity: 0, y: 6 },
     visible: {
-      y: 0,
       opacity: 1,
-      transition: {
-        delay: animationsEnabled ? index * 0.03 : 0,
-        duration: 0.3,
-        type: "spring",
-        stiffness: 120
-      }
+      y: 0,
+      transition: animationsEnabled ? enterTransition(index) : { duration: 0 },
     },
     hover: {
-      y: -4,
-      scale: 1.01,
-      boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.08)",
-      transition: {
-        type: "spring",
-        stiffness: 300,
-        damping: 20
-      }
-    }
+      y: -2,
+      transition: hoverTransition,
+    },
   };
 
   return (

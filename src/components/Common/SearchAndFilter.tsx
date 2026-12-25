@@ -16,6 +16,7 @@ import {
   Folder
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { MOTION, EASE_OUT, STAGGER_STEP } from '../../lib/motion';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
@@ -96,7 +97,7 @@ export function SearchAndFilter({
       className="mb-4 space-y-3"
       initial={animationsEnabled ? { y: 10, opacity: 0 } : {}}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 0.15 }}
+      transition={{ delay: STAGGER_STEP * 3, duration: MOTION.enter, ease: EASE_OUT }}
     >
       {/* Search Bar - مضغوط للشاشات الصغيرة */}
       <motion.div 
@@ -106,7 +107,7 @@ export function SearchAndFilter({
         <motion.div
           className="absolute left-3 rtl:right-3 top-1/2 transform -translate-y-1/2"
           animate={animationsEnabled && searchTerm ? { scale: [1, 1.1, 1] } : {}}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: MOTION.enter, ease: EASE_OUT }}
         >
           <Search className="h-4 w-4 text-muted-foreground" />
         </motion.div>

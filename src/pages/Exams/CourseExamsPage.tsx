@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { RowsSkeleton } from '../../components/Common/Skeleton';
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -190,9 +191,7 @@ export function CourseExamsPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        </div>
+        <RowsSkeleton rows={3} />
       ) : allExams.length > 0 ? (
         <div className="space-y-3">
           {allExams.map((exam: UnifiedExamItem) => (

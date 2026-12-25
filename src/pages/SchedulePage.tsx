@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { enterState, enterDone, enterTransition } from '../lib/motion';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
 import {
@@ -332,9 +333,9 @@ export function SchedulePage() {
           return (
             <motion.section
               key={d.key}
-              initial={animationsEnabled ? { opacity: 0, y: 8 } : {}}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18, delay: Math.min(index * 0.04, 0.2) }}
+              initial={animationsEnabled ? enterState : {}}
+              animate={enterDone}
+              transition={enterTransition(index)}
               className="overflow-hidden rounded-2xl border border-hair bg-canvas/60"
             >
               <div className="flex items-baseline justify-between px-3 pb-1 pt-2.5">

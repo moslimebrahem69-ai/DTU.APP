@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { enterTransition } from '../lib/motion';
 import { GraduationCap, Play, Video } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
@@ -206,7 +207,7 @@ export function YouTubePage() {
                 }
                 initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.01, 0.25) : 0 }}
+                transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
                 className="group text-start cursor-pointer"
               >
                 <div className="relative aspect-video overflow-hidden rounded-xl border border-hair bg-brand-tint">
@@ -339,7 +340,7 @@ export function YouTubePage() {
                 )}
                 initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.01, 0.25) : 0 }}
+                transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
                 className="flex flex-col gap-2 rounded-xl border border-hair bg-card p-3 text-start"
               >
                 <div className="flex items-center justify-between gap-2">

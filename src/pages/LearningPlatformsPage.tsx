@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { enterTransition } from '../lib/motion';
 import { ArrowUpLeft } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { SiteLogo } from '../components/Common/SiteLogo';
@@ -75,7 +76,7 @@ export function LearningPlatformsPage() {
             key={platform.id}
             initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, delay: animationsEnabled ? Math.min(index * 0.02, 0.3) : 0 }}
+            transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
             className="flex flex-col rounded-2xl border border-hair bg-card p-3"
           >
             <div className="flex items-start gap-2.5">

@@ -45,7 +45,10 @@ export function Layout({ children }: LayoutProps) {
             )}
           </AnimatePresence>
 
-          {children}
+          {/* كل تنقّل بين الصفحات: فيد قصير مع صعود بسيط، من نفس التوكنز */}
+          <div key={location.pathname} className="route-enter">
+            {children}
+          </div>
         </div>
       </main>
 
