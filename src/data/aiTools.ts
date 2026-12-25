@@ -400,7 +400,7 @@ export const aiToolsData: AITool[] = [
     id: '30',
     name: 'G-Code AI Generator & Corrector',
     description: 'توليد وتصحيح أكواد ماكينات الفرايز والمخارط الـ CNC قبل التشغيل لتفادي التصادم.',
-    url: 'https://www.ncviewer.com',
+    url: 'https://ncviewer.com/',
     category: 'molds_dies',
     subcategory: 'cnc_gcode',
     paid: false,
@@ -707,18 +707,6 @@ export const aiToolsData: AITool[] = [
     language: 'en',
     tags: ['grammar', 'writing', 'proofreading']
   },
-  {
-    id: '59',
-    name: 'Tome AI',
-    description: 'توليد عروض تقديمية تفاعلية وقصص مدعومة بالصور الشارحة للمشاريع العملية.',
-    url: 'https://tome.app',
-    category: 'academic_reports',
-    subcategory: 'presentations',
-    paid: false,
-    language: 'en',
-    tags: ['presentation', 'slides', 'ai']
-  },
-  // 9. البرمجة ومساعدات التطوير العامة
   {
     id: '60',
     name: 'GitHub Copilot',
