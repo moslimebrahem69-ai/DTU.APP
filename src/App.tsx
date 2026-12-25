@@ -1,5 +1,5 @@
 import { useEffect, useState, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MOTION, EASE_IN } from './lib/motion';
 import { Bot } from 'lucide-react';
@@ -34,6 +34,7 @@ const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ defa
 const CourseExamsPage = lazy(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
 const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // مكون شاشة التحميل
 function AppLoader({ onLoaded }: { onLoaded: () => void }) {
@@ -172,8 +173,8 @@ function AppContent() {
               <Route path="/exams" element={<ExamsPage />} />
               <Route path="/exams/:deptId/:yearId/:semesterId/:courseId" element={<CourseExamsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
-              {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
-              <Route path="*" element={<Navigate to="/" replace />} />
+              {/* أي مسار غير معروف: شاشة 404 حقيقية، مش تحويل للرئيسية */}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </Layout>
