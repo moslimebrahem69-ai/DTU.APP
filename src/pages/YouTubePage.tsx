@@ -279,13 +279,16 @@ export function YouTubePage() {
                 <h2 className="text-title font-bold text-ink">القنوات</h2>
                 <span className="text-micro text-muted-ink">{nf.format(filteredChannels.length)} قناة</span>
               </div>
-              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+              <div
+                className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1"
+                style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
+              >
                 {filteredChannels.map((channel) => (
                   <button
                     key={channel.channelId}
                     type="button"
                     onClick={() => openInNewTab(channel.url)}
-                    className="flex w-28 shrink-0 flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-2 py-3 text-center"
+                    className="flex w-28 shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-2 py-3 text-center"
                   >
                     <img
                       src={channel.avatar}
@@ -303,13 +306,18 @@ export function YouTubePage() {
         </>
       ) : (
         <>
-          <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
-            {DEPARTMENTS.map((dept) => (
+          <div className="mb-3">
+            <div
+              className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1"
+              style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
+            >
+              <span className="w-2 shrink-0" aria-hidden />
+              {DEPARTMENTS.map((dept) => (
               <button
                 key={dept.id}
                 type="button"
                 onClick={() => setDeptFilter(dept.id)}
-                className={`shrink-0 rounded-full border px-3 py-1.5 text-micro font-semibold ${
+                className={`shrink-0 snap-start rounded-full border px-3 py-1.5 text-micro font-semibold ${
                   deptFilter === dept.id ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'
                 }`}
               >
@@ -317,6 +325,8 @@ export function YouTubePage() {
                 {profile?.deptId === dept.id ? ' •' : ''}
               </button>
             ))}
+              <span className="w-2 shrink-0" aria-hidden />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
