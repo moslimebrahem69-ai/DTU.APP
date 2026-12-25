@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   BookOpen,
-  ChevronRight,
+  ChevronLeft,
   Sparkles,
   Bot,
   Monitor,
@@ -70,48 +70,47 @@ export function ExamsPage() {
   const activeCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, selectedSemKey);
 
   return (
-    <div className="pt-16 pb-12 px-3 sm:px-6 max-w-7xl mx-auto" dir="rtl">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-xl mx-auto mb-5"
-      >
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold mb-2">
-          <Sparkles className="w-3 h-3" />
-          <span>منصة الاختبارات الإلكترونية</span>
+    <div className="mx-auto w-full max-w-5xl pb-10" dir="rtl">
+      {/* العنوان — مضغوط عشان المحتوى يبدأ فوق */}
+      <header className="mb-3">
+        <div className="mb-1 flex items-center gap-1.5 text-micro font-semibold text-brand">
+          <Sparkles className="h-3 w-3" />
+          <span>منصة الاختبارات</span>
         </div>
-        <h1 className="text-lg sm:text-2xl font-black text-foreground tracking-tight mb-1">
-          اختبارات المحاضرات والامتحانات الذكية
-        </h1>
-        <p className="text-[11px] sm:text-xs text-muted-foreground">
-          اختر السنة والترم والمادة لمشاهدة الاختبارات المتاحة
+        <h1 className="text-head font-bold leading-tight text-ink">الاختبارات الإلكترونية</h1>
+        <p className="mt-1 text-label leading-relaxed text-muted-ink">
+          اختر السنة والقسم والترم للوصول لاختبارات المادة.
         </p>
-      </motion.div>
+      </header>
 
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4 overflow-x-auto pb-1 no-scrollbar px-1">
+      {/* مسار التنقل */}
+      <nav
+        className={`[-ms-overflow-style:none] [scrollbar-width:none] -mx-1 mb-3 flex items-center gap-1 overflow-x-auto px-1 pb-0.5 ${
+          selectedYear ? "" : "hidden"
+        }`}
+      >
         <button
           onClick={() => {
             setSelectedYearId(null);
             setSelectedDeptId(null);
             setSelectedSemKey(null);
           }}
-          className={`hover:text-primary transition-colors shrink-0 ${
-            !selectedYearId ? "font-bold text-primary" : ""
+          className={`shrink-0 rounded-lg px-2 py-1 text-micro font-semibold transition-colors ${
+            !selectedYearId ? 'bg-brand text-brand-ink' : 'text-muted-ink'
           }`}
         >
-          السنوات الدراسية
+          السنوات
         </button>
         {selectedYear && (
           <>
-            <ChevronRight className="w-3 h-3 rotate-180 shrink-0 text-muted-foreground/60" />
+            <ChevronLeft className="h-3 w-3 shrink-0 text-muted-ink/50" />
             <button
               onClick={() => {
                 setSelectedDeptId(null);
                 setSelectedSemKey(null);
               }}
-              className={`hover:text-primary transition-colors shrink-0 ${
-                selectedYearId && !selectedDeptId ? "font-bold text-primary" : ""
+              className={`shrink-0 rounded-lg px-2 py-1 text-micro font-semibold transition-colors ${
+                selectedYearId && !selectedDeptId ? 'bg-brand text-brand-ink' : 'text-muted-ink'
               }`}
             >
               {selectedYear.name}
@@ -120,44 +119,51 @@ export function ExamsPage() {
         )}
         {selectedDept && (
           <>
-            <ChevronRight className="w-3 h-3 rotate-180 shrink-0 text-muted-foreground/60" />
+            <ChevronLeft className="h-3 w-3 shrink-0 text-muted-ink/50" />
             <button
               onClick={() => setSelectedSemKey(null)}
-              className={`hover:text-primary transition-colors shrink-0 ${
-                selectedDeptId && !selectedSemKey ? "font-bold text-primary" : ""
+              className={`shrink-0 rounded-lg px-2 py-1 text-micro font-semibold transition-colors ${
+                selectedDeptId && !selectedSemKey ? 'bg-brand text-brand-ink' : 'text-muted-ink'
               }`}
             >
               {selectedDept.name}
             </button>
           </>
         )}
-      </div>
+        {selectedSemKey && (
+          <>
+            <ChevronLeft className="h-3 w-3 shrink-0 text-muted-ink/50" />
+            <span className="shrink-0 rounded-lg bg-brand px-2 py-1 text-micro font-semibold text-brand-ink">
+              {selectedSemKey === 'semester1' ? 'الترم الأول' : 'الترم الثاني'}
+            </span>
+          </>
+        )}
+      </nav>
 
       {/* الخطوة 1: اختيار السنة */}
       {!selectedYearId && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4"
+          className="grid grid-cols-1 gap-2 lg:grid-cols-4"
         >
           {sortedCollegeData.map((year: Year) => (
-            <div
+            <button
               key={year.id}
               onClick={() => setSelectedYearId(year.id)}
-              className="p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex flex-col items-center text-center gap-2"
+              className="flex w-full items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 text-start transition-colors hover:border-brand/40 cursor-pointer"
             >
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-foreground text-xs sm:text-sm mb-0.5">
-                  {year.name}
-                </h3>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">
-                  {year.departments.length} أقسام متاحة
-                </p>
-              </div>
-            </div>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+                <BookOpen className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-body font-semibold text-ink">{year.name}</span>
+                <span className="mt-0.5 block text-micro text-muted-ink">
+                  {year.departments.length.toLocaleString('ar-EG')} أقسام متاحة
+                </span>
+              </span>
+              <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink/60" />
+            </button>
           ))}
         </motion.div>
       )}
@@ -167,7 +173,7 @@ export function ExamsPage() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"
         >
           {selectedYear?.departments.map((dept: Department) => {
             const IconComponent = DEPARTMENT_ICONS[dept.id] || GraduationCap;
@@ -179,30 +185,24 @@ export function ExamsPage() {
                     setSelectedDeptId(dept.id);
                   }
                 }}
-                className={`p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 transition-all flex items-center gap-3.5 ${
+                className={`flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 transition-colors ${
                   dept.enabled
-                    ? "hover:border-primary/50 cursor-pointer group"
-                    : "opacity-60 cursor-not-allowed"
+                    ? "hover:border-brand/40 cursor-pointer"
+                    : "cursor-not-allowed opacity-55"
                 }`}
               >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <IconComponent className="w-5 h-5" />
-                </div>
-                <div className="flex-1 min-w-0 text-right">
-                  <div className="flex items-center justify-between gap-2 mb-0.5">
-                    <h3 className="font-bold text-foreground text-xs sm:text-sm truncate">
-                      {dept.name}
-                    </h3>
-                    {dept.enabled && (
-                      <span className="text-[9px] bg-emerald-500/10 text-emerald-500 px-2 py-0.5 rounded-full font-bold shrink-0">
-                        متاح
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[10px] text-muted-foreground">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+                  <IconComponent className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1 text-right">
+                  <h3 className="truncate text-body font-semibold text-ink">{dept.name}</h3>
+                  <p className="mt-0.5 text-micro text-muted-ink">
                     {dept.enabled ? "عرض التيرمات والمواد" : "قريباً"}
                   </p>
                 </div>
+                {dept.enabled && (
+                  <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink/60" />
+                )}
               </div>
             );
           })}
@@ -214,35 +214,31 @@ export function ExamsPage() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto"
+          className="grid grid-cols-2 gap-2 sm:gap-3"
         >
           <div
             onClick={() => setSelectedSemKey("semester1")}
-            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center gap-3.5"
+            className="flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 transition-colors hover:border-brand/40 cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Layers className="w-5 h-5" />
-            </div>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+              <Layers className="h-4 w-4" />
+            </span>
             <div className="text-right">
-              <h3 className="font-bold text-foreground text-xs sm:text-sm mb-0.5">الترم الأول</h3>
-              <p className="text-[10px] text-muted-foreground">
-                عرض اختبارات ومواد الترم الأول
-              </p>
+              <h3 className="text-body font-semibold text-ink">الترم الأول</h3>
+              <p className="mt-0.5 text-micro text-muted-ink">اختبارات الترم الأول</p>
             </div>
           </div>
 
           <div
             onClick={() => setSelectedSemKey("semester2")}
-            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center gap-3.5"
+            className="flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 transition-colors hover:border-brand/40 cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Layers className="w-5 h-5" />
-            </div>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+              <Layers className="h-4 w-4" />
+            </span>
             <div className="text-right">
-              <h3 className="font-bold text-foreground text-xs sm:text-sm mb-0.5">الترم الثاني</h3>
-              <p className="text-[10px] text-muted-foreground">
-                عرض اختبارات ومواد الترم الثاني
-              </p>
+              <h3 className="text-body font-semibold text-ink">الترم الثاني</h3>
+              <p className="mt-0.5 text-micro text-muted-ink">اختبارات الترم الثاني</p>
             </div>
           </div>
         </motion.div>
@@ -255,21 +251,20 @@ export function ExamsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-3"
         >
-          <div className="flex items-center justify-between border-b border-border/40 pb-2.5 mb-3">
-            <h2 className="text-xs sm:text-sm font-bold text-foreground">
-              مواد {selectedSemKey === "semester1" ? "الترم الأول" : "الترم الثاني"} - (
-              {selectedYear?.name})
+          <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-hair pb-2">
+            <h2 className="min-w-0 truncate text-body font-semibold text-ink">
+              مواد {selectedSemKey === "semester1" ? "الترم الأول" : "الترم الثاني"} · {selectedYear?.name}
             </h2>
             <button
               onClick={() => setSelectedSemKey(null)}
-              className="text-[11px] text-primary hover:underline font-bold"
+              className="shrink-0 text-micro font-semibold text-brand"
             >
               تغيير الترم
             </button>
           </div>
 
           {activeCourses.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {activeCourses.map((course: Course) => (
                 <div
                   key={course.id}
@@ -278,25 +273,23 @@ export function ExamsPage() {
                       `/exams/${selectedDeptId}/${selectedYearId}/${selectedSemKey}/${course.id}`
                     )
                   }
-                  className="p-3.5 sm:p-4 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center justify-between gap-3"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 transition-colors hover:border-brand/40 cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <FileCheck2 className="w-4 h-4" />
-                    </div>
-                    <span className="font-bold text-foreground text-xs truncate">
-                      {course.name}
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+                      <FileCheck2 className="h-4 w-4" />
                     </span>
+                    <span className="truncate text-body font-medium text-ink">{course.name}</span>
                   </div>
-                  <span className="text-[10px] bg-primary/10 text-primary px-2.5 py-1 rounded-xl font-bold shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <span className="shrink-0 rounded-lg border border-brand-hair bg-brand-tint px-2.5 py-1 text-micro font-semibold text-brand">
                     ابدأ
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-10 bg-card rounded-2xl border border-border/60">
-              <p className="text-xs text-muted-foreground">
+            <div className="rounded-2xl border border-hair bg-card py-8 text-center">
+              <p className="text-label text-muted-ink">
                 لا توجد مواد مضافة حالياً لهذا الترم.
               </p>
             </div>
