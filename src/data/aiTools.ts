@@ -153,17 +153,6 @@ export const aiToolsData: AITool[] = [
     tags: ['pdf', 'summary', 'chat']
   },
   {
-    id: '3',
-    name: 'AnkiBrain (Anki AI)',
-    description: 'إنشاء كروت مراجعة (Flashcards) بالذكاء الاصطناعي من الملازم للمراجعة السريعة قبل الامتحانات.',
-    url: 'https://ankibrain.com',
-    category: 'study_tools',
-    subcategory: 'flashcards',
-    paid: false,
-    language: 'both',
-    tags: ['flashcards', 'anki', 'revision']
-  },
-  {
     id: '4',
     name: 'Eightify',
     description: 'تلخيص الشروحات العلمية والفيديوهات الطويلة على يوتيوب إلى نقاط مركزة في ثوانٍ.',
@@ -208,17 +197,6 @@ export const aiToolsData: AITool[] = [
     tags: ['mindmap', 'diagram', 'study']
   },
   {
-    id: '8',
-    name: 'Tubequicks',
-    description: 'تلخيص القنوات التعليمية والسلاسل الشارحة للمواد العملية على يوتيوب واستخراج الملخص.',
-    url: 'https://tubequicks.com',
-    category: 'study_tools',
-    subcategory: 'video_summarizer',
-    paid: false,
-    language: 'en',
-    tags: ['youtube', 'summarizer']
-  },
-  {
     id: '9',
     name: 'PDFgear AI',
     description: 'أداة مجانية بالكامل لقراءة واستخراج الأسئلة وتلخيص ملفات PDF الفنية بدون حدود.',
@@ -240,18 +218,6 @@ export const aiToolsData: AITool[] = [
     language: 'en',
     tags: ['video', 'clips', 'learning']
   },
-  {
-    id: '11',
-    name: 'KramZip',
-    description: 'توليد أسئلة مراجعة ليلة الامتحان سريعة واختبارات القصيرة بناءً على السلايدز.',
-    url: 'https://kramzip.com',
-    category: 'study_tools',
-    subcategory: 'quiz_generator',
-    paid: false,
-    language: 'en',
-    tags: ['exam', 'prep', 'quiz']
-  },
-  // 2. تكنولوجيا الميكاترونيكس (Mechatronics)
   {
     id: '12',
     name: 'Wokwi AI Assistant',
@@ -364,17 +330,6 @@ export const aiToolsData: AITool[] = [
   },
   // 3. تكنولوجيا التبريد والتكييف (HVAC)
   {
-    id: '22',
-    name: 'CoolPack Thermal Copilot',
-    description: 'حساب وتلخيص خصائص وسائط التبريد (Refrigerants) ودورات الانضغاط مع خطوات الحساب.',
-    url: 'https://www.ase.dtu.dk',
-    category: 'hvac',
-    subcategory: 'system_simulation',
-    paid: false,
-    language: 'en',
-    tags: ['refrigeration', 'thermodynamics', 'hvac']
-  },
-  {
     id: '23',
     name: 'Psychrometric Chart AI Calculator',
     description: 'حساب الخصائص الحرارية للهواء وتحديد نقاط التكييف (RSHF, ADP, Enthalpy) فورياً.',
@@ -406,17 +361,6 @@ export const aiToolsData: AITool[] = [
     paid: false,
     language: 'en',
     tags: ['cfd', 'simulation', 'ducts']
-  },
-  {
-    id: '26',
-    name: 'Ductulator AI',
-    description: 'حساب أبعاد مجاري الهواء (Duct Sizing) وسرعة الهواء ومعدل هبوط الضغط.',
-    url: 'https://www.freeductcalc.com',
-    category: 'hvac',
-    subcategory: 'thermal_calc',
-    paid: false,
-    language: 'en',
-    tags: ['duct', 'sizing', 'airflow']
   },
   {
     id: '27',
@@ -608,18 +552,6 @@ export const aiToolsData: AITool[] = [
     language: 'en',
     tags: ['wind', 'turbine', 'power']
   },
-  {
-    id: '44',
-    name: 'System Advisor Model (SAM)',
-    description: 'أداة مجانية ممتازة من NREL لحساب اقتصاديات وكفاءة مشاريع الطاقة المتجددة.',
-    url: 'https://sam.nrel.gov',
-    category: 'renewable_energy',
-    subcategory: 'energy_efficiency',
-    paid: false,
-    language: 'en',
-    tags: ['nrel', 'sam', 'economics']
-  },
-  // 7. تكنولوجيا المعلومات والشبكات (IT & Networking)
   {
     id: '45',
     name: 'Cisco Packet Tracer AI Companion',

@@ -75,7 +75,10 @@ function db() {
     cachedClient = createClient(
       import.meta.env.VITE_SUPABASE_URL,
       import.meta.env.VITE_SUPABASE_ANON_KEY,
-      { auth: { persistSession: false }, global: { headers: { 'x-student-key': key } } }
+      {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'dtu-projects-client' },
+        global: { headers: { 'x-student-key': key } },
+      }
     );
     cachedKey = key;
   }

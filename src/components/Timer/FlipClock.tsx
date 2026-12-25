@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-/** مدة القلبة الكاملة: النص الأول بينزل في 140ms والتاني بيدخل في 140ms. */
-const FLIP_MS = 280;
+/** مدة القلبة الكاملة: السقوط 150ms والاستقرار 90ms = 240ms. */
+const FLIP_MS = 240;
 
 type Half = 'top' | 'bottom';
 

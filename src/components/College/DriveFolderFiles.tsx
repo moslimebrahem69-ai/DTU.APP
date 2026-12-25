@@ -22,13 +22,13 @@ function folderIdFromUrl(url: string): string | null {
   return match ? match[1] : null;
 }
 
-/** قائمة ملفات فولدر الامتحانات من Drive: بنقراها من الدالة على السيرفر
+/** قائمة ملفات أي فولدر درايف من الماتريال: بنقراها من الدالة على السيرفر
  *  (Drive مش بيسمح للبراوزر يقرا الصفحة دي)، ولو القراية فشلت بنسيب
  *  الزرار القديم اللي بيفتح الفولدر ومش بنعرض حاجة.
  *
  *  بنعرض الفولدر زي ما هو: كل فولدر جواه بمجموعة باسمه، والملفات اللي
  *  ملقاهاش فولدر بتتحط في مجموعة باسم الفولدر نفسه. */
-export function ExamFiles({ folderUrl }: { folderUrl: string }) {
+export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
   const [data, setData] = useState<{ title?: string; entries: DriveEntry[] } | null>(null);
 
   useEffect(() => {

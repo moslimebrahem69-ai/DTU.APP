@@ -22,7 +22,7 @@ import { Button } from '../components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../contexts/ThemeContext';
 import { DynamicMaterials } from './DynamicMaterials';
-import { ExamFiles } from '../components/College/ExamFiles';
+import { DriveFolderFiles } from '../components/College/DriveFolderFiles';
 
 type MaterialRow = { name: string; url: string; type: string };
 
@@ -172,6 +172,18 @@ export function CollegeSubjectPage() {
                   <Pill key={i} material={material} />
                 ))}
               </div>
+              {/* كل فولدر درايف بيفتح ملفاته تحت اسمه، والرابط فوق زي ما هو */}
+              {files
+                .filter((material) => /\/folders\//.test(material.url || ''))
+                .map((material, i) => (
+                  <div key={i} className="mt-2">
+                    <div className="mb-1 flex items-center gap-1.5">
+                      <FolderOpen className="h-3 w-3 text-muted-ink" />
+                      <span className="text-[10px] font-semibold text-muted-ink">{material.name}</span>
+                    </div>
+                    <DriveFolderFiles folderUrl={material.url} />
+                  </div>
+                ))}
             </div>
           )}
 
@@ -191,9 +203,11 @@ export function CollegeSubjectPage() {
                   <Pill key={i} material={material} tone="amber" />
                 ))}
               </div>
-              {exams.map((material, i) => (
-                <ExamFiles key={i} folderUrl={material.url} />
-              ))}
+              {exams
+                .filter((material) => /\/folders\//.test(material.url || ''))
+                .map((material, i) => (
+                  <DriveFolderFiles key={i} folderUrl={material.url} />
+                ))}
             </div>
           )}
 

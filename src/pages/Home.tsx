@@ -155,7 +155,8 @@ export function Home() {
 
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'صباح الخير';
+    /* الصبح من ٥ الصبح لـ ١٢ الضهر. أي وقت تاني، بما فيه بعد نص الليل، مساء الخير. */
+    if (hour >= 5 && hour < 12) return 'صباح الخير';
     return 'مساء الخير';
   }, []);
 

@@ -168,19 +168,6 @@ export const learningPlatformsData: LearningPlatform[] = [
     iconName: 'Car'
   },
   {
-    id: 'autoshop101',
-    name: 'AutoShop 101',
-    description: 'دروس وملفات فنية لشرح الحساسات، الضفائر الكهربائية، وأنظمة التحكم الإلكتروني في السيارات.',
-    url: 'http://www.autoshop101.com',
-    category: 'autotronics',
-    paid: false,
-    language: 'en',
-    tags: ['Sensors', 'Electrical', 'Diagrams'],
-    iconName: 'Wrench'
-  },
-
-  // 5. التبريد والتكييف (HVAC)
-  {
     id: 'danfoss-learning',
     name: 'Danfoss Learning',
     description: 'منصة تدريبية مجانية متخصصة في دورات التبريد والتكييف، الصمامات، وضواغط الهواء.',
