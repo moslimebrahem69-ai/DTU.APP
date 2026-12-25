@@ -66,7 +66,7 @@ export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableSchedulePro
               if (dayItems.length === 0) return null;
 
               return (
-                <div key={dayKey} className="border border-gray-300 rounded-2xl overflow-hidden shadow-sm bg-gray-50">
+                <div key={dayKey} className="border border-gray-300 rounded-2xl overflow-hidden bg-gray-50">
                   <div className="bg-blue-600 text-white p-3 flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
                     <h2 className="text-xl font-black">يوم {DAYS_ARABIC[dayKey]}</h2>

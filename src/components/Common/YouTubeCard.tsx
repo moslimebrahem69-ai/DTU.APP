@@ -20,7 +20,7 @@ interface YouTubeCardProps {
 
 export const YouTubeCard: React.FC<YouTubeCardProps> = ({ channel }) => {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group flex flex-col justify-between h-full">
+    <div className="bg-white rounded-2xl border border-gray-100 transition-all duration-300 overflow-hidden group flex flex-col justify-between h-full">
       <div className="p-5">
         {/* Header: Avatar & Info */}
         <div className="flex items-start gap-4 mb-4">
@@ -32,7 +32,7 @@ export const YouTubeCard: React.FC<YouTubeCardProps> = ({ channel }) => {
               loading="lazy"
             />
             {channel.isVerified && (
-              <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm">
+              <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5">
                 <CheckCircle2 className="w-4 h-4 text-red-500 fill-red-100" />
               </div>
             )}
@@ -88,7 +88,7 @@ export const YouTubeCard: React.FC<YouTubeCardProps> = ({ channel }) => {
           href={channel.channelUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] shadow-sm hover:shadow-red-200"
+          className="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 px-4 rounded-xl transition-all duration-200 active:scale-[0.98]"
         >
           <Youtube className="w-5 h-5" />
           <span>زيارة القناة</span>

@@ -117,7 +117,7 @@ export function StudyPlanPage() {
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-3xl p-4 sm:p-6 shadow-xl"
+        className="bg-card border border-border/80 rounded-3xl p-4 sm:p-6"
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-border/40">
           <div className="flex items-center gap-3">
@@ -173,7 +173,7 @@ export function StudyPlanPage() {
               placeholder="اكتب هدفك أو محاضرتك (مثلاً: مذاكرة مادة الميكاترونكس)..."
               className="flex-1 bg-background border border-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-inner"
             />
-            <Button type="submit" size="sm" className="h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold shrink-0 shadow-md cursor-pointer">
+            <Button type="submit" size="sm" className="h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer">
               <Plus className="h-4 w-4 ml-1.5 rtl:mr-1.5" />
               إضافة مهمة
             </Button>
@@ -192,7 +192,7 @@ export function StudyPlanPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
                     selectedCategory === cat 
-                      ? `${CATEGORY_CONFIG[cat].bg} shadow-sm ring-1 ring-primary/30` 
+                      ? `${CATEGORY_CONFIG[cat].bg} ring-1 ring-primary/30` 
                       : 'bg-background text-muted-foreground border-border hover:border-border/80'
                   }`}
                 >
@@ -213,7 +213,7 @@ export function StudyPlanPage() {
                   onClick={() => setSelectedDueDate(due)}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
                     selectedDueDate === due 
-                      ? 'bg-primary text-primary-foreground border-primary shadow-sm' 
+                      ? 'bg-primary text-primary-foreground border-primary' 
                       : 'bg-background text-muted-foreground border-border hover:border-border/80'
                   }`}
                 >
@@ -270,7 +270,7 @@ export function StudyPlanPage() {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -10 }}
-                    className="flex items-center justify-between p-3.5 rounded-2xl border transition-all bg-background/60 border-border/60 hover:bg-accent/40 shadow-xs gap-2"
+                    className="flex items-center justify-between p-3.5 rounded-2xl border transition-all bg-background/60 border-border/60 hover:bg-accent/40 gap-2"
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <button

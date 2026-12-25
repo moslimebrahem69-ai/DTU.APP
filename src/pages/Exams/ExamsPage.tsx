@@ -144,7 +144,7 @@ export function ExamsPage() {
             <div
               key={year.id}
               onClick={() => setSelectedYearId(year.id)}
-              className="p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group shadow-2xs hover:shadow-md flex flex-col items-center text-center gap-2"
+              className="p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex flex-col items-center text-center gap-2"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -179,7 +179,7 @@ export function ExamsPage() {
                     setSelectedDeptId(dept.id);
                   }
                 }}
-                className={`p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 transition-all shadow-2xs flex items-center gap-3.5 ${
+                className={`p-3.5 sm:p-5 rounded-2xl bg-card border border-border/60 transition-all flex items-center gap-3.5 ${
                   dept.enabled
                     ? "hover:border-primary/50 cursor-pointer group"
                     : "opacity-60 cursor-not-allowed"
@@ -218,7 +218,7 @@ export function ExamsPage() {
         >
           <div
             onClick={() => setSelectedSemKey("semester1")}
-            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group shadow-2xs hover:shadow-md flex items-center gap-3.5"
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center gap-3.5"
           >
             <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Layers className="w-5 h-5" />
@@ -233,7 +233,7 @@ export function ExamsPage() {
 
           <div
             onClick={() => setSelectedSemKey("semester2")}
-            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group shadow-2xs hover:shadow-md flex items-center gap-3.5"
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center gap-3.5"
           >
             <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Layers className="w-5 h-5" />
@@ -278,7 +278,7 @@ export function ExamsPage() {
                       `/exams/${selectedDeptId}/${selectedYearId}/${selectedSemKey}/${course.id}`
                     )
                   }
-                  className="p-3.5 sm:p-4 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group shadow-2xs hover:shadow-md flex items-center justify-between gap-3"
+                  className="p-3.5 sm:p-4 rounded-2xl bg-card border border-border/60 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-md flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">

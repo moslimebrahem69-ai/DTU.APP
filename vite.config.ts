@@ -7,33 +7,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // المانيفست الوحيد هو public/manifest.json — مفيش ملف تاني يتولّد
+      manifest: false,
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg', 'robots.txt', 'push-sw.js'],
-      manifest: {
-        name: 'DTU Learning Hub',
-        short_name: 'DTU Hub',
-        description: 'منصة التعلم التفاعلية والأدوات الهندسية',
-        theme_color: '#090d16',
-        background_color: '#090d16',
-        display: 'standalone',
-        orientation: 'portrait',
-        start_url: '/',
-        icons: [
-          {
-            src: 'pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          }
-        ]
-      },
       workbox: {
         importScripts: ['/push-sw.js'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,jpg,jpeg}'],
+        // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
+        globIgnores: ['**/icons/icon.png'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

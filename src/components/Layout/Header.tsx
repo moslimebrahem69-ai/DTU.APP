@@ -313,7 +313,7 @@ export function Header() {
         initial={animationsEnabled ? { y: -30, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 100, damping: 22 }}
-        className="fixed top-0 left-0 right-0 z-40 bg-background/85 backdrop-blur-xl border-b border-border/50 shadow-2xs"
+        className="fixed top-0 left-0 right-0 z-40 bg-background border-b border-hair"
       >
         <div className="w-full px-4 md:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16 w-full gap-2">
@@ -328,12 +328,11 @@ export function Header() {
               whileHover={animationsEnabled ? { scale: 1.02 } : {}}
               whileTap={animationsEnabled ? { scale: 0.97 } : {}}
             >
-              <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10 text-primary shadow-2xs">
-                <Bot className="h-4 w-4" />
-                <Sparkles className="h-2 w-2 text-amber-500 absolute -top-0.5 -right-0.5 animate-pulse" />
+              <div className="relative flex items-center justify-center w-8 h-8 rounded-[10px] bg-brand text-brand-ink">
+                <Bot className="h-[18px] w-[18px]" />
               </div>
-              <h1 className="text-sm sm:text-base font-black text-foreground tracking-tight">
-                DTU Hub
+              <h1 className="text-title font-bold text-ink tracking-tight">
+                منصة DTU
               </h1>
             </motion.div>
 
@@ -350,7 +349,7 @@ export function Header() {
                     whileTap={animationsEnabled ? { scale: 0.97 } : {}}
                     className={`relative px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+                        ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground hover:bg-accent/60"
                     }`}
                   >
@@ -367,7 +366,7 @@ export function Header() {
               {/* زر لوحة التحكم (الأدمن) */}
               <button
                 onClick={() => navigate("/admin")}
-                className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground transition-colors cursor-pointer shadow-2xs"
+                className="flex items-center justify-center w-8 h-8 rounded-lg border border-hair bg-card text-sub hover:text-ink hover:border-brand/40 transition-colors cursor-pointer"
                 title="لوحة التحكم"
               >
                 <Shield className="h-4 w-4" />
@@ -378,7 +377,7 @@ export function Header() {
                 onClick={() => setSearchModalOpen(true)}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className="hidden lg:flex items-center space-x-2 rtl:space-x-reverse text-xs text-muted-foreground hover:text-foreground bg-accent/40 hover:bg-accent/80 px-3.5 py-1.5 rounded-xl transition-all border border-border/50 cursor-pointer shadow-2xs"
+                className="hidden lg:flex items-center space-x-2 rtl:space-x-reverse text-label text-muted-foreground hover:text-foreground bg-card hover:border-brand/40 px-3 py-1.5 rounded-lg transition-colors border border-hair cursor-pointer"
               >
                 <Search className="h-3.5 w-3.5 text-primary" />
                 <span className="truncate max-w-[130px]">بحث سريع...</span>
@@ -390,7 +389,7 @@ export function Header() {
               {/* بحث الموبايل */}
               <button
                 onClick={() => setSearchModalOpen(true)}
-                className="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-accent/50 hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer shadow-2xs"
+                className="lg:hidden flex items-center justify-center w-8 h-8 rounded-lg border border-hair bg-card text-sub hover:text-ink transition-colors cursor-pointer"
                 aria-label="Search"
               >
                 <Search className="h-4 w-4 text-primary" />
@@ -404,7 +403,7 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden w-9 h-9 rounded-xl text-foreground hover:bg-accent/80 transition-colors"
+                className="lg:hidden w-8 h-8 rounded-lg text-ink transition-colors"
                 aria-label="Toggle Menu"
               >
                 <Menu className="h-5 w-5" />
@@ -425,7 +424,7 @@ export function Header() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+              className="absolute inset-0 bg-black/60"
             />
 
             <motion.div
@@ -433,13 +432,13 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 26, stiffness: 220 }}
-              className="absolute inset-y-0 right-0 w-[85%] max-w-xs bg-card/95 backdrop-blur-2xl border-l border-border/50 shadow-2xl flex flex-col justify-between"
+              className="absolute inset-y-0 right-0 w-[85%] max-w-xs bg-card border-l border-hair flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between p-4 border-b border-border/40 bg-primary/5">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-primary-foreground shadow-sm">
-                      <Bot className="h-4 w-4" />
+                    <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-primary-foreground">
+                      <Bot className="h-[18px] w-[18px]" />
                     </div>
                     <div>
                       <h2 className="text-xs sm:text-sm font-bold text-foreground">
@@ -477,7 +476,7 @@ export function Header() {
                         }}
                         className={`w-full flex items-center justify-between p-3 rounded-2xl text-right transition-all group cursor-pointer ${
                           isActive
-                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 font-bold"
+                            ? "bg-primary text-primary-foreground font-bold"
                             : "hover:bg-accent/70 text-foreground/80"
                         }`}
                       >
@@ -532,7 +531,7 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSearchModalOpen(false)}
-              className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/55"
             />
 
             <motion.div
@@ -540,7 +539,7 @@ export function Header() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 1, y: 0 }}
               transition={{ duration: 0.15 }}
-              className="relative w-full max-w-xl bg-card border border-border/60 rounded-2xl shadow-2xl overflow-hidden z-10"
+              className="relative w-full max-w-xl bg-card border border-border/60 rounded-2xl overflow-hidden z-10"
             >
               <div className="flex items-center px-4 border-b border-border/50 bg-accent/20">
                 <Search className="h-4 w-4 text-primary shrink-0" />

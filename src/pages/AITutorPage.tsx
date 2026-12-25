@@ -132,7 +132,7 @@ export function AITutorPage() {
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="flex items-center justify-between gap-2 bg-card border border-border/80 p-3 sm:p-6 rounded-2xl sm:rounded-3xl shadow-md sm:shadow-xl"
+        className="flex items-center justify-between gap-2 bg-card border border-border/80 p-3 sm:p-6 rounded-2xl sm:rounded-3xl sm:shadow-xl"
       >
         <div className="flex min-w-0 items-center gap-3">
           <div className="relative shrink-0 p-2.5 sm:p-3 rounded-2xl bg-primary/10 text-primary">
@@ -160,7 +160,7 @@ export function AITutorPage() {
         initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl shadow-lg sm:shadow-2xl flex flex-col h-[calc(100dvh-15.5rem)] min-h-[340px] sm:h-[650px] overflow-hidden"
+        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col h-[calc(100dvh-15.5rem)] min-h-[340px] sm:h-[650px] overflow-hidden"
       >
         {/* Messages Scroll Area */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-4">
@@ -172,7 +172,7 @@ export function AITutorPage() {
             >
               {/* Avatar */}
               <div
-                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 shadow-md ${
+                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${
                   msg.sender === 'user' 
                     ? 'bg-primary text-primary-foreground' 
                     : 'bg-primary/15 text-primary border border-primary/30'
@@ -185,8 +185,8 @@ export function AITutorPage() {
               <div
                 className={`group relative max-w-[85%] sm:max-w-[75%] px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap shadow-md'
-                    : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none shadow-xs' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none shadow-xs'
+                    ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap'
+                    : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none'
                 }`}
               >
                 {msg.sender === 'ai' ? <ChatMarkdown text={msg.text} /> : <div>{msg.text}</div>}
@@ -258,7 +258,7 @@ export function AITutorPage() {
             onClick={() => handleSend()}
             disabled={isLoading || !input.trim()}
             aria-label="إرسال"
-            className="h-11 min-w-[44px] px-3 sm:px-5 rounded-2xl bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50 transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="h-11 min-w-[44px] px-3 sm:px-5 rounded-2xl bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <span className="hidden sm:inline">إرسال</span>
             <Send className="h-4 w-4 rtl:rotate-180" />

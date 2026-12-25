@@ -1,14 +1,15 @@
 {
-  "name": "DTU Learning Hub",
+  "name": "منصة DTU",
   "short_name": "DTU",
   "description": "مركز تعليمي شامل مع تايمر دراسة احترافي",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#3b82f6",
+  "background_color": "#F5F6F8",
+  "theme_color": "#4338CA",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "ar",
+  "dir": "rtl",
   "categories": ["education", "productivity"],
   "icons": [
     {

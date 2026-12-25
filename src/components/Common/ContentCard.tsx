@@ -97,21 +97,8 @@ export function ContentCard({
         initial={animationsEnabled ? "hidden" : "visible"}
         animate={isIntersecting ? "visible" : "hidden"}
         whileHover={animationsEnabled ? "hover" : undefined}
-        className="bg-card border border-border/80 rounded-xl p-3.5 sm:p-5 shadow-sm transition-all duration-200 relative overflow-hidden group glass-morphism"
+        className="bg-card border border-border rounded-xl p-3.5 sm:p-5 transition-colors duration-200 relative overflow-hidden group hover:border-brand/40"
       >
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          initial={false}
-          animate={animationsEnabled ? {
-            background: [
-              "linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%)",
-              "linear-gradient(225deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%)",
-              "linear-gradient(315deg, rgba(245, 158, 11, 0.08) 0%, transparent 100%)",
-              "linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%)"
-            ]
-          } : {}}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
 
         {/* Header Section */}
         <div className="flex justify-between items-start gap-2 mb-2">
@@ -125,7 +112,7 @@ export function ContentCard({
           <div className="flex items-center gap-1 shrink-0">
             {paid !== undefined && (
               <span 
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold relative z-10 backdrop-blur-sm flex items-center gap-0.5 ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold relative z-10 flex items-center gap-0.5 ${
                   paid 
                     ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40'
                     : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-500/40'
@@ -138,7 +125,7 @@ export function ContentCard({
 
             {language && (
               <span 
-                className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/20 text-blue-800 dark:text-blue-200 relative z-10 backdrop-blur-sm border border-blue-500/40"
+                className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/20 text-blue-800 dark:text-blue-200 relative z-10 border border-blue-500/40"
               >
                 {language === 'ar' ? t('arabic') : language === 'en' ? t('english') : t('both')}
               </span>
@@ -156,7 +143,7 @@ export function ContentCard({
           <Button 
             size="sm" 
             onClick={handleOpenLink}
-            className="flex-1 h-8 sm:h-9 text-xs font-bold rounded-lg shadow-sm"
+            className="flex-1 h-8 sm:h-9 text-xs font-bold rounded-lg"
           >
             <ExternalLink className="h-3.5 w-3.5 mr-1 rtl:ml-1" />
             زيارة

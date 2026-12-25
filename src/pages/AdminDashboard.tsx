@@ -1039,7 +1039,7 @@ export function AdminDashboard() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md bg-card p-8 rounded-3xl shadow-2xl border border-border/50"
+          className="w-full max-w-md bg-card p-8 rounded-3xl border border-border/50"
         >
           <div className="flex justify-center mb-6">
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-primary shadow-inner">
@@ -1089,7 +1089,7 @@ export function AdminDashboard() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity shadow-lg shadow-primary/25 mt-2"
+              className="w-full py-4 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity mt-2"
             >
               {loading ? "جاري التحقق..." : "دخول للنظام"}
             </button>
@@ -1103,7 +1103,7 @@ export function AdminDashboard() {
     <div className="min-h-screen p-4 sm:p-6 bg-background pt-6 pb-20">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Top ERP Header */}
-        <div className="flex flex-col sm:flex-row items-center justify-between bg-card p-5 rounded-3xl border border-border/50 shadow-sm gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between bg-card p-5 rounded-3xl border border-border/50 gap-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shrink-0">
               <Database className="w-6 h-6" />
@@ -1261,7 +1261,7 @@ export function AdminDashboard() {
             onClick={() => setActiveTab("manage_materials")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "manage_materials"
-                ? "bg-primary text-primary-foreground shadow-md"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
             }`}
           >
@@ -1273,7 +1273,7 @@ export function AdminDashboard() {
             onClick={() => setActiveTab("manage_exams")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "manage_exams"
-                ? "bg-primary text-primary-foreground shadow-md"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
             }`}
           >
@@ -1285,7 +1285,7 @@ export function AdminDashboard() {
             onClick={() => setActiveTab("announcements")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "announcements"
-                ? "bg-primary text-primary-foreground shadow-md"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
             }`}
           >
@@ -1297,7 +1297,7 @@ export function AdminDashboard() {
             onClick={() => setActiveTab("upload_material")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "upload_material"
-                ? "bg-primary text-primary-foreground shadow-md"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
             }`}
           >
@@ -1312,7 +1312,7 @@ export function AdminDashboard() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-card rounded-3xl border border-border/50 p-5 sm:p-6 space-y-5 shadow-sm"
+            className="bg-card rounded-3xl border border-border/50 p-5 sm:p-6 space-y-5"
           >
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row gap-3">
@@ -1528,7 +1528,7 @@ export function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setShowExamForm((prev) => !prev)}
-                className="px-5 py-3 bg-primary text-primary-foreground rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity w-full sm:w-auto justify-center"
+                className="px-5 py-3 bg-primary text-primary-foreground rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 hover:opacity-90 transition-opacity w-full sm:w-auto justify-center"
               >
                 {showExamForm ? (
                   <>
@@ -1552,7 +1552,7 @@ export function AdminDashboard() {
                 >
                   <form
                     onSubmit={handleSubmitExam}
-                    className="bg-card rounded-3xl border border-primary/30 p-6 space-y-5 shadow-md"
+                    className="bg-card rounded-3xl border border-primary/30 p-6 space-y-5"
                   >
                     <h3 className="font-black text-base border-b border-border/40 pb-3">
                       بيانات الاختبار الجديد
@@ -1764,7 +1764,7 @@ export function AdminDashboard() {
                           onClick={() => setExamSourceMode("html_paste")}
                           className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                             examSourceMode === "html_paste"
-                              ? "bg-primary text-primary-foreground shadow-sm"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -1776,7 +1776,7 @@ export function AdminDashboard() {
                           onClick={() => setExamSourceMode("html_file")}
                           className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                             examSourceMode === "html_file"
-                              ? "bg-primary text-primary-foreground shadow-sm"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -1788,7 +1788,7 @@ export function AdminDashboard() {
                           onClick={() => setExamSourceMode("link")}
                           className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                             examSourceMode === "link"
-                              ? "bg-primary text-primary-foreground shadow-sm"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -1838,7 +1838,7 @@ export function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={loading || examAvailableCourses.length === 0}
-                      className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all shadow-xl shadow-primary/20 flex justify-center items-center gap-2 disabled:opacity-60"
+                      className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all flex justify-center items-center gap-2 disabled:opacity-60"
                     >
                       <Upload className="w-5 h-5" />
                       {loading ? "جاري النشر..." : "نشر الاختبار في صفحة الامتحانات فوراً"}
@@ -1951,7 +1951,7 @@ export function AdminDashboard() {
           >
             <form
               onSubmit={handleSubmitAnnouncement}
-              className="bg-card rounded-3xl border border-border/50 p-6 space-y-5 shadow-sm"
+              className="bg-card rounded-3xl border border-border/50 p-6 space-y-5"
             >
               <div className="flex items-center gap-3 pb-4 border-b border-border/40">
                 <div className="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
@@ -2079,7 +2079,7 @@ export function AdminDashboard() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2"
               >
                 <Megaphone className="w-4 h-4" />
                 {loading ? "جاري النشر..." : "نشر التنبيه في الرئيسية فوراً"}
@@ -2198,10 +2198,10 @@ export function AdminDashboard() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-card p-6 sm:p-8 rounded-3xl border border-border/50 shadow-sm"
+            className="bg-card p-6 sm:p-8 rounded-3xl border border-border/50"
           >
             <div className="flex items-center gap-3 mb-6 pb-5 border-b border-border/40">
-              <div className="w-11 h-11 bg-primary rounded-2xl text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/20 shrink-0">
+              <div className="w-11 h-11 bg-primary rounded-2xl text-primary-foreground flex items-center justify-center shrink-0">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
@@ -2346,7 +2346,7 @@ export function AdminDashboard() {
                       onClick={() => handleModeChange("file")}
                       className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                         uploadMode === "file"
-                          ? "bg-primary text-primary-foreground shadow-sm"
+                          ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -2358,7 +2358,7 @@ export function AdminDashboard() {
                       onClick={() => handleModeChange("video")}
                       className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                         uploadMode === "video"
-                          ? "bg-primary text-primary-foreground shadow-sm"
+                          ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -2370,7 +2370,7 @@ export function AdminDashboard() {
                       onClick={() => handleModeChange("image")}
                       className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                         uploadMode === "image"
-                          ? "bg-primary text-primary-foreground shadow-sm"
+                          ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -2382,7 +2382,7 @@ export function AdminDashboard() {
                       onClick={() => handleModeChange("link")}
                       className={`py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-bold rounded-xl transition-all ${
                         uploadMode === "link"
-                          ? "bg-primary text-primary-foreground shadow-sm"
+                          ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -2455,7 +2455,7 @@ export function AdminDashboard() {
               <button
                 type="submit"
                 disabled={loading || availableCourses.length === 0}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all shadow-xl shadow-primary/20 flex justify-center items-center gap-3 disabled:opacity-60"
+                className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-black text-sm hover:opacity-90 transition-all flex justify-center items-center gap-3 disabled:opacity-60"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
@@ -2476,12 +2476,12 @@ export function AdminDashboard() {
       {/* MANAGE ANNOUNCEMENT COMMENTS & ADMIN REPLY MODAL */}
       <AnimatePresence>
         {managingCommentsAnn && (
-          <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl"
+              className="bg-card border border-border rounded-3xl max-w-xl w-full p-6 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border/50">
                 <div className="overflow-hidden">
@@ -2579,12 +2579,12 @@ export function AdminDashboard() {
       {/* EDIT MATERIAL MODAL */}
       <AnimatePresence>
         {editingItem && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl"
+              className="bg-card border border-border rounded-3xl max-w-lg w-full p-6 space-y-5"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border/50">
                 <h3 className="text-lg font-black flex items-center gap-2">
@@ -2749,12 +2749,12 @@ export function AdminDashboard() {
       {/* EDIT ANNOUNCEMENT MODAL */}
       <AnimatePresence>
         {editingAnnouncement && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl"
+              className="bg-card border border-border rounded-3xl max-w-lg w-full p-6 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border/50">
                 <h3 className="text-lg font-black flex items-center gap-2">
@@ -2904,12 +2904,12 @@ export function AdminDashboard() {
       {/* PREVIEW MATERIAL MODAL */}
       <AnimatePresence>
         {previewItem && (
-          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-3xl max-w-3xl w-full p-5 space-y-4 shadow-2xl"
+              className="bg-card border border-border rounded-3xl max-w-3xl w-full p-5 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border/50">
                 <div className="overflow-hidden">
@@ -2965,7 +2965,7 @@ export function AdminDashboard() {
       {/* PREVIEW EXAM MODAL */}
       <AnimatePresence>
         {previewExam && (
-          <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex flex-col">
+          <div className="fixed inset-0 z-50 bg-black/85 flex flex-col">
             <div className="bg-card border-b border-border px-4 py-3 flex items-center justify-between gap-4">
               <div className="overflow-hidden">
                 <h3 className="font-bold text-sm sm:text-base truncate">{previewExam.title}</h3>

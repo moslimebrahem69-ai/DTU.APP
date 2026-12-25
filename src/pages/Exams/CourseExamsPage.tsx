@@ -177,7 +177,7 @@ export function CourseExamsPage() {
         <span>العودة لقائمة المواد</span>
       </button>
 
-      <div className="p-6 rounded-3xl bg-card border border-border/60 shadow-xs mb-8">
+      <div className="p-6 rounded-3xl bg-card border border-border/60 mb-8">
         <div className="flex items-center gap-2 text-xs text-primary font-bold mb-1">
           <span>{deptObj?.name || deptId}</span> • <span>{yearObj?.name || yearId}</span>
         </div>
@@ -198,7 +198,7 @@ export function CourseExamsPage() {
           {allExams.map((exam: UnifiedExamItem) => (
             <div
               key={exam.id}
-              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs"
+              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -264,7 +264,7 @@ export function CourseExamsPage() {
                     trackExamStart(exam);
                     setActiveHtmlExam(exam);
                   }}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0 shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
                 >
                   <span>بدء الاختبار الآن</span>
                   <Play className="w-3.5 h-3.5 fill-current" />
@@ -275,7 +275,7 @@ export function CourseExamsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackExamStart(exam)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0 shadow-sm"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0"
                 >
                   <span>بدء الاختبار</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ export function CourseExamsPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-background flex flex-col"
           >
-            <div className="bg-card border-b border-border px-4 py-3 flex items-center justify-between gap-4 shadow-sm">
+            <div className="bg-card border-b border-border px-4 py-3 flex items-center justify-between gap-4">
               <div className="overflow-hidden">
                 <h2 className="font-black text-sm sm:text-base truncate">
                   {activeHtmlExam.title}

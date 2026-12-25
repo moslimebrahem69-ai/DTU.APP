@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { addFocusMinutes } from '../lib/focusLog';
 
 export interface TimerSettings {
   hours: number;
@@ -177,6 +178,11 @@ export function useTimer() {
           setIsRunning(false);
           setIsPaused(false);
           playSound();
+
+          // جلسة شغل خلصت: سجّل دقايقها عشان الرئيسية تعرض تقدم اليوم
+          if (currentSession === 'work') {
+            addFocusMinutes(Math.max(1, Math.round(calculateTotalSeconds(settings, 'work') / 60)));
+          }
 
           if (settings.pomodoroMode) {
             setCurrentSession((prevSession) => {

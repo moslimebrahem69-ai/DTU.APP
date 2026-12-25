@@ -122,10 +122,10 @@ export function StudyTimer() {
             dir="ltr"
           >
             {/* Top Floating Header with Back Button & Mode Switcher */}
-            <div className="w-full flex items-center justify-between max-w-7xl px-4 py-3 bg-zinc-950/80 border border-zinc-900 rounded-2xl backdrop-blur-md shadow-2xl">
+            <div className="w-full flex items-center justify-between max-w-7xl px-4 py-3 bg-zinc-950/80 border border-zinc-900 rounded-2xl">
               <button
                 onClick={() => setIsFullscreen(false)}
-                className="flex items-center gap-2 text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer"
+                className="flex items-center gap-2 text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>الوضع العادي</span>
@@ -151,18 +151,18 @@ export function StudyTimer() {
             <div className="flex items-center justify-center gap-3 sm:gap-6 my-auto w-full">
               {mode === 'clock' ? (
                 <>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                     <div className="absolute top-2 left-3 text-[10px] sm:text-xs font-mono text-zinc-500 font-bold">{clockDigits.ampm}</div>
                     <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.hours}</span>
                     <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                   </div>
                   <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                     <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.minutes}</span>
                     <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                   </div>
                   <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                     <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.seconds}</span>
                     <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                   </div>
@@ -171,19 +171,19 @@ export function StudyTimer() {
                 <>
                   {timerDigits.hasHours && (
                     <>
-                      <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                      <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                         <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.part1}</span>
                         <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                       </div>
                       <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
                     </>
                   )}
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                     <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part2 : timerDigits.part1}</span>
                     <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                   </div>
                   <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center shadow-2xl overflow-hidden">
+                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
                     <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part3 : timerDigits.part2}</span>
                     <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
                   </div>
@@ -232,7 +232,7 @@ export function StudyTimer() {
           initial={animationsEnabled ? { scale: 0.95, opacity: 0, y: 20 } : {}}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="bg-card border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden"
+          className="bg-card border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden"
         >
           {/* Top Quick Mode Toggle & Fullscreen Button */}
           <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 mb-6 relative z-10 bg-muted/40 p-2 rounded-2xl border border-border">
@@ -259,7 +259,7 @@ export function StudyTimer() {
               variant="outline"
               size="sm"
               onClick={() => setIsFullscreen(true)}
-              className="flex items-center justify-center space-x-1.5 rounded-xl shadow-sm hover:shadow-md transition-all border-primary/30 hover:bg-primary/10 text-primary font-bold text-xs py-2.5 sm:py-2 cursor-pointer"
+              className="flex items-center justify-center space-x-1.5 rounded-xl hover:shadow-md transition-all border-primary/30 hover:bg-primary/10 text-primary font-bold text-xs py-2.5 sm:py-2 cursor-pointer"
             >
               <Maximize2 className="h-4 w-4 ml-1" />
               <span>شاشة كاملة</span>
@@ -286,7 +286,7 @@ export function StudyTimer() {
                 <span className="text-base sm:text-lg font-bold">
                   {t(currentSession === 'work' ? 'workSession' : 'breakSession')}
                 </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs sm:text-sm font-bold shadow-md">
+                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
                   <Target className="inline h-3.5 w-3.5 ml-1" />
                   {sessionCount} {t('sessions')}
                 </span>
@@ -306,7 +306,7 @@ export function StudyTimer() {
               <Button
                 onClick={isRunning ? pauseTimer : startTimer}
                 size="lg"
-                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl cursor-pointer"
+                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl cursor-pointer"
               >
                 {isRunning ? (
                   <>
@@ -323,7 +323,7 @@ export function StudyTimer() {
                 onClick={resetTimer}
                 variant="outline"
                 size="lg"
-                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl border-border cursor-pointer"
+                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl border-border cursor-pointer"
               >
                 <RotateCcw className="h-5 w-5 ml-2" /> {t('reset')}
               </Button>

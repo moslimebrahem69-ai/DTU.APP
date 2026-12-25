@@ -74,7 +74,7 @@ export function CollegeSubjectPage() {
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: animationsEnabled ? index * 0.05 : 0 }}
-        className="bg-card border border-border/80 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col justify-between"
+        className="bg-card border border-border/80 rounded-xl p-3.5 sm:p-5 flex flex-col justify-between"
       >
         <div>
           {/* Header */}

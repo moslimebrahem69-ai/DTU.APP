@@ -1,14 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Bot, 
-  Youtube, 
-  GraduationCap, 
-  BookOpen, 
-  Timer, 
-  FileCheck2, 
+import {
+  Bot,
+  Youtube,
+  GraduationCap,
+  BookOpen,
+  Timer,
+  FileCheck2,
   ChevronLeft,
   Sparkles,
   Megaphone,
@@ -23,18 +22,20 @@ import {
   Loader2,
   Bell,
   BellRing,
-  Hand,
-  Calculator,
   ThumbsUp,
   Heart,
   Flame,
-  Library
+  Clock,
+  TrendingUp,
+  Check,
+  ArrowLeft,
 } from 'lucide-react';
-import { ExamCountdown } from '../components/Home/ExamCountdown';
-import { useTheme } from '../contexts/ThemeContext';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
+import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
 import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
+import { FINALS_PLAN } from '../data/finalsData';
+import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
+import { todayFocusMinutes, DAILY_GOAL_MINUTES } from '../lib/focusLog';
 
 type ReactionKey = 'like' | 'heart' | 'fire';
 
@@ -81,104 +82,107 @@ const REACTION_BUTTONS: Array<{ key: ReactionKey; Icon: typeof ThumbsUp; label: 
   { key: 'fire', Icon: Flame, label: 'عاش' },
 ];
 
-const sections = [
-  {
-    id: 'ai-tools',
-    titleKey: 'aiTools',
-    customTitle: 'مواقع AI',
-    desc: 'دليل 100+ موقع AI خارجي (غير حنكش)',
-    count: '100+',
-    icon: Library,
-    gradient: 'from-amber-500 to-rose-500',
-    bgLight: 'bg-amber-500/20 text-amber-800 dark:text-amber-200 border-amber-500/40',
-    route: '/ai-tools'
-  },
-  {
-    id: 'gpa',
-    titleKey: 'gpa',
-    customTitle: 'حاسبة المعدل',
-    desc: 'احسب معدل الترم والتراكمي',
-    count: 'جديد',
-    icon: Calculator,
-    gradient: 'from-indigo-500 to-violet-600',
-    bgLight: 'bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border-indigo-500/40',
-    route: '/gpa'
-  },
-  {
-    id: 'youtube',
-    titleKey: 'youtubeChannels',
-    desc: 'قنوات شرح ودورات مجانية متخصصة',
-    count: '50+',
-    icon: Youtube,
-    gradient: 'from-red-500 to-orange-500',
-    bgLight: 'bg-red-500/20 text-red-800 dark:text-red-200 border-red-500/40',
-    route: '/youtube'
-  },
-  {
-    id: 'platforms',
-    titleKey: 'learningPlatforms',
-    desc: 'منصات تعليمية عالمية ومحلية',
-    count: '25+',
-    icon: GraduationCap,
-    gradient: 'from-teal-500 to-emerald-600',
-    bgLight: 'bg-teal-500/20 text-teal-800 dark:text-teal-200 border-teal-500/40',
-    route: '/platforms'
-  },
-  {
-    id: 'college',
-    titleKey: 'collegeSubjects',
-    desc: 'المحاضرات والملخصات والاختبارات',
-    count: 'المقررات',
-    icon: BookOpen,
-    gradient: 'from-emerald-500 to-teal-500',
-    bgLight: 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border-emerald-500/40',
-    route: '/college'
-  },
-  {
-    id: 'exams',
-    titleKey: 'examsPlatform',
-    customTitle: 'الاختبارات الإلكترونية',
-    desc: 'اختبارات المحاضرات والامتحانات الذكية',
-    count: 'جديد',
-    icon: FileCheck2,
-    gradient: 'from-cyan-600 to-teal-600',
-    bgLight: 'bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 border-cyan-500/40',
-    route: '/exams'
-  },
-  {
-    id: 'timer',
-    titleKey: 'studyTimer',
-    desc: 'مؤقت تقنية بومودورو وزيادة التركيز',
-    count: 'أداة',
-    icon: Timer,
-    gradient: 'from-amber-500 to-orange-500',
-    bgLight: 'bg-amber-500/20 text-amber-800 dark:text-amber-200 border-amber-500/40',
-    route: '/timer'
-  }
+/* الأدوات الستة — نفس المسارات الموجودة في التطبيق */
+const tools = [
+  { id: 'college', title: 'المقررات', icon: BookOpen, route: '/college' },
+  { id: 'ai-tools', title: 'مواقع AI', icon: Sparkles, route: '/ai-tools' },
+  { id: 'youtube', title: 'يوتيوب', icon: Youtube, route: '/youtube' },
+  { id: 'exams', title: 'الاختبارات', icon: FileCheck2, route: '/exams' },
+  { id: 'platforms', title: 'المنصات', icon: GraduationCap, route: '/platforms' },
+  { id: 'timer', title: 'المؤقت', icon: Timer, route: '/timer' },
 ];
+
+/* مهام الرئيسية — محتوى مؤقت لحد ما يبقى فيه مصدر حقيقي للمهام */
+const TASKS_KEY = 'dtu-home-tasks-v1';
+const PLACEHOLDER_TASKS = [
+  { id: 't1', title: 'حل شيت 4 — تحليل الدوائر', when: 'اليوم' },
+  { id: 't2', title: 'مراجعة محاضرة الشبكات', when: 'غدًا' },
+  { id: 't3', title: 'تسليم تقرير المعمل', when: 'الاثنين' },
+];
+
+const DAY_LABEL: Record<string, string> = {
+  Monday: 'الأثنين',
+  Tuesday: 'الثلاثاء',
+  Wednesday: 'الأربعاء',
+  Thursday: 'الخميس',
+};
 
 function formatRelativeTime(isoDate: string): string {
   const diffSec = Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000);
   if (diffSec < 60) return 'الآن';
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `منذ ${diffMin} د`;
+  if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
   const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `منذ ${diffHours} س`;
+  if (diffHours < 24) return `منذ ${diffHours} ساعة`;
   const diffDays = Math.floor(diffHours / 24);
-  return `منذ ${diffDays} ي`;
+  return `منذ ${diffDays} يوم`;
+}
+
+/** جدول الكلية مكتوب بساعة 12: 09:00 صباحاً و02:00 بعد الظهر — بنحوّلها لـ24 ساعة الأول. */
+function to24(hhmm: string): { h: number; m: number } {
+  const [rawH, rawM] = hhmm.split(':').map(Number);
+  const h = rawH <= 6 ? rawH + 12 : rawH;
+  return { h, m: rawM || 0 };
+}
+
+function timeLabel(hhmm: string): string {
+  const { h, m } = to24(hhmm);
+  const suffix = h >= 12 ? 'م' : 'ص';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
+}
+
+/** المحاضرة القادمة من جدول الكلية الحقيقي، حسب سكشن الطالب. */
+function nextClassFor(section: number, now = new Date()) {
+  const dayIndex: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+
+  for (let offset = 0; offset <= 7; offset++) {
+    const idx = (now.getDay() + offset) % 7;
+    const day = Object.keys(dayIndex).find((d) => dayIndex[d] === idx);
+    if (!day) continue;
+
+    const items = SCHEDULE_DATA
+      .filter((item) => item.day === day && (item.type === 'lecture' || !item.sections || item.sections.includes(section)))
+      .map((item) => {
+        const period = PERIODS.find((p) => p.period === item.periods[0]);
+        const begin = period ? to24(period.time.split(' - ')[0]) : { h: 9, m: 0 };
+        return { item, start: begin.h * 60 + begin.m, period };
+      })
+      .sort((a, b) => a.start - b.start);
+
+    for (const entry of items) {
+      if (offset === 0 && entry.start <= nowMin) continue;
+      return {
+        course: entry.item.course,
+        kind: entry.item.type === 'lecture' ? 'محاضرة' : 'سكشن',
+        time: entry.period ? timeLabel(entry.period.time.split(' - ')[0]) : '',
+        location: entry.item.location || '',
+        day: offset === 0 ? 'النهاردة' : offset === 1 ? 'بكرة' : DAY_LABEL[day] || day,
+      };
+    }
+  }
+  return null;
 }
 
 export function Home() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
-  const { animationsEnabled } = useTheme();
-  const { elementRef: heroRef, isIntersecting: heroInView } = useIntersectionObserver();
 
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [selectedYearFilter, setSelectedYearFilter] = useState<string>(() => {
     return localStorage.getItem('dtu-student-year') || 'all';
   });
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+  const [expandedAnnId, setExpandedAnnId] = useState<string | null>(null);
+  const [examPanelOpen, setExamPanelOpen] = useState(false);
+  const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
+  const [doneTasks, setDoneTasks] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(TASKS_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  });
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
       return Notification.permission;
@@ -204,7 +208,72 @@ export function Home() {
   const [commentInput, setCommentInput] = useState<string>('');
   const [submittingComment, setSubmittingComment] = useState<boolean>(false);
 
-  // جلب الإعلانات + تحديث القائمة لحظياً عند إضافة إعلان جديد
+  /* ── البيانات الحقيقية ─────────────────────────────────────────── */
+  const nextExam = useMemo(() => {
+    const today = new Date();
+    const fromPlan = FINALS_PLAN.map((e) => ({
+      id: e.id,
+      name: e.course,
+      date: e.date,
+      hall: e.hall,
+      route: e.route,
+      n: daysLeft(e.date, today),
+    }));
+    const fromUser = readUserExams().map((e) => ({
+      id: e.id,
+      name: e.name,
+      date: e.date,
+      hall: undefined as string | undefined,
+      route: '/exams',
+      n: daysLeft(e.date, today),
+    }));
+    return [...fromPlan, ...fromUser].filter((e) => e.n >= 0).sort((a, b) => a.n - b.n)[0] ?? null;
+  }, []);
+
+  const nextClass = useMemo(() => {
+    const section = Number(localStorage.getItem('dtu-student-section') || 1);
+    return nextClassFor(section || 1);
+  }, []);
+
+  const greeting = useMemo(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'صباح الخير';
+    if (hour < 17) return 'مساء الخير';
+    return 'مساء الخير';
+  }, []);
+
+  const todayLabel = useMemo(
+    () => new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }),
+    []
+  );
+
+  const examDateLabel = useMemo(() => {
+    if (!nextExam) return '';
+    const [y, m, d] = nextExam.date.split('-').map(Number);
+    const label = new Date(y, m - 1, d).toLocaleDateString('ar-EG', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+    return nextExam.hall ? `${label} · ${nextExam.hall}` : label;
+  }, [nextExam]);
+
+  const focusPercent = Math.min(100, Math.round((focusMinutes / DAILY_GOAL_MINUTES) * 100));
+  const tasksDone = PLACEHOLDER_TASKS.filter((task) => doneTasks[task.id]).length;
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setFocusMinutes(todayFocusMinutes());
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(TASKS_KEY, JSON.stringify(doneTasks));
+  }, [doneTasks]);
+
+  /* ── إعلانات المنصة (Supabase) ─────────────────────────────────── */
   useEffect(() => {
     async function fetchAnnouncements() {
       const { data, error } = await supabase
@@ -262,15 +331,12 @@ export function Home() {
             comments_count: 0,
           };
 
-          setAnnouncements((prev) =>
-            prev.some((a) => a.id === item.id) ? prev : [item, ...prev]
-          );
+          setAnnouncements((prev) => (prev.some((a) => a.id === item.id) ? prev : [item, ...prev]));
 
-          void showPlatformNotification(
-            `📢 ${newRow.title}`,
-            newRow.message,
-            { url: newRow.action_url, id: newRow.id }
-          );
+          void showPlatformNotification(`📢 ${newRow.title}`, newRow.message, {
+            url: newRow.action_url,
+            id: newRow.id,
+          });
         }
       )
       .subscribe();
@@ -285,7 +351,7 @@ export function Home() {
     setNotifPermission(permission);
     if (permission === 'granted') {
       void showPlatformNotification(
-        'تم تفعيل إشعارات DTU Hub ✅',
+        'تم تفعيل إشعارات منصة DTU ✅',
         'هتوصلك التنبيهات والاختبارات الجديدة على تليفونك حتى لو التطبيق مقفول.'
       );
     }
@@ -316,14 +382,11 @@ export function Home() {
     setUserReactions(nextReactions);
     localStorage.setItem('dtu-ann-reactions', JSON.stringify(nextReactions));
 
-    const colName =
-      key === 'like' ? 'likes_count' : key === 'heart' ? 'hearts_count' : 'fires_count';
+    const colName = key === 'like' ? 'likes_count' : key === 'heart' ? 'hearts_count' : 'fires_count';
 
     setAnnouncements((prev) =>
       prev.map((ann) =>
-        ann.id === announcementId
-          ? { ...ann, [colName]: Math.max(0, (ann[colName] || 0) + delta) }
-          : ann
+        ann.id === announcementId ? { ...ann, [colName]: Math.max(0, (ann[colName] || 0) + delta) } : ann
       )
     );
 
@@ -420,9 +483,7 @@ export function Home() {
         }));
         setAnnouncements((prev) =>
           prev.map((ann) =>
-            ann.id === announcementId
-              ? { ...ann, comments_count: ann.comments_count + 1 }
-              : ann
+            ann.id === announcementId ? { ...ann, comments_count: ann.comments_count + 1 } : ann
           )
         );
       }
@@ -446,40 +507,16 @@ export function Home() {
     });
   }, [announcements, dismissedIds, selectedYearFilter]);
 
-  const getPriorityStyles = (priority: AnnouncementItem['priority']) => {
+  const priorityOf = (priority: AnnouncementItem['priority']) => {
     switch (priority) {
       case 'urgent':
-        return {
-          container: 'bg-rose-500/10 border-rose-500/30 text-foreground',
-          badge: 'bg-rose-500 text-white',
-          icon: AlertTriangle,
-          iconColor: 'text-rose-500',
-          label: 'عاجل',
-        };
+        return { Icon: AlertTriangle, color: 'text-destructive', label: 'عاجل' };
       case 'warning':
-        return {
-          container: 'bg-amber-500/10 border-amber-500/30 text-foreground',
-          badge: 'bg-amber-500 text-white',
-          icon: Megaphone,
-          iconColor: 'text-amber-500',
-          label: 'تنبيه هام',
-        };
+        return { Icon: Megaphone, color: 'text-amber-600', label: 'تنبيه' };
       case 'success':
-        return {
-          container: 'bg-emerald-500/10 border-emerald-500/30 text-foreground',
-          badge: 'bg-emerald-600 text-white',
-          icon: CheckCircle2,
-          iconColor: 'text-emerald-500',
-          label: 'تم التحديث',
-        };
+        return { Icon: CheckCircle2, color: 'text-emerald-600', label: 'تحديث' };
       default:
-        return {
-          container: 'bg-primary/10 border-primary/25 text-foreground',
-          badge: 'bg-primary text-primary-foreground',
-          icon: Info,
-          iconColor: 'text-primary',
-          label: 'إعلان',
-        };
+        return { Icon: Info, color: 'text-brand', label: 'إعلان' };
     }
   };
 
@@ -492,71 +529,201 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-6 pb-12 px-2 sm:px-0">
-      {/* Hero Banner */}
-      <motion.div
-        ref={heroRef as React.RefObject<HTMLDivElement>}
-        initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-        animate={heroInView ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-card/80 via-card/50 to-primary/5 backdrop-blur-xl px-5 py-5 sm:px-8 sm:py-6 flex items-center justify-between shadow-sm"
-      >
-        <div className="absolute -left-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="space-y-2.5 pb-4">
 
-        <div className="relative z-10 space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground dark:text-primary font-bold text-[11px] mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>لوحة التحكم الرئيسية</span>
+      {/* ── سطر الترحيب ─────────────────────────────────────────── */}
+      <div className="flex items-center gap-2.5 pb-1">
+        <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-brand text-brand-ink">
+          <Bot className="h-4 w-4" />
+        </div>
+        <div className="min-w-0">
+          <div className="truncate text-title font-bold text-ink">
+            {greeting}{studentName ? `، ${studentName}` : ''}
           </div>
-          <h1 className="text-lg sm:text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
-            أهلاً بيك يا صديقي <Hand className="h-5 w-5 sm:h-6 sm:w-6 text-amber-500 animate-bounce" aria-hidden="true" />
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-md font-medium">
-            كل الأدوات، المحاضرات، والاختبارات اللي تساعدك تذاكر وتتميز بكل سهولة.
-          </p>
+          <div className="text-micro text-muted-ink">{todayLabel}</div>
+        </div>
+        <button
+          type="button"
+          onClick={handleEnableNotifications}
+          aria-label="الإشعارات"
+          className="relative ms-auto grid h-8 w-8 shrink-0 place-items-center rounded-[10px] border border-hair bg-card text-sub cursor-pointer"
+        >
+          {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
+          {notifPermission !== 'granted' && (
+            <i className="absolute end-[6px] top-[6px] h-[5px] w-[5px] rounded-full bg-brand ring-2 ring-card" />
+          )}
+        </button>
+      </div>
+
+      {/* ── أقرب امتحان ─────────────────────────────────────────── */}
+      <section className="rounded-2xl border border-brand-hair bg-brand-tint p-3.5">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
+            <i className="h-1.5 w-1.5 rounded-full bg-brand" />
+            أقرب امتحان
+          </span>
+          <button
+            type="button"
+            onClick={() => setExamPanelOpen((v) => !v)}
+            className="text-micro font-medium text-brand/80 cursor-pointer"
+          >
+            {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
+          </button>
         </div>
 
-        <div className="flex flex-col items-end gap-2 relative z-10">
-          {typeof window !== 'undefined' && 'Notification' in window && notifPermission !== 'granted' ? (
+        {nextExam ? (
+          <>
+            <div className="mt-1.5 flex items-baseline gap-2">
+              <span className="tnum text-display font-bold text-brand">{nextExam.n}</span>
+              <span className="text-body-sm font-medium text-sub">
+                {nextExam.n === 0
+                  ? 'النهاردة'
+                  : nextExam.n === 1
+                  ? 'بكرة'
+                  : nextExam.n === 2
+                  ? 'بعد يومين'
+                  : nextExam.n <= 10
+                  ? 'أيام متبقية'
+                  : 'يوم متبقي'}
+              </span>
+            </div>
+            <div className="mt-1.5 text-title font-bold leading-snug text-ink">{nextExam.name}</div>
+            <div className="mt-0.5 text-label text-sub">{examDateLabel}</div>
             <button
               type="button"
-              onClick={handleEnableNotifications}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary px-3 py-1.5 rounded-full shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
+              onClick={() => navigate(nextExam.route || '/exams')}
+              className="mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-brand text-body-sm font-semibold text-white cursor-pointer"
             >
-              <Bell className="w-3.5 h-3.5" />
-              <span>تفعيل الإشعارات</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              ابدأ المراجعة
             </button>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/20 px-3 py-1.5 rounded-full border border-emerald-500/40">
-              <BellRing className="w-3.5 h-3.5 text-emerald-500" />
-              <span>الإشعارات نشطة</span>
-            </span>
-          )}
-          <span className="hidden sm:inline text-[10px] text-muted-foreground font-semibold">
-            التحديث الأخير نشط
-          </span>
+          </>
+        ) : (
+          <div className="mt-1.5">
+            <div className="text-title font-bold text-ink">مفيش امتحان مسجّل</div>
+            <div className="mt-1 text-label text-sub">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
+            <button
+              type="button"
+              onClick={() => setExamPanelOpen(true)}
+              className="mt-2.5 h-9 w-full rounded-[10px] bg-brand text-body-sm font-semibold text-white cursor-pointer"
+            >
+              أضف امتحان
+            </button>
+          </div>
+        )}
+
+        {examPanelOpen && (
+          <div className="mt-3 border-t border-brand-hair pt-3">
+            <ExamCountdown />
+          </div>
+        )}
+      </section>
+
+      {/* ── المحاضرة القادمة + تركيز اليوم ──────────────────────── */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigate('/schedule')}
+          className="rounded-2xl border border-hair bg-card p-3 text-start cursor-pointer"
+        >
+          <div className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-muted text-sub">
+            <Clock className="h-3 w-3" />
+          </div>
+          <div className="mt-1.5 text-micro text-muted-ink">المحاضرة القادمة</div>
+          <div className="mt-1 truncate text-body font-semibold text-ink">
+            {nextClass ? nextClass.course : 'مفيش محاضرات'}
+          </div>
+          <div className="mt-0.5 text-micro text-muted-ink">
+            {nextClass ? `${nextClass.day} · ${nextClass.time}` : 'الجدول فاضي'}
+          </div>
+        </button>
+
+        <div className="rounded-2xl border border-hair bg-card p-3">
+          <div className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-muted text-sub">
+            <TrendingUp className="h-3 w-3" />
+          </div>
+          <div className="mt-1.5 text-micro text-muted-ink">تركيز اليوم</div>
+          <div className="mt-1 text-[22px] font-bold leading-none text-ink tnum">
+            {focusMinutes}
+            <span className="ms-1 text-label font-medium text-sub">دقيقة</span>
+          </div>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-track">
+            <i className="block h-full rounded-full bg-brand" style={{ width: `${focusPercent}%` }} />
+          </div>
+          <div className="mt-1 text-micro text-muted-ink">الهدف {DAILY_GOAL_MINUTES} دقيقة</div>
         </div>
-      </motion.div>
+      </div>
 
-      {/* Interactive Announcements Center */}
+      {/* ── المهام ─────────────────────────────────────────────── */}
+      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+        <div className="flex items-baseline justify-between px-3 pb-1.5 pt-2.5">
+          <h2 className="text-body font-bold text-ink">المهام</h2>
+          <span className="text-micro text-muted-ink tnum">{tasksDone} من {PLACEHOLDER_TASKS.length}</span>
+        </div>
+        {PLACEHOLDER_TASKS.map((task) => {
+          const done = !!doneTasks[task.id];
+          return (
+            <button
+              key={task.id}
+              type="button"
+              onClick={() => setDoneTasks((prev) => ({ ...prev, [task.id]: !prev[task.id] }))}
+              className="flex w-full items-center gap-2 border-t border-hair px-3 py-2 text-start cursor-pointer"
+            >
+              <span
+                className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[5px] border ${
+                  done ? 'border-brand bg-brand text-brand-ink' : 'border-[#CFD3DC]'
+                }`}
+              >
+                {done && <Check className="h-2.5 w-2.5" />}
+              </span>
+              <span className={`truncate text-body-sm font-medium ${done ? 'text-muted-ink line-through' : 'text-ink'}`}>
+                {task.title}
+              </span>
+              <span className="ms-auto shrink-0 text-micro text-muted-ink">{task.when}</span>
+            </button>
+          );
+        })}
+      </section>
+
+      {/* ── الأدوات ────────────────────────────────────────────── */}
+      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+        <div className="flex items-baseline justify-between px-3 pb-2 pt-2.5">
+          <h2 className="text-body font-bold text-ink">الأدوات</h2>
+          <span className="text-micro text-muted-ink">{tools.length} أدوات</span>
+        </div>
+        <div className="grid grid-cols-3 gap-px border-t border-hair bg-hair">
+          {tools.map((tool) => (
+            <button
+              key={tool.id}
+              type="button"
+              onClick={() => navigate(tool.route)}
+              className="flex items-center justify-center gap-1.5 bg-card py-3 cursor-pointer"
+            >
+              <tool.icon className="h-[15px] w-[15px] shrink-0 text-sub" />
+              <span className="text-label font-medium text-sub">{tool.title}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ── إعلانات المنصة ─────────────────────────────────────── */}
       {announcements.length > 0 && (
-        <div className="space-y-2.5">
+        <section className="space-y-2">
           <div className="flex items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
-              <Megaphone className="w-3.5 h-3.5 text-primary" />
-              <span>تنبيهات وإعلانات المنصة</span>
+            <div className="flex items-center gap-1.5 text-micro font-semibold text-muted-ink">
+              <Megaphone className="h-3 w-3 text-brand" />
+              إعلانات المنصة
             </div>
-
-            <div className="flex items-center gap-1 bg-card border border-border/50 p-1 rounded-xl">
+            <div className="flex items-center gap-0.5 rounded-lg border border-hair bg-card p-0.5">
               {YEAR_FILTER_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => handleYearFilterChange(opt.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all ${
+                  className={`rounded-md px-2 py-1 text-micro font-semibold transition-colors cursor-pointer ${
                     selectedYearFilter === opt.id
-                      ? 'bg-primary text-primary-foreground shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'bg-brand text-brand-ink'
+                      : 'text-muted-ink hover:text-ink'
                   }`}
                 >
                   {opt.label}
@@ -565,196 +732,171 @@ export function Home() {
             </div>
           </div>
 
-          <AnimatePresence>
-            {visibleAnnouncements.map((item) => {
-              const style = getPriorityStyles(item.priority);
-              const IconComp = style.icon;
+          <AnimatePresence initial={false}>
+            {visibleAnnouncements.slice(0, 3).map((item) => {
+              const style = priorityOf(item.priority);
+              const IconComp = style.Icon;
               const activeReactions = userReactions[item.id] || [];
+              const isOpen = expandedAnnId === item.id;
               const isCommentsOpen = expandedCommentsId === item.id;
               const itemComments = commentsByAnn[item.id] || [];
 
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: -8 }}
+                  initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, height: 0 }}
-                  className={`rounded-2xl border p-3.5 sm:p-4 space-y-3 shadow-2xs ${style.container}`}
+                  className="overflow-hidden rounded-2xl border border-hair bg-card"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <div className={`mt-0.5 shrink-0 ${style.iconColor}`}>
-                        <IconComp className="w-5 h-5" />
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${style.badge}`}>
-                            {style.label}
-                          </span>
-                          <h3 className="text-xs sm:text-sm font-black text-foreground">
-                            {item.title}
-                          </h3>
-                          <span className="text-[10px] text-muted-foreground">
-                            • {formatRelativeTime(item.created_at)}
-                          </span>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-                          {item.message}
-                        </p>
-                      </div>
-                    </div>
+                  <button
+                    type="button"
+                    onClick={() => setExpandedAnnId(isOpen ? null : item.id)}
+                    className="flex w-full items-center gap-2 px-3 py-2.5 text-start cursor-pointer"
+                  >
+                    <IconComp className={`h-3.5 w-3.5 shrink-0 ${style.color}`} />
+                    <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{item.title}</span>
+                    <span className="shrink-0 text-micro text-muted-ink">{formatRelativeTime(item.created_at)}</span>
+                    <ChevronLeft
+                      className={`h-3 w-3 shrink-0 text-muted-ink transition-transform ${isOpen ? 'rotate-90' : ''}`}
+                    />
+                  </button>
 
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      {item.action_url && (
-                        <button
-                          type="button"
-                          onClick={() => handleAnnouncementAction(item.action_url as string)}
-                          className="px-3.5 py-1.5 rounded-xl bg-card hover:bg-accent border border-border/60 text-foreground text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                        >
-                          <span>{item.action_label || 'عرض التفاصيل'}</span>
-                          <ArrowUpLeft className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() => setDismissedIds((prev) => [...prev, item.id])}
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-                        title="إخفاء التنبيه"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-border/30 flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5">
-                      {REACTION_BUTTONS.map((btn) => {
-                        const count =
-                          btn.key === 'like'
-                            ? item.likes_count
-                            : btn.key === 'heart'
-                            ? item.hearts_count
-                            : item.fires_count;
-                        const isSelected = activeReactions.includes(btn.key);
-
-                        return (
-                          <button
-                            key={btn.key}
-                            type="button"
-                            onClick={() => void handleToggleReaction(item.id, btn.key)}
-                            className={`px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-primary/15 border-primary/50 text-primary scale-105'
-                                : 'bg-card/80 hover:bg-card border-border/50 text-muted-foreground hover:text-foreground'
-                            }`}
-                            title={btn.label}
-                          >
-                            <btn.Icon className="h-4 w-4" />
-                            <span>{count}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleToggleCommentsSection(item.id)}
-                      className={`px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors cursor-pointer ${
-                        isCommentsOpen
-                          ? 'bg-primary text-primary-foreground border-primary'
-                          : 'bg-card/80 hover:bg-card border-border/50 text-foreground'
-                      }`}
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>التعليقات ({item.comments_count})</span>
-                    </button>
-                  </div>
-
-                  <AnimatePresence>
-                    {isCommentsOpen && (
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
                       <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="pt-3 border-t border-border/30 space-y-3">
-                          {loadingCommentsId === item.id ? (
-                            <div className="flex justify-center py-4">
-                              <Loader2 className="w-5 h-5 text-primary animate-spin" />
-                            </div>
-                          ) : itemComments.length === 0 ? (
-                            <p className="text-center text-xs text-muted-foreground py-2">
-                              لا توجد تعليقات حتى الآن. كن أول من يعلق أو يسأل!
-                            </p>
-                          ) : (
-                            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-                              {itemComments.map((c) => (
-                                <div
-                                  key={c.id}
-                                  className={`p-2.5 rounded-xl text-xs space-y-1 ${
-                                    c.is_admin_reply
-                                      ? 'bg-primary/10 border border-primary/30'
-                                      : 'bg-card/90 border border-border/50'
+                        <div className="space-y-2.5 border-t border-hair px-3 pb-3 pt-2.5">
+                          <p className="text-body-sm leading-relaxed text-sub">{item.message}</p>
+
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {item.action_url && (
+                              <button
+                                type="button"
+                                onClick={() => handleAnnouncementAction(item.action_url as string)}
+                                className="flex h-7 items-center gap-1 rounded-lg border border-hair bg-background px-2 text-micro font-semibold text-ink cursor-pointer"
+                              >
+                                <span>{item.action_label || 'عرض التفاصيل'}</span>
+                                <ArrowUpLeft className="h-3 w-3" />
+                              </button>
+                            )}
+                            {REACTION_BUTTONS.map((btn) => {
+                              const count =
+                                btn.key === 'like'
+                                  ? item.likes_count
+                                  : btn.key === 'heart'
+                                  ? item.hearts_count
+                                  : item.fires_count;
+                              const isSelected = activeReactions.includes(btn.key);
+                              return (
+                                <button
+                                  key={btn.key}
+                                  type="button"
+                                  onClick={() => void handleToggleReaction(item.id, btn.key)}
+                                  title={btn.label}
+                                  className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
+                                    isSelected
+                                      ? 'border-brand/40 bg-brand-tint text-brand'
+                                      : 'border-hair bg-background text-muted-ink'
                                   }`}
                                 >
-                                  <div className="flex items-center justify-between gap-2">
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="font-black text-foreground">
-                                        {c.student_name}
-                                      </span>
-                                      {c.is_admin_reply && (
-                                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-primary text-primary-foreground text-[10px] font-bold">
-                                          <ShieldCheck className="w-3 h-3" /> الإدارة
-                                        </span>
-                                      )}
-                                    </div>
-                                    <span className="text-[10px] text-muted-foreground">
-                                      {formatRelativeTime(c.created_at)}
-                                    </span>
-                                  </div>
-                                  <p className="text-foreground/90 leading-relaxed">
-                                    {c.comment_text}
-                                  </p>
+                                  <btn.Icon className="h-3 w-3" />
+                                  <span className="tnum">{count}</span>
+                                </button>
+                              );
+                            })}
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleCommentsSection(item.id)}
+                              className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
+                                isCommentsOpen
+                                  ? 'border-brand bg-brand text-brand-ink'
+                                  : 'border-hair bg-background text-muted-ink'
+                              }`}
+                            >
+                              <MessageSquare className="h-3 w-3" />
+                              <span className="tnum">{item.comments_count}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDismissedIds((prev) => [...prev, item.id])}
+                              title="إخفاء"
+                              className="ms-auto grid h-7 w-7 place-items-center rounded-lg text-muted-ink cursor-pointer"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+
+                          {isCommentsOpen && (
+                            <div className="space-y-2 border-t border-hair pt-2.5">
+                              {loadingCommentsId === item.id ? (
+                                <div className="flex justify-center py-2">
+                                  <Loader2 className="h-4 w-4 animate-spin text-brand" />
                                 </div>
-                              ))}
+                              ) : itemComments.length === 0 ? (
+                                <p className="text-micro text-muted-ink">مفيش تعليقات. كن أول واحد يسأل.</p>
+                              ) : (
+                                <div className="max-h-48 space-y-1.5 overflow-y-auto">
+                                  {itemComments.map((c) => (
+                                    <div
+                                      key={c.id}
+                                      className={`rounded-lg border px-2 py-1.5 ${
+                                        c.is_admin_reply ? 'border-brand/30 bg-brand-tint' : 'border-hair bg-background'
+                                      }`}
+                                    >
+                                      <div className="flex items-center justify-between gap-2">
+                                        <span className="flex items-center gap-1 text-micro font-semibold text-ink">
+                                          {c.student_name}
+                                          {c.is_admin_reply && (
+                                            <span className="flex items-center gap-0.5 rounded bg-brand px-1 text-[9px] text-white">
+                                              <ShieldCheck className="h-2.5 w-2.5" /> الإدارة
+                                            </span>
+                                          )}
+                                        </span>
+                                        <span className="text-[9px] text-muted-ink">{formatRelativeTime(c.created_at)}</span>
+                                      </div>
+                                      <p className="mt-0.5 text-micro leading-relaxed text-sub">{c.comment_text}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+
+                              <form onSubmit={(e) => handleAddComment(e, item.id)} className="space-y-1.5">
+                                <input
+                                  type="text"
+                                  required
+                                  maxLength={60}
+                                  value={studentName}
+                                  onChange={(e) => setStudentName(e.target.value)}
+                                  placeholder="اسمك (مثال: أحمد - سكشن 4)"
+                                  className="h-8 w-full rounded-lg border border-hair bg-background px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
+                                />
+                                <div className="flex gap-1.5">
+                                  <input
+                                    type="text"
+                                    required
+                                    maxLength={500}
+                                    value={commentInput}
+                                    onChange={(e) => setCommentInput(e.target.value)}
+                                    placeholder="اكتب سؤالك..."
+                                    className="h-8 flex-1 rounded-lg border border-hair bg-background px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
+                                  />
+                                  <button
+                                    type="submit"
+                                    disabled={submittingComment}
+                                    className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-white disabled:opacity-40 cursor-pointer"
+                                  >
+                                    <Send className="h-3 w-3" />
+                                    إرسال
+                                  </button>
+                                </div>
+                              </form>
                             </div>
                           )}
-
-                          <form
-                            onSubmit={(e) => handleAddComment(e, item.id)}
-                            className="flex flex-col sm:flex-row gap-2"
-                          >
-                            <input
-                              type="text"
-                              required
-                              maxLength={60}
-                              value={studentName}
-                              onChange={(e) => setStudentName(e.target.value)}
-                              placeholder="اسمك (مثال: أحمد - سكشن 4)"
-                              className="sm:w-44 bg-card border border-border/60 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/50"
-                            />
-                            <div className="flex-1 flex gap-2">
-                              <input
-                                type="text"
-                                required
-                                maxLength={500}
-                                value={commentInput}
-                                onChange={(e) => setCommentInput(e.target.value)}
-                                placeholder="اكتب سؤالك أو تعليقك هنا..."
-                                className="flex-1 bg-card border border-border/60 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/50"
-                              />
-                              <button
-                                type="submit"
-                                disabled={submittingComment}
-                                className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50 cursor-pointer"
-                              >
-                                <Send className="w-3.5 h-3.5" />
-                                <span>إرسال</span>
-                              </button>
-                            </div>
-                          </form>
                         </div>
                       </motion.div>
                     )}
@@ -763,69 +905,24 @@ export function Home() {
               );
             })}
           </AnimatePresence>
-        </div>
+        </section>
       )}
 
-      <ExamCountdown />
-
-      {/* AI assistant entry */}
-      <motion.button
+      {/* ── حنكش: صف بدل الزرار الطاير ─────────────────────────── */}
+      <button
         type="button"
         onClick={() => navigate('/ai-tutor')}
-        whileTap={{ scale: 0.98 }}
-        className="relative w-full overflow-hidden rounded-3xl bg-gradient-to-l from-primary to-indigo-600 p-4 sm:p-5 text-right text-white shadow-lg flex items-center gap-4 cursor-pointer"
-        aria-label="افتح حنكش مساعد الدراسة"
+        className="flex w-full items-center gap-2.5 rounded-2xl border border-hair bg-card px-3 py-2.5 text-start cursor-pointer"
       >
-        <div className="shrink-0 rounded-2xl bg-white/20 p-3"><Bot className="h-7 w-7" /></div>
-        <div className="min-w-0 flex-1">
-          <div className="text-base sm:text-lg font-black">اسأل حنكش</div>
-          <div className="text-xs sm:text-sm text-white/85">مساعد ذكي جوه التطبيق: اسأله واتكلم معاه يشرح ويحل ويراجع معاك</div>
+        <div className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+          <MessageSquare className="h-3.5 w-3.5" />
         </div>
-        <ChevronLeft className="h-6 w-6 shrink-0" />
-      </motion.button>
-
-      {/* Grid Sections */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
-        {sections.map((section, index) => (
-          <motion.button
-            key={section.id}
-            onClick={() => navigate(section.route)}
-            initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: index * 0.05, duration: 0.3, ease: 'easeOut' }}
-            whileHover={animationsEnabled ? { y: -4, transition: { duration: 0.2 } } : {}}
-            whileTap={animationsEnabled ? { scale: 0.96 } : {}}
-            className="group relative bg-card/90 hover:bg-card border border-border/70 hover:border-primary/50 rounded-2xl p-4 sm:p-6 text-right shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
-          >
-            <div className={`absolute top-0 right-0 left-0 h-1 bg-gradient-to-r ${section.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${section.gradient} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300 shrink-0`}>
-                  <section.icon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
-                </div>
-                <span className={`text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full border shadow-2xs ${section.bgLight}`}>
-                  {section.count}
-                </span>
-              </div>
-
-              <h2 className="text-sm sm:text-base font-black text-foreground mb-1.5 group-hover:text-primary transition-colors line-clamp-1">
-                {section.customTitle || t(section.titleKey)}
-              </h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground line-clamp-2 leading-relaxed font-medium">
-                {section.desc}
-              </p>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs text-primary font-bold">
-              <span className="group-hover:translate-x-0.5 transition-transform">خش هتجيبك</span>
-              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                <ChevronLeft className="h-3.5 w-3.5 transform group-hover:-translate-x-0.5 transition-transform" />
-              </div>
-            </div>
-          </motion.button>
-        ))}
-      </div>
+        <div className="min-w-0">
+          <div className="text-body-sm font-semibold text-ink">اسأل حنكش</div>
+          <div className="text-micro text-muted-ink">شرح أي محاضرة أو مسألة في ثانية</div>
+        </div>
+        <ChevronLeft className="ms-auto h-3.5 w-3.5 shrink-0 text-[#B3B8C4]" />
+      </button>
     </div>
   );
 }

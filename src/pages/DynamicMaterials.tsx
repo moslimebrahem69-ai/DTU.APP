@@ -285,12 +285,12 @@ export function DynamicMaterials({
       {/* Inline Student Media Modal */}
       <AnimatePresence>
         {activeMedia && (
-          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-3xl max-w-3xl w-full p-4 sm:p-5 space-y-4 shadow-2xl"
+              className="bg-card border border-border rounded-3xl max-w-3xl w-full p-4 sm:p-5 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border/50">
                 <div className="overflow-hidden">

@@ -17,8 +17,8 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 md:p-6 pt-20 md:pt-24 dir-rtl">
-      <div className="bg-white rounded-2xl w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-gray-200 relative animate-fadeIn">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 md:p-6 pt-20 md:pt-24 dir-rtl">
+      <div className="bg-white rounded-2xl w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden border border-gray-200 relative animate-fadeIn">
         
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 bg-gray-50">
@@ -30,7 +30,7 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
             {/* زر الفتح في نفس التاب */}
             <button
               onClick={handleOpenInSameTab}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-colors"
               title="فتح الرابط"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

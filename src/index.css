@@ -1,82 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --radius: 0.5rem;
-  
-  /* Light theme */
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+  --radius: 0.625rem;
+
+  /* ── DTU design tokens · Direction D ───────────────────────────────
+     One accent, one neutral ramp, hairlines instead of shadows.       */
+  --ink: #0F1115;
+  --ink-2: #3F4656;
+  --muted-ink: #7B8295;
+  --hairline: #E6E8EC;
+  --canvas: #F5F6F8;
+  --brand: #4338CA;
+  --brand-ink: #FFFFFF;
+  --accent-tint: #EEF0FE;
+  --accent-hair: #DDE0FB;
+  --track: #EDEEF2;
+
+  /* shadcn-compatible aliases, mapped onto the ramp above */
+  --background: 220 18% 97%;
+  --foreground: 220 17% 7%;
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 220 17% 7%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 221.2 83.2% 53.3%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 84% 4.9%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
+  --popover-foreground: 220 17% 7%;
+  --primary: 245 58% 51%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 220 17% 7%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 224 11% 53%;
+  --accent: 220 14% 96%;
+  --accent-foreground: 220 17% 7%;
+  --destructive: 0 65% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 14% 91%;
+  --input: 220 14% 91%;
+  --ring: 245 58% 51%;
 }
 
 /* 🔹 Dark Theme Fixes - إصلاح التباين والألوان الداكنة */
 [data-theme="dark"], .dark {
-  --background: 222 47% 7%;
-  --foreground: 210 40% 98%;
+  --ink: #F2F3F5;
+  --ink-2: #B7BCC6;
+  --muted-ink: #8E95A3;
+  --hairline: #262A31;
+  --canvas: #0B0C0F;
+  --brand: #8B87F5;
+  --brand-ink: #14121F;
+  --accent-tint: #1B1B33;
+  --accent-hair: #2B2A4A;
+  --track: #1E2127;
 
-  --card: 217 33% 12%;      /* إبراز الكروت بدرجة أفتح من الخلفية */
-  --card-foreground: 210 40% 98%;
-
-  --popover: 217 33% 12%;
-  --popover-foreground: 210 40% 98%;
-
-  --primary: 217.2 91.2% 59.8%;
-  --primary-foreground: 222.2 84% 4.9%;
-
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 217 33% 17%;
-  --muted-foreground: 215 20.2% 75%; /* تفتيح الخطوط الفرعية لقراءتها بسهولة */
-
-  --accent: 217 33% 18%;
-  --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 217 33% 22%;      /* إبراز الحدود بين العناصر */
-  --input: 217 33% 18%;
-  --ring: 217.2 91.2% 59.8%;
+  --background: 220 20% 5%;
+  --foreground: 220 20% 96%;
+  --card: 220 16% 9%;
+  --card-foreground: 220 20% 96%;
+  --popover: 220 16% 9%;
+  --popover-foreground: 220 20% 96%;
+  --primary: 245 82% 75%;
+  --primary-foreground: 220 20% 6%;
+  --secondary: 220 12% 15%;
+  --secondary-foreground: 220 20% 96%;
+  --muted: 220 12% 15%;
+  --muted-foreground: 220 10% 66%;
+  --accent: 220 12% 15%;
+  --accent-foreground: 220 20% 96%;
+  --destructive: 0 60% 55%;
+  --destructive-foreground: 220 20% 6%;
+  --border: 220 12% 18%;
+  --input: 220 12% 18%;
+  --ring: 245 82% 75%;
 }
 
+/* Accent variants: same neutral ramp, only the accent hue changes. */
 [data-theme="blue"] {
-  --background: 210 100% 98%;
-  --foreground: 210 100% 8%;
-  --card: 210 100% 100%;
-  --card-foreground: 210 100% 8%;
-  --primary: 210 100% 50%;
-  --primary-foreground: 210 100% 98%;
-  --secondary: 210 50% 92%;
-  --secondary-foreground: 210 100% 8%;
-  --muted: 210 50% 92%;
-  --muted-foreground: 210 25% 45%;
-  --accent: 210 50% 92%;
-  --accent-foreground: 210 100% 8%;
-  --border: 210 50% 85%;
-  --input: 210 50% 85%;
-  --ring: 210 100% 50%;
+  --primary: 214 88% 48%; --primary-foreground: 0 0% 100%; --ring: 214 88% 48%;
+  --brand: #2E7DF6; --accent-tint: #EDF4FE; --accent-hair: #D8E7FD;
 }
+
+
 
 [data-theme="green"] {
   --background: 120 100% 98%;
@@ -144,20 +148,16 @@ html {
 }
 
 body {
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "rlig" 1, "calt" 1;
-  font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   text-rendering: optimizeLegibility;
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   /* تمت إزالة user-select: none من هنا تماماً لتعود طبيعية تماماً */
 }
 
-[dir="rtl"] {
-  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
-}
-
-[dir="ltr"] {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+[dir="rtl"], [dir="ltr"] {
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 [data-animations="false"] * {
@@ -245,8 +245,8 @@ body {
 }
 
 .btn-enhanced:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 /* Card hover effects */
@@ -257,8 +257,9 @@ body {
 }
 
 .card-enhanced:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+  box-shadow: none;
+  border-color: hsl(var(--primary) / 0.35);
 }
 
 .card-enhanced::before {
@@ -284,26 +285,18 @@ body {
 
 /* Glass morphism effect */
 .glass-morphism {
-  background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="dark"] .glass-morphism {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: hsl(var(--card));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid hsl(var(--border));
+  box-shadow: none;
 }
 
 /* Gradient text animation */
 .gradient-text {
-  background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b, #ef4444);
-  background-size: 400% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 8s ease-in-out infinite;
+  color: hsl(var(--primary));
+  -webkit-text-fill-color: currentColor;
+  animation: none;
 }
 
 @keyframes gradient-shift {
@@ -335,7 +328,8 @@ body {
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: -1;
-  filter: blur(10px);
+  filter: none;
+  display: none;
 }
 
 .glow-effect:hover::before {
@@ -407,11 +401,6 @@ body {
   height: 300px;
 }
 
-/* Pulse effect */
-.pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
 /* Magnetic hover effect */
 .magnetic-hover {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -428,25 +417,12 @@ body {
 
 /* Backdrop blur enhanced */
 .backdrop-blur-enhanced {
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
 }
 
-[data-theme="dark"] .backdrop-blur-enhanced {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-@keyframes pulse-glow {
-  0%, 100% { 
-    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
-  }
-  50% { 
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
-  }
-}
 /* تسريع أداء السكرول والرسومات على الموبايل والديسكتوب */
 * {
   -webkit-tap-highlight-color: transparent;
@@ -477,4 +453,41 @@ body, html {
 
 .animate-slow-bounce {
   animation: slow-bounce 2.5s infinite; /* كل ما تزود الرقم كل ما الحركة بقت أهدى وأبطأ */
+}
+
+/* ── Direction D utilities ─────────────────────────────────────────── */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every separation in the app is a hairline, never a shadow. */
+.hair {
+  border-color: hsl(var(--border));
+}
+
+.surface {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+}
+
+/* Focus ring stays, but flat. */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* كارت أخير لوحده في شبكة عمودين: يتوسّط بدل ما يفضل في نصف العمود */
+.college-grid > *:last-child:nth-child(odd) {
+  grid-column: span 2;
+  justify-self: center;
+  width: calc(50% - 0.3125rem);
+}
+@media (min-width: 1024px) {
+  .college-grid > *:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Sparkles } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { Layout } from './components/Layout/Layout';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Home } from './pages/Home';
@@ -23,7 +23,6 @@ const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ defa
 // Lazy Loading لصفحات قسم الاختبارات الإلكترونية
 const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
 const CourseExamsPage = lazy(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
-const GPAPage = lazy(() => import('./pages/GPAPage').then(m => ({ default: m.GPAPage })));
 const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
 
 // مكون شاشة التحميل
@@ -47,23 +46,23 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
       transition={{ duration: 0.2, ease: "easeInOut" }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground select-none overflow-hidden"
     >
-      <div className="absolute w-72 h-72 bg-primary/15 rounded-full blur-3xl animate-pulse pointer-events-none" />
+      
 
       <div className="relative flex flex-col items-center space-y-4 z-10">
-        <div className="relative flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-tr from-primary to-primary/60 text-primary-foreground shadow-xl shadow-primary/30">
-          <Bot className="h-10 w-10 animate-bounce" />
-          <Sparkles className="h-5 w-5 text-amber-300 absolute -top-1 -right-1 animate-spin" style={{ animationDuration: '4s' }} />
+        <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-brand text-brand-ink">
+          <Bot className="h-8 w-8" />
+          
         </div>
 
         <div className="text-center space-y-1">
-          <h1 className="text-xl font-black tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-            DTU Learning Hub
+          <h1 className="text-head font-bold tracking-tight text-ink">
+            منصة DTU
           </h1>
           <p className="text-xs text-muted-foreground font-medium">جاري تجهيز منصتك الهندسية...</p>
         </div>
 
-        <div className="w-36 h-1.5 bg-muted/60 rounded-full overflow-hidden mt-2">
-          <div className="w-full h-full bg-primary rounded-full animate-pulse" />
+        <div className="w-24 h-0.5 bg-track rounded-full overflow-hidden mt-2">
+          <div className="w-1/2 h-full bg-brand rounded-full" />
         </div>
       </div>
     </motion.div>
@@ -151,11 +150,12 @@ function App() {
               <Route path="/study-plan" element={<StudyPlanPage />} />
               <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/ai-tutor" element={<AITutorPage />} />
-              <Route path="/gpa" element={<GPAPage />} />
               <Route path="/admin" element={<AdminDashboard />} />
               {/* مسارات قسم الاختبارات الإلكترونية */}
               <Route path="/exams" element={<ExamsPage />} />
               <Route path="/exams/:deptId/:yearId/:semesterId/:courseId" element={<CourseExamsPage />} />
+              {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </Layout>

@@ -59,7 +59,7 @@ export function CollegePage() {
             </h2>
             
             {/* Departments Grid: 2 columns on mobile, 3 on tablet/desktop */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+            <div className="college-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
               {year.departments.map((dept, deptIndex) => {
                 const DeptIcon = departmentIcons[dept.id as keyof typeof departmentIcons] || Users;
                 

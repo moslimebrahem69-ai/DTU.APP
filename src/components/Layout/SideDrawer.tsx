@@ -153,9 +153,9 @@ export function SideDrawer() {
           
           {/* Inner gradient circle */}
           <motion.div
-            className="absolute inset-1 rounded-full bg-gradient-to-br from-primary via-primary/80 to-primary/60 flex items-center justify-center shadow-md"
+            className="absolute inset-1 rounded-full bg-gradient-to-br from-primary via-primary/80 to-primary/60 flex items-center justify-center"
           >
-            <User className="h-6 w-6 text-white drop-shadow-sm" />
+            <User className="h-6 w-6 text-white" />
           </motion.div>
         </motion.div>
 
@@ -238,7 +238,7 @@ export function SideDrawer() {
         </h4>
         
         {/* Theme Selection */}
-        <div className="bg-card/60 backdrop-blur-sm rounded-lg p-2 border border-border/40 flex items-center justify-between">
+        <div className="bg-card/60 rounded-lg p-2 border border-border/40 flex items-center justify-between">
           <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
             <Palette className="h-3.5 w-3.5 text-primary" />
             <span className="font-medium text-xs">{t('theme')}</span>
@@ -258,7 +258,7 @@ export function SideDrawer() {
         </div>
 
         {/* Language Selection */}
-        <div className="bg-card/60 backdrop-blur-sm rounded-lg p-2 border border-border/40 flex items-center justify-between">
+        <div className="bg-card/60 rounded-lg p-2 border border-border/40 flex items-center justify-between">
           <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
             <Languages className="h-3.5 w-3.5 text-primary" />
             <span className="font-medium text-xs">{t('language')}</span>
@@ -275,7 +275,7 @@ export function SideDrawer() {
         </div>
 
         {/* Animation Toggle */}
-        <div className="bg-card/60 backdrop-blur-sm rounded-lg p-2 border border-border/40 flex items-center justify-between">
+        <div className="bg-card/60 rounded-lg p-2 border border-border/40 flex items-center justify-between">
           <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
             <Zap className="h-3.5 w-3.5 text-primary" />
             <span className="font-medium text-xs">{t('animations')}</span>

@@ -82,7 +82,7 @@ export const GlobalSearch: React.FC = () => {
           value={query}
           onChange={handleSearch}
           placeholder="ابحث عن مادة، محاضرة، شيت، أو امتحان..."
-          className="w-full py-3 pr-11 pl-4 text-sm md:text-base text-gray-800 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder-gray-400"
+          className="w-full py-3 pr-11 pl-4 text-sm md:text-base text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder-gray-400"
         />
         <svg
           className="w-5 h-5 absolute right-4 text-gray-400 pointer-events-none"
@@ -101,7 +101,7 @@ export const GlobalSearch: React.FC = () => {
 
       {/* قائمة النتائج السريعة */}
       {query.trim() !== '' && (
-        <div className="absolute z-40 right-4 left-4 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 max-h-80 overflow-y-auto divide-y divide-gray-100">
+        <div className="absolute z-40 right-4 left-4 mt-2 bg-white rounded-xl border border-gray-100 max-h-80 overflow-y-auto divide-y divide-gray-100">
           {results.length > 0 ? (
             results.map((item, index) => (
               <div
@@ -150,8 +150,8 @@ export const GlobalSearch: React.FC = () => {
 
       {/* In-App Viewer Modal */}
       {selectedMaterial && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 md:p-6 dir-rtl">
-          <div className="bg-white rounded-2xl w-full max-w-6xl h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-gray-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 md:p-6 dir-rtl">
+          <div className="bg-white rounded-2xl w-full max-w-6xl h-[88vh] flex flex-col overflow-hidden border border-gray-200">
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 bg-gray-50">
               <h3 className="font-bold text-gray-800 text-sm md:text-base truncate max-w-md">
@@ -197,7 +197,7 @@ export const GlobalSearch: React.FC = () => {
                     href={selectedMaterial.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-xl shadow-md hover:bg-blue-700 transition-all"
+                    className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all"
                   >
                     فتح في tab جديد
                   </a>
