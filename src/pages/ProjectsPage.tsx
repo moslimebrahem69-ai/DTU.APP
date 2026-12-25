@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FolderKanban, Loader2, Plus, Wallet, X } from 'lucide-react';
+import { FolderKanban, Loader2, Phone, Plus, Wallet, X } from 'lucide-react';
 import {
   KIND_LABELS,
   KIND_ORDER,
@@ -14,6 +14,10 @@ import {
   countWord,
   createProject,
   dueLabel,
+  getStudentPhone,
+  normalizeEgyptPhone,
+  phoneDisplay,
+  setStudentPhone,
   egpFromPiastres,
   fetchAllParts,
   fetchAllTasks,
@@ -150,6 +154,81 @@ function ProjectCard({ project, stats }: { project: Project; stats: CardStats })
         />
       </div>
     </button>
+  );
+}
+
+function PhoneCard({
+  mode,
+  onDone,
+  onCancel,
+}: {
+  mode: 'ask' | 'change';
+  onDone: (value: string) => void;
+  onCancel?: () => void;
+}) {
+  const [value, setValue] = useState(getStudentPhone() ? phoneDisplay(getStudentPhone()) : '');
+  const [error, setError] = useState<string | null>(null);
+
+  function submit() {
+    const res = normalizeEgyptPhone(value);
+    if (res.error || !res.value) {
+      setError(res.error ?? 'اكتب رقم موبايل مصري صحيح');
+      return;
+    }
+    setStudentPhone(res.value);
+    onDone(res.value);
+  }
+
+  return (
+    <div className="w-full rounded-2xl border border-hair bg-card p-3.5">
+      <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand">
+        <Phone className="h-5 w-5" />
+      </div>
+      <h2 className="mt-2.5 text-center text-title font-bold text-ink">
+        {mode === 'ask' ? 'اكتب رقم موبايلك' : 'غيّر رقم الموبايل'}
+      </h2>
+      <p className="mx-auto mt-1 max-w-[19rem] text-center text-body-sm text-sub">
+        {mode === 'ask'
+          ? 'مشاريعك بتتحفظ على رقمك، عشان تلاقيها تاني على نفس المتصفح. مفيش إيميل ولا باسورد ولا كود تحقق.'
+          : 'لو غيّرت الرقم، المشاريع المحفوظة على الرقم القديم مش هتظهر هنا.'}
+      </p>
+
+      <input
+        value={value}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setError(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') submit();
+        }}
+        inputMode="tel"
+        dir="ltr"
+        placeholder="01012345678"
+        className="tnum mx-auto mt-3 block w-full max-w-[15rem] rounded-[10px] border border-hair bg-card px-3 py-2 text-center text-body text-ink placeholder:text-muted-ink focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/15"
+      />
+
+      {error && <p className="mt-1.5 text-center text-label font-semibold text-rose-600 dark:text-rose-400">{error}</p>}
+
+      <div className="mx-auto mt-3 flex max-w-[15rem] gap-2">
+        <button
+          type="button"
+          onClick={submit}
+          className="h-9 flex-1 rounded-[10px] bg-brand text-body font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
+        >
+          {mode === 'ask' ? 'كمّل' : 'غيّر الرقم'}
+        </button>
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="h-9 rounded-[10px] border border-hair px-3 text-body font-semibold text-sub hover:text-ink cursor-pointer"
+          >
+            إلغاء
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -304,6 +383,8 @@ export function ProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [phone, setPhone] = useState<string | null>(() => getStudentPhone());
+  const [changingPhone, setChangingPhone] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -325,8 +406,28 @@ export function ProjectsPage() {
   }
 
   useEffect(() => {
+    if (!phone) {
+      setLoading(false);
+      return;
+    }
     void load();
-  }, []);
+  }, [phone]);
+
+  if (!phone) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-3 pb-4">
+        <div>
+          <h1 className="text-head font-bold text-ink">مشروعي</h1>
+          <p className="mt-0.5 text-label text-sub">
+            كل مشروع في مكان واحد: المكونات وسعرها، فاضل تجيب إيه بكام، والمهام لحد التسليم.
+          </p>
+        </div>
+        <div className="flex min-h-[calc(100dvh-16rem)] items-center justify-center">
+          <PhoneCard mode="ask" onDone={(v) => setPhone(v)} />
+        </div>
+      </div>
+    );
+  }
 
   const statsByProject = useMemo(() => {
     const map = new Map<string, CardStats>();
@@ -401,6 +502,28 @@ export function ProjectsPage() {
           </button>
         )}
       </div>
+
+      {changingPhone ? (
+        <PhoneCard
+          mode="change"
+          onDone={(v) => {
+            setChangingPhone(false);
+            setPhone(v);
+          }}
+          onCancel={() => setChangingPhone(false)}
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setChangingPhone(true)}
+          className="inline-flex items-center gap-1.5 self-start px-0.5 text-micro font-semibold text-muted-ink hover:text-ink cursor-pointer tnum"
+        >
+          <Phone className="h-3 w-3" />
+          مشاريعك على الرقم {phoneDisplay(phone)}
+          <span className="text-hair">·</span>
+          <span className="text-brand">تغيير</span>
+        </button>
+      )}
 
       {showForm && (
         <AddProjectForm

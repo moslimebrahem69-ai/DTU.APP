@@ -1,0 +1,227 @@
+import { useMemo, useState } from 'react';
+import { ArrowUpLeft, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
+import raw from '../data/directory.json';
+import { countLabel } from '../lib/projects';
+
+type Category = 'electronics' | 'mechanical' | 'fabrication' | 'design' | 'tools';
+
+interface Entry {
+  name: string;
+  category: Category;
+  city: string;
+  area: string;
+  address: string;
+  phones: string[];
+  whatsapp: string;
+  site: string;
+  map: string;
+  note: string;
+  source: string;
+  verified: string;
+}
+
+const DATA = raw as { updated_at: string; items: Entry[] };
+
+const CATEGORIES: Array<{ id: Category | 'all'; label: string }> = [
+  { id: 'all', label: 'الكل' },
+  { id: 'electronics', label: 'إلكترونيات' },
+  { id: 'mechanical', label: 'قطع غيار' },
+  { id: 'fabrication', label: 'تصنيع' },
+  { id: 'design', label: 'تصميم' },
+  { id: 'tools', label: 'أدوات' },
+];
+
+const CATEGORY_LABEL: Record<Category, string> = {
+  electronics: 'إلكترونيات',
+  mechanical: 'قطع غيار',
+  fabrication: 'تصنيع',
+  design: 'تصميم',
+  tools: 'أدوات',
+};
+
+/** رقم مصري → لينك واتساب دولي. */
+function waLink(phone: string): string {
+  const digits = phone.replace(/[^\d]/g, '');
+  const intl = digits.startsWith('0') ? `20${digits.slice(1)}` : digits;
+  return `https://wa.me/${intl}`;
+}
+
+const updatedFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function EntryCard({ item }: { item: Entry }) {
+  const phone = item.phones[0];
+  return (
+    <div className="rounded-2xl border border-hair bg-card p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-title font-bold leading-snug text-ink">{item.name}</h3>
+          <div className="mt-0.5 flex items-center gap-1 text-label text-sub">
+            <MapPin className="h-3 w-3 shrink-0 text-muted-ink" />
+            <span className="truncate">
+              {item.area}
+              {item.area && item.city ? ' · ' : ''}
+              {item.city}
+            </span>
+          </div>
+        </div>
+        <span className="shrink-0 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-micro font-semibold text-brand">
+          {CATEGORY_LABEL[item.category]}
+        </span>
+      </div>
+
+      {item.note && <p className="mt-1.5 line-clamp-2 text-body-sm text-sub">{item.note}</p>}
+
+      <div className="mt-2 flex items-center gap-1.5">
+        {phone && (
+          <a
+            href={`tel:${phone}`}
+            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-brand px-2 text-body-sm font-semibold text-brand-ink hover:opacity-90"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            اتصال
+          </a>
+        )}
+        {item.whatsapp && (
+          <a
+            href={waLink(item.whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-hair px-2 text-body-sm font-semibold text-sub hover:border-brand/40 hover:text-ink"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            واتساب
+          </a>
+        )}
+        {item.site && (
+          <a
+            href={item.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center justify-center gap-1 rounded-[10px] border border-hair px-2 text-micro font-semibold text-muted-ink hover:text-ink"
+          >
+            <ArrowUpLeft className="h-3 w-3" />
+            الموقع
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DirectoryPage() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<Category | 'all'>('all');
+  const [city, setCity] = useState('all');
+
+  const cities = useMemo(() => {
+    const set = new Set(DATA.items.map((item) => item.city).filter(Boolean));
+    return Array.from(set).sort();
+  }, []);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return DATA.items.filter((item) => {
+      if (category !== 'all' && item.category !== category) return false;
+      if (city !== 'all' && item.city !== city) return false;
+      if (!q) return true;
+      const haystack = `${item.name} ${item.area} ${item.city} ${item.address} ${item.note}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query, category, city]);
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-3 pb-4 lg:max-w-5xl">
+      <div>
+        <h1 className="text-head font-bold text-ink">دليل الموردين</h1>
+        <p className="mt-0.5 text-label text-sub">
+          كل اللي بيبيع مكونات المشاريع في مصر، واللي بيرسم ويصنّع: مكانه ورقمه وتواصل معاه على طول.
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-hair bg-card p-2.5">
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute inset-y-0 end-2.5 my-auto h-3.5 w-3.5 text-muted-ink" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="دوّر على مورد أو منطقة أو حاجة بتتشرى…"
+              className="w-full rounded-[10px] border border-hair bg-card py-2 pe-8 ps-2.5 text-body text-ink placeholder:text-muted-ink focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/15"
+            />
+          </div>
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="h-9 shrink-0 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub focus:border-brand/50 focus:outline-none"
+          >
+            <option value="all">كل المدن</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setCategory(cat.id)}
+              className={`h-7 rounded-full border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
+                category === cat.id
+                  ? 'border-brand bg-brand text-brand-ink'
+                  : 'border-hair bg-card text-sub hover:border-brand/40'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between px-1">
+        <span className="text-micro font-semibold text-muted-ink tnum">
+          {countLabel(results.length, { one: 'مورد', two: 'موردين', few: 'موردين', many: 'مورد' })}
+        </span>
+        {(query || category !== 'all' || city !== 'all') && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setCategory('all');
+              setCity('all');
+            }}
+            className="inline-flex items-center gap-1 text-micro font-semibold text-muted-ink hover:text-ink cursor-pointer"
+          >
+            <X className="h-3 w-3" />
+            شيل الفلتر
+          </button>
+        )}
+      </div>
+
+      {results.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand">
+            <Store className="h-5 w-5" />
+          </div>
+          <h3 className="mt-2.5 text-title font-bold text-ink">مفيش مورد مطابق</h3>
+          <p className="mx-auto mt-1 max-w-[19rem] text-body-sm text-sub">
+            جرّب كلمة تانية أو شيل الفلتر. الدليل بيزيد كل ما نتحقق من مورد جديد.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-2 lg:grid-cols-2">
+          {results.map((item) => (
+            <EntryCard key={`${item.name}-${item.city}-${item.area}`} item={item} />
+          ))}
+        </div>
+      )}
+
+      <p className="px-1 pt-1 text-center text-micro text-muted-ink">
+        آخر تحديث للدليل: {updatedFmt.format(new Date(`${DATA.updated_at}T00:00:00`))}
+      </p>
+    </div>
+  );
+}

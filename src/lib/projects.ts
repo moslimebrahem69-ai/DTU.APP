@@ -8,41 +8,79 @@ import { createClient } from '@supabase/supabase-js';
    الصلاحيات: كل صف مربوط بـ student_key، والمفتاح بيتولّد في المتصفح أول مرة
    وبيتبعت مع كل طلب في هيدر x-student-key (نفس فكرة ملف الطالب المحلي). */
 
-const KEY_STORAGE = 'dtu-projects-key-v1';
+const PHONE_STORAGE = 'dtu-projects-phone-v1';
 
-function makeKey(): string {
-  try {
-    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      return crypto.randomUUID();
-    }
-  } catch {
-    /* fall through */
-  }
-  return `k-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+/* ── رقم الموبايل هو الهوية ────────────────────────────────────────────────
+   مفيش إيميل ولا باسورد ولا كود تحقق: الطالب بيدخل رقمه مرة واحدة، بيتخزن
+   في المتصفح، وبيتبعت في هيدر x-student-key. اللي يعرف الرقم بيشوف مشاريع
+   صاحبه — ده متفق عليه. */
+
+const AR_DIGITS_PHONE = '٠١٢٣٤٥٦٧٨٩';
+const FA_DIGITS_PHONE = '۰۱۲۳۴۵۶۷۸۹';
+
+function latinDigits(value: string): string {
+  return value
+    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS_PHONE.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String(FA_DIGITS_PHONE.indexOf(d)));
 }
 
-/** مفتاح الطالب على الجهاز ده — ثابت بعد أول استخدام. */
-export function studentKey(): string {
+/** أي شكل مصري مقبول → «+201012345678»، أو رسالة عربية لو الرقم مش موبايل مصري. */
+export function normalizeEgyptPhone(input: string): { value: string | null; error: string | null } {
+  const raw = latinDigits(input).replace(/[\s\-()]/g, '').trim();
+  if (!raw) return { value: null, error: 'اكتب رقم الموبايل' };
+
+  let digits = raw;
+  if (digits.startsWith('+')) digits = digits.slice(1);
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.startsWith('20')) digits = digits.slice(2);
+  if (digits.startsWith('0')) digits = digits.slice(1);
+
+  if (!/^1[0125]\d{8}$/.test(digits)) {
+    return { value: null, error: 'اكتب رقم موبايل مصري صحيح، زي ٠١٠١٢٣٤٥٦٧٨' };
+  }
+  return { value: `+20${digits}`, error: null };
+}
+
+/** الرقم المخزّن (+201012345678) أو null. */
+export function getStudentPhone(): string | null {
   try {
-    const saved = localStorage.getItem(KEY_STORAGE);
-    if (saved && saved.length >= 8) return saved;
-    const fresh = makeKey();
-    localStorage.setItem(KEY_STORAGE, fresh);
-    return fresh;
+    const saved = localStorage.getItem(PHONE_STORAGE);
+    return saved && /^\+20\d{10}$/.test(saved) ? saved : null;
   } catch {
-    return makeKey();
+    return null;
   }
 }
 
-/** عميل منفصل عشان الهيدر يخص جداول المشاريع بس. */
-export const projectsDb = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
-  {
-    auth: { persistSession: false },
-    global: { headers: { 'x-student-key': studentKey() } },
+export function setStudentPhone(value: string): void {
+  try {
+    localStorage.setItem(PHONE_STORAGE, value);
+  } catch {
+    /* التخزين مقفول: الصفحة هتسأل تاني، مش هتكسر */
   }
-);
+}
+
+/** «+201012345678» → «01012345678» للعرض. */
+export function phoneDisplay(value: string | null): string {
+  if (!value) return '';
+  return `0${value.replace(/^\+20/, '')}`;
+}
+
+/* عميل واحد بس، بيتعاد بناؤه لما الرقم يتغيّر عشان الهيدر يبقى صح. */
+let cachedClient: ReturnType<typeof createClient> | null = null;
+let cachedKey = '';
+
+function db() {
+  const key = getStudentPhone() ?? '';
+  if (!cachedClient || cachedKey !== key) {
+    cachedClient = createClient(
+      import.meta.env.VITE_SUPABASE_URL,
+      import.meta.env.VITE_SUPABASE_ANON_KEY,
+      { auth: { persistSession: false }, global: { headers: { 'x-student-key': key } } }
+    );
+    cachedKey = key;
+  }
+  return cachedClient;
+}
 
 /* ── الأنواع ─────────────────────────────────────────────────────────────── */
 
@@ -268,24 +306,24 @@ async function read<T>(query: PromiseLike<{ data: unknown; error: { message: str
 
 export async function fetchProjects(): Promise<LoadResult<Project>> {
   return read<Project>(
-    projectsDb.from('projects').select('*').order('created_at', { ascending: false })
+    db().from('projects').select('*').order('created_at', { ascending: false })
   );
 }
 
 /** كل المكونات والمهام للطالب مرة واحدة — صفحة القائمة بتحسب منها الأرقام. */
 export async function fetchAllParts(): Promise<LoadResult<Pick<ProjectPart, 'id' | 'project_id' | 'qty' | 'unit_price' | 'bought'>>> {
   return read(
-    projectsDb.from('project_parts').select('id, project_id, qty, unit_price, bought')
+    db().from('project_parts').select('id, project_id, qty, unit_price, bought')
   );
 }
 
 export async function fetchAllTasks(): Promise<LoadResult<Pick<ProjectTask, 'id' | 'project_id' | 'done'>>> {
-  return read(projectsDb.from('project_tasks').select('id, project_id, done'));
+  return read(db().from('project_tasks').select('id, project_id, done'));
 }
 
 export async function fetchParts(projectId: string): Promise<LoadResult<ProjectPart>> {
   return read<ProjectPart>(
-    projectsDb
+    db()
       .from('project_parts')
       .select('*')
       .eq('project_id', projectId)
@@ -295,7 +333,7 @@ export async function fetchParts(projectId: string): Promise<LoadResult<ProjectP
 
 export async function fetchTasks(projectId: string): Promise<LoadResult<ProjectTask>> {
   return read<ProjectTask>(
-    projectsDb
+    db()
       .from('project_tasks')
       .select('*')
       .eq('project_id', projectId)
@@ -304,7 +342,7 @@ export async function fetchTasks(projectId: string): Promise<LoadResult<ProjectT
 }
 
 export async function fetchProject(id: string): Promise<{ row: Project | null; missing: boolean; error: string | null }> {
-  const { data, error } = await projectsDb.from('projects').select('*').eq('id', id).maybeSingle();
+  const { data, error } = await db().from('projects').select('*').eq('id', id).maybeSingle();
   if (error) {
     return { row: null, missing: looksMissing(error.message, error.code), error: error.message };
   }
@@ -320,10 +358,10 @@ export interface NewProject {
 }
 
 export async function createProject(input: NewProject): Promise<{ row: Project | null; error: string | null }> {
-  const { data, error } = await projectsDb
+  const { data, error } = await db()
     .from('projects')
     .insert({
-      student_key: studentKey(),
+      student_key: getStudentPhone() ?? '',
       title: input.title,
       kind: input.kind,
       course: input.course || null,
@@ -337,12 +375,12 @@ export async function createProject(input: NewProject): Promise<{ row: Project |
 }
 
 export async function updateProject(id: string, patch: Partial<Project>): Promise<string | null> {
-  const { error } = await projectsDb.from('projects').update(patch).eq('id', id);
+  const { error } = await db().from('projects').update(patch).eq('id', id);
   return error ? error.message : null;
 }
 
 export async function deleteProject(id: string): Promise<string | null> {
-  const { error } = await projectsDb.from('projects').delete().eq('id', id);
+  const { error } = await db().from('projects').delete().eq('id', id);
   return error ? error.message : null;
 }
 
@@ -350,7 +388,7 @@ export async function addPart(
   projectId: string,
   input: { name: string; qty: number; unit_price: number; store: string; url: string }
 ): Promise<{ row: ProjectPart | null; error: string | null }> {
-  const { data, error } = await projectsDb
+  const { data, error } = await db()
     .from('project_parts')
     .insert({
       project_id: projectId,
@@ -367,12 +405,12 @@ export async function addPart(
 }
 
 export async function updatePart(id: string, patch: Partial<ProjectPart>): Promise<string | null> {
-  const { error } = await projectsDb.from('project_parts').update(patch).eq('id', id);
+  const { error } = await db().from('project_parts').update(patch).eq('id', id);
   return error ? error.message : null;
 }
 
 export async function deletePart(id: string): Promise<string | null> {
-  const { error } = await projectsDb.from('project_parts').delete().eq('id', id);
+  const { error } = await db().from('project_parts').delete().eq('id', id);
   return error ? error.message : null;
 }
 
@@ -380,7 +418,7 @@ export async function addTask(
   projectId: string,
   input: { title: string; due_date: string | null }
 ): Promise<{ row: ProjectTask | null; error: string | null }> {
-  const { data, error } = await projectsDb
+  const { data, error } = await db()
     .from('project_tasks')
     .insert({ project_id: projectId, title: input.title, due_date: input.due_date })
     .select('*')
@@ -390,12 +428,12 @@ export async function addTask(
 }
 
 export async function updateTask(id: string, patch: Partial<ProjectTask>): Promise<string | null> {
-  const { error } = await projectsDb.from('project_tasks').update(patch).eq('id', id);
+  const { error } = await db().from('project_tasks').update(patch).eq('id', id);
   return error ? error.message : null;
 }
 
 export async function deleteTask(id: string): Promise<string | null> {
-  const { error } = await projectsDb.from('project_tasks').delete().eq('id', id);
+  const { error } = await db().from('project_tasks').delete().eq('id', id);
   return error ? error.message : null;
 }
 

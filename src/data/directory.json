@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-12-25",
+  "items": [
+    { "name": "مورد تجريبي · إلكترونيات", "category": "electronics", "city": "القاهرة", "area": "العتبة", "address": "شارع عبد العزيز", "phones": ["01000000001"], "whatsapp": "01000000001", "site": "", "map": "", "note": "متحكمات وحساسات وقطع إلكترونية — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" },
+    { "name": "مورد تجريبي · قطع ميكانيكية", "category": "mechanical", "city": "الجيزة", "area": "الدقي", "address": "شارع التحرير", "phones": ["01000000002"], "whatsapp": "", "site": "", "map": "", "note": "بلي ورولمان ومواتير وسيور — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" },
+    { "name": "مورد تجريبي · تصنيع", "category": "fabrication", "city": "القاهرة", "area": "شبرا الخيمة", "address": "المنطقة الصناعية", "phones": ["01000000003"], "whatsapp": "01000000003", "site": "", "map": "", "note": "قص ليزر وثني صاج وخراطة — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" },
+    { "name": "مورد تجريبي · تصميم", "category": "design", "city": "الجيزة", "area": "المهندسين", "address": "شارع جامعة الدول", "phones": ["01000000004"], "whatsapp": "01000000004", "site": "", "map": "", "note": "رسم SolidWorks وموديلات 3D للطباعة — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" },
+    { "name": "مورد تجريبي · أدوات", "category": "tools", "city": "الإسكندرية", "area": "العطارين", "address": "شارع النبي دانيال", "phones": ["01000000005"], "whatsapp": "", "site": "", "map": "", "note": "عدد وأدوات ورش ومفاتيح — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" },
+    { "name": "مورد تجريبي · إلكترونيات", "category": "electronics", "city": "المنصورة", "area": "المشاية", "address": "شارع الجيش", "phones": ["01000000006"], "whatsapp": "01000000006", "site": "", "map": "", "note": "Arduino وملحقاته وشواحن ومزودات طاقة — بيانات تجريبية", "source": "sample", "verified": "2026-12-25" }
+  ]
+}

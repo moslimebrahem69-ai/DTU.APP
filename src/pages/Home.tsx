@@ -29,6 +29,7 @@ import {
   TrendingUp,
   ArrowLeft,
   FolderKanban,
+  Store,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
 import { TrainingBanner } from '../components/Home/TrainingBanner';
@@ -111,6 +112,14 @@ const tools: HomeTool[] = [
     route: '/projects',
     wide: true,
     note: 'المكونات والتكلفة والمهام',
+  },
+  {
+    id: 'directory',
+    title: 'الدليل',
+    icon: Store,
+    route: '/directory',
+    wide: true,
+    note: 'موردين مكونات وتصنيع في مصر',
   },
 ];
 
