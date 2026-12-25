@@ -60,39 +60,6 @@ export function useTimer() {
   const [timeLeft, setTimeLeft] = useState<number>(() => calculateTotalSeconds(settings, currentSession));
   const [isRunning, setIsRunning] = useState(false);
 
-  // قفل الشاشة: طول ما الجلسة شغالة الشاشة مش بتنطفي، عشان المنبّه يلاقي
-  // الصفحة حية. بيتفك أول ما الجلسة تقف أو تتوقف مؤقتاً أو تخلص.
-  useEffect(() => {
-    if (!isRunning || isPaused) return;
-    let lock: { release: () => Promise<void> } | null = null;
-    let cancelled = false;
-    const wakeLock = (navigator as Navigator & {
-      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
-    }).wakeLock;
-    const acquire = async () => {
-      if (!wakeLock) return;
-      try {
-        const held = await wakeLock.request('screen');
-        if (cancelled) {
-          void held.release();
-          return;
-        }
-        lock = held;
-      } catch {
-        /* المتصفح رفض القفل، الجلسة بتكمل عادي */
-      }
-    };
-    void acquire();
-    const onVisible = () => {
-      if (document.visibilityState === 'visible' && !lock) void acquire();
-    };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => {
-      cancelled = true;
-      document.removeEventListener('visibilitychange', onVisible);
-      if (lock) void lock.release();
-    };
-  }, [isRunning, isPaused]);
   const [isPaused, setIsPaused] = useState(false);
 
   const workerRef = useRef<Worker | null>(null);
@@ -301,6 +268,40 @@ export function useTimer() {
       }
     };
   }, []);
+
+  // قفل الشاشة: طول ما الجلسة شغالة الشاشة مش بتنطفي، عشان المنبّه يلاقي
+  // الصفحة حية. بيتفك أول ما الجلسة تقف أو تتوقف مؤقتاً أو تخلص.
+  useEffect(() => {
+    if (!isRunning || isPaused) return;
+    let lock: { release: () => Promise<void> } | null = null;
+    let cancelled = false;
+    const wakeLock = (navigator as Navigator & {
+      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+    }).wakeLock;
+    const acquire = async () => {
+      if (!wakeLock) return;
+      try {
+        const held = await wakeLock.request('screen');
+        if (cancelled) {
+          void held.release();
+          return;
+        }
+        lock = held;
+      } catch {
+        /* المتصفح رفض القفل، الجلسة بتكمل عادي */
+      }
+    };
+    void acquire();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !lock) void acquire();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      if (lock) void lock.release();
+    };
+  }, [isRunning, isPaused]);
 
   return {
     timeLeft,
