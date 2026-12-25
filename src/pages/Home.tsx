@@ -26,6 +26,8 @@ import {
   Heart,
   Flame,
   Clock,
+  CalendarDays,
+  MapPin,
   TrendingUp,
   ArrowLeft,
   FolderKanban,
@@ -188,6 +190,52 @@ function nextClassFor(section: number, now = new Date()) {
   return null;
 }
 
+/** جدول النهاردة للسكشن بتاع الطالب، وأقرب يوم فيه محاضرات لو النهاردة فاضي. */
+function todayPlan(section: number, now = new Date()) {
+  const dayIndex: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
+  const dayKeys = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+
+  const forDay = (day: string) =>
+    SCHEDULE_DATA
+      .filter((item) => item.day === day && (item.type === 'lecture' || !item.sections || item.sections.includes(section)))
+      .map((item) => {
+        const period = PERIODS.find((p) => p.period === item.periods[0]);
+        const begin = period ? to24(period.time.split(' - ')[0]) : { h: 9, m: 0 };
+        return {
+          id: item.id,
+          course: item.course,
+          isLecture: item.type === 'lecture',
+          time: period ? timeLabel(period.time.split(' - ')[0]) : '',
+          location: item.location || '',
+          start: begin.h * 60 + begin.m,
+        };
+      })
+      .sort((a, b) => a.start - b.start);
+
+  const todayName = dayKeys.find((d) => dayIndex[d] === now.getDay()) ?? null;
+  const todayItems = todayName ? forDay(todayName) : [];
+  if (todayItems.length > 0) {
+    return { today: todayName, items: todayItems, next: null as null | { day: string; count: number } };
+  }
+  for (let offset = 1; offset <= 7; offset++) {
+    const name = dayKeys.find((d) => dayIndex[d] === (now.getDay() + offset) % 7);
+    if (!name) continue;
+    const items = forDay(name);
+    if (items.length > 0) {
+      return { today: todayName, items: [], next: { day: DAY_LABEL[name] ?? name, count: items.length } };
+    }
+  }
+  return { today: todayName, items: [], next: null as null | { day: string; count: number } };
+}
+
+function slotCount(n: number): string {
+  const num = n.toLocaleString('ar-EG');
+  if (n === 1) return 'محاضرة واحدة';
+  if (n === 2) return 'محاضرتين';
+  if (n <= 10) return `${num} محاضرات`;
+  return `${num} محاضرة`;
+}
+
 export function Home() {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
@@ -254,9 +302,7 @@ export function Home() {
     return [...fromPlan, ...fromUser].filter((e) => e.n >= 0).sort((a, b) => a.n - b.n)[0] ?? null;
   }, [profile?.yearId, profile?.deptId]);
 
-  const nextClass = useMemo(() => {
-    return nextClassFor(profile?.section ?? 1);
-  }, [profile?.section]);
+  const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 
   const studentFirstName = useMemo(() => profileFirstName(profile?.fullName ?? ''), [profile?.fullName]);
 
@@ -303,14 +349,15 @@ export function Home() {
     measure();
     const t = setTimeout(measure, 600);
     const t2 = setTimeout(measure, 1600);
+    const t3 = setTimeout(measure, 2600);
+    const t4 = setTimeout(measure, 4000);
     window.addEventListener('resize', measure);
-    const ro = new ResizeObserver(measure);
-    if (document.body) ro.observe(document.body);
     return () => {
       clearTimeout(t);
       clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
       window.removeEventListener('resize', measure);
-      ro.disconnect();
     };
   }, [announcements.length]);
 
@@ -572,12 +619,12 @@ export function Home() {
   return (
     <div className="space-y-2.5 pb-0">
 
-      {/* ── سطر الترحيب ─────────────────────────────────────────── */}
-      <div className="flex items-center gap-2.5 pb-1">
+      {/* ── الترحيب + التاريخ ────────────────────────────────────── */}
+      <div className="flex items-center gap-2.5">
         <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-brand text-brand-ink">
           <Bot className="h-4 w-4" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="truncate text-title font-bold text-ink">
             {greeting}{studentFirstName ? `، ${studentFirstName}` : ''}
           </div>
@@ -587,7 +634,7 @@ export function Home() {
           type="button"
           onClick={handleEnableNotifications}
           aria-label="الإشعارات"
-          className="relative ms-auto grid h-8 w-8 shrink-0 place-items-center rounded-[10px] border border-hair bg-card text-sub cursor-pointer"
+          className="relative grid h-8 w-8 shrink-0 place-items-center rounded-[10px] border border-hair bg-card text-sub cursor-pointer"
         >
           {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
           {notifPermission !== 'granted' && (
@@ -596,156 +643,167 @@ export function Home() {
         </button>
       </div>
 
-      {/* ── تدريب أو إيفنت قريب ─────────────────────────────────── */}
+      {/* ── تدريب أو إيفنت قريب (بيظهر بس لو فيه حاجة قريبة) ─────── */}
       <TrainingBanner />
 
-      {/* ── أقرب امتحان ─────────────────────────────────────────── */}
-      <section className="rounded-2xl border border-brand-hair bg-brand-tint p-3.5">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
-            <i className="h-1.5 w-1.5 rounded-full bg-brand" />
-            أقرب امتحان
-          </span>
+      {/* ── أقرب امتحان: سطح مميز، معلومة واحدة، مساحة صغيرة ────── */}
+      <section className="relative overflow-hidden rounded-2xl border border-brand-hair bg-card px-3 py-2.5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-bl from-brand-tint via-transparent to-transparent"
+        />
+        <div className="relative">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
+              <i className="h-1.5 w-1.5 rounded-full bg-brand" />
+              أقرب امتحان
+            </span>
+            <button
+              type="button"
+              onClick={() => setExamPanelOpen((v) => !v)}
+              className="text-micro font-medium text-brand/80 cursor-pointer"
+            >
+              {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
+            </button>
+          </div>
+
+          {nextExam ? (
+            <>
+              <div className="mt-1.5 flex items-center gap-2.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
+                  <span className="tnum text-body font-bold leading-none">{nextExam.n}</span>
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-body font-bold leading-snug text-ink">{nextExam.name}</div>
+                  <div className="mt-0.5 truncate text-micro text-sub">
+                    {nextExam.n === 0 ? 'النهاردة' : nextExam.n === 1 ? 'بكرة' : `فاضل ${nextExam.n.toLocaleString('ar-EG')} يوم`}
+                    {' · '}
+                    {examDateLabel}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(nextExam.route || '/exams')}
+                  className="flex h-8 shrink-0 items-center gap-1 rounded-[10px] bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
+                >
+                  <ArrowLeft className="h-3 w-3" />
+                  راجع
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="text-body-sm font-bold text-ink">مفيش امتحان مسجّل</div>
+                <div className="text-micro text-sub">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExamPanelOpen(true)}
+                className="h-8 shrink-0 rounded-[10px] bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
+              >
+                أضف امتحان
+              </button>
+            </div>
+          )}
+
+          {examPanelOpen && (
+            <div className="mt-2.5 border-t border-brand-hair pt-2.5">
+              <ExamCountdown />
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── النهاردة: جدول الطالب الحقيقي ────────────────────────── */}
+      <section className="rounded-2xl border border-hair bg-card">
+        <div className="flex items-center justify-between gap-2 px-3 pb-1 pt-2.5">
+          <h2 className="flex min-w-0 items-baseline gap-1.5 text-body font-bold text-ink">
+            النهاردة
+            <span className="truncate text-micro font-medium text-muted-ink">
+              {plan.today ? DAY_LABEL[plan.today] ?? '' : ''}
+            </span>
+          </h2>
           <button
             type="button"
-            onClick={() => setExamPanelOpen((v) => !v)}
-            className="text-micro font-medium text-brand/80 cursor-pointer"
+            onClick={() => navigate('/schedule')}
+            className="shrink-0 text-micro font-semibold text-brand cursor-pointer"
           >
-            {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
+            الجدول
           </button>
         </div>
 
-        {nextExam ? (
-          <>
-            <div className="mt-1.5 flex items-baseline gap-2">
-              <span className="tnum text-display font-bold text-brand">{nextExam.n}</span>
-              <span className="text-body-sm font-medium text-sub">
-                {nextExam.n === 0
-                  ? 'النهاردة'
-                  : nextExam.n === 1
-                  ? 'بكرة'
-                  : nextExam.n === 2
-                  ? 'بعد يومين'
-                  : nextExam.n <= 10
-                  ? 'أيام متبقية'
-                  : 'يوم متبقي'}
-              </span>
-            </div>
-            <div className="mt-1.5 text-title font-bold leading-snug text-ink">{nextExam.name}</div>
-            <div className="mt-0.5 text-label text-sub">{examDateLabel}</div>
-            <button
-              type="button"
-              onClick={() => navigate(nextExam.route || '/exams')}
-              className="mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-brand text-body-sm font-semibold text-white cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              ابدأ المراجعة
-            </button>
-          </>
+        {plan.items.length > 0 ? (
+          <ul className="px-1.5 pb-1.5">
+            {plan.items.map((slot) => (
+              <li key={slot.id}>
+                <button
+                  type="button"
+                  onClick={() => navigate('/schedule')}
+                  className="flex w-full items-center gap-2 rounded-xl px-1.5 py-1.5 text-start transition-colors hover:bg-canvas active:bg-brand-tint cursor-pointer"
+                >
+                  <span dir="ltr" className="tnum w-[3.4rem] shrink-0 text-label font-bold text-ink">
+                    {slot.time}
+                  </span>
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${slot.isLecture ? 'bg-brand' : 'bg-emerald-500'}`}
+                  />
+                  <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{slot.course}</span>
+                  {slot.location && (
+                    <span className="flex shrink-0 items-center gap-0.5 text-micro text-muted-ink">
+                      <MapPin className="h-2.5 w-2.5" />
+                      <span className="max-w-[5.5rem] truncate">{slot.location}</span>
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <div className="mt-1.5">
-            <div className="text-title font-bold text-ink">مفيش امتحان مسجّل</div>
-            <div className="mt-1 text-label text-sub">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
-            <button
-              type="button"
-              onClick={() => setExamPanelOpen(true)}
-              className="mt-2.5 h-9 w-full rounded-[10px] bg-brand text-body-sm font-semibold text-white cursor-pointer"
-            >
-              أضف امتحان
-            </button>
-          </div>
-        )}
-
-        {examPanelOpen && (
-          <div className="mt-3 border-t border-brand-hair pt-3">
-            <ExamCountdown />
-          </div>
+          <p className="flex items-center gap-1.5 px-3 pb-2.5 text-label text-sub">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+            <span>
+              مفيش محاضرات النهاردة
+              {plan.next ? ` · أقرب يوم ${plan.next.day}: ${slotCount(plan.next.count)}` : ''}
+            </span>
+          </p>
         )}
       </section>
 
-      {/* ── المحاضرة القادمة + تركيز اليوم ──────────────────────── */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          onClick={() => navigate('/schedule')}
-          className="rounded-2xl border border-hair bg-card p-3 text-start cursor-pointer"
-        >
-          <div className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-muted text-sub">
-            <Clock className="h-3 w-3" />
-          </div>
-          <div className="mt-1.5 text-micro text-muted-ink">المحاضرة القادمة</div>
-          <div className="mt-1 truncate text-body font-semibold text-ink">
-            {nextClass ? nextClass.course : 'مفيش محاضرات'}
-          </div>
-          <div className="mt-0.5 text-micro text-muted-ink">
-            {nextClass ? `${nextClass.day} · ${nextClass.time}` : 'الجدول فاضي'}
-          </div>
-        </button>
-
-        <div className="rounded-2xl border border-hair bg-card p-3">
-          <div className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-muted text-sub">
-            <TrendingUp className="h-3 w-3" />
-          </div>
-          <div className="mt-1.5 text-micro text-muted-ink">تركيز اليوم</div>
-          <div className="mt-1 text-[22px] font-bold leading-none text-ink tnum">
-            {focusMinutes}
-            <span className="ms-1 text-label font-medium text-sub">دقيقة</span>
-          </div>
-          <div className="mt-2 h-1 overflow-hidden rounded-full bg-track">
-            <i className="block h-full rounded-full bg-brand" style={{ width: `${focusPercent}%` }} />
-          </div>
-          <div className="mt-1 text-micro text-muted-ink">الهدف {DAILY_GOAL_MINUTES} دقيقة</div>
-        </div>
-      </div>
-
-      {/* ── الأدوات: كل أداة كارت بيتضغط ────────────────────────── */}
+      {/* ── الأدوات: دوك ٤×٢، أيقونة واسم، من غير أسهم ──────────── */}
       <section className="space-y-2">
-        <div className="flex items-baseline justify-between px-1">
+        <div className="flex items-baseline justify-between gap-2 px-1">
           <h2 className="text-body font-bold text-ink">الأدوات</h2>
-          <span className="text-micro text-muted-ink tnum">
-            {tools.length.toLocaleString('ar-EG')} أدوات
-          </span>
+          <button
+            type="button"
+            onClick={() => navigate('/timer')}
+            className="flex items-baseline gap-1 text-micro text-muted-ink cursor-pointer"
+          >
+            <span>تركيز اليوم</span>
+            {focusMinutes > 0 ? (
+              <span className="tnum font-bold text-ink">{focusMinutes.toLocaleString('ar-EG')} دقيقة</span>
+            ) : (
+              <span className="font-semibold text-brand">لسه مابدأتش · ابدأ</span>
+            )}
+          </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {tools
-            .filter((tool) => !tool.wide)
-            .map((tool) => (
-              <button
-                key={tool.id}
-                type="button"
-                onClick={() => navigate(tool.route)}
-                className="group flex flex-col items-start gap-2 rounded-2xl border border-hair bg-card p-3 text-start transition-all hover:border-brand/40 active:scale-[0.98] active:bg-brand-tint cursor-pointer"
-              >
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
-                  <tool.icon className="h-[18px] w-[18px]" />
-                </span>
-                <span className="flex w-full items-center gap-1">
-                  <span className="text-body font-bold text-ink">{tool.title}</span>
-                  <ChevronLeft className="ms-auto h-3.5 w-3.5 shrink-0 text-muted-ink transition-transform group-active:-translate-x-0.5" />
-                </span>
-              </button>
-            ))}
-
-          {tools
-            .filter((tool) => tool.wide)
-            .map((tool) => (
-              <button
-                key={tool.id}
-                type="button"
-                onClick={() => navigate(tool.route)}
-                className="group col-span-2 flex items-center gap-2.5 rounded-2xl border border-hair bg-card p-3 text-start transition-all hover:border-brand/40 active:scale-[0.99] active:bg-brand-tint sm:col-span-3 cursor-pointer"
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
-                  <tool.icon className="h-[18px] w-[18px]" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-body font-bold text-ink">{tool.title}</span>
-                  {tool.note && <span className="mt-0.5 block truncate text-micro text-muted-ink">{tool.note}</span>}
-                </span>
-                <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink transition-transform group-active:-translate-x-0.5" />
-              </button>
-            ))}
+        <div className="grid grid-cols-4 gap-2">
+          {tools.map((tool) => (
+            <button
+              key={tool.id}
+              type="button"
+              onClick={() => navigate(tool.route)}
+              className="group flex flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-1 pb-2 pt-2.5 transition-all active:scale-[0.97] active:border-brand/40 active:bg-brand-tint cursor-pointer"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
+                <tool.icon className="h-[18px] w-[18px]" />
+              </span>
+              <span className="w-full truncate text-center text-label font-semibold leading-tight text-ink">
+                {tool.title}
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -955,22 +1013,21 @@ export function Home() {
       <button
         type="button"
         onClick={() => navigate('/ai-tutor')}
-        className="flex w-full items-center gap-2.5 rounded-2xl border border-hair bg-card px-3 py-2.5 text-start cursor-pointer"
+        className="flex w-full items-center gap-2.5 rounded-2xl border border-brand-hair bg-brand-tint px-3 py-2 text-start transition-colors active:scale-[0.99] cursor-pointer"
       >
-        <div className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand text-brand-ink">
           <MessageSquare className="h-3.5 w-3.5" />
-        </div>
-        <div className="min-w-0">
-          <div className="text-body-sm font-semibold text-ink">اسأل حنكش</div>
-          <div className="text-micro text-muted-ink">شرح أي محاضرة أو مسألة في ثانية</div>
-        </div>
-        <ChevronLeft className="ms-auto h-3.5 w-3.5 shrink-0 text-[#B3B8C4]" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body-sm font-bold text-ink">اسأل حنكش</span>
+          <span className="block truncate text-micro text-sub">شرح أي محاضرة أو مسألة في ثانية</span>
+        </span>
       </button>
 
       {/* المساحة الفاضية تحت آخر كارت: بنقيسها هنا وبعدين نملأها بالجدول */}
       <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
-      {tailRoom >= 210 ? (
-        <WeekAhead />
+      {tailRoom >= 190 ? (
+        <WeekAhead room={tailRoom} />
       ) : tailRoom >= 96 ? (
         <WeekAhead compact room={tailRoom} />
       ) : tailRoom >= 28 ? (

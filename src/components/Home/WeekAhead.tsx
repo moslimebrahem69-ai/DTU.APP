@@ -86,13 +86,14 @@ export function WeekAhead({
   const section = Number(profile?.section ?? 0);
 
   const allDays = useMemo(() => (section > 0 ? nextDays(section) : []), [section]);
-  // النسخة المضغوطة بتتعرض لما المساحة تسمح بسطرين: يوم واحد وأهم ميعادين.
+  // عدد الأيام بيتبع المساحة الحقيقية: مساحة أكبر = أيام أكتر، مش كارت فاضي متمدّد.
+  const dayLimit = compact ? 1 : room >= 300 ? 3 : room >= 200 ? 2 : 1;
   const days = useMemo(
     () =>
       compact
         ? allDays.slice(0, 1).map((d) => ({ ...d, items: d.items.slice(0, 2) }))
-        : allDays,
-    [allDays, compact],
+        : allDays.slice(0, dayLimit),
+    [allDays, compact, dayLimit],
   );
   const exams = useMemo(
     () =>
@@ -142,7 +143,7 @@ export function WeekAhead({
 
   return (
     <section
-      className="flex flex-col rounded-2xl border border-hair bg-card p-3"
+      className="flex flex-col justify-center rounded-2xl border border-hair bg-card p-3"
       style={compact && room > 0 ? { minHeight: Math.max(56, room - 34) } : undefined}
     >
       <div className="flex items-center justify-between">
