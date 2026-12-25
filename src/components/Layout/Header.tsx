@@ -75,7 +75,7 @@ const STATIC_SEARCH_ITEMS = [
   },
   {
     id: "p-5",
-    title: "أقسام الكلية والمواد",
+    title: "الماتريال",
     category: "قسم",
     path: "/college",
     icon: BookOpen,
@@ -350,9 +350,9 @@ export function Header() {
     },
     {
       path: "/college",
-      label: "أقسام الكلية",
+      label: "الماتريال",
       icon: BookOpen,
-      desc: "المواد والفرق الأكاديمية",
+      desc: "الماتريال والفرق الأكاديمية",
     },
     {
       path: "/exams",

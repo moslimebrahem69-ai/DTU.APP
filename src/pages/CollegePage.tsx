@@ -52,9 +52,9 @@ export function CollegePage() {
         className="space-y-2.5"
       >
         <div>
-          <h1 className="text-head font-bold text-ink">المقررات</h1>
+          <h1 className="text-head font-bold text-ink">الماتريال</h1>
           <p className="mt-0.5 text-label text-muted-ink">
-            مواد فرقتك وقسمك، وباقي الفرق لو حبيت تبص عليها.
+            ماتريال فرقتك وقسمك، وباقي الفرق لو حبيت تبص عليها.
           </p>
         </div>
         <GlobalSearch />
@@ -72,7 +72,7 @@ export function CollegePage() {
             <BookOpen className="h-4 w-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-micro font-semibold text-brand">مقرراتك</span>
+            <span className="block text-micro font-semibold text-brand">ماتريالك</span>
             <span className="mt-0.5 block truncate text-body font-bold text-ink">
               {myYear.name} · {myDept.name}
             </span>

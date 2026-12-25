@@ -36,6 +36,17 @@ interface MaterialItem {
 
 type MediaKind = "video" | "image" | "document" | "link";
 
+/** بعض العناوين بتكتب عربي ولاتيني ملزوقين (كتاب الPLC)، فبيتقرأوا كلمة واحدة.
+ *  بنفصلهم بمسافة، ولو العربي بينتهي بـ«ال» بنحط كشيدة عشان العربية تفضل صح. */
+function readableTitle(title: string): string {
+  if (!title) return title;
+  return title
+    .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g, '$1 $2')
+    .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g, '$1 $2')
+    .replace(/\u0627\u0644 (?=[A-Za-z0-9])/g, '\u0627\u0644\u0640 ');
+}
+
+
 const CATEGORY_LABELS: Record<string, string> = {
   lecture: "محاضرة",
   section: "سكشن",
@@ -180,15 +191,21 @@ export function DynamicMaterials({
 
   return (
     <>
-      <div className="mt-5 pt-4 border-t border-border/50 space-y-3">
-        <div className="flex items-center gap-2">
-          <FolderOpen className="w-4 h-4 text-primary" />
-          <h4 className="text-xs sm:text-sm font-bold text-foreground">
-            ماتريال وفيديوهات مضافة حديثاً
+      <div className="mt-3 space-y-2 rounded-xl border border-dashed border-hair bg-accent/20 p-2.5">
+        <div className="flex items-center gap-1.5">
+          <FolderOpen className="w-3.5 h-3.5 text-muted-ink" />
+          <h4 className="text-[10px] font-semibold text-muted-ink">
+            مضاف حديثاً
           </h4>
+          <span className="rounded bg-emerald-500/12 px-1 py-0.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
+            جديد
+          </span>
+          <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+            {materials.length.toLocaleString('ar-EG')}
+          </span>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {materials.map((item, index) => {
             const kind = detectMediaKind(item.file_url, item.category);
 
@@ -198,7 +215,7 @@ export function DynamicMaterials({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
-                className="p-2.5 rounded-xl bg-accent/25 border border-border/40 hover:border-primary/40 transition-all flex items-center justify-between gap-3"
+                className="p-2 rounded-lg bg-card border border-hair hover:border-brand/40 transition-all flex items-center justify-between gap-2.5"
               >
                 <div className="flex items-center gap-2.5 overflow-hidden">
                   <div
@@ -221,7 +238,7 @@ export function DynamicMaterials({
 
                   <div className="overflow-hidden">
                     <p className="font-bold text-xs sm:text-sm truncate text-foreground">
-                      {item.title}
+                      {readableTitle(item.title)}
                     </p>
                     <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                       <span>{CATEGORY_LABELS[item.category] || item.category}</span>
@@ -244,7 +261,7 @@ export function DynamicMaterials({
                       trackView(item.id);
                       setActiveMedia(item);
                     }}
-                    className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
                   >
                     {kind === "video" ? (
                       <>
@@ -262,7 +279,7 @@ export function DynamicMaterials({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackView(item.id)}
-                    className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 shrink-0"
+                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0"
                   >
                     {item.file_url.includes("supabase") ? (
                       <>

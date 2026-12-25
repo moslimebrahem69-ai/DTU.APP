@@ -80,30 +80,47 @@ export interface PresenceStats {
   peak: number;
 }
 
-/** أرقام العدّاد للأدمن بس، بتتحدث كل 20 ثانية. */
-export function usePresenceStats(enabled: boolean) {
-  const [stats, setStats] = useState<PresenceStats | null>(null);
-  const [ready, setReady] = useState(false);
-  const [errorText, setErrorText] = useState<string | null>(null);
+export type PresenceState =
+  | { status: "loading" }
+  | { status: "ok"; stats: PresenceStats }
+  | { status: "error"; message: string };
+
+/**
+ * أرقام العدّاد للأدمن بس، بتتحدث كل 20 ثانية.
+ * الحالات متفرقة عن بعضها عمدًا: "لسه بيقرأ" و"قرأ وفشل" و"قرأ صفر"
+ * تلات حاجات مختلفة، والكارت لازم يقول أي واحدة فيهم.
+ */
+export function usePresenceState(enabled: boolean) {
+  const [state, setState] = useState<PresenceState>({ status: "loading" });
 
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
 
     const load = async () => {
-      const { data, error } = await supabase.rpc("presence_stats");
-      if (!alive) return;
-      if (error) {
-        setErrorText(error.message || "read failed");
-        setReady(true);
-        return;
+      try {
+        const { data, error } = await supabase.rpc("presence_stats");
+        if (!alive) return;
+        if (error) {
+          setState({ status: "error", message: error.message || "read failed" });
+          return;
+        }
+        const row = Array.isArray(data) ? data[0] : data;
+        if (!row) {
+          setState({ status: "error", message: "no rows returned" });
+          return;
+        }
+        setState({
+          status: "ok",
+          stats: { live: Number(row.live ?? 0), peak: Number(row.peak ?? 0) },
+        });
+      } catch (err) {
+        if (!alive) return;
+        setState({
+          status: "error",
+          message: err instanceof Error ? err.message : String(err),
+        });
       }
-      setErrorText(null);
-      const row = Array.isArray(data) ? data[0] : data;
-      if (row) {
-        setStats({ live: Number(row.live ?? 0), peak: Number(row.peak ?? 0) });
-      }
-      setReady(true);
     };
 
     void load();
@@ -114,5 +131,5 @@ export function usePresenceStats(enabled: boolean) {
     };
   }, [enabled]);
 
-  return { stats, ready, errorText };
+  return state;
 }

@@ -20,10 +20,27 @@ root.render(
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    registerSW({ 
+    const updateSW = registerSW({
       immediate: false,
-      onNeedRefresh() {},
-      onOfflineReady() {}
+      // نسخة جديدة نزلت: بنطبّقها بدل ما الصفحة تفضل شغالة على بندل قديم
+      // لحد ما حد يعمل هارد ريفريش. بنستنى لحظة آمنة، ومش بنقطع امتحان مفتوح.
+      onNeedRefresh() {
+        const apply = () => {
+          if (document.querySelector('[data-exam-player]')) return;
+          void updateSW(true);
+        };
+        if (document.visibilityState === 'visible') {
+          window.setTimeout(apply, 1200);
+        } else {
+          document.addEventListener('visibilitychange', function once() {
+            if (document.visibilityState === 'visible') {
+              document.removeEventListener('visibilitychange', once);
+              apply();
+            }
+          });
+        }
+      },
+      onOfflineReady() {},
     });
   });
 }

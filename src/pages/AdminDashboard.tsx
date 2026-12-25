@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
-import { usePresenceStats } from "../lib/presence";
+import { usePresenceState } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import {
   Lock,
@@ -223,7 +223,7 @@ export function AdminDashboard() {
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
   const [fetchingData, setFetchingData] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const { stats: presence, ready: presenceReady, errorText: presenceError } = usePresenceStats(Boolean(session));
+  const presence = usePresenceState(Boolean(session));
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterYear, setFilterYear] = useState("all");
@@ -1160,7 +1160,7 @@ export function AdminDashboard() {
                     </span>
                   </p>
                   <p className="text-2xl sm:text-3xl font-black tabular-nums leading-tight">
-                    {presence ? presence.live : presenceReady ? "—" : "…"}
+                    {presence.status === "ok" ? presence.stats.live : presence.status === "loading" ? "…" : "—"}
                   </p>
                 </div>
               </div>
@@ -1170,18 +1170,20 @@ export function AdminDashboard() {
               <div className="min-w-0 text-right border-s border-border/50 ps-4 sm:border-0 sm:ps-0">
                 <p className="text-[11px] sm:text-xs text-muted-foreground font-medium whitespace-nowrap">أعلى رقم النهاردة</p>
                 <p className="text-2xl sm:text-3xl font-black tabular-nums leading-tight text-primary">
-                  {presence ? presence.peak : presenceReady ? "—" : "…"}
+                  {presence.status === "ok" ? presence.stats.peak : presence.status === "loading" ? "…" : "—"}
                 </p>
               </div>
             </div>
 
-            <div className="sm:ms-auto">
-              <p className="text-[11px] text-muted-foreground/80 leading-relaxed">
-                عدّ مجهول بالكامل: من غير أسماء أو إيميلات أو أجهزة. التبويب المقفول بيخرج من العدّ خلال 90 ثانية.
-              </p>
-              {presenceError && (
-                <p className="text-[10px] text-amber-500 mt-1 font-mono break-all">
-                  {presenceError}
+            <div className="sm:ms-auto min-w-0">
+              {presence.status === "error" ? (
+                <div className="text-[11px] leading-relaxed">
+                  <p className="font-bold text-amber-500">تعذّر قراءة العدّاد</p>
+                  <p className="text-muted-foreground/80 font-mono break-all">{presence.message}</p>
+                </div>
+              ) : (
+                <p className="text-[11px] text-muted-foreground/80 leading-relaxed">
+                  عدّ مجهول بالكامل: من غير أسماء أو إيميلات أو أجهزة. التبويب المقفول بيخرج من العدّ خلال 90 ثانية.
                 </p>
               )}
             </div>

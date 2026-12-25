@@ -402,7 +402,6 @@ export const year2MechatronicsCourses: Record<string, Course[]> = {
       materials: [
         { name: 'محاضرات', url: 'https://drive.google.com/drive/folders/1v6ffHnklflywdh_kVPwuqVoSPKWZF1co?usp=drive_link', type: 'lectures' },
         { name: 'شيتات & حل الشيتات', url: 'https://drive.google.com/drive/folders/108amHEh3Sj94haacjh-2nuvAdTr7SVuE?usp=drive_link', type: 'sheets' },
-        { name: 'محاضرات مترجمه', url: 'https://drive.google.com/drive/folders/1bLVlA_f91vmWSxSp5zzLtJL8yhmJjMra?usp=drive_link', type: 'notes' },
         { name: 'مراجعات & ملخصات', url: 'https://drive.google.com/drive/folders/1tsI4DVVwj2XkMgT-xyG5YCRemgbbYK-3?usp=drive_link', type: 'notes' },
         { name: 'امتحانات سابقه', url: 'https://drive.google.com/drive/folders/1SZq3gI9EjzsQlOcqDgvrvcPbwIc0QSEg?usp=drive_link', type: 'exams' },
         {name: 'سكاشن', url: 'https://drive.google.com/drive/folders/10UwI91FLVhlk1OhJY6XkTLJMK4mskCO3?usp=drive_link', type: 'sections'}
@@ -444,7 +443,6 @@ export const year2MechatronicsCourses: Record<string, Course[]> = {
         { name: 'امتحانات سابقه', url: 'https://drive.google.com/drive/folders/1qUjy1kBn5NeVsTAGUklFrEuynTCLhdzS?usp=drive_link', type: 'exams' },
         { name: 'PC (قديم)', url: 'https://drive.google.com/drive/folders/1XfBO61JMk3PIhz5Kdi_U-6TtGWl0rDOb?usp=drive_link', type: 'notes' },
         { name: 'مراجعات & ملخصات', url: 'https://drive.google.com/drive/folders/16VSvIbloVuVuYnBWBX2AFfat8pLf3vqU?usp=drive_link', type: 'notes' },
-        { name: 'مشاريع C++', url: 'https://drive.google.com/drive/folders/1lUvDDC2SksXgs23hMtUDJOBdazolHKPv?usp=drive_link', type: 'other' }
       ]
     },
     {
@@ -457,7 +455,6 @@ export const year2MechatronicsCourses: Record<string, Course[]> = {
         { name: 'شيتات', url: 'https://drive.google.com/drive/folders/1ebrTuNgTJL-ivB7E2tmCf2LwnRrCALfw?usp=drive_link', type: 'sheets' },
         { name: 'مراجعات & ملخصات', url: 'https://drive.google.com/drive/folders/1_6NWqJvZG4cwRYkRXYFbZfR--H6lZTrh?usp=drive_link', type: 'notes' },
         { name: 'امتحانات سابقه', url: 'https://drive.google.com/drive/folders/1YAgp9Yx1CACuIqZRFOZlCqFpNqw0Qxho?usp=drive_link', type: 'exams' },
-        { name: 'مشاريع PLC', url: 'https://drive.google.com/drive/folders/1xg75Mbjr9wh8epYA3nKlkHmYh2zIP-rG?usp=drive_link', type: 'other' }
       ]
     }
   ],
