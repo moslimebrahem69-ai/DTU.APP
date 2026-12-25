@@ -191,7 +191,7 @@ export function DynamicMaterials({
 
   return (
     <>
-      <div className="mt-3 space-y-2 rounded-xl border border-dashed border-hair bg-accent/20 p-2.5">
+      <div className="space-y-2 rounded-xl border border-dashed border-hair bg-accent/20 p-2.5">
         <div className="flex items-center gap-1.5">
           <FolderOpen className="w-3.5 h-3.5 text-muted-ink" />
           <h4 className="text-[10px] font-semibold text-muted-ink">
