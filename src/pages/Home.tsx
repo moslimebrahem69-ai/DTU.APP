@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
 import { TrainingBanner } from '../components/Home/TrainingBanner';
+import { WeekAhead } from '../components/Home/WeekAhead';
 import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { FINALS_PLAN } from '../data/finalsData';
@@ -171,6 +172,10 @@ export function Home() {
   const [expandedAnnId, setExpandedAnnId] = useState<string | null>(null);
   const [examPanelOpen, setExamPanelOpen] = useState(false);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
+  /* ذيل الصفحة: بنقيس المساحة الفاضية تحت آخر كارت. لو فيه مساحة
+     حقيقية بنحط فيها جدول الطالب، ولو الصفحة طويلة مفيش حاجة بتتكرر. */
+  const tailProbeRef = useRef<HTMLDivElement | null>(null);
+  const [tailRoom, setTailRoom] = useState(0);
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
       return Notification.permission;
@@ -259,6 +264,27 @@ export function Home() {
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
+
+  useEffect(() => {
+    const measure = () => {
+      const el = tailProbeRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      setTailRoom(Math.max(0, Math.round(window.innerHeight - rect.bottom)));
+    };
+    measure();
+    const t = setTimeout(measure, 600);
+    const t2 = setTimeout(measure, 1600);
+    window.addEventListener('resize', measure);
+    const ro = new ResizeObserver(measure);
+    if (document.body) ro.observe(document.body);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(t2);
+      window.removeEventListener('resize', measure);
+      ro.disconnect();
+    };
+  }, [announcements.length]);
 
   /* ── إعلانات المنصة (Supabase) ─────────────────────────────────── */
   useEffect(() => {
@@ -882,6 +908,10 @@ export function Home() {
         </div>
         <ChevronLeft className="ms-auto h-3.5 w-3.5 shrink-0 text-[#B3B8C4]" />
       </button>
+
+      {/* المساحة الفاضية تحت آخر كارت: بنقيسها هنا وبعدين نملأها بالجدول */}
+      <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
+      {tailRoom >= 150 && <WeekAhead />}
     </div>
   );
 }
