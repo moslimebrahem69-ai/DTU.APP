@@ -17,7 +17,7 @@ import {
   fullDate,
   isPast,
   monthName,
-  timeOf,
+  timeRangeLabel,
   whenLabel,
   downloadIcs,
   type Training,
@@ -70,11 +70,12 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
           <h3 className="mt-1 text-title font-bold leading-snug text-ink">{item.title}</h3>
 
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-sub">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3 shrink-0" />
-              {timeOf(item.starts_at)}
-              {item.ends_at ? ` — ${timeOf(item.ends_at)}` : ''}
-            </span>
+            {timeRangeLabel(item.starts_at, item.ends_at) && (
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3 shrink-0" />
+                {timeRangeLabel(item.starts_at, item.ends_at)}
+              </span>
+            )}
             {item.location && (
               <span className="inline-flex min-w-0 items-center gap-1">
                 <MapPin className="h-3 w-3 shrink-0" />

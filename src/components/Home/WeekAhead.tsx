@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CalendarClock, ChevronLeft, Clock, MapPin } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { SCHEDULE_DATA, PERIODS, DAYS_MAP } from '../../data/scheduleData';
 import { slotKind, placeAddsInfo, type SlotKind } from '../../data/slotKind';
 import { readUserExams, daysLeft } from './ExamCountdown';
@@ -28,7 +28,7 @@ interface DayGroup {
   items: Array<{ id: string; time: string; course: string; kind: SlotKind; place: string }>;
 }
 
-/** جدول الطالب الحقيقي: أقرب ٣ أيام فيها محاضرات أو سكاشن لسكشنه. */
+/** جدول الطالب الحقيقي: أقرب أيام فيها محاضرات أو سكاشن لسكشنه. */
 function nextDays(section: number, now = new Date()): DayGroup[] {
   const groups: DayGroup[] = [];
   const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -70,34 +70,18 @@ function nextDays(section: number, now = new Date()): DayGroup[] {
 }
 
 /**
- * ذيل الرئيسية: بيتعرض بس لما الصفحة تخلص قبل آخر الشاشة، وبيملاها
- * بجدول الطالب الحقيقي (أو أقرب امتحاناته لو مفيش محاضرات).
+ * آخر قسم في الرئيسية: الأيام الجاية، بنفس لغة الصفحة — عنوان على الخلفية
+ * وسطور مفصولة بخط شعري، من غير كارت.
  * مفيش داتا وهمية: لو مفيش حاجة حقيقية تتقال، المكوّن مش بيظهر خالص.
  */
-export function WeekAhead({
-  compact = false,
-  mini = false,
-  room = 0,
-}: {
-  compact?: boolean;
-  mini?: boolean;
-  /** المساحة الفاضية اللي اتقاست، عشان السطر المضغوط يملأها بالظبط */
-  room?: number;
-}) {
+export function WeekAhead({ room = 0 }: { room?: number }) {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
   const section = Number(profile?.section ?? 0);
 
   const allDays = useMemo(() => (section > 0 ? nextDays(section) : []), [section]);
-  // عدد الأيام بيتبع المساحة الحقيقية: مساحة أكبر = أيام أكتر، مش كارت فاضي متمدّد.
-  const dayLimit = compact ? 1 : room >= 300 ? 3 : room >= 200 ? 2 : 1;
-  const days = useMemo(
-    () =>
-      compact
-        ? allDays.slice(0, 1).map((d) => ({ ...d, items: d.items.slice(0, 2) }))
-        : allDays.slice(0, dayLimit),
-    [allDays, compact, dayLimit],
-  );
+  // عدد الأيام بيتبع المساحة الحقيقية: مساحة أكبر = أيام أكتر، مش قايمة متمدّدة.
+  const days = useMemo(() => allDays.slice(0, room >= 300 ? 3 : 2), [allDays, room]);
   const exams = useMemo(
     () =>
       readUserExams()
@@ -110,107 +94,65 @@ export function WeekAhead({
 
   if (days.length === 0 && exams.length === 0) return null;
 
-  // أصغر نسخة: سطر واحد بيملأ أي فراغ بين ٢٨ و٩٦ بكسل، فمفيش أرضية فاضية تحت آخر حاجة
-  if (mini) {
-    const firstDay = allDays[0];
-    const firstItem = firstDay?.items[0];
-    const firstExam = exams[0];
-    const target = firstDay ? '/schedule' : '/exams';
-    return (
-      <section
-        className="flex flex-col justify-center rounded-2xl border border-hair bg-card px-3"
-        style={{ minHeight: Math.max(36, Math.min(room - 34, 120)) }}
-      >
-        <button
-          type="button"
-          onClick={() => navigate(target)}
-          className="flex w-full items-center gap-2 py-1 text-start cursor-pointer"
-        >
-          <CalendarClock className="h-3.5 w-3.5 shrink-0 text-brand" />
-          <span className="shrink-0 text-label font-semibold text-ink">
-            {firstDay ? firstDay.label : 'أقرب امتحان'}
-          </span>
-          {firstItem ? (
-            <>
-              <span className="tnum shrink-0 text-micro text-muted-ink">{firstItem.time}</span>
-              <span className="min-w-0 flex-1 truncate text-label font-semibold text-sub">{firstItem.course}</span>
-            </>
-          ) : (
-            <span className="min-w-0 flex-1 truncate text-label font-semibold text-sub">{firstExam?.name}</span>
-          )}
-          <ChevronLeft className="h-3 w-3 shrink-0 text-muted-ink" />
-        </button>
-      </section>
-    );
-  }
-
   return (
-    <section
-      className="flex flex-col justify-center rounded-2xl border border-hair bg-card p-3"
-      style={compact && room > 0 ? { minHeight: Math.max(56, room - 34) } : undefined}
-    >
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-label font-semibold text-ink">
-          <CalendarClock className="h-3.5 w-3.5 text-brand" />
+    <section>
+      <div className="flex items-baseline justify-between gap-2 px-1">
+        <h2 className="text-micro font-semibold text-muted-ink">
           {days.length > 0 ? 'الأيام الجاية' : 'أقرب امتحاناتك'}
-        </span>
+        </h2>
         <button
           type="button"
           onClick={() => navigate(days.length > 0 ? '/schedule' : '/exams')}
-          className="flex items-center gap-0.5 text-micro font-semibold text-brand cursor-pointer"
+          className="text-micro font-semibold text-brand cursor-pointer"
         >
           {days.length > 0 ? 'الجدول كامل' : 'كل الامتحانات'}
-          <ChevronLeft className="h-3 w-3" />
         </button>
       </div>
 
       {days.length > 0 ? (
-        <div className={`mt-2 space-y-2 ${compact ? 'flex-1' : ''}`}>
+        <div className="mt-1 divide-y divide-hair border-y border-hair">
           {days.map((day) => (
-            <div key={day.label + day.dateLabel}>
+            <div key={day.label + day.dateLabel} className="py-2">
               <div className="flex items-baseline gap-1.5">
                 <span className="text-body-sm font-bold text-ink">{day.label}</span>
                 <span className="text-micro text-muted-ink">{day.dateLabel}</span>
               </div>
               <div className="mt-1 space-y-1">
                 {day.items.map((item) => (
-                  <div key={item.id} className="flex items-center gap-2 text-label text-sub">
-                    <span className="tnum w-[4.5rem] shrink-0 text-muted-ink">{item.time}</span>
-                    <span className="min-w-0 flex-1 truncate font-semibold text-ink">{item.course}</span>
-                    <span
-                      className={`shrink-0 rounded-md border px-1.5 py-px text-micro font-semibold ${item.kind.tone}`}
-                    >
-                      {item.kind.label}
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigate('/schedule')}
+                    className="flex w-full items-center gap-2.5 text-start cursor-pointer"
+                  >
+                    <span dir="ltr" className="tnum w-[3.2rem] shrink-0 text-micro font-medium text-muted-ink">
+                      {item.time}
                     </span>
+                    <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{item.course}</span>
                     {item.place && (
-                      <span className="hidden min-w-0 items-center gap-0.5 text-micro text-muted-ink sm:flex">
-                        <MapPin className="h-2.5 w-2.5 shrink-0" />
-                        <span className="truncate">{item.place}</span>
-                      </span>
+                      <span className="hidden shrink-0 text-micro text-muted-ink min-[350px]:inline">{item.place}</span>
                     )}
-                  </div>
+                    <span className={`shrink-0 text-micro font-semibold ${item.kind.ink}`}>{item.kind.label}</span>
+                  </button>
                 ))}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="mt-2 space-y-1.5">
+        <div className="mt-1 divide-y divide-hair border-y border-hair">
           {exams.map((exam) => (
             <button
               key={exam.id}
               type="button"
               onClick={() => navigate('/exams')}
-              className="flex w-full items-center gap-2 rounded-xl border border-hair bg-canvas px-2.5 py-2 text-start cursor-pointer"
+              className="flex w-full items-center gap-2.5 py-2 text-start cursor-pointer"
             >
-              <span className="tnum grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-body font-bold text-brand">
-                {exam.n}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{exam.name}</span>
-              <span className="inline-flex shrink-0 items-center gap-0.5 text-micro text-muted-ink">
-                <Clock className="h-2.5 w-2.5" />
+              <span className="tnum w-[3.2rem] shrink-0 text-micro font-medium text-muted-ink">
                 {exam.n === 0 ? 'النهاردة' : exam.n === 1 ? 'بكرة' : `${exam.n} يوم`}
               </span>
+              <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{exam.name}</span>
+              <Clock className="h-3 w-3 shrink-0 text-muted-ink" />
             </button>
           ))}
         </div>

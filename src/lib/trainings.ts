@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { clockLabel, isMidnight } from './clock';
 
 /* ── التدريبات والإيفنتس: النوع والقراءة والتواريخ ─────────────────────────
    الجدول في Supabase اسمه trainings. لحد ما الأدمن ينفّذ سكربت SQL
@@ -96,6 +97,20 @@ export const monthName = (iso: string) => monthFmt.format(new Date(iso));
 export const fullDate = (iso: string) => fullFmt.format(new Date(iso));
 export const shortDate = (iso: string) => shortFmt.format(new Date(iso));
 export const timeOf = (iso: string) => timeFmt.format(new Date(iso));
+
+/**
+ * موعد التدريب للعرض: التدريب بيتخزن بتاريخ + وقت، وبعضها متخزن على 12 بالليل
+ * لأنه تاريخ بدء من غير ساعة (زي تدريب بيبدأ أول يوم في الشهر). في الحالة دي
+ * بنعرض التاريخ من غير ساعة بدل «12:00 ص» اللي مش معناها حاجة.
+ */
+export function timeRangeLabel(startIso: string, endIso?: string | null): string | null {
+  const start = new Date(startIso);
+  if (isMidnight(start)) return null;
+  const begin = clockLabel(start);
+  if (!endIso) return begin;
+  const end = new Date(endIso);
+  return isMidnight(end) ? begin : `${begin} — ${clockLabel(end)}`;
+}
 
 function startOfDay(d: Date): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();

@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
-import { BackgroundAnimation } from '../Animations/BackgroundAnimation';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -20,7 +19,6 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <BackgroundAnimation />
       <Header />
       <main className="pt-14 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-10">

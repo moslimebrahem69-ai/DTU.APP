@@ -6,7 +6,10 @@ import type { ScheduleItem } from './scheduleData';
 
 export interface SlotKind {
   label: string;
+  /** شكل الشارة: خلفية + إطار + لون نص */
   tone: string;
+  /** لون النص لوحده، للأسطر المضغوطة */
+  ink: string;
   dot: string;
 }
 
@@ -16,6 +19,7 @@ export function slotKind(item: Pick<ScheduleItem, 'type' | 'location'>): SlotKin
     return {
       label: 'محاضرة',
       tone: 'bg-brand-tint text-brand border-brand-hair',
+      ink: 'text-brand',
       dot: 'bg-brand',
     };
   }
@@ -23,12 +27,14 @@ export function slotKind(item: Pick<ScheduleItem, 'type' | 'location'>): SlotKin
     return {
       label: 'معمل',
       tone: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400',
+      ink: 'text-amber-600 dark:text-amber-400',
       dot: 'bg-amber-500',
     };
   }
   return {
     label: 'سكشن',
     tone: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400',
+    ink: 'text-emerald-600 dark:text-emerald-400',
     dot: 'bg-emerald-500',
   };
 }

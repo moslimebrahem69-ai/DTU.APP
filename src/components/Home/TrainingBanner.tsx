@@ -1,16 +1,34 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarDays, ChevronLeft, Clock, MapPin, X } from 'lucide-react';
 import {
   KIND_LABELS,
   fetchActiveTrainings,
   isSoon,
-  timeOf,
+  timeRangeLabel,
   whenLabel,
   type Training,
 } from '../../lib/trainings';
 
 const DISMISS_KEY = 'dtu-dismissed-trainings';
+
+/**
+ * مكان مكتوب عربي وإنجليزي مع بعض: الكسر جوه «On-site» بيقطع الأقواس ويقلبها.
+ * فبنمنع الكسر جوه أي كلمة، والكسر يبقى بين الكلمات بس.
+ */
+function PlaceText({ text }: { text: string }) {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {tokens.map((tok, i) => (
+        <Fragment key={i}>
+          <span className="whitespace-nowrap">{tok}</span>
+          {i < tokens.length - 1 ? ' ' : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 function readDismissed(): string[] {
   try {
@@ -53,6 +71,8 @@ export function TrainingBanner() {
   };
 
   const tomorrow = whenLabel(item.starts_at) === 'بكرة';
+  // التدريبات المتخزنة بتاريخ من غير ساعة مش بنعرضلها وقت، بدل «12:00 ص».
+  const when = timeRangeLabel(item.starts_at, item.ends_at);
 
   return (
     <section className="rounded-2xl border border-brand-hair bg-brand-tint p-3">
@@ -77,16 +97,19 @@ export function TrainingBanner() {
               </span>
             )}
           </div>
-          <div className="mt-0.5 truncate text-title font-bold text-ink">{item.title}</div>
+          {/* العنوان بيلف كامل: اسم التدريب بيتقطع لو اتقص، والبانر بياخد اللي يلزمه. */}
+          <div className="mt-0.5 text-title font-bold leading-snug text-ink">{item.title}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-label text-sub">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3" />
-              {timeOf(item.starts_at)}
-            </span>
+            {when && (
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3" />
+                {when}
+              </span>
+            )}
             {item.location && (
               <span className="inline-flex min-w-0 items-center gap-1">
                 <MapPin className="h-3 w-3 shrink-0" />
-                <span className="truncate">{item.location}</span>
+                <span className="line-clamp-2"><PlaceText text={item.location} /></span>
               </span>
             )}
             <span className="inline-flex items-center gap-0.5 font-semibold text-brand">

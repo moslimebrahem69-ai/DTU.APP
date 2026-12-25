@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
-  Bot,
   Youtube,
   GraduationCap,
   BookOpen,
@@ -25,16 +24,11 @@ import {
   ThumbsUp,
   Heart,
   Flame,
-  Clock,
-  CalendarDays,
-  MapPin,
-  TrendingUp,
   ArrowLeft,
   FolderKanban,
   Store,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
-import { TrainingBanner } from '../components/Home/TrainingBanner';
 import { WeekAhead } from '../components/Home/WeekAhead';
 import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
@@ -43,7 +37,15 @@ import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
-import { todayFocusMinutes, DAILY_GOAL_MINUTES } from '../lib/focusLog';
+import { todayFocusMinutes } from '../lib/focusLog';
+import {
+  KIND_LABELS,
+  fetchActiveTrainings,
+  isSoon,
+  timeRangeLabel,
+  whenLabel,
+  type Training,
+} from '../lib/trainings';
 
 type ReactionKey = 'like' | 'heart' | 'fire';
 
@@ -217,6 +219,9 @@ export function Home() {
   const [expandedAnnId, setExpandedAnnId] = useState<string | null>(null);
   const [examPanelOpen, setExamPanelOpen] = useState(false);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
+  /* آخر الصفحة: إعلانات وتدريبات كقايمة مضغوطة، مش كروت في أول الصفحة. */
+  const [trainings, setTrainings] = useState<Training[]>([]);
+  const [feedOpen, setFeedOpen] = useState(false);
   /* ذيل الصفحة: بنقيس المساحة الفاضية تحت آخر كارت. لو فيه مساحة
      حقيقية بنحط فيها جدول الطالب، ولو الصفحة طويلة مفيش حاجة بتتكرر. */
   const tailProbeRef = useRef<HTMLDivElement | null>(null);
@@ -298,7 +303,17 @@ export function Home() {
     return nextExam.hall ? `${label} · ${nextExam.hall}` : label;
   }, [nextExam]);
 
-  const focusPercent = Math.min(100, Math.round((focusMinutes / DAILY_GOAL_MINUTES) * 100));
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const res = await fetchActiveTrainings();
+      if (!alive || res.missing) return;
+      setTrainings(res.rows.filter(isSoon).slice(0, 3));
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onVisible = () => {
@@ -586,171 +601,147 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-2.5 pb-0">
-
-      {/* ── الترحيب + التاريخ ────────────────────────────────────── */}
-      <div className="flex items-center gap-2.5">
-        <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-brand text-brand-ink">
-          <Bot className="h-4 w-4" />
-        </div>
+    <div className="space-y-4 pb-0">
+      {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
+      <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-title font-bold text-ink">
-            {greeting}{studentFirstName ? `، ${studentFirstName}` : ''}
-          </div>
-          <div className="text-micro text-muted-ink">{todayLabel}</div>
+          <h1 className="text-title font-bold text-ink">
+            {greeting}
+            {studentFirstName ? `، ${studentFirstName}` : ''}
+          </h1>
+          <p className="mt-0.5 text-body-sm text-muted-ink">{todayLabel}</p>
         </div>
         <button
           type="button"
           onClick={handleEnableNotifications}
           aria-label="الإشعارات"
-          className="relative grid h-8 w-8 shrink-0 place-items-center rounded-[10px] border border-hair bg-card text-sub cursor-pointer"
+          className="relative -me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted-ink transition-colors active:bg-brand-tint cursor-pointer"
         >
           {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
           {notifPermission !== 'granted' && (
-            <i className="absolute end-[6px] top-[6px] h-[5px] w-[5px] rounded-full bg-brand ring-2 ring-card" />
+            <i className="absolute end-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand ring-2 ring-background" />
           )}
         </button>
-      </div>
+      </header>
 
-      {/* ── تدريب أو إيفنت قريب (بيظهر بس لو فيه حاجة قريبة) ─────── */}
-      <TrainingBanner />
+      {/* ── الهيرو: أقرب امتحان. السطح الوحيد اللي بيرتفع في الصفحة ── */}
+      <section className="rounded-2xl border border-brand-hair bg-card px-4 py-3.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-micro font-semibold text-brand">أقرب امتحان</span>
+          <button
+            type="button"
+            onClick={() => setExamPanelOpen((v) => !v)}
+            className="text-micro font-medium text-muted-ink cursor-pointer"
+          >
+            {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
+          </button>
+        </div>
 
-      {/* ── أقرب امتحان: سطح مميز، معلومة واحدة، مساحة صغيرة ────── */}
-      <section className="relative overflow-hidden rounded-2xl border border-brand-hair bg-card px-3 py-2.5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-bl from-brand-tint via-transparent to-transparent"
-        />
-        <div className="relative">
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
-              <i className="h-1.5 w-1.5 rounded-full bg-brand" />
-              أقرب امتحان
+        {nextExam ? (
+          <button
+            type="button"
+            onClick={() => navigate(nextExam.route || '/exams')}
+            className="mt-2 flex w-full items-end gap-3 text-start cursor-pointer"
+          >
+            {nextExam.n === 0 ? (
+              <span className="shrink-0 text-title font-bold leading-none text-brand">النهاردة</span>
+            ) : (
+              <span className="flex shrink-0 items-baseline gap-1">
+                <span className="tnum text-display font-bold leading-none text-ink">{nextExam.n}</span>
+                <span className="text-body-sm text-sub">يوم</span>
+              </span>
+            )}
+            <span className="min-w-0 flex-1">
+              <span className="block line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</span>
+              <span className="mt-0.5 block text-body-sm text-muted-ink">{examDateLabel}</span>
             </span>
+            <span className="hidden shrink-0 items-center gap-0.5 pb-0.5 text-micro font-semibold text-brand min-[360px]:flex">
+              راجع
+              <ArrowLeft className="h-3 w-3" />
+            </span>
+          </button>
+        ) : (
+          <div className="mt-2 flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <div className="text-body font-bold text-ink">مفيش امتحان مسجّل</div>
+              <div className="mt-0.5 text-body-sm text-muted-ink">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
+            </div>
             <button
               type="button"
-              onClick={() => setExamPanelOpen((v) => !v)}
-              className="text-micro font-medium text-brand/80 cursor-pointer"
+              onClick={() => setExamPanelOpen(true)}
+              className="h-8 shrink-0 rounded-lg bg-brand px-3 text-micro font-semibold text-brand-ink cursor-pointer"
             >
-              {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
+              أضف امتحان
             </button>
           </div>
+        )}
 
-          {nextExam ? (
-            <>
-              <div className="mt-1.5 flex items-center gap-2.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
-                  <span className="tnum text-body font-bold leading-none">{nextExam.n}</span>
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</div>
-                  <div className="mt-0.5 truncate text-micro text-sub">
-                    {nextExam.n === 0 ? 'النهاردة' : nextExam.n === 1 ? 'بكرة' : `فاضل ${nextExam.n.toLocaleString('ar-EG')} يوم`}
-                    {' · '}
-                    {examDateLabel}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate(nextExam.route || '/exams')}
-                  className="flex h-8 shrink-0 items-center gap-1 rounded-[10px] bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
-                >
-                  <ArrowLeft className="h-3 w-3" />
-                  راجع
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="mt-1.5 flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <div className="text-body-sm font-bold text-ink">مفيش امتحان مسجّل</div>
-                <div className="text-micro text-sub">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setExamPanelOpen(true)}
-                className="h-8 shrink-0 rounded-[10px] bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
-              >
-                أضف امتحان
-              </button>
-            </div>
-          )}
-
-          {examPanelOpen && (
-            <div className="mt-2.5 border-t border-brand-hair pt-2.5">
-              <ExamCountdown />
-            </div>
-          )}
-        </div>
+        {examPanelOpen && (
+          <div className="mt-3 border-t border-hair pt-3">
+            <ExamCountdown />
+          </div>
+        )}
       </section>
 
-      {/* ── النهاردة: جدول الطالب الحقيقي ────────────────────────── */}
-      <section className="rounded-2xl border border-hair bg-card">
-        <div className="flex items-center justify-between gap-2 px-3 pb-1 pt-2.5">
-          <h2 className="flex min-w-0 items-baseline gap-1.5 text-body font-bold text-ink">
+      {/* ── النهاردة: خط زمني، سطر لكل حصة، من غير كارت ───────────── */}
+      <section>
+        <div className="flex items-baseline justify-between gap-2 px-1">
+          <h2 className="text-micro font-semibold text-muted-ink">
             النهاردة
-            <span className="truncate text-micro font-medium text-muted-ink">
-              {plan.today ? DAY_LABEL[plan.today] ?? '' : ''}
-            </span>
+            {plan.today ? ` · ${DAY_LABEL[plan.today] ?? ''}` : ''}
           </h2>
           <button
             type="button"
             onClick={() => navigate('/schedule')}
-            className="shrink-0 text-micro font-semibold text-brand cursor-pointer"
+            className="text-micro font-semibold text-brand cursor-pointer"
           >
             الجدول
           </button>
         </div>
 
         {plan.items.length > 0 ? (
-          <ul className="px-1.5 pb-1.5">
+          <ul className="mt-1">
             {plan.items.map((slot) => (
               <li key={slot.id}>
                 <button
                   type="button"
                   onClick={() => navigate('/schedule')}
-                  className="flex w-full items-center gap-2 rounded-xl px-1.5 py-1.5 text-start transition-colors hover:bg-canvas active:bg-brand-tint cursor-pointer"
+                  className="flex w-full items-center gap-2.5 py-2 text-start cursor-pointer"
                 >
-                  <span dir="ltr" className="tnum w-[3.4rem] shrink-0 text-label font-bold text-ink">
-                    {slot.time}
+                  <span aria-hidden="true" className="relative flex w-2 shrink-0 self-stretch justify-center">
+                    <i className="absolute inset-y-0 w-px bg-hair" />
+                    <i className={`relative mt-[9px] h-1.5 w-1.5 rounded-full ring-2 ring-background ${slot.kind.dot}`} />
                   </span>
-                  <span
-                    className={`shrink-0 rounded-md border px-1.5 py-px text-micro font-semibold ${slot.kind.tone}`}
-                  >
-                    {slot.kind.label}
+                  <span dir="ltr" className="tnum w-[3.7rem] shrink-0 whitespace-nowrap text-body-sm font-bold text-ink">
+                    {slot.time}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{slot.course}</span>
                   {slot.place && (
-                    <span className="hidden shrink-0 items-center gap-0.5 text-micro text-muted-ink min-[340px]:flex">
-                      <MapPin className="h-2.5 w-2.5" />
-                      <span className="max-w-[5.5rem] truncate">{slot.place}</span>
-                    </span>
+                    <span className="hidden shrink-0 text-micro text-muted-ink min-[350px]:inline">{slot.place}</span>
                   )}
+                  <span className={`shrink-0 text-micro font-semibold ${slot.kind.ink}`}>{slot.kind.label}</span>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="flex items-center gap-1.5 px-3 pb-2.5 text-label text-sub">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-            <span>
-              مفيش محاضرات النهاردة
-              {plan.next ? ` · أقرب يوم ${plan.next.day}: ${slotCount(plan.next.count)}` : ''}
-            </span>
+          <p className="mt-1 px-1 text-body-sm text-muted-ink">
+            مفيش محاضرات النهاردة
+            {plan.next ? ` · أقرب يوم ${plan.next.day}: ${slotCount(plan.next.count)}` : ''}
           </p>
         )}
       </section>
 
-      {/* ── الأدوات: دوك ٤×٢، أيقونة واسم، من غير أسهم ──────────── */}
-      <section className="space-y-2">
+      {/* ── الأدوات: دوك ٤×٢، سطح واحد ونصف قطر واحد ─────────────── */}
+      <section>
         <div className="flex items-baseline justify-between gap-2 px-1">
-          <h2 className="text-body font-bold text-ink">الأدوات</h2>
+          <h2 className="text-micro font-semibold text-muted-ink">الأدوات</h2>
           <button
             type="button"
             onClick={() => navigate('/timer')}
-            className="flex items-baseline gap-1 text-micro text-muted-ink cursor-pointer"
+            className="flex items-baseline gap-1 text-micro cursor-pointer"
           >
-            <span>تركيز اليوم</span>
+            <span className="text-muted-ink">تركيز اليوم</span>
             {focusMinutes > 0 ? (
               <span className="tnum font-bold text-ink">{focusMinutes.toLocaleString('ar-EG')} دقيقة</span>
             ) : (
@@ -759,18 +750,16 @@ export function Home() {
           </button>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="mt-1.5 grid grid-cols-4 gap-2">
           {tools.map((tool) => (
             <button
               key={tool.id}
               type="button"
               onClick={() => navigate(tool.route)}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-1 pb-2 pt-2.5 transition-all active:scale-[0.97] active:border-brand/40 active:bg-brand-tint cursor-pointer"
+              className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-3 transition-colors active:bg-brand-tint cursor-pointer"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
-                <tool.icon className="h-[18px] w-[18px]" />
-              </span>
-              <span className="w-full truncate text-center text-label font-semibold leading-tight text-ink">
+              <tool.icon className="h-[18px] w-[18px] text-brand" />
+              <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">
                 {tool.title}
               </span>
             </button>
@@ -778,232 +767,262 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── إعلانات المنصة ─────────────────────────────────────── */}
-      {announcements.length > 0 && (
-        <section className="space-y-2">
-          <div className="flex items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-1.5 text-micro font-semibold text-muted-ink">
-              <Megaphone className="h-3 w-3 text-brand" />
-              إعلانات المنصة
-            </div>
-            <div className="flex items-center gap-0.5 rounded-lg border border-hair bg-card p-0.5">
+      {/* ── حنكش: صف بنفس سطح الدوك ───────────────────────────────── */}
+      <button
+        type="button"
+        onClick={() => navigate('/ai-tutor')}
+        className="flex w-full items-center gap-3 rounded-2xl bg-card px-4 py-3 text-start transition-colors active:bg-brand-tint cursor-pointer"
+      >
+        <MessageSquare className="h-4 w-4 shrink-0 text-brand" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-body-sm font-semibold text-ink">اسأل حنكش</span>
+          <span className="mt-0.5 block truncate text-micro text-muted-ink">شرح أي محاضرة أو مسألة في ثانية</span>
+        </span>
+        <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-muted-ink" />
+      </button>
+
+      {/* ── إعلانات وتدريبات: قايمة مضغوطة في آخر الصفحة ──────────── */}
+      {(announcements.length > 0 || trainings.length > 0) && (
+        <section>
+          <div className="flex items-baseline justify-between gap-2 px-1">
+            <h2 className="text-micro font-semibold text-muted-ink">إعلانات وتدريبات</h2>
+            <button
+              type="button"
+              onClick={() => setFeedOpen((v) => !v)}
+              className="text-micro font-semibold text-brand cursor-pointer"
+            >
+              {feedOpen ? 'أقل' : 'شوف الكل'}
+            </button>
+          </div>
+
+          {feedOpen && (
+            <div className="mt-1.5 flex items-center gap-0.5 px-1">
               {YEAR_FILTER_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => handleYearFilterChange(opt.id)}
-                  className={`rounded-md px-2 py-1 text-micro font-semibold transition-colors cursor-pointer ${
-                    selectedYearFilter === opt.id
-                      ? 'bg-brand text-brand-ink'
-                      : 'text-muted-ink hover:text-ink'
+                  className={`rounded-md px-1.5 py-0.5 text-micro font-semibold transition-colors cursor-pointer ${
+                    selectedYearFilter === opt.id ? 'text-brand' : 'text-muted-ink'
                   }`}
                 >
                   {opt.label}
                 </button>
               ))}
             </div>
-          </div>
+          )}
 
-          <AnimatePresence initial={false}>
-            {visibleAnnouncements.slice(0, 3).map((item) => {
-              const style = priorityOf(item.priority);
-              const IconComp = style.Icon;
-              const activeReactions = userReactions[item.id] || [];
-              const isOpen = expandedAnnId === item.id;
-              const isCommentsOpen = expandedCommentsId === item.id;
-              const itemComments = commentsByAnn[item.id] || [];
-
+          <div className="mt-1 divide-y divide-hair border-y border-hair">
+            {trainings.map((t) => {
+              const when = whenLabel(t.starts_at);
+              const clock = timeRangeLabel(t.starts_at, t.ends_at);
               return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden rounded-2xl border border-hair bg-card"
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => navigate('/trainings')}
+                  className="flex w-full items-start gap-2.5 py-2 text-start cursor-pointer"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setExpandedAnnId(isOpen ? null : item.id)}
-                    className="flex w-full items-center gap-2 px-3 py-2.5 text-start cursor-pointer"
+                  <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-body-sm font-semibold leading-snug text-ink">{t.title}</span>
+                    <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
+                      {KIND_LABELS[t.kind]} · {when}
+                      {clock ? ` · ${clock}` : ''}
+                      {t.location ? ` · ${t.location}` : ''}
+                    </span>
+                  </span>
+                  <ChevronLeft className="mt-0.5 h-3 w-3 shrink-0 text-muted-ink" />
+                </button>
+              );
+            })}
+
+            <AnimatePresence initial={false}>
+              {visibleAnnouncements.slice(0, feedOpen ? visibleAnnouncements.length : 2).map((item) => {
+                const style = priorityOf(item.priority);
+                const IconComp = style.Icon;
+                const activeReactions = userReactions[item.id] || [];
+                const isOpen = expandedAnnId === item.id;
+                const isCommentsOpen = expandedCommentsId === item.id;
+                const itemComments = commentsByAnn[item.id] || [];
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
                   >
-                    <IconComp className={`h-3.5 w-3.5 shrink-0 ${style.color}`} />
-                    <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{item.title}</span>
-                    <span className="shrink-0 text-micro text-muted-ink">{formatRelativeTime(item.created_at)}</span>
-                    <ChevronLeft
-                      className={`h-3 w-3 shrink-0 text-muted-ink transition-transform ${isOpen ? 'rotate-90' : ''}`}
-                    />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedAnnId(isOpen ? null : item.id)}
+                      className="flex w-full items-start gap-2.5 py-2 text-start cursor-pointer"
+                    >
+                      <IconComp className={`mt-[5px] h-3 w-3 shrink-0 ${style.color}`} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-body-sm font-semibold leading-snug text-ink">{item.title}</span>
+                        <span className="mt-0.5 block text-micro text-muted-ink">
+                          {style.label} · {formatRelativeTime(item.created_at)}
+                        </span>
+                      </span>
+                      <ChevronLeft
+                        className={`mt-0.5 h-3 w-3 shrink-0 text-muted-ink transition-transform ${isOpen ? 'rotate-90' : ''}`}
+                      />
+                    </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="space-y-2.5 border-t border-hair px-3 pb-3 pt-2.5">
-                          <p className="text-body-sm leading-relaxed text-sub">{item.message}</p>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="space-y-2.5 pb-3">
+                            <p className="text-body-sm leading-relaxed text-sub">{item.message}</p>
 
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {item.action_url && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {item.action_url && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleAnnouncementAction(item.action_url as string)}
+                                  className="flex h-7 items-center gap-1 rounded-lg border border-hair bg-card px-2 text-micro font-semibold text-ink cursor-pointer"
+                                >
+                                  <span>{item.action_label || 'عرض التفاصيل'}</span>
+                                  <ArrowUpLeft className="h-3 w-3" />
+                                </button>
+                              )}
+                              {REACTION_BUTTONS.map((btn) => {
+                                const count =
+                                  btn.key === 'like'
+                                    ? item.likes_count
+                                    : btn.key === 'heart'
+                                    ? item.hearts_count
+                                    : item.fires_count;
+                                const isSelected = activeReactions.includes(btn.key);
+                                return (
+                                  <button
+                                    key={btn.key}
+                                    type="button"
+                                    onClick={() => void handleToggleReaction(item.id, btn.key)}
+                                    title={btn.label}
+                                    className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
+                                      isSelected
+                                        ? 'border-brand/40 bg-brand-tint text-brand'
+                                        : 'border-hair bg-card text-muted-ink'
+                                    }`}
+                                  >
+                                    <btn.Icon className="h-3 w-3" />
+                                    <span className="tnum">{count}</span>
+                                  </button>
+                                );
+                              })}
                               <button
                                 type="button"
-                                onClick={() => handleAnnouncementAction(item.action_url as string)}
-                                className="flex h-7 items-center gap-1 rounded-lg border border-hair bg-background px-2 text-micro font-semibold text-ink cursor-pointer"
+                                onClick={() => void handleToggleCommentsSection(item.id)}
+                                className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
+                                  isCommentsOpen
+                                    ? 'border-brand bg-brand text-brand-ink'
+                                    : 'border-hair bg-card text-muted-ink'
+                                }`}
                               >
-                                <span>{item.action_label || 'عرض التفاصيل'}</span>
-                                <ArrowUpLeft className="h-3 w-3" />
+                                <MessageSquare className="h-3 w-3" />
+                                <span className="tnum">{item.comments_count}</span>
                               </button>
-                            )}
-                            {REACTION_BUTTONS.map((btn) => {
-                              const count =
-                                btn.key === 'like'
-                                  ? item.likes_count
-                                  : btn.key === 'heart'
-                                  ? item.hearts_count
-                                  : item.fires_count;
-                              const isSelected = activeReactions.includes(btn.key);
-                              return (
-                                <button
-                                  key={btn.key}
-                                  type="button"
-                                  onClick={() => void handleToggleReaction(item.id, btn.key)}
-                                  title={btn.label}
-                                  className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
-                                    isSelected
-                                      ? 'border-brand/40 bg-brand-tint text-brand'
-                                      : 'border-hair bg-background text-muted-ink'
-                                  }`}
-                                >
-                                  <btn.Icon className="h-3 w-3" />
-                                  <span className="tnum">{count}</span>
-                                </button>
-                              );
-                            })}
-                            <button
-                              type="button"
-                              onClick={() => void handleToggleCommentsSection(item.id)}
-                              className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold cursor-pointer ${
-                                isCommentsOpen
-                                  ? 'border-brand bg-brand text-brand-ink'
-                                  : 'border-hair bg-background text-muted-ink'
-                              }`}
-                            >
-                              <MessageSquare className="h-3 w-3" />
-                              <span className="tnum">{item.comments_count}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setDismissedIds((prev) => [...prev, item.id])}
-                              title="إخفاء"
-                              className="ms-auto grid h-7 w-7 place-items-center rounded-lg text-muted-ink cursor-pointer"
-                            >
-                              <X className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
+                              <button
+                                type="button"
+                                onClick={() => setDismissedIds((prev) => [...prev, item.id])}
+                                title="إخفاء"
+                                className="ms-auto grid h-7 w-7 place-items-center rounded-lg text-muted-ink cursor-pointer"
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
 
-                          {isCommentsOpen && (
-                            <div className="space-y-2 border-t border-hair pt-2.5">
-                              {loadingCommentsId === item.id ? (
-                                <div className="flex justify-center py-2">
-                                  <Loader2 className="h-4 w-4 animate-spin text-brand" />
-                                </div>
-                              ) : itemComments.length === 0 ? (
-                                <p className="text-micro text-muted-ink">مفيش تعليقات. كن أول واحد يسأل.</p>
-                              ) : (
-                                <div className="max-h-48 space-y-1.5 overflow-y-auto">
-                                  {itemComments.map((c) => (
-                                    <div
-                                      key={c.id}
-                                      className={`rounded-lg border px-2 py-1.5 ${
-                                        c.is_admin_reply ? 'border-brand/30 bg-brand-tint' : 'border-hair bg-background'
-                                      }`}
-                                    >
-                                      <div className="flex items-center justify-between gap-2">
-                                        <span className="flex items-center gap-1 text-micro font-semibold text-ink">
-                                          {c.student_name}
-                                          {c.is_admin_reply && (
-                                            <span className="flex items-center gap-0.5 rounded bg-brand px-1 text-[9px] text-white">
-                                              <ShieldCheck className="h-2.5 w-2.5" /> الإدارة
-                                            </span>
-                                          )}
-                                        </span>
-                                        <span className="text-[9px] text-muted-ink">{formatRelativeTime(c.created_at)}</span>
+                            {isCommentsOpen && (
+                              <div className="space-y-2 border-t border-hair pt-2.5">
+                                {loadingCommentsId === item.id ? (
+                                  <div className="flex justify-center py-2">
+                                    <Loader2 className="h-4 w-4 animate-spin text-brand" />
+                                  </div>
+                                ) : itemComments.length === 0 ? (
+                                  <p className="text-micro text-muted-ink">مفيش تعليقات. كن أول واحد يسأل.</p>
+                                ) : (
+                                  <div className="max-h-48 space-y-1.5 overflow-y-auto">
+                                    {itemComments.map((c) => (
+                                      <div
+                                        key={c.id}
+                                        className={`rounded-lg border px-2 py-1.5 ${
+                                          c.is_admin_reply ? 'border-brand/30 bg-brand-tint' : 'border-hair bg-card'
+                                        }`}
+                                      >
+                                        <div className="flex items-center justify-between gap-2">
+                                          <span className="flex items-center gap-1 text-micro font-semibold text-ink">
+                                            {c.student_name}
+                                            {c.is_admin_reply && (
+                                              <span className="flex items-center gap-0.5 rounded bg-brand px-1 text-[9px] text-white">
+                                                <ShieldCheck className="h-2.5 w-2.5" /> الإدارة
+                                              </span>
+                                            )}
+                                          </span>
+                                          <span className="text-[9px] text-muted-ink">
+                                            {formatRelativeTime(c.created_at)}
+                                          </span>
+                                        </div>
+                                        <p className="mt-0.5 text-micro leading-relaxed text-sub">{c.comment_text}</p>
                                       </div>
-                                      <p className="mt-0.5 text-micro leading-relaxed text-sub">{c.comment_text}</p>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
+                                    ))}
+                                  </div>
+                                )}
 
-                              <form onSubmit={(e) => handleAddComment(e, item.id)} className="space-y-1.5">
-                                <input
-                                  type="text"
-                                  required
-                                  maxLength={60}
-                                  value={studentName}
-                                  onChange={(e) => setStudentName(e.target.value)}
-                                  placeholder="اسمك (مثال: أحمد - سكشن 4)"
-                                  className="h-8 w-full rounded-lg border border-hair bg-background px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
-                                />
-                                <div className="flex gap-1.5">
+                                <form onSubmit={(e) => handleAddComment(e, item.id)} className="space-y-1.5">
                                   <input
                                     type="text"
                                     required
-                                    maxLength={500}
-                                    value={commentInput}
-                                    onChange={(e) => setCommentInput(e.target.value)}
-                                    placeholder="اكتب سؤالك..."
-                                    className="h-8 flex-1 rounded-lg border border-hair bg-background px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
+                                    maxLength={60}
+                                    value={studentName}
+                                    onChange={(e) => setStudentName(e.target.value)}
+                                    placeholder="اسمك (مثال: أحمد - سكشن 4)"
+                                    className="h-8 w-full rounded-lg border border-hair bg-card px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
                                   />
-                                  <button
-                                    type="submit"
-                                    disabled={submittingComment}
-                                    className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-white disabled:opacity-40 cursor-pointer"
-                                  >
-                                    <Send className="h-3 w-3" />
-                                    إرسال
-                                  </button>
-                                </div>
-                              </form>
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+                                  <div className="flex gap-1.5">
+                                    <input
+                                      type="text"
+                                      required
+                                      maxLength={500}
+                                      value={commentInput}
+                                      onChange={(e) => setCommentInput(e.target.value)}
+                                      placeholder="اكتب سؤالك..."
+                                      className="h-8 flex-1 rounded-lg border border-hair bg-card px-2 text-micro text-ink placeholder:text-muted-ink focus:outline-none focus:ring-1 focus:ring-brand/40"
+                                    />
+                                    <button
+                                      type="submit"
+                                      disabled={submittingComment}
+                                      className="flex h-8 shrink-0 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-white disabled:opacity-40 cursor-pointer"
+                                    >
+                                      <Send className="h-3 w-3" />
+                                      إرسال
+                                    </button>
+                                  </div>
+                                </form>
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </div>
         </section>
       )}
 
-      {/* ── حنكش: صف بدل الزرار الطاير ─────────────────────────── */}
-      <button
-        type="button"
-        onClick={() => navigate('/ai-tutor')}
-        className="flex w-full items-center gap-2.5 rounded-2xl border border-brand-hair bg-brand-tint px-3 py-2 text-start transition-colors active:scale-[0.99] cursor-pointer"
-      >
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand text-brand-ink">
-          <MessageSquare className="h-3.5 w-3.5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-body-sm font-bold text-ink">اسأل حنكش</span>
-          <span className="block truncate text-micro text-sub">شرح أي محاضرة أو مسألة في ثانية</span>
-        </span>
-      </button>
-
-      {/* المساحة الفاضية تحت آخر كارت: بنقيسها هنا وبعدين نملأها بالجدول */}
+      {/* ── الأيام الجاية: آخر قسم في الصفحة ──────────────────────── */}
       <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
-      {tailRoom >= 190 ? (
-        <WeekAhead room={tailRoom} />
-      ) : tailRoom >= 96 ? (
-        <WeekAhead compact room={tailRoom} />
-      ) : tailRoom >= 28 ? (
-        <WeekAhead mini room={tailRoom} />
-      ) : null}
+      <WeekAhead room={tailRoom} />
     </div>
   );
 }
