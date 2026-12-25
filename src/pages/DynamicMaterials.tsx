@@ -36,6 +36,17 @@ interface MaterialItem {
 
 type MediaKind = "video" | "image" | "document" | "link";
 
+/** بعض العناوين بتكتب عربي ولاتيني ملزوقين (كتاب الPLC)، فبيتقرأوا كلمة واحدة.
+ *  بنفصلهم بمسافة، ولو العربي بينتهي بـ«ال» بنحط كشيدة عشان العربية تفضل صح. */
+function readableTitle(title: string): string {
+  if (!title) return title;
+  return title
+    .replace(/([\u0600-\u06FF])([A-Za-z0-9])/g, '$1 $2')
+    .replace(/([A-Za-z0-9])([\u0600-\u06FF])/g, '$1 $2')
+    .replace(/\u0627\u0644 (?=[A-Za-z0-9])/g, '\u0627\u0644\u0640 ');
+}
+
+
 const CATEGORY_LABELS: Record<string, string> = {
   lecture: "محاضرة",
   section: "سكشن",
@@ -227,7 +238,7 @@ export function DynamicMaterials({
 
                   <div className="overflow-hidden">
                     <p className="font-bold text-xs sm:text-sm truncate text-foreground">
-                      {item.title}
+                      {readableTitle(item.title)}
                     </p>
                     <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                       <span>{CATEGORY_LABELS[item.category] || item.category}</span>
