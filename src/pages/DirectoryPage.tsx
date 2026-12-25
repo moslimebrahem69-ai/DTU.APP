@@ -48,6 +48,17 @@ function waLink(phone: string): string {
 
 function EntryCard({ item }: { item: Entry }) {
   const phone = item.phones[0];
+  // العنوان الكامل هو اللي بيتقرأ في التليفون، فسطر المكان مبيقولش نفس الحاجة مرتين
+  const address = item.address?.trim() ?? '';
+  const areaInAddress = !!item.area && !!address && address.includes(item.area);
+  const cityInAddress = !!item.city && !!address && address.includes(item.city);
+  const place = [
+    areaInAddress ? '' : item.area,
+    cityInAddress ? '' : item.city,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const showAddress = !!address && address !== item.area;
   return (
     <div className="rounded-2xl border border-hair bg-card p-3">
       <div className="flex items-start justify-between gap-2">
@@ -56,11 +67,9 @@ function EntryCard({ item }: { item: Entry }) {
           <div className="mt-0.5 flex items-start gap-1 text-label text-sub">
             <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-muted-ink" />
             <span className="min-w-0 break-words">
-              {item.area}
-              {item.area && item.city ? ' · ' : ''}
-              {item.city}
-              {item.address && item.address !== item.area && (
-                <span className="mt-0.5 block text-micro text-muted-ink">{item.address}</span>
+              {place && <span className="block">{place}</span>}
+              {showAddress && (
+                <span className={`block ${place ? 'mt-0.5 text-micro text-muted-ink' : ''}`}>{address}</span>
               )}
             </span>
           </div>
