@@ -223,7 +223,7 @@ export function AdminDashboard() {
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
   const [fetchingData, setFetchingData] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const { stats: presence, ready: presenceReady } = usePresenceStats(Boolean(session));
+  const { stats: presence, ready: presenceReady, errorText: presenceError } = usePresenceStats(Boolean(session));
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterYear, setFilterYear] = useState("all");
@@ -1175,9 +1175,16 @@ export function AdminDashboard() {
               </div>
             </div>
 
-            <p className="text-[11px] text-muted-foreground/80 sm:ms-auto leading-relaxed">
-              عدّ مجهول بالكامل: من غير أسماء أو إيميلات أو أجهزة. التبويب المقفول بيخرج من العدّ خلال 90 ثانية.
-            </p>
+            <div className="sm:ms-auto">
+              <p className="text-[11px] text-muted-foreground/80 leading-relaxed">
+                عدّ مجهول بالكامل: من غير أسماء أو إيميلات أو أجهزة. التبويب المقفول بيخرج من العدّ خلال 90 ثانية.
+              </p>
+              {presenceError && (
+                <p className="text-[10px] text-amber-500 mt-1 font-mono break-all">
+                  {presenceError}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
