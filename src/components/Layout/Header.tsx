@@ -8,6 +8,7 @@ import {
   GraduationCap,
   BookOpen,
   Timer,
+  Briefcase,
   Wrench,
   Menu,
   X,
@@ -373,12 +374,6 @@ export function Header() {
       desc: "تدريبات وإيفنتات وكورسات بتتعلن من الكلية",
     },
     {
-      path: "/timer",
-      label: "التايمر",
-      icon: Timer,
-      desc: "مؤقت بومودورو للتركيز",
-    },
-    {
       path: "/schedule",
       label: "الجدول الدراسي",
       icon: Calendar,
@@ -389,6 +384,18 @@ export function Header() {
       label: "الإعدادات",
       icon: Settings,
       desc: "بياناتك الدراسية والمظهر",
+    },
+    {
+      path: "/freelance",
+      label: "الفريلانس والشغل",
+      icon: Briefcase,
+      desc: "شغل بمهارة عندك وإزاي توفقه مع الدراسة",
+    },
+    {
+      path: "/timer",
+      label: "التايمر",
+      icon: Timer,
+      desc: "مؤقت بومودورو للتركيز",
     },
   ];
 

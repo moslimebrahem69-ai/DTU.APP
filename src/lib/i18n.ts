@@ -12,6 +12,7 @@ const resources = {
       aiTools: "أدوات الذكاء الاصطناعي",
       youtubeChannels: "قنوات يوتيوب",
       learningPlatforms: "منصات التعلم",
+      freelance: "الفريلانس والشغل",
       collegeSubjects: "الماتريال",
       studyTimer: "تايمر الدراسة",
       
@@ -137,6 +138,7 @@ const resources = {
       aiTools: "AI Tools",
       youtubeChannels: "YouTube Channels",
       learningPlatforms: "Learning Platforms", 
+      freelance: "Freelance and Work",
       collegeSubjects: "Material",
       studyTimer: "Study Timer",
       

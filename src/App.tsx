@@ -28,6 +28,7 @@ const UpdatesPage = lazy(() => import('./pages/UpdatesPage').then(m => ({ defaul
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
 const DirectoryPage = lazy(() => import('./pages/DirectoryPage').then(m => ({ default: m.DirectoryPage })));
+const FreelancePage = lazy(() => import('./pages/FreelancePage').then(m => ({ default: m.FreelancePage })));
 
 // Lazy Loading لصفحات قسم الاختبارات الإلكترونية
 const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
@@ -167,6 +168,7 @@ function AppContent() {
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:id" element={<ProjectDetailPage />} />
               <Route path="/directory" element={<DirectoryPage />} />
+              <Route path="/freelance" element={<FreelancePage />} />
               <Route path="/ai-tutor" element={<AITutorPage />} />
               <Route path="/admin" element={<AdminDashboard />} />
               {/* مسارات قسم الاختبارات الإلكترونية */}
