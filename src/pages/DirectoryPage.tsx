@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpLeft, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
 import raw from '../data/directory.json';
 import { countLabel, longDate } from '../lib/projects';
@@ -67,7 +67,7 @@ function EntryCard({ item }: { item: Entry }) {
         </span>
       </div>
 
-      {item.note && <p className="mt-1.5 line-clamp-2 text-body-sm text-sub">{item.note}</p>}
+      {item.note && <p className="mt-1.5 text-body-sm text-sub">{item.note}</p>}
 
       <div className="mt-2 flex items-center gap-1.5">
         {phone && (
@@ -95,7 +95,9 @@ function EntryCard({ item }: { item: Entry }) {
             href={item.site}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center justify-center gap-1 rounded-[10px] border border-hair px-2 text-micro font-semibold text-muted-ink hover:text-ink"
+            className={`inline-flex h-8 items-center justify-center gap-1 rounded-[10px] border border-hair px-2 text-micro font-semibold text-muted-ink hover:text-ink ${
+              phone ? '' : 'flex-1'
+            }`}
           >
             <ArrowUpLeft className="h-3 w-3" />
             الموقع
@@ -111,6 +113,19 @@ export function DirectoryPage() {
   const [category, setCategory] = useState<Category | 'all'>('all');
   const [city, setCity] = useState('all');
   const [visible, setVisible] = useState(24);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const [chipsOverflow, setChipsOverflow] = useState(false);
+
+  // لما الشرائح تزيد عن عرض الشاشة بنطفي آخر بكسلات منها، عشان يبان إن فيه كمان على الشمال
+  useEffect(() => {
+    const el = chipsRef.current;
+    if (!el) return;
+    const check = () => setChipsOverflow(el.scrollWidth - el.clientWidth > 4);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const cities = useMemo(() => {
     const set = new Set(DATA.items.map((item) => item.city).filter(Boolean));
@@ -167,7 +182,18 @@ export function DirectoryPage() {
           </select>
         </div>
 
-        <div className="-mx-0.5 mt-2 flex gap-1.5 overflow-x-auto px-0.5 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          ref={chipsRef}
+          className="-mx-0.5 mt-2 flex gap-1.5 overflow-x-auto px-0.5 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={
+            chipsOverflow
+              ? {
+                  maskImage: 'linear-gradient(to left, #000 82%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to left, #000 82%, transparent 100%)',
+                }
+              : undefined
+          }
+        >
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
