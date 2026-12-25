@@ -570,7 +570,7 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-2.5 pb-4">
+    <div className="space-y-2.5 pb-0">
 
       {/* ── سطر الترحيب ─────────────────────────────────────────── */}
       <div className="flex items-center gap-2.5 pb-1">

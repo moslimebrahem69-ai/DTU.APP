@@ -33,11 +33,12 @@ export function Layout({ children }: LayoutProps) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: isRtl ? 8 : -8 }}
                 transition={{ duration: 0.18 }}
-                className="mb-3"
+                className="mb-2"
               >
                 <button
                   onClick={() => navigate('/')}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-hair bg-card text-label font-medium text-muted-foreground hover:text-foreground hover:border-brand/40 transition-colors cursor-pointer"
+                  aria-label="رجوع للرئيسية"
+                  className="inline-flex items-center gap-1 h-7 rounded-full border border-hair bg-card pe-2 ps-1 text-label font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground cursor-pointer"
                 >
                   {isRtl ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
                   <span>الرئيسية</span>

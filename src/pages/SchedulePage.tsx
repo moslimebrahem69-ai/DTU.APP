@@ -24,15 +24,19 @@ const SLOT_FORMS = { one: 'محاضرة', two: 'محاضرتين', few: 'محا�
 /** «09:00» أو «02:00» (بعد الظهر) → «٩:٠٠ ص» / «٢:٠٠ م». */
 function to24(hhmm: string): { h: number; m: number } {
   const [rawH, rawM] = hhmm.split(':').map(Number);
-  return { h: rawH <= 6 ? rawH + 12 : rawH, m: rawM || 0 };
+  // الجدول مكتوب بنظام 12 ساعة: 09–12 صباحاً/ظهراً، و01–06 بعد الظهر. أي رقم 13+ أصلاً 24 ساعة.
+  const h = rawH >= 13 ? rawH : rawH <= 6 ? rawH + 12 : rawH;
+  return { h, m: rawM || 0 };
 }
 
 /** الوقت بيتقسم جزئين: الأرقام في span باتجاه LTR عشان الساعة والدقيقة ميتقلبوش، واللاحقة لوحدها. */
 function clock(hhmm: string): { hm: string; suffix: string } {
   const { h, m } = to24(hhmm);
-  const suffix = h >= 12 ? 'م' : 'ص';
+  const suffix = h >= 12 && h < 24 ? 'م' : 'ص';
   const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return { hm: `${arNum(hour12)}:${String(m).padStart(2, '0')}`, suffix };
+  // الدقايق كمان بأرقام عربية، وإلا الساعة تطلع عربية والدقيقة لاتينية.
+  const mm = arNum(m).padStart(2, '٠');
+  return { hm: `${arNum(hour12)}:${mm}`, suffix };
 }
 
 /** بداية أول فترة ونهاية آخر فترة في الحصة. */
@@ -67,6 +71,19 @@ function slotKind(item: ScheduleItem): { label: string; tone: string; dot: strin
   };
 }
 
+/** المكان بيتعرض بس لو بيضيف معلومة: «معمل PLC» جوه حصة PLC تكرار، «معمل ت حاسب ١» مش تكرار. */
+function placeAddsInfo(item: ScheduleItem): boolean {
+  const loc = (item.location ?? '').trim();
+  if (!loc) return false;
+  const bare = loc
+    .replace(/^(معمل|مدرج|قاعة|ق)\s+/u, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^ال/u, '');
+  const course = item.course.replace(/\s+/g, ' ').trim().replace(/^ال/u, '');
+  return bare.toLowerCase() !== course.toLowerCase();
+}
+
 function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
   const times = slotTimes(item);
   const kind = slotKind(item);
@@ -75,14 +92,14 @@ function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
   return (
     <li className="flex items-stretch">
       {/* عمود الوقت: العمود الفقري للجدول */}
-      <div className="w-[3.6rem] shrink-0 pt-2.5 text-end">
+      <div className="w-[4.1rem] shrink-0 pt-2 text-end">
         {times ? (
           <>
-            <div className="whitespace-nowrap text-label font-bold leading-tight text-ink">
+            <div className="whitespace-nowrap text-body font-bold leading-tight text-ink">
               <span dir="ltr" className="tnum">{times.start.hm}</span>{' '}
-              <span className="text-micro font-semibold text-sub">{times.start.suffix}</span>
+              <span className="text-label font-bold text-sub">{times.start.suffix}</span>
             </div>
-            <div className="mt-0.5 whitespace-nowrap text-micro leading-tight text-muted-ink">
+            <div className="mt-0.5 whitespace-nowrap text-label leading-tight text-sub">
               <span dir="ltr" className="tnum">{times.end.hm}</span>{' '}
               <span>{times.end.suffix}</span>
             </div>
@@ -115,20 +132,22 @@ function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
 
           <h3 className="mt-1 text-body font-bold leading-snug text-ink">{item.course}</h3>
 
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-micro text-sub">
-            {item.instructor && (
-              <span className="inline-flex min-w-0 items-center gap-1">
-                <User className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
-                <span className="truncate">{item.instructor}</span>
-              </span>
-            )}
-            {item.location && (
-              <span className="inline-flex min-w-0 items-center gap-1">
-                <MapPin className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
-                <span className="truncate font-semibold text-ink">{item.location}</span>
-              </span>
-            )}
-          </div>
+          {(item.instructor || placeAddsInfo(item)) && (
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-micro text-sub">
+              {item.instructor && (
+                <span className="inline-flex min-w-0 items-center gap-1">
+                  <User className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
+                  <span className="truncate">{item.instructor}</span>
+                </span>
+              )}
+              {placeAddsInfo(item) && (
+                <span className="inline-flex min-w-0 items-center gap-1 rounded-md bg-canvas/80 px-1 py-px">
+                  <MapPin className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
+                  <span className="truncate font-semibold text-ink">{item.location}</span>
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </li>

@@ -115,7 +115,7 @@ export function WeekAhead({
     return (
       <section
         className="flex flex-col justify-center rounded-2xl border border-hair bg-card px-3"
-        style={{ minHeight: Math.max(40, Math.min(room - 8, 120)) }}
+        style={{ minHeight: Math.max(36, Math.min(room - 34, 120)) }}
       >
         <button
           type="button"
@@ -143,7 +143,7 @@ export function WeekAhead({
   return (
     <section
       className="flex flex-col rounded-2xl border border-hair bg-card p-3"
-      style={compact && room > 0 ? { minHeight: Math.max(60, room - 8) } : undefined}
+      style={compact && room > 0 ? { minHeight: Math.max(56, room - 34) } : undefined}
     >
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-label font-semibold text-ink">
