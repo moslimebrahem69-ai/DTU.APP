@@ -534,13 +534,15 @@ body, html {
 
 [data-theme="dark"] .dock-tile,
 .dark .dock-tile {
-  /* في الغامق السطح نفسه بيبقى هو إشارة العمق: الظل الأسود على خلفية سودة مش بيبان. */
-  --dock-surface: hsl(220 16% 9%);
-  --dock-near: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 1px 2px rgba(0, 0, 0, 0.55);
+  /* في الغامق السطح نفسه هو إشارة العمق: الظل الأسود على خلفية سودة مش بيبان.
+     فالكارت أفتح من الكانفس من الأول، وبيفتح أكتر عند الهوفر، والحرف العلوي
+     بياخد خط ضوء رفيع يبان فعلاً كحرف. */
+  --dock-surface: hsl(220 15% 12%);
+  --dock-near: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 1px 2px rgba(0, 0, 0, 0.6);
   --dock-far: 0 12px 26px -16px rgba(0, 0, 0, 0.85);
-  --dock-near-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px rgba(0, 0, 0, 0.6);
+  --dock-near-hover: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.65);
   --dock-far-hover: 0 20px 38px -20px rgba(0, 0, 0, 0.95);
-  --dock-near-press: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 1px rgba(0, 0, 0, 0.5);
+  --dock-near-press: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, 0.5);
   --dock-far-press: 0 4px 10px -8px rgba(0, 0, 0, 0.8);
 }
 
@@ -552,7 +554,7 @@ body, html {
 
   [data-theme="dark"] .dock-tile:hover,
   .dark .dock-tile:hover {
-    --dock-surface: hsl(220 16% 12.5%);
+    --dock-surface: hsl(220 15% 15.5%);
   }
 }
 
