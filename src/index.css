@@ -511,3 +511,64 @@ body, html {
   .text-\[10px\] { font-size: 0.75rem; line-height: 1.5; }
   .text-\[11px\] { font-size: 0.8125rem; line-height: 1.55; }
 }
+
+/* ── دوك الأدوات: عمق حقيقي من غير لمعان ─────────────────────────────────
+   طبقتين ظل: واحدة قريبة وحادة بتحدد حرف الكارت، وواحدة واسعة ناعمة بتفصله
+   عن الخلفية. في الغامق الظل الأسود لوحده بيبقى طين رمادي، فبنزوّد خط ضوء
+   داخلي رفيع جداً على الحرف العلوي بدل ما نرفع الشفافية ونسوّد السطح. */
+.dock-tile {
+  --dock-near: 0 1px 1px rgba(15, 17, 21, 0.05), 0 1px 3px rgba(15, 17, 21, 0.07);
+  --dock-far: 0 10px 22px -14px rgba(15, 17, 21, 0.30);
+  --dock-near-hover: 0 2px 4px rgba(15, 17, 21, 0.07), 0 4px 8px rgba(15, 17, 21, 0.08);
+  --dock-far-hover: 0 18px 34px -18px rgba(15, 17, 21, 0.36);
+  --dock-near-press: 0 1px 1px rgba(15, 17, 21, 0.06);
+  --dock-far-press: 0 3px 8px -6px rgba(15, 17, 21, 0.24);
+  --dock-surface: hsl(var(--card));
+  background-color: var(--dock-surface);
+  box-shadow: var(--dock-near), var(--dock-far);
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+[data-theme="dark"] .dock-tile,
+.dark .dock-tile {
+  /* في الغامق السطح نفسه هو إشارة العمق: الظل الأسود على خلفية سودة مش بيبان.
+     فالكارت أفتح من الكانفس من الأول، وبيفتح أكتر عند الهوفر، والحرف العلوي
+     بياخد خط ضوء رفيع يبان فعلاً كحرف. */
+  --dock-surface: hsl(220 15% 12%);
+  --dock-near: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 1px 2px rgba(0, 0, 0, 0.6);
+  --dock-far: 0 12px 26px -16px rgba(0, 0, 0, 0.85);
+  --dock-near-hover: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.65);
+  --dock-far-hover: 0 20px 38px -20px rgba(0, 0, 0, 0.95);
+  --dock-near-press: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, 0.5);
+  --dock-far-press: 0 4px 10px -8px rgba(0, 0, 0, 0.8);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--dock-near-hover), var(--dock-far-hover);
+  }
+
+  [data-theme="dark"] .dock-tile:hover,
+  .dark .dock-tile:hover {
+    --dock-surface: hsl(220 15% 15.5%);
+  }
+}
+
+.dock-tile:active {
+  transform: translateY(0) scale(0.994);
+  box-shadow: var(--dock-near-press), var(--dock-far-press);
+  transition-duration: 90ms;
+}
+
+/* لو المستخدم طالب حركة أقل: العمق بيفضل، الحركة بتتشال. */
+@media (prefers-reduced-motion: reduce) {
+  .dock-tile,
+  .dock-tile:hover,
+  .dock-tile:active {
+    transform: none;
+  }
+}

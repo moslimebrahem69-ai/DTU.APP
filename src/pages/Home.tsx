@@ -331,13 +331,13 @@ export function Home() {
           </button>
         </div>
 
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-5">
           {tools.map((tool) => (
             <button
               key={tool.id}
               type="button"
               onClick={() => navigate(tool.route)}
-              className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 transition-colors active:bg-brand-tint cursor-pointer"
+              className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint lg:py-8 cursor-pointer"
             >
               <tool.icon className="h-[18px] w-[18px] text-brand" />
               <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">
@@ -348,7 +348,7 @@ export function Home() {
           <button
             type="button"
             onClick={() => navigate('/ai-tutor')}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 transition-colors active:bg-brand-tint cursor-pointer"
+            className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint lg:col-span-2 lg:py-8 cursor-pointer"
           >
             <MessageSquare className="h-[18px] w-[18px] text-brand" />
             <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
