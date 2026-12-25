@@ -22,6 +22,7 @@ import { Button } from '../components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../contexts/ThemeContext';
 import { DynamicMaterials } from './DynamicMaterials';
+import { ExamFiles } from '../components/College/ExamFiles';
 
 type MaterialRow = { name: string; url: string; type: string };
 
@@ -190,6 +191,9 @@ export function CollegeSubjectPage() {
                   <Pill key={i} material={material} tone="amber" />
                 ))}
               </div>
+              {exams.map((material, i) => (
+                <ExamFiles key={i} folderUrl={material.url} />
+              ))}
             </div>
           )}
 
