@@ -601,7 +601,7 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-8 pb-0">
+    <div className="flex min-h-[calc(100dvh-6rem)] flex-col gap-8 pb-0">
       {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
@@ -613,8 +613,8 @@ export function Home() {
         </div>
         <button
           type="button"
-          onClick={handleEnableNotifications}
-          aria-label="الإشعارات"
+          onClick={() => navigate('/updates')}
+          aria-label="التنبيهات"
           className="relative -me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted-ink transition-colors active:bg-brand-tint cursor-pointer"
         >
           {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
@@ -732,8 +732,9 @@ export function Home() {
         )}
       </section>
 
-      {/* ── الأدوات: دوك ٤×٢، سطح واحد ونصف قطر واحد ─────────────── */}
-      <section>
+      {/* ── الأدوات: دوك ٣×٣، سطح واحد ونصف قطر واحد. مثبت تحت الصفحة
+          عشان اليوم الفاضي ما يسيبش فراغ ميت. ─────────────────────── */}
+      <section className="mt-auto">
         <div className="flex items-baseline justify-between gap-2 px-1">
           <h2 className="text-micro font-semibold text-muted-ink">الأدوات</h2>
           <button

@@ -22,6 +22,7 @@ const TimerPage = lazy(() => import('./pages/TimerPage').then(m => ({ default: m
 const StudyPlanPage = lazy(() => import('./pages/StudyPlanPage').then(m => ({ default: m.StudyPlanPage })));
 const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ default: m.SchedulePage })));
 const TrainingsPage = lazy(() => import('./pages/TrainingsPage').then(m => ({ default: m.TrainingsPage })));
+const UpdatesPage = lazy(() => import('./pages/UpdatesPage').then(m => ({ default: m.UpdatesPage })));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
 const DirectoryPage = lazy(() => import('./pages/DirectoryPage').then(m => ({ default: m.DirectoryPage })));
@@ -162,6 +163,7 @@ function AppContent() {
               <Route path="/study-plan" element={<StudyPlanPage />} />
               <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/trainings" element={<TrainingsPage />} />
+              <Route path="/updates" element={<UpdatesPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:id" element={<ProjectDetailPage />} />
               <Route path="/directory" element={<DirectoryPage />} />
