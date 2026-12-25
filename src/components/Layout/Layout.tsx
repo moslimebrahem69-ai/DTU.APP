@@ -36,7 +36,7 @@ export function Layout({ children }: LayoutProps) {
                 <button
                   onClick={() => navigate('/')}
                   aria-label="رجوع للرئيسية"
-                  className="inline-flex items-center gap-1 h-7 rounded-full border border-hair bg-card pe-2 ps-1 text-label font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground cursor-pointer"
+                  className="inline-flex items-center gap-1 h-7 rounded-full border border-hair tap-44 bg-card pe-2 ps-1 text-label font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground cursor-pointer"
                 >
                   {isRtl ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
                   <span>الرئيسية</span>

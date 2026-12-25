@@ -7,7 +7,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleDarkLight}
-      className="w-8 h-8 rounded-lg bg-card border border-hair text-sub hover:text-ink transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+      className="w-8 h-8 rounded-lg bg-card border border-hair tap-44 text-sub hover:text-ink transition-colors flex items-center justify-center shrink-0 cursor-pointer"
       title={theme === 'dark' ? 'التفعيل للوضع المضيء' : 'التفعيل للوضع المظلم'}
       aria-label="Toggle Theme"
     >

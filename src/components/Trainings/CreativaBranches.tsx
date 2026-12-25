@@ -93,7 +93,7 @@ function BranchCard({ branch, index }: { branch: CreativaBranch; index: number }
                 href={url}
                 target={url.startsWith('tel:') ? undefined : '_blank'}
                 rel={url.startsWith('tel:') ? undefined : 'noopener noreferrer'}
-                className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-micro font-semibold transition-colors ${
+                className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 tap-44 text-micro font-semibold transition-colors ${
                   primary
                     ? 'border-brand-hair bg-brand-tint text-brand hover:border-brand/50'
                     : 'border-hair text-sub hover:border-brand/40 hover:text-ink'

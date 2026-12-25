@@ -199,7 +199,7 @@ export function Home() {
           type="button"
           onClick={() => navigate('/updates')}
           aria-label="التنبيهات"
-          className="relative -me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted-ink transition-colors active:bg-brand-tint cursor-pointer"
+          className="tap-44 relative -me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted-ink transition-colors active:bg-brand-tint cursor-pointer"
         >
           {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
           {notifPermission !== 'granted' && (

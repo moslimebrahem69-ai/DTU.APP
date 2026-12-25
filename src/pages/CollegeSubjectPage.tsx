@@ -78,7 +78,7 @@ function Pill({
     <button
       type="button"
       onClick={() => openInNewTab(material.url)}
-      className={`group inline-flex w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${tones[tone]}`}
+      className={`group inline-flex w-full items-center gap-1.5 rounded-lg border px-2.5 tap-44 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${tones[tone]}`}
     >
       <Icon
         className={`h-3.5 w-3.5 shrink-0 ${
@@ -263,8 +263,8 @@ export function CollegeSubjectPage() {
 
       <Tabs defaultValue="semester1" dir="rtl" className="w-full">
         <TabsList className="mb-3 grid h-9 w-full grid-cols-2 rounded-xl border border-hair bg-accent/40 p-0.5">
-          <TabsTrigger value="semester1" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الأول</TabsTrigger>
-          <TabsTrigger value="semester2" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الثاني</TabsTrigger>
+          <TabsTrigger value="semester1" className="tap-44 rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الأول</TabsTrigger>
+          <TabsTrigger value="semester2" className="tap-44 rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الثاني</TabsTrigger>
         </TabsList>
 
         <TabsContent value="semester1">

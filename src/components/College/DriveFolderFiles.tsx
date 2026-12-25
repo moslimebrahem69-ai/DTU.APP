@@ -101,7 +101,7 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
                   key={file.id}
                   type="button"
                   onClick={() => openInNewTab(`https://drive.google.com/file/d/${file.id}/view`)}
-                  className="group inline-flex w-full items-center gap-1.5 rounded-lg border border-hair bg-transparent px-2.5 py-1.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-amber-500/50 hover:bg-amber-500/8 cursor-pointer"
+                  className="group inline-flex w-full items-center gap-1.5 rounded-lg border border-hair tap-44 bg-transparent px-2.5 py-1.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-amber-500/50 hover:bg-amber-500/8 cursor-pointer"
                 >
                   <span className="min-w-0 flex-1 truncate text-start">{file.name}</span>
                   <ExternalLink className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />

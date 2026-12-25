@@ -907,3 +907,16 @@ body, html {
   --fc-shade-face: rgba(0, 0, 0, 0.22);
   --fc-face-shadow: rgba(0, 0, 0, 0.55);
 }
+
+/* مساحة لمس ٤٤ بكسل من غير ما الشكل البصري يتغيّر: الطبقة دي شفافة
+   وبتوسّع المنطقة اللي الأصبع بيلاقيها، مش حجم العنصر. */
+.tap-44 { position: relative; }
+.tap-44::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}

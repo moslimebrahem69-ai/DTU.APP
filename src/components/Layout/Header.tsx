@@ -532,7 +532,7 @@ export function Header() {
               {/* زر لوحة التحكم (الأدمن) */}
               <button
                 onClick={() => navigate("/admin")}
-                className="flex items-center justify-center w-8 h-8 rounded-lg border border-hair bg-card text-sub hover:text-ink hover:border-brand/40 transition-colors cursor-pointer"
+                className="flex items-center justify-center w-8 h-8 rounded-lg border border-hair tap-44 bg-card text-sub hover:text-ink hover:border-brand/40 transition-colors cursor-pointer"
                 title="لوحة التحكم"
               >
                 <Shield className="h-4 w-4" />
@@ -553,7 +553,7 @@ export function Header() {
               ) : (
                 <button
                   onClick={() => setSearchModalOpen(true)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-hair bg-card text-sub transition-colors hover:text-ink cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-hair tap-44 bg-card text-sub transition-colors hover:text-ink cursor-pointer"
                   aria-label="بحث"
                 >
                   <Search className="h-4 w-4 text-primary" />
@@ -568,7 +568,7 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden w-8 h-8 rounded-lg text-ink transition-colors"
+                className="lg:hidden w-8 h-8 rounded-lg text-ink transition-colors tap-44"
                 aria-label="Toggle Menu"
               >
                 <Menu className="h-5 w-5" />
