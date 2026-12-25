@@ -8,8 +8,10 @@ import { useStudentProfile } from '../../contexts/StudentProfileContext';
 const DAY_INDEX: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
 
 function to24(hhmm: string): { h: number; m: number } {
-  const [h, m] = hhmm.split(':').map(Number);
-  return { h: h || 0, m: m || 0 };
+  const [rawH, rawM] = hhmm.split(':').map(Number);
+  // الجدول مكتوب 12 ساعة: 09–12 قبل الضهر، و01–06 بعده. من غير التحويل ده 02:00 بتتحسب 2 الصبح وبتتسحب لفوق.
+  const h = rawH >= 13 ? rawH : rawH <= 6 ? rawH + 12 : rawH;
+  return { h: h || 0, m: rawM || 0 };
 }
 
 function timeLabel(hhmm: string): string {

@@ -20,7 +20,7 @@ export function BackgroundAnimation() {
           position: absolute;
           display: block;
           border-radius: 9999px;
-          background: hsl(var(--primary) / 0.045);
+          background: radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.05) 0%, hsl(var(--primary) / 0.03) 45%, transparent 72%);
           will-change: transform;
           animation: dtu-drift 34s linear infinite;
         }

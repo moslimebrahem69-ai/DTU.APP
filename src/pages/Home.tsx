@@ -674,7 +674,7 @@ export function Home() {
                   <span className="tnum text-body font-bold leading-none">{nextExam.n}</span>
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-body font-bold leading-snug text-ink">{nextExam.name}</div>
+                  <div className="line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</div>
                   <div className="mt-0.5 truncate text-micro text-sub">
                     {nextExam.n === 0 ? 'النهاردة' : nextExam.n === 1 ? 'بكرة' : `فاضل ${nextExam.n.toLocaleString('ar-EG')} يوم`}
                     {' · '}
