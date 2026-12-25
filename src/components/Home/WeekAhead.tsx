@@ -71,7 +71,16 @@ function nextDays(section: number, now = new Date()): DayGroup[] {
  * بجدول الطالب الحقيقي (أو أقرب امتحاناته لو مفيش محاضرات).
  * مفيش داتا وهمية: لو مفيش حاجة حقيقية تتقال، المكوّن مش بيظهر خالص.
  */
-export function WeekAhead({ compact = false }: { compact?: boolean }) {
+export function WeekAhead({
+  compact = false,
+  mini = false,
+  room = 0,
+}: {
+  compact?: boolean;
+  mini?: boolean;
+  /** المساحة الفاضية اللي اتقاست، عشان السطر المضغوط يملأها بالظبط */
+  room?: number;
+}) {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
   const section = Number(profile?.section ?? 0);
@@ -97,8 +106,45 @@ export function WeekAhead({ compact = false }: { compact?: boolean }) {
 
   if (days.length === 0 && exams.length === 0) return null;
 
+  // أصغر نسخة: سطر واحد بيملأ أي فراغ بين ٢٨ و٩٦ بكسل، فمفيش أرضية فاضية تحت آخر حاجة
+  if (mini) {
+    const firstDay = allDays[0];
+    const firstItem = firstDay?.items[0];
+    const firstExam = exams[0];
+    const target = firstDay ? '/schedule' : '/exams';
+    return (
+      <section
+        className="flex flex-col justify-center rounded-2xl border border-hair bg-card px-3"
+        style={{ minHeight: Math.max(40, Math.min(room - 8, 120)) }}
+      >
+        <button
+          type="button"
+          onClick={() => navigate(target)}
+          className="flex w-full items-center gap-2 py-1 text-start cursor-pointer"
+        >
+          <CalendarClock className="h-3.5 w-3.5 shrink-0 text-brand" />
+          <span className="shrink-0 text-label font-semibold text-ink">
+            {firstDay ? firstDay.label : 'أقرب امتحان'}
+          </span>
+          {firstItem ? (
+            <>
+              <span className="tnum shrink-0 text-micro text-muted-ink">{firstItem.time}</span>
+              <span className="min-w-0 flex-1 truncate text-label font-semibold text-sub">{firstItem.course}</span>
+            </>
+          ) : (
+            <span className="min-w-0 flex-1 truncate text-label font-semibold text-sub">{firstExam?.name}</span>
+          )}
+          <ChevronLeft className="h-3 w-3 shrink-0 text-muted-ink" />
+        </button>
+      </section>
+    );
+  }
+
   return (
-    <section className="rounded-2xl border border-hair bg-card p-3">
+    <section
+      className="flex flex-col rounded-2xl border border-hair bg-card p-3"
+      style={compact && room > 0 ? { minHeight: Math.max(60, room - 8) } : undefined}
+    >
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-label font-semibold text-ink">
           <CalendarClock className="h-3.5 w-3.5 text-brand" />
@@ -115,7 +161,7 @@ export function WeekAhead({ compact = false }: { compact?: boolean }) {
       </div>
 
       {days.length > 0 ? (
-        <div className="mt-2 space-y-2">
+        <div className={`mt-2 space-y-2 ${compact ? 'flex-1' : ''}`}>
           {days.map((day) => (
             <div key={day.label + day.dateLabel}>
               <div className="flex items-baseline gap-1.5">

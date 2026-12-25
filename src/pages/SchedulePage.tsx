@@ -1,196 +1,288 @@
-import { useState, useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
-import { 
-  Calendar, Clock, User, MapPin, Filter, Sparkles, CheckCircle2, Download, ChevronDown
+import {
+  CalendarDays,
+  ChevronDown,
+  Clock,
+  Download,
+  FlaskConical,
+  MapPin,
+  User,
 } from 'lucide-react';
-import { Button } from '../components/ui/button';
 import { useTheme } from '../contexts/ThemeContext';
 import { PrintableSchedule } from '../components/Schedule/PrintableSchedule';
-import { PERIODS, DAYS_MAP, SCHEDULE_DATA } from '../data/scheduleData';
+import { PERIODS, DAYS_MAP, SCHEDULE_DATA, type ScheduleItem } from '../data/scheduleData';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
+import { arNum, countLabel } from '../lib/projects';
 
+type DayKey = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday';
+
+const SLOT_FORMS = { one: 'محاضرة', two: 'محاضرتين', few: 'محاضرات', many: 'محاضرة' };
+
+/** «09:00» أو «02:00» (بعد الظهر) → «٩:٠٠ ص» / «٢:٠٠ م». */
+function to24(hhmm: string): { h: number; m: number } {
+  const [rawH, rawM] = hhmm.split(':').map(Number);
+  return { h: rawH <= 6 ? rawH + 12 : rawH, m: rawM || 0 };
+}
+
+/** الوقت بيتقسم جزئين: الأرقام في span باتجاه LTR عشان الساعة والدقيقة ميتقلبوش، واللاحقة لوحدها. */
+function clock(hhmm: string): { hm: string; suffix: string } {
+  const { h, m } = to24(hhmm);
+  const suffix = h >= 12 ? 'م' : 'ص';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return { hm: `${arNum(hour12)}:${String(m).padStart(2, '0')}`, suffix };
+}
+
+/** بداية أول فترة ونهاية آخر فترة في الحصة. */
+function slotTimes(item: ScheduleItem): { start: { hm: string; suffix: string }; end: { hm: string; suffix: string } } | null {
+  const periods = PERIODS.filter((p) => item.periods.includes(p.period));
+  if (periods.length === 0) return null;
+  const first = periods[0].time.split(' - ')[0];
+  const last = periods[periods.length - 1].time.split(' - ')[1];
+  return { start: clock(first), end: clock(last) };
+}
+
+/** محاضرة / معمل / سكشن — الشكل بيفرق بينهم من غير ما تقرا الكلام. */
+function slotKind(item: ScheduleItem): { label: string; tone: string; dot: string } {
+  if (item.type === 'lecture') {
+    return {
+      label: 'محاضرة',
+      tone: 'bg-brand-tint text-brand border-brand-hair',
+      dot: 'bg-brand',
+    };
+  }
+  if ((item.location ?? '').includes('معمل')) {
+    return {
+      label: 'معمل',
+      tone: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400',
+      dot: 'bg-amber-500',
+    };
+  }
+  return {
+    label: 'سكشن',
+    tone: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400',
+    dot: 'bg-emerald-500',
+  };
+}
+
+function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
+  const times = slotTimes(item);
+  const kind = slotKind(item);
+  const Icon = kind.label === 'معمل' ? FlaskConical : Clock;
+
+  return (
+    <li className="flex items-stretch">
+      {/* عمود الوقت: العمود الفقري للجدول */}
+      <div className="w-[3.6rem] shrink-0 pt-2.5 text-end">
+        {times ? (
+          <>
+            <div className="whitespace-nowrap text-label font-bold leading-tight text-ink">
+              <span dir="ltr" className="tnum">{times.start.hm}</span>{' '}
+              <span className="text-micro font-semibold text-sub">{times.start.suffix}</span>
+            </div>
+            <div className="mt-0.5 whitespace-nowrap text-micro leading-tight text-muted-ink">
+              <span dir="ltr" className="tnum">{times.end.hm}</span>{' '}
+              <span>{times.end.suffix}</span>
+            </div>
+          </>
+        ) : (
+          <div className="text-label text-muted-ink">—</div>
+        )}
+      </div>
+
+      {/* الخط والنقطة */}
+      <div className="relative w-4 shrink-0">
+        <span className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-hair ${last ? 'h-4' : ''}`} />
+        <span
+          className={`absolute left-1/2 top-[0.95rem] h-2 w-2 -translate-x-1/2 rounded-full ring-2 ring-card ${kind.dot}`}
+        />
+      </div>
+
+      {/* الحصة */}
+      <div className="min-w-0 flex-1 pb-2.5">
+        <div className="rounded-xl border border-hair bg-card px-2.5 py-2">
+          <div className="flex items-center gap-1.5">
+            <span className={`inline-flex items-center rounded-full border px-1.5 py-px text-micro font-semibold ${kind.tone}`}>
+              {kind.label}
+            </span>
+            <span className="ms-auto inline-flex items-center gap-0.5 text-micro text-muted-ink tnum">
+              <Icon className="h-2.5 w-2.5" />
+              {item.periods.length > 1 ? `فترات ${item.periods.join('، ')}` : `فترة ${arNum(item.periods[0])}`}
+            </span>
+          </div>
+
+          <h3 className="mt-1 text-body font-bold leading-snug text-ink">{item.course}</h3>
+
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-micro text-sub">
+            {item.instructor && (
+              <span className="inline-flex min-w-0 items-center gap-1">
+                <User className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
+                <span className="truncate">{item.instructor}</span>
+              </span>
+            )}
+            {item.location && (
+              <span className="inline-flex min-w-0 items-center gap-1">
+                <MapPin className="h-2.5 w-2.5 shrink-0 text-muted-ink" />
+                <span className="truncate font-semibold text-ink">{item.location}</span>
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export function SchedulePage() {
   const { animationsEnabled } = useTheme();
   const { profile } = useStudentProfile();
-  // الجدول بيبدأ على سكشن الطالب اللي سجّله في أول تشغيل.
   const [selectedSection, setSelectedSection] = useState<number>(profile?.section ?? 1);
-  const [selectedDay, setSelectedDay] = useState<'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'ALL'>('ALL');
-  // شريط السكاشن مقفول افتراضيًا: الطالب شايف سكشننه، ويفتحه بس لو عايز يغيّره.
-  const [sectionPickerOpen, setSectionPickerOpen] = useState(false);
+  const [selectedDay, setSelectedDay] = useState<DayKey | 'ALL'>('ALL');
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const scheduleRef = useRef<HTMLDivElement>(null);
 
-
-  const handleSelectToday = () => {
-    const todayIndex = new Date().getDay();
-    switch (todayIndex) {
-      case 1: setSelectedDay('Monday'); break;
-      case 2: setSelectedDay('Tuesday'); break;
-      case 3: setSelectedDay('Wednesday'); break;
-      case 4: setSelectedDay('Thursday'); break;
-      default: setSelectedDay('Monday'); break;
-    }
+  const todayKey = (): DayKey => {
+    const idx = new Date().getDay();
+    return idx >= 1 && idx <= 4 ? (['Monday', 'Tuesday', 'Wednesday', 'Thursday'][idx - 1] as DayKey) : 'Monday';
   };
 
-  const filteredSchedule = useMemo(() => {
-    return SCHEDULE_DATA.filter((item) => {
-      if (selectedDay !== 'ALL' && item.day !== selectedDay) return false;
-      if (selectedSection !== 0) {
-        if (item.type === 'section' && item.sections) {
+  const filteredSchedule = useMemo(
+    () =>
+      SCHEDULE_DATA.filter((item) => {
+        if (selectedDay !== 'ALL' && item.day !== selectedDay) return false;
+        if (selectedSection !== 0 && item.type === 'section' && item.sections) {
           return item.sections.includes(selectedSection);
         }
-      }
-      return true;
-    });
-  }, [selectedSection, selectedDay]);
+        return true;
+      }),
+    [selectedSection, selectedDay]
+  );
 
-  // فلترة الجدول بالكامل للسكشن المختار (عشان يتطبع كل الأيام في الصورة بغض النظر عن اليوم المختار في الشاشة)
-  const fullScheduleForPrint = useMemo(() => {
-    return SCHEDULE_DATA.filter((item) => {
-      if (selectedSection !== 0) {
-        if (item.type === 'section' && item.sections) {
+  const fullScheduleForPrint = useMemo(
+    () =>
+      SCHEDULE_DATA.filter((item) => {
+        if (selectedSection !== 0 && item.type === 'section' && item.sections) {
           return item.sections.includes(selectedSection);
         }
-      }
-      return true;
-    });
-  }, [selectedSection]);
+        return true;
+      }),
+    [selectedSection]
+  );
 
-  const handleDownloadSchedule = async () => {
+  async function handleDownload() {
     if (!scheduleRef.current || selectedSection === 0) return;
-    
     setIsDownloading(true);
     try {
-      const dataUrl = await toPng(scheduleRef.current, { 
-        quality: 1, 
-        pixelRatio: 2,
-        backgroundColor: '#ffffff' 
-      });
+      const dataUrl = await toPng(scheduleRef.current, { quality: 1, pixelRatio: 2, backgroundColor: '#ffffff' });
       download(dataUrl, `DTU-Schedule-Section-${selectedSection}.png`);
-    } catch (err) {
-      console.error('Failed to download schedule:', err);
+    } catch {
+      /* التنزيل فشل من غير ما نكسر الصفحة */
     } finally {
       setIsDownloading(false);
     }
-  };
+  }
+
+  const days = selectedDay === 'ALL' ? DAYS_MAP : DAYS_MAP.filter((d) => d.key === selectedDay);
+  const totalSlots = filteredSchedule.length;
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto px-2 sm:px-4 py-4" dir="rtl">
-      
-      {/* المكون المخفي للطباعة - لا يظهر للمستخدم */}
-      <PrintableSchedule 
-        ref={scheduleRef} 
-        sectionNumber={selectedSection} 
-        scheduleData={fullScheduleForPrint} 
-        periods={PERIODS} 
+    <div className="mx-auto max-w-3xl space-y-3 pb-4">
+      <PrintableSchedule
+        ref={scheduleRef}
+        sectionNumber={selectedSection}
+        scheduleData={fullScheduleForPrint}
+        periods={PERIODS}
       />
 
-      {/* Header */}
-      <motion.div
-        initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-        animate={{ y: 0, opacity: 1 }}
-        className="text-center space-y-2 mb-6 relative"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-2">
-          <Sparkles className="h-4 w-4" />
-          <span>جدول محاضرات وسكاشن الفرقة الثانية - ميكاترونكس</span>
-        </div>
-        <h1 className="text-2xl sm:text-4xl font-black text-foreground">
-          الجدول الدراسي التفاعلي
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
-          اختر رقم السكشن واليوم لمشاهدة جميع المحاضرات والسكاشن الخاصة بك بدقة متناهية
-        </p>
-      </motion.div>
+      {/* العنوان + إجراءات هادية */}
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h1 className="text-head font-bold text-ink">الجدول</h1>
+            <p className="mt-0.5 text-label text-sub">
+              {profile?.yearId === 'year2' && profile?.deptId === 'mechatronics'
+                ? 'الفرقة الثانية · ميكاترونكس'
+                : 'جدول المحاضرات والسكاشن'}{' '}
+              ·{' '}
+              {countLabel(totalSlots, SLOT_FORMS)}
+            </p>
+          </div>
 
-      {/* Control Panel / Filters */}
-      <motion.div
-        initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-3xl p-4 sm:p-6 space-y-5"
-      >
-        {/* Section Picker */}
-        <div className="space-y-2.5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1">
+            {selectedSection !== 0 && (
               <button
                 type="button"
-                onClick={() => setSectionPickerOpen((open) => !open)}
-                className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1.5 cursor-pointer"
-              >
-                <Filter className="h-4 w-4 text-primary" /> تغيير السكشن (1 - 13)
-                <ChevronDown
-                  className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${
-                    sectionPickerOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {selectedSection !== 0 && (
-                <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                  {selectedSection === profile?.section ? 'سكشنك' : 'تم اختيار سكشن'}{' '}
-                  {selectedSection.toLocaleString('ar-EG')}
-                </span>
-              )}
-            </div>
-
-            {/* زر التنزيل - يظهر فقط عند اختيار سكشن */}
-            {selectedSection !== 0 && (
-              <Button
-                onClick={handleDownloadSchedule}
+                onClick={handleDownload}
                 disabled={isDownloading}
-                className="rounded-xl font-bold shrink-0"
+                aria-label="تنزيل الجدول صورة"
+                className="grid h-8 w-8 place-items-center rounded-[10px] border border-hair bg-card text-sub transition-colors hover:border-brand/40 hover:text-ink disabled:opacity-50 cursor-pointer"
               >
-                {isDownloading ? (
-                  <span className="flex items-center gap-2">جاري التجهيز... <span className="animate-spin text-lg">⏳</span></span>
-                ) : (
-                  <span className="flex items-center gap-2"><Download className="h-4 w-4" /> تنزيل الجدول (صورة)</span>
-                )}
-              </Button>
-            )}
-          </div>
-
-          {sectionPickerOpen && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar">
-            <button
-              onClick={() => setSelectedSection(0)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer border ${
-                selectedSection === 0
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-background hover:bg-accent text-muted-foreground border-border'
-              }`}
-            >
-              جميع السكاشن
-            </button>
-            {Array.from({ length: 13 }, (_, i) => i + 1).map((sec) => (
-              <button
-                key={sec}
-                onClick={() => setSelectedSection(sec)}
-                className={`w-10 h-10 rounded-xl text-xs font-mono font-bold transition-all shrink-0 cursor-pointer border flex items-center justify-center ${
-                  selectedSection === sec
-                    ? 'bg-primary text-primary-foreground border-primary scale-105'
-                    : 'bg-background hover:bg-accent text-foreground border-border'
-                }`}
-              >
-                {sec}
+                <Download className={`h-3.5 w-3.5 ${isDownloading ? 'animate-pulse' : ''}`} />
               </button>
-            ))}
+            )}
+            <button
+              type="button"
+              onClick={() => setPickerOpen((open) => !open)}
+              className="inline-flex h-8 items-center gap-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer"
+            >
+              سكشن {selectedSection === 0 ? 'الكل' : arNum(selectedSection)}
+              <ChevronDown className={`h-3 w-3 transition-transform ${pickerOpen ? 'rotate-180' : ''}`} />
+            </button>
           </div>
-          )}
         </div>
 
-        {/* Days Filter Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border/40">
-          <div className="flex items-center gap-1.5 flex-wrap">
+        {pickerOpen && (
+          <div className="mt-2 rounded-2xl border border-hair bg-card p-2">
+            <div className="mb-1.5 px-0.5 text-micro font-semibold text-muted-ink">
+              {selectedSection === profile?.section
+                ? 'ده سكشنك من ملفك. غيّره لو بتحضر في مكان تاني.'
+                : 'بتشوف جدول سكشن تاني دلوقتي.'}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedSection(0)}
+                className={`h-8 rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
+                  selectedSection === 0
+                    ? 'border-brand bg-brand text-brand-ink'
+                    : 'border-hair bg-card text-sub hover:border-brand/40'
+                }`}
+              >
+                الكل
+              </button>
+              {Array.from({ length: 13 }, (_, i) => i + 1).map((sec) => (
+                <button
+                  key={sec}
+                  type="button"
+                  onClick={() => setSelectedSection(sec)}
+                  className={`h-8 w-9 rounded-[10px] border text-label font-bold transition-colors cursor-pointer tnum ${
+                    selectedSection === sec
+                      ? 'border-brand bg-brand text-brand-ink'
+                      : 'border-hair bg-card text-sub hover:border-brand/40'
+                  }`}
+                >
+                  {arNum(sec)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* شريط الأيام: التحكم الأساسي */}
+      <div className="sticky top-14 z-10 -mx-0.5 bg-background/95 px-0.5 py-1 backdrop-blur">
+        <div className="flex items-center gap-1">
+          <div className="flex flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
+              type="button"
               onClick={() => setSelectedDay('ALL')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+              className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
                 selectedDay === 'ALL'
-                  ? 'bg-foreground text-background font-bold shadow'
-                  : 'bg-background text-muted-foreground border-border hover:bg-accent'
+                  ? 'border-ink bg-ink text-background'
+                  : 'border-hair bg-card text-sub hover:border-brand/40'
               }`}
             >
               كل الأيام
@@ -198,128 +290,71 @@ export function SchedulePage() {
             {DAYS_MAP.map((d) => (
               <button
                 key={d.key}
-                onClick={() => setSelectedDay(d.key as 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                type="button"
+                onClick={() => setSelectedDay(d.key as DayKey)}
+                className={`h-8 shrink-0 whitespace-nowrap rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
                   selectedDay === d.key
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-background text-muted-foreground border-border hover:bg-accent'
+                    ? 'border-brand bg-brand text-brand-ink'
+                    : 'border-hair bg-card text-sub hover:border-brand/40'
                 }`}
               >
                 {d.label}
               </button>
             ))}
           </div>
-
-          <Button
-            onClick={handleSelectToday}
-            variant="outline"
-            size="sm"
-            className="rounded-xl text-xs font-bold border-primary/40 text-primary hover:bg-primary/10 cursor-pointer"
+          <button
+            type="button"
+            onClick={() => setSelectedDay(todayKey())}
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-brand transition-colors hover:border-brand/40 cursor-pointer"
           >
-            <Calendar className="h-4 w-4 ml-1.5" /> جدول اليوم
-          </Button>
+            <CalendarDays className="h-3 w-3" />
+            اليوم
+          </button>
         </div>
-      </motion.div>
+      </div>
 
-      {/* Schedule Display Grid */}
-      <div className="space-y-4">
-        {DAYS_MAP.map((d) => {
-          if (selectedDay !== 'ALL' && selectedDay !== d.key) return null;
-
-          const dayItems = filteredSchedule.filter((item) => item.day === d.key);
+      {/* الأيام كخط زمني */}
+      <div className="space-y-3">
+        {days.map((d, index) => {
+          const dayItems = filteredSchedule
+            .filter((item) => item.day === d.key)
+            .slice()
+            .sort((a, b) => a.periods[0] - b.periods[0]);
 
           return (
-            <motion.div
+            <motion.section
               key={d.key}
-              initial={animationsEnabled ? { opacity: 0, y: 10 } : {}}
+              initial={animationsEnabled ? { opacity: 0, y: 8 } : {}}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-card border border-border/80 rounded-3xl p-4 sm:p-6 space-y-4"
+              transition={{ duration: 0.18, delay: Math.min(index * 0.04, 0.2) }}
+              className="overflow-hidden rounded-2xl border border-hair bg-canvas/60"
             >
-              <div className="flex items-center justify-between border-b border-border/50 pb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                  <h2 className="text-lg sm:text-xl font-black text-foreground">
-                    يوم {d.label}
-                  </h2>
-                </div>
-                <span className="text-xs font-bold text-muted-foreground bg-muted px-3 py-1 rounded-full">
-                  {dayItems.length} حصة/محاضرة
+              <div className="flex items-baseline justify-between px-3 pb-1 pt-2.5">
+                <h2 className="text-body font-bold text-ink">{d.label}</h2>
+                <span className="text-micro text-muted-ink tnum">
+                  {dayItems.length === 0 ? 'مفيش حصص' : countLabel(dayItems.length, SLOT_FORMS)}
                 </span>
               </div>
 
               {dayItems.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground text-xs sm:text-sm flex flex-col items-center gap-2">
-                  <CheckCircle2 className="h-8 w-8 text-muted-foreground/40" />
-                  <span>لا توجد محاضرات أو سكاشن مسجلة لهذا السكشن في يوم {d.label} 🎉</span>
-                </div>
+                <p className="px-3 pb-3 pt-1 text-label text-sub">يوم فاضي، مفيش محاضرات ولا سكاشن.</p>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {dayItems.map((item) => {
-                    const periodDetails = PERIODS.filter((p) => item.periods.includes(p.period));
-                    const timeRange = periodDetails.length > 1 
-                      ? `${periodDetails[0].time.split(' - ')[0]} - ${periodDetails[periodDetails.length - 1].time.split(' - ')[1]}`
-                      : periodDetails[0]?.time;
-
-                    const isLecture = item.type === 'lecture';
-
-                    return (
-                      <div
-                        key={item.id}
-                        className={`p-4 rounded-2xl border transition-all space-y-2.5 relative overflow-hidden ${
-                          isLecture
-                            ? 'bg-primary/5 border-primary/30 hover:border-primary/60'
-                            : 'bg-background/80 border-border/70 hover:border-border'
-                        }`}
-                      >
-                        {/* Top Badge */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                              isLecture
-                                ? 'bg-primary text-primary-foreground border-primary'
-                                : 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
-                            }`}
-                          >
-                            {isLecture ? 'محاضرة عامة' : `سكشن ${item.sections ? item.sections.join(', ') : ''}`}
-                          </span>
-
-                          <span className="text-[11px] font-mono font-bold text-muted-foreground flex items-center gap-1">
-                            <Clock className="h-3 w-3" /> الفترات: {item.periods.join(', ')}
-                          </span>
-                        </div>
-
-                        {/* Title */}
-                        <div>
-                          <h3 className="text-sm sm:text-base font-bold text-foreground">
-                            {item.course}
-                          </h3>
-                          <p className="text-xs text-primary font-mono font-bold">{timeRange}</p>
-                        </div>
-
-                        {/* Instructor & Location */}
-                        <div className="pt-2 border-t border-border/40 text-xs text-muted-foreground space-y-1">
-                          {item.instructor && (
-                            <div className="flex items-center gap-1.5">
-                              <User className="h-3.5 w-3.5 text-primary shrink-0" />
-                              <span className="font-semibold">{item.instructor}</span>
-                            </div>
-                          )}
-                          {item.location && (
-                            <div className="flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                              <span className="font-bold text-foreground">{item.location}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                <ol className="px-2 pb-1">
+                  {dayItems.map((item, i) => (
+                    <SlotRow key={item.id} item={item} last={i === dayItems.length - 1} />
+                  ))}
+                </ol>
               )}
-            </motion.div>
+            </motion.section>
           );
         })}
       </div>
+
+      {selectedSection === 0 && (
+        <p className="px-1 text-center text-micro text-muted-ink">
+          بتشوف كل السكاشن. اختار سكشنك عشان الجدول يبقى بتاعك انت، والتنزيل بيشتغل بعدها.
+        </p>
+      )}
     </div>
   );
 }

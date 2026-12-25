@@ -698,31 +698,54 @@ export function Home() {
         </div>
       </div>
 
-      {/* ── الأدوات ────────────────────────────────────────────── */}
-      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
-        <div className="flex items-baseline justify-between px-3 pb-2 pt-2.5">
+      {/* ── الأدوات: كل أداة كارت بيتضغط ────────────────────────── */}
+      <section className="space-y-2">
+        <div className="flex items-baseline justify-between px-1">
           <h2 className="text-body font-bold text-ink">الأدوات</h2>
           <span className="text-micro text-muted-ink tnum">
             {tools.length.toLocaleString('ar-EG')} أدوات
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-px border-t border-hair bg-hair">
-          {tools.map((tool) => (
-            <button
-              key={tool.id}
-              type="button"
-              onClick={() => navigate(tool.route)}
-              className={`flex items-center gap-1.5 bg-card py-3 cursor-pointer ${
-                tool.wide ? 'col-span-3 justify-start px-3' : 'justify-center'
-              }`}
-            >
-              <tool.icon className="h-[15px] w-[15px] shrink-0 text-sub" />
-              <span className="text-label font-medium text-sub">{tool.title}</span>
-              {tool.wide && tool.note && (
-                <span className="ms-auto text-micro text-muted-ink">{tool.note}</span>
-              )}
-            </button>
-          ))}
+
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {tools
+            .filter((tool) => !tool.wide)
+            .map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => navigate(tool.route)}
+                className="group flex flex-col items-start gap-2 rounded-2xl border border-hair bg-card p-3 text-start transition-all hover:border-brand/40 active:scale-[0.98] active:bg-brand-tint cursor-pointer"
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
+                  <tool.icon className="h-[18px] w-[18px]" />
+                </span>
+                <span className="flex w-full items-center gap-1">
+                  <span className="text-body font-bold text-ink">{tool.title}</span>
+                  <ChevronLeft className="ms-auto h-3.5 w-3.5 shrink-0 text-muted-ink transition-transform group-active:-translate-x-0.5" />
+                </span>
+              </button>
+            ))}
+
+          {tools
+            .filter((tool) => tool.wide)
+            .map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => navigate(tool.route)}
+                className="group col-span-2 flex items-center gap-2.5 rounded-2xl border border-hair bg-card p-3 text-start transition-all hover:border-brand/40 active:scale-[0.99] active:bg-brand-tint sm:col-span-3 cursor-pointer"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand transition-colors group-active:bg-brand group-active:text-brand-ink">
+                  <tool.icon className="h-[18px] w-[18px]" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-body font-bold text-ink">{tool.title}</span>
+                  {tool.note && <span className="mt-0.5 block truncate text-micro text-muted-ink">{tool.note}</span>}
+                </span>
+                <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink transition-transform group-active:-translate-x-0.5" />
+              </button>
+            ))}
         </div>
       </section>
 
@@ -946,10 +969,12 @@ export function Home() {
 
       {/* المساحة الفاضية تحت آخر كارت: بنقيسها هنا وبعدين نملأها بالجدول */}
       <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
-      {tailRoom >= 200 ? (
+      {tailRoom >= 210 ? (
         <WeekAhead />
       ) : tailRoom >= 96 ? (
-        <WeekAhead compact />
+        <WeekAhead compact room={tailRoom} />
+      ) : tailRoom >= 28 ? (
+        <WeekAhead mini room={tailRoom} />
       ) : null}
     </div>
   );
