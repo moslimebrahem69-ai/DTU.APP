@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
+import { CreativaBranches } from '../components/Trainings/CreativaBranches';
+import creativaMark from '../assets/creativa-tile.png';
 import {
   ArrowUpLeft,
   CalendarPlus,
@@ -149,7 +151,10 @@ function EmptyState({ missing }: { missing: boolean }) {
   );
 }
 
+type Tab = 'trainings' | 'creativa';
+
 export function TrainingsPage() {
+  const [tab, setTab] = useState<Tab>('trainings');
   const [rows, setRows] = useState<Training[]>([]);
   const [missing, setMissing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -184,11 +189,44 @@ export function TrainingsPage() {
       <div>
         <h1 className="text-head font-bold text-ink">التدريبات والإيفنتس</h1>
         <p className="mt-0.5 text-label text-sub">
-          تدريبات وإيفنتات وكورسات بتتعلن من الكلية، مع الميعاد والمكان ولينك التقديم.
+          {tab === 'trainings'
+            ? 'تدريبات وإيفنتات وكورسات بتتعلن من الكلية، مع الميعاد والمكان ولينك التقديم.'
+            : 'فروع كريتيفا (مراكز إبداع مصر الرقمية) في كل محافظة، بحساباتها الرسمية.'}
         </p>
       </div>
 
-      {loading ? (
+      {/* اختيار: تدريبات الكلية، أو فروع كريتيفا */}
+      <div role="tablist" aria-label="التدريبات أو كريتيفا" className="flex gap-1 rounded-xl border border-hair bg-card p-1">
+        {([
+          ['trainings', 'التدريبات'],
+          ['creativa', 'كريتيفا'],
+        ] as const).map(([key, label]) => (
+          <button
+            key={key}
+            role="tab"
+            aria-selected={tab === key}
+            type="button"
+            onClick={() => setTab(key)}
+            className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg text-label font-semibold transition-colors cursor-pointer ${
+              tab === key ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
+            }`}
+          >
+            {key === 'creativa' && (
+              <img
+                src={creativaMark}
+                alt=""
+                aria-hidden="true"
+                className="h-[22px] w-[22px] shrink-0 rounded-[6px]"
+              />
+            )}
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'creativa' ? (
+        <CreativaBranches />
+      ) : loading ? (
         <RowsSkeleton rows={3} />
       ) : rows.length === 0 ? (
         <EmptyState missing={missing} />
