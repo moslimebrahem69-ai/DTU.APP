@@ -1,0 +1,3334 @@
+{
+  "generatedAt": "2026-12-25T16:06:19.828Z",
+  "source": "scripts/refresh-youtube.mjs",
+  "channels": [
+    {
+      "id": "2",
+      "name": "GreatScott!",
+      "url": "https://www.youtube.com/@greatscottlab",
+      "channelId": "UC6mIxFTvXkWQVEHPsEdflzQ",
+      "avatar": "https://yt3.googleusercontent.com/XLvDKb0nskFt02mKB8b9BxJak2O9xgutVgY2ijxkwNKPeGjYKIPF7vcI7okv_J1nwJFSvUGbYQ=s88",
+      "category": "mechatronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "bDTyTQatyIY",
+          "title": "I tried finding Hidden Gems on AliExpress AGAIN! (Part 22)",
+          "published": "2026-12-20T15:52:00+00:00",
+          "views": 708595,
+          "thumbnail": "https://i.ytimg.com/vi/bDTyTQatyIY/hqdefault.jpg"
+        },
+        {
+          "videoId": "HbvKh6b-hL4",
+          "title": "I made a Power Bank from a Dead Laptop! #diy #powerbank #laptop #recycle #battery #circuit",
+          "published": "2026-12-13T16:00:23+00:00",
+          "views": 56978,
+          "thumbnail": "https://i.ytimg.com/vi/HbvKh6b-hL4/hqdefault.jpg"
+        },
+        {
+          "videoId": "VDpcs_HGvsM",
+          "title": "You can Now Print PCBs at Home! (And They're Actually Good)",
+          "published": "2026-12-06T15:52:01+00:00",
+          "views": 673568,
+          "thumbnail": "https://i.ytimg.com/vi/VDpcs_HGvsM/hqdefault.jpg"
+        },
+        {
+          "videoId": "TbSMdyJZdWo",
+          "title": "Are Expensive Breadboards ACTUALLY Better?! #experiment #diy #electronics #breadboard #circuit",
+          "published": "2026-11-29T16:00:38+00:00",
+          "views": 368862,
+          "thumbnail": "https://i.ytimg.com/vi/TbSMdyJZdWo/hqdefault.jpg"
+        },
+        {
+          "videoId": "Ds0qNMiMrrQ",
+          "title": "I Built the Perfect Desktop Companion! (Obviously E-Ink)",
+          "published": "2026-11-22T15:50:07+00:00",
+          "views": 405631,
+          "thumbnail": "https://i.ytimg.com/vi/Ds0qNMiMrrQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "Z0td7i52DO8",
+          "title": "RLCD VS E-Ink Display! #diy #display #lcd #eink #vs #aliexpress #hiddengems #test",
+          "published": "2026-11-15T16:00:28+00:00",
+          "views": 69562,
+          "thumbnail": "https://i.ytimg.com/vi/Z0td7i52DO8/hqdefault.jpg"
+        },
+        {
+          "videoId": "N15lYh-jwaA",
+          "title": "Point at Anything and Control It — Did I Build the Future Remote?",
+          "published": "2026-11-08T15:46:17+00:00",
+          "views": 247343,
+          "thumbnail": "https://i.ytimg.com/vi/N15lYh-jwaA/hqdefault.jpg"
+        },
+        {
+          "videoId": "kwvbW6GHNrw",
+          "title": "German House Wiring Color Code Explained! #electronics #wiring #electric #color #code #diy",
+          "published": "2026-11-01T16:00:36+00:00",
+          "views": 256419,
+          "thumbnail": "https://i.ytimg.com/vi/kwvbW6GHNrw/hqdefault.jpg"
+        },
+        {
+          "videoId": "wiTGuvSBNP4",
+          "title": "I tried finding Hidden Gems on AliExpress AGAIN! (Part 21)",
+          "published": "2026-10-25T15:50:34+00:00",
+          "views": 672171,
+          "thumbnail": "https://i.ytimg.com/vi/wiTGuvSBNP4/hqdefault.jpg"
+        },
+        {
+          "videoId": "j9-aJrMwyrY",
+          "title": "48 Batteries at Once?! #gadget #review #battery #charger #test #teardown",
+          "published": "2026-10-18T15:00:39+00:00",
+          "views": 94211,
+          "thumbnail": "https://i.ytimg.com/vi/j9-aJrMwyrY/hqdefault.jpg"
+        },
+        {
+          "videoId": "jfjyx1GvrJk",
+          "title": "Forget Thermal Paste! This Cooling Trick Is Much Better",
+          "published": "2026-10-11T14:50:49+00:00",
+          "views": 439435,
+          "thumbnail": "https://i.ytimg.com/vi/jfjyx1GvrJk/hqdefault.jpg"
+        },
+        {
+          "videoId": "hpnGsvKrw5k",
+          "title": "This OLED Screen needs less Power than.... #aliexpress #gadget #review #oled #screen #diy #kit",
+          "published": "2026-10-04T15:00:31+00:00",
+          "views": 168883,
+          "thumbnail": "https://i.ytimg.com/vi/hpnGsvKrw5k/hqdefault.jpg"
+        },
+        {
+          "videoId": "uDfdo2zfs88",
+          "title": "Can My DIY AI Beat a Flagship AI? (in a Real Project)",
+          "published": "2026-09-27T14:47:44+00:00",
+          "views": 381930,
+          "thumbnail": "https://i.ytimg.com/vi/uDfdo2zfs88/hqdefault.jpg"
+        },
+        {
+          "videoId": "puBFdQQ150c",
+          "title": "Use this Device to detect Radiation around you! #diy #electronics #experiment #wifi #radiation #sdr",
+          "published": "2026-09-20T15:00:07+00:00",
+          "views": 115247,
+          "thumbnail": "https://i.ytimg.com/vi/puBFdQQ150c/hqdefault.jpg"
+        },
+        {
+          "videoId": "ZQ62gajj54Y",
+          "title": "I Found the Secret to Long Range WiFi!",
+          "published": "2026-09-13T14:53:34+00:00",
+          "views": 880966,
+          "thumbnail": "https://i.ytimg.com/vi/ZQ62gajj54Y/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "How To Mechatronics",
+      "url": "https://www.youtube.com/@HowToMechatronics",
+      "channelId": "UCmkP178NasnhR3TWQyyP4Gw",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m859TplH3a8hVkAL6UejP3t_fsbja4BuOV5fIVPTv7Rg=s88",
+      "category": "mechatronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "hEhhxfRWKd8",
+          "title": "I Built a GIANT 4×4 CNC Router with 3D-Printed Parts (Full Build)",
+          "published": "2026-12-09T16:11:22+00:00",
+          "views": 67837,
+          "thumbnail": "https://i.ytimg.com/vi/hEhhxfRWKd8/hqdefault.jpg"
+        },
+        {
+          "videoId": "yzCTF6gJVYE",
+          "title": "This CNC machined itself - 3D printed to All-Aluminum Upgrade",
+          "published": "2026-08-05T18:15:20+00:00",
+          "views": 138997,
+          "thumbnail": "https://i.ytimg.com/vi/yzCTF6gJVYE/hqdefault.jpg"
+        },
+        {
+          "videoId": "4g_Ty3n6lSg",
+          "title": "Building a CNC Motion Controller - Complete Guide | HTMCNC #2",
+          "published": "2026-05-16T15:45:00+00:00",
+          "views": 79590,
+          "thumbnail": "https://i.ytimg.com/vi/4g_Ty3n6lSg/hqdefault.jpg"
+        },
+        {
+          "videoId": "iPNxT2wwccg",
+          "title": "DIY 3D Printed CNC Cuts Metal with 0.05mm Accuracy - Complete Build",
+          "published": "2026-02-03T14:30:37+00:00",
+          "views": 659599,
+          "thumbnail": "https://i.ytimg.com/vi/iPNxT2wwccg/hqdefault.jpg"
+        },
+        {
+          "videoId": "anJBT19q3zk",
+          "title": "3D Printed RC Tank with Double Barrel Nerf Minigun Turret",
+          "published": "2025-08-12T19:55:48+00:00",
+          "views": 61843,
+          "thumbnail": "https://i.ytimg.com/vi/anJBT19q3zk/hqdefault.jpg"
+        },
+        {
+          "videoId": "9CDH4NMT_Pc",
+          "title": "Cycloidal vs Belt vs Planetary - The Best 3D Printed Drive for Your Next Robotic Project?",
+          "published": "2025-03-31T13:25:06+00:00",
+          "views": 347676,
+          "thumbnail": "https://i.ytimg.com/vi/9CDH4NMT_Pc/hqdefault.jpg"
+        },
+        {
+          "videoId": "OOjda40t6Ng",
+          "title": "3D Printed RC Tank with Dual Speed Gearbox",
+          "published": "2024-12-01T17:00:02+00:00",
+          "views": 134206,
+          "thumbnail": "https://i.ytimg.com/vi/OOjda40t6Ng/hqdefault.jpg"
+        },
+        {
+          "videoId": "EhzCQHOy3yw",
+          "title": "3D Printing Gears – The Ultimate Guide",
+          "published": "2024-06-09T12:45:00+00:00",
+          "views": 235218,
+          "thumbnail": "https://i.ytimg.com/vi/EhzCQHOy3yw/hqdefault.jpg"
+        },
+        {
+          "videoId": "R-YsDK6M-hk",
+          "title": "3D Printed Linear Servo Actuator with Position Feedback",
+          "published": "2024-01-18T15:59:29+00:00",
+          "views": 277509,
+          "thumbnail": "https://i.ytimg.com/vi/R-YsDK6M-hk/hqdefault.jpg"
+        },
+        {
+          "videoId": "tD2Ki3vw704",
+          "title": "Turn any DC Motor into a Servo Motor",
+          "published": "2023-10-02T17:01:29+00:00",
+          "views": 405291,
+          "thumbnail": "https://i.ytimg.com/vi/tD2Ki3vw704/hqdefault.jpg"
+        },
+        {
+          "videoId": "Ho4AniHtgxM",
+          "title": "How Planetary Gears Work | 3D Printed Planetary Gearbox Design and Test",
+          "published": "2023-07-13T10:58:57+00:00",
+          "views": 820948,
+          "thumbnail": "https://i.ytimg.com/vi/Ho4AniHtgxM/hqdefault.jpg"
+        },
+        {
+          "videoId": "q3XNYwNZ97w",
+          "title": "Fully 3D Printed TANK / Tracked Robot Platform",
+          "published": "2023-03-20T18:31:58+00:00",
+          "views": 767803,
+          "thumbnail": "https://i.ytimg.com/vi/q3XNYwNZ97w/hqdefault.jpg"
+        },
+        {
+          "videoId": "IXmCze1GsGU",
+          "title": "Harmonic vs Cycloidal Drive - Torque, Backlash and Wear Test",
+          "published": "2022-12-15T22:45:10+00:00",
+          "views": 2496505,
+          "thumbnail": "https://i.ytimg.com/vi/IXmCze1GsGU/hqdefault.jpg"
+        },
+        {
+          "videoId": "mPwbDrXq50Q",
+          "title": "CNC Machined vs 3D Printed Cycloidal Drive",
+          "published": "2022-08-01T14:50:43+00:00",
+          "views": 843368,
+          "thumbnail": "https://i.ytimg.com/vi/mPwbDrXq50Q/hqdefault.jpg"
+        },
+        {
+          "videoId": "7spK_BkMJys",
+          "title": "Stepper Motors and Arduino - The Ultimate Guide",
+          "published": "2022-05-15T13:00:03+00:00",
+          "views": 1826027,
+          "thumbnail": "https://i.ytimg.com/vi/7spK_BkMJys/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "ElectroBOOM",
+      "url": "https://www.youtube.com/@ElectroBOOM",
+      "channelId": "UCJ0-OtVpF0wOKEqT2Z1HEtA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nnG7-mZVY0oCnbM1yY_pGC_uOA-AoWYlpvDI9kOW5JDFE=s88",
+      "category": "mechatronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "efTVUVzIM-0",
+          "title": "THERE IS NO FREE ENERGY #energy #electrical #funny",
+          "published": "2026-12-23T15:35:59+00:00",
+          "views": 118229,
+          "thumbnail": "https://i.ytimg.com/vi/efTVUVzIM-0/hqdefault.jpg"
+        },
+        {
+          "videoId": "LeUrxWlR1eY",
+          "title": "Cordless Anti-Static Bracelet is SCAM!!! #elecrical #experiment #funny",
+          "published": "2026-12-21T17:27:15+00:00",
+          "views": 188380,
+          "thumbnail": "https://i.ytimg.com/vi/LeUrxWlR1eY/hqdefault.jpg"
+        },
+        {
+          "videoId": "yFzSkOpun8E",
+          "title": "Indian Tutors Are Something Else! #electrical #maths #interesting",
+          "published": "2026-12-18T16:29:27+00:00",
+          "views": 1246565,
+          "thumbnail": "https://i.ytimg.com/vi/yFzSkOpun8E/hqdefault.jpg"
+        },
+        {
+          "videoId": "S-IJWUNVv38",
+          "title": "Brick Under Breaker #electrical #experiment #funny",
+          "published": "2026-12-16T17:43:24+00:00",
+          "views": 403584,
+          "thumbnail": "https://i.ytimg.com/vi/S-IJWUNVv38/hqdefault.jpg"
+        },
+        {
+          "videoId": "pe7tQRp8B_U",
+          "title": "Too Complex?! NAH!!!#electronics #funny",
+          "published": "2026-12-15T02:19:44+00:00",
+          "views": 9943827,
+          "thumbnail": "https://i.ytimg.com/vi/pe7tQRp8B_U/hqdefault.jpg"
+        },
+        {
+          "videoId": "XQfc_hxI6rQ",
+          "title": "Why Wires Twitch #electricity #experiment #funny",
+          "published": "2026-12-10T19:35:06+00:00",
+          "views": 1283098,
+          "thumbnail": "https://i.ytimg.com/vi/XQfc_hxI6rQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "-V_CUW6mZTQ",
+          "title": "Indian Tutors are on a Different Level? (LATITY-019)",
+          "published": "2026-12-05T16:00:18+00:00",
+          "views": 2285689,
+          "thumbnail": "https://i.ytimg.com/vi/-V_CUW6mZTQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "twlPya1AwGI",
+          "title": "Magical Misinformation #experiment #electrical #funny",
+          "published": "2026-11-27T15:00:38+00:00",
+          "views": 178741,
+          "thumbnail": "https://i.ytimg.com/vi/twlPya1AwGI/hqdefault.jpg"
+        },
+        {
+          "videoId": "mKg-KWaleu0",
+          "title": "Beware of Static Discharge #experiment #electricity",
+          "published": "2026-11-26T17:33:27+00:00",
+          "views": 689103,
+          "thumbnail": "https://i.ytimg.com/vi/mKg-KWaleu0/hqdefault.jpg"
+        },
+        {
+          "videoId": "onzuuYXSNSc",
+          "title": "Investigating the Lightning @museumofscience",
+          "published": "2026-11-22T16:00:00+00:00",
+          "views": 688993,
+          "thumbnail": "https://i.ytimg.com/vi/onzuuYXSNSc/hqdefault.jpg"
+        },
+        {
+          "videoId": "vKcCaICNYlk",
+          "title": "Dangerous Fake Video #experiment #electrical #funny",
+          "published": "2026-11-06T16:01:57+00:00",
+          "views": 1700945,
+          "thumbnail": "https://i.ytimg.com/vi/vKcCaICNYlk/hqdefault.jpg"
+        },
+        {
+          "videoId": "C2ZiaUCyRMY",
+          "title": "Just Open the Breaker! #electrical #Installation #DIY #Funny",
+          "published": "2026-10-27T17:28:09+00:00",
+          "views": 1005286,
+          "thumbnail": "https://i.ytimg.com/vi/C2ZiaUCyRMY/hqdefault.jpg"
+        },
+        {
+          "videoId": "ZjyrZmtc7L0",
+          "title": "Electrical Wiring, Installations and Upgrade",
+          "published": "2026-10-25T16:00:09+00:00",
+          "views": 1742183,
+          "thumbnail": "https://i.ytimg.com/vi/ZjyrZmtc7L0/hqdefault.jpg"
+        },
+        {
+          "videoId": "sjTCGkq7PRk",
+          "title": "Never Trust Facebook AI Posts! #lithiumbattery #experiment #test #charger #funnyreels #teamhuman",
+          "published": "2026-10-10T19:33:29+00:00",
+          "views": 5270314,
+          "thumbnail": "https://i.ytimg.com/vi/sjTCGkq7PRk/hqdefault.jpg"
+        },
+        {
+          "videoId": "6Uv94zhK9M0",
+          "title": "Facebook is FULL of It 🤬",
+          "published": "2026-10-10T16:00:03+00:00",
+          "views": 1672256,
+          "thumbnail": "https://i.ytimg.com/vi/6Uv94zhK9M0/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "HVAC School",
+      "url": "https://www.youtube.com/@HVACS",
+      "channelId": "UCdLlUhD9LUGm0-NTYDASPFA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nogUAkv5tyWhpih1HTtQ440wrVutv6sewDz3XnDurM3A=s88",
+      "category": "hvac",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "u18s0hfl53Y",
+          "title": "In Search of the Holey Coil",
+          "published": "2026-12-24T12:24:20+00:00",
+          "views": 1509,
+          "thumbnail": "https://i.ytimg.com/vi/u18s0hfl53Y/hqdefault.jpg"
+        },
+        {
+          "videoId": "TjL5PxLd2xU",
+          "title": "Dirty Mini Split Blower Wheel? How to Pull It and Clean It",
+          "published": "2026-12-23T12:00:16+00:00",
+          "views": 1127,
+          "thumbnail": "https://i.ytimg.com/vi/TjL5PxLd2xU/hqdefault.jpg"
+        },
+        {
+          "videoId": "zZG4iwnHTXs",
+          "title": "Liquid Line Repair: Recovery to Final Charge",
+          "published": "2026-12-20T12:00:29+00:00",
+          "views": 3398,
+          "thumbnail": "https://i.ytimg.com/vi/zZG4iwnHTXs/hqdefault.jpg"
+        },
+        {
+          "videoId": "8MM1h5p0ZYM",
+          "title": "Heat Pump Icing Up? Run the Defrost Board Test Mode",
+          "published": "2026-12-18T12:00:10+00:00",
+          "views": 1839,
+          "thumbnail": "https://i.ytimg.com/vi/8MM1h5p0ZYM/hqdefault.jpg"
+        },
+        {
+          "videoId": "gpQ8E-ofDP0",
+          "title": "Refrigeration Basics for the AC Guy",
+          "published": "2026-12-17T12:09:26+00:00",
+          "views": 3451,
+          "thumbnail": "https://i.ytimg.com/vi/gpQ8E-ofDP0/hqdefault.jpg"
+        },
+        {
+          "videoId": "dSyf_dUcrjY",
+          "title": "Wiring a Universal Heat Pump Defrost Board: Contactor, RV & Sensors",
+          "published": "2026-12-16T12:00:00+00:00",
+          "views": 4218,
+          "thumbnail": "https://i.ytimg.com/vi/dSyf_dUcrjY/hqdefault.jpg"
+        },
+        {
+          "videoId": "PrJTFcOtGZk",
+          "title": "Don't Reset It Yet - Short #316",
+          "published": "2026-12-15T12:06:23+00:00",
+          "views": 2103,
+          "thumbnail": "https://i.ytimg.com/vi/PrJTFcOtGZk/hqdefault.jpg"
+        },
+        {
+          "videoId": "MRJk7A7zzlM",
+          "title": "Boiler Blower Won't Start (Air Sensor Fault)",
+          "published": "2026-12-13T12:00:27+00:00",
+          "views": 4087,
+          "thumbnail": "https://i.ytimg.com/vi/MRJk7A7zzlM/hqdefault.jpg"
+        },
+        {
+          "videoId": "6EcuaTfiBlc",
+          "title": "EEV Diagnostics & Expansion Devices",
+          "published": "2026-12-10T12:14:56+00:00",
+          "views": 3007,
+          "thumbnail": "https://i.ytimg.com/vi/6EcuaTfiBlc/hqdefault.jpg"
+        },
+        {
+          "videoId": "5L_e88m2v9Q",
+          "title": "How a Reversing Valve Works: Slide, Solenoid and Pilot Valve",
+          "published": "2026-12-09T12:00:01+00:00",
+          "views": 8188,
+          "thumbnail": "https://i.ytimg.com/vi/5L_e88m2v9Q/hqdefault.jpg"
+        },
+        {
+          "videoId": "VEw1ox4Ny38",
+          "title": "Your Thermostat Can Make a Good Heat Pump Expensive - Short #315",
+          "published": "2026-12-08T12:05:27+00:00",
+          "views": 3820,
+          "thumbnail": "https://i.ytimg.com/vi/VEw1ox4Ny38/hqdefault.jpg"
+        },
+        {
+          "videoId": "0ky_LCZ8t1c",
+          "title": "How to Remove a Schrader Core With a Core Removal Tool",
+          "published": "2026-12-06T12:00:05+00:00",
+          "views": 7652,
+          "thumbnail": "https://i.ytimg.com/vi/0ky_LCZ8t1c/hqdefault.jpg"
+        },
+        {
+          "videoId": "cMGc0Ec4X84",
+          "title": "Who Are We Dunking at the HVACR Symposium? | GRIT Dunk Tank",
+          "published": "2026-12-04T01:05:25+00:00",
+          "views": 2650,
+          "thumbnail": "https://i.ytimg.com/vi/cMGc0Ec4X84/hqdefault.jpg"
+        },
+        {
+          "videoId": "O6Yqs1llaqI",
+          "title": "Building Resiliency Panel - 2026 Symposium",
+          "published": "2026-12-03T12:27:23+00:00",
+          "views": 1771,
+          "thumbnail": "https://i.ytimg.com/vi/O6Yqs1llaqI/hqdefault.jpg"
+        },
+        {
+          "videoId": "EuNfZlZMf_I",
+          "title": "Flat System on a Changeout? Pressure Test the Line Set Before Install",
+          "published": "2026-12-02T12:00:24+00:00",
+          "views": 4081,
+          "thumbnail": "https://i.ytimg.com/vi/EuNfZlZMf_I/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "The Engineering Mindset",
+      "url": "https://www.youtube.com/@EngineeringMindset",
+      "channelId": "UCk0fGHsCEzGig-rSzkfCjMw",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kfAij6p5pW1Mz69fluoU2bNEWRy4jFoom9BtIcX3e02g=s88",
+      "category": "hvac",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "qEd3DTe7HOE",
+          "title": "Inductors Explained – What They Actually Do",
+          "published": "2026-12-14T16:19:00+00:00",
+          "views": 134903,
+          "thumbnail": "https://i.ytimg.com/vi/qEd3DTe7HOE/hqdefault.jpg"
+        },
+        {
+          "videoId": "a_hFhbUrecU",
+          "title": "Why Does the US Have Two Voltages? 120V vs 240V Explained",
+          "published": "2026-11-16T16:00:02+00:00",
+          "views": 234589,
+          "thumbnail": "https://i.ytimg.com/vi/a_hFhbUrecU/hqdefault.jpg"
+        },
+        {
+          "videoId": "je0BsLY5nZw",
+          "title": "How a CPU Turns 1s and 0s Into Everything You See",
+          "published": "2026-10-05T15:00:22+00:00",
+          "views": 621488,
+          "thumbnail": "https://i.ytimg.com/vi/je0BsLY5nZw/hqdefault.jpg"
+        },
+        {
+          "videoId": "EElZjxhQxHs",
+          "title": "Why 3 Phase Power Is So Much Better",
+          "published": "2026-09-15T15:00:01+00:00",
+          "views": 422027,
+          "thumbnail": "https://i.ytimg.com/vi/EElZjxhQxHs/hqdefault.jpg"
+        },
+        {
+          "videoId": "-YKX0gbvGyY",
+          "title": "Voltage flow: AC vs DC compared #physics #electrical #technology",
+          "published": "2026-09-04T13:30:46+00:00",
+          "views": 20034,
+          "thumbnail": "https://i.ytimg.com/vi/-YKX0gbvGyY/hqdefault.jpg"
+        },
+        {
+          "videoId": "NDnjMjFDCe8",
+          "title": "Why Electricity Is Generated in Three Phases",
+          "published": "2026-07-28T17:13:17+00:00",
+          "views": 196569,
+          "thumbnail": "https://i.ytimg.com/vi/NDnjMjFDCe8/hqdefault.jpg"
+        },
+        {
+          "videoId": "DKYguNg1vmk",
+          "title": "MOSFET vs Transistor vs Relay: Most People Get This Wrong",
+          "published": "2026-06-15T18:41:01+00:00",
+          "views": 977492,
+          "thumbnail": "https://i.ytimg.com/vi/DKYguNg1vmk/hqdefault.jpg"
+        },
+        {
+          "videoId": "9pvNuptmzyQ",
+          "title": "The 1.25V Trick That Gives You Any Voltage You Want",
+          "published": "2026-06-01T17:04:21+00:00",
+          "views": 388941,
+          "thumbnail": "https://i.ytimg.com/vi/9pvNuptmzyQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "2fHSnsMihKM",
+          "title": "Can you answer? #electrical #engineer #electrician",
+          "published": "2026-05-15T14:01:40+00:00",
+          "views": 20579,
+          "thumbnail": "https://i.ytimg.com/vi/2fHSnsMihKM/hqdefault.jpg"
+        },
+        {
+          "videoId": "MWT3MWjEYL0",
+          "title": "What two things trip a circuit breaker? (MCB) #electrical #electrician #electricalwork #mcb",
+          "published": "2026-04-24T14:17:45+00:00",
+          "views": 19579,
+          "thumbnail": "https://i.ytimg.com/vi/MWT3MWjEYL0/hqdefault.jpg"
+        },
+        {
+          "videoId": "TUno2IT-KZY",
+          "title": "How RCDs Work and Why Modern Chargers Can Blind Them",
+          "published": "2026-03-09T16:00:45+00:00",
+          "views": 282777,
+          "thumbnail": "https://i.ytimg.com/vi/TUno2IT-KZY/hqdefault.jpg"
+        },
+        {
+          "videoId": "Sh9aZ2uemk0",
+          "title": "Why This Circuit Works When It Shouldn’t",
+          "published": "2025-12-29T18:30:47+00:00",
+          "views": 936227,
+          "thumbnail": "https://i.ytimg.com/vi/Sh9aZ2uemk0/hqdefault.jpg"
+        },
+        {
+          "videoId": "DGKTzl9CTXo",
+          "title": "The Strange Discovery That Made Computers Possible",
+          "published": "2025-12-02T22:15:00+00:00",
+          "views": 365821,
+          "thumbnail": "https://i.ytimg.com/vi/DGKTzl9CTXo/hqdefault.jpg"
+        },
+        {
+          "videoId": "mTiHK3fGmTU",
+          "title": "My first video was SO BAD!",
+          "published": "2025-06-06T13:53:45+00:00",
+          "views": 52528,
+          "thumbnail": "https://i.ytimg.com/vi/mTiHK3fGmTU/hqdefault.jpg"
+        },
+        {
+          "videoId": "LaY47Qrfs0c",
+          "title": "How to ACTUALLY Use an Oscilloscope (Beginner-Friendly Guide!)",
+          "published": "2025-04-14T17:00:19+00:00",
+          "views": 934061,
+          "thumbnail": "https://i.ytimg.com/vi/LaY47Qrfs0c/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "AC Service Tech LLC",
+      "url": "https://www.youtube.com/@acservicetechchannel",
+      "channelId": "UCOZR-1IqsAer9wzlvFgb4mA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mkuhQNFPHkXunBDbKNrooAk9qTkTqO-ivuA63RkWXuNCI=s88",
+      "category": "hvac",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "44RSBPbQ9LA",
+          "title": "The Size of a Flare Matters to Avoid Leaks! Don't Trust the Manufacturer's Flares!",
+          "published": "2026-12-19T13:00:37+00:00",
+          "views": 159133,
+          "thumbnail": "https://i.ytimg.com/vi/44RSBPbQ9LA/hqdefault.jpg"
+        },
+        {
+          "videoId": "DwzgAcVAVks",
+          "title": "Refrigerator Compressor NOT Starting? Freezer Won't Turn On? Starting and Safety Devices!",
+          "published": "2026-12-06T16:00:00+00:00",
+          "views": 207754,
+          "thumbnail": "https://i.ytimg.com/vi/DwzgAcVAVks/hqdefault.jpg"
+        },
+        {
+          "videoId": "hqWfA1zjntc",
+          "title": "EEV (Electric Expansion Valve) Cut Open, Powered, Operation Explained!",
+          "published": "2026-12-05T16:00:31+00:00",
+          "views": 35424,
+          "thumbnail": "https://i.ytimg.com/vi/hqWfA1zjntc/hqdefault.jpg"
+        },
+        {
+          "videoId": "YPFMsnewYqo",
+          "title": "Fast Copper Tube Flaring by Hand or Drill",
+          "published": "2026-11-29T19:17:19+00:00",
+          "views": 48373,
+          "thumbnail": "https://i.ytimg.com/vi/YPFMsnewYqo/hqdefault.jpg"
+        },
+        {
+          "videoId": "_wdc4Itn3Vk",
+          "title": "Fan Limit Control! Operation and Testing for Gas Furnaces!",
+          "published": "2026-11-28T18:02:26+00:00",
+          "views": 10569,
+          "thumbnail": "https://i.ytimg.com/vi/_wdc4Itn3Vk/hqdefault.jpg"
+        },
+        {
+          "videoId": "Idx2QN9dmSE",
+          "title": "Refrigerant Accumulator Explained! Heat Pump Training!",
+          "published": "2026-11-15T16:00:21+00:00",
+          "views": 56490,
+          "thumbnail": "https://i.ytimg.com/vi/Idx2QN9dmSE/hqdefault.jpg"
+        },
+        {
+          "videoId": "nrEFxvYCJDY",
+          "title": "Refrigeration Cycle Explained!",
+          "published": "2026-11-14T16:00:05+00:00",
+          "views": 18805,
+          "thumbnail": "https://i.ytimg.com/vi/nrEFxvYCJDY/hqdefault.jpg"
+        },
+        {
+          "videoId": "ta9-BA9Jo8Q",
+          "title": "Grow In HVAC With New Features In Our Online HVAC Academy!",
+          "published": "2026-11-09T14:00:39+00:00",
+          "views": 3316,
+          "thumbnail": "https://i.ytimg.com/vi/ta9-BA9Jo8Q/hqdefault.jpg"
+        },
+        {
+          "videoId": "Oc5OgRJasGA",
+          "title": "Methods To Teach HVAC Technicians & Students As An HVAC Educator!",
+          "published": "2026-11-07T14:00:19+00:00",
+          "views": 2779,
+          "thumbnail": "https://i.ytimg.com/vi/Oc5OgRJasGA/hqdefault.jpg"
+        },
+        {
+          "videoId": "kmcvip5CQ4E",
+          "title": "HVAC Companies Can Now Provide Technician Training in an Easier Way!",
+          "published": "2026-11-06T18:24:44+00:00",
+          "views": 5288,
+          "thumbnail": "https://i.ytimg.com/vi/kmcvip5CQ4E/hqdefault.jpg"
+        },
+        {
+          "videoId": "87JeiwPy_P8",
+          "title": "Impersonation Scams Are Happening! Fake Social Media Accounts & Replica Website URLS With A Store!",
+          "published": "2026-11-02T22:40:34+00:00",
+          "views": 6319,
+          "thumbnail": "https://i.ytimg.com/vi/87JeiwPy_P8/hqdefault.jpg"
+        },
+        {
+          "videoId": "nRLdAxxAr2E",
+          "title": "Sequence of Operation on a Gas Furnace Explained!!",
+          "published": "2026-11-01T14:00:15+00:00",
+          "views": 17923,
+          "thumbnail": "https://i.ytimg.com/vi/nRLdAxxAr2E/hqdefault.jpg"
+        },
+        {
+          "videoId": "re6ii7sjC-M",
+          "title": "Heat Pump Defrost! Explaining What Initiates and Terminates the Defrost Cycle!!",
+          "published": "2026-10-31T15:00:36+00:00",
+          "views": 26233,
+          "thumbnail": "https://i.ytimg.com/vi/re6ii7sjC-M/hqdefault.jpg"
+        },
+        {
+          "videoId": "xK-vj8p_IMI",
+          "title": "Comparing Yourself With Others Isn’t Always Good!!",
+          "published": "2026-10-27T16:12:22+00:00",
+          "views": 2220,
+          "thumbnail": "https://i.ytimg.com/vi/xK-vj8p_IMI/hqdefault.jpg"
+        },
+        {
+          "videoId": "tBY4UQLIX3Q",
+          "title": "Don’t Purchase High Cost Tools Upon Entering The HVAC Trade!",
+          "published": "2026-10-25T15:00:05+00:00",
+          "views": 3395,
+          "thumbnail": "https://i.ytimg.com/vi/tBY4UQLIX3Q/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "TITANS of CNC MACHINING",
+      "url": "https://www.youtube.com/@TITANSofCNC",
+      "channelId": "UCc2lUKVOTXKlQR7Fm7h1JfQ",
+      "avatar": "https://yt3.googleusercontent.com/BADbFg-1kp6jlUcdFLzisCITJa4D_cnjP_laHy61Xxe8d6D-nHVcEYfuwMKLq7JpIHkkH7fk9w=s88",
+      "category": "molds_cnc",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "C_HydyYzNEA",
+          "title": "Loading Up the Tool Cart",
+          "published": "2026-12-25T15:00:22+00:00",
+          "views": 2527,
+          "thumbnail": "https://i.ytimg.com/vi/C_HydyYzNEA/hqdefault.jpg"
+        },
+        {
+          "videoId": "YG07wB9R3Ys",
+          "title": "How to Become a Better Machinist",
+          "published": "2026-12-24T16:00:21+00:00",
+          "views": 8842,
+          "thumbnail": "https://i.ytimg.com/vi/YG07wB9R3Ys/hqdefault.jpg"
+        },
+        {
+          "videoId": "G_YN9qIqWLA",
+          "title": "How to Machine a Custom Ornament from Aerospace Materials",
+          "published": "2026-12-24T15:00:26+00:00",
+          "views": 28515,
+          "thumbnail": "https://i.ytimg.com/vi/G_YN9qIqWLA/hqdefault.jpg"
+        },
+        {
+          "videoId": "ayg6EMI-Wos",
+          "title": "A Clean Machine for the New Year",
+          "published": "2026-12-23T15:00:22+00:00",
+          "views": 62085,
+          "thumbnail": "https://i.ytimg.com/vi/ayg6EMI-Wos/hqdefault.jpg"
+        },
+        {
+          "videoId": "5G-ye09jmDI",
+          "title": "Secret to More Accurate Threads",
+          "published": "2026-12-22T16:00:27+00:00",
+          "views": 8933,
+          "thumbnail": "https://i.ytimg.com/vi/5G-ye09jmDI/hqdefault.jpg"
+        },
+        {
+          "videoId": "peiaOUfaSc4",
+          "title": "What is the Most Under-Rated Skill?",
+          "published": "2026-12-22T15:00:28+00:00",
+          "views": 29776,
+          "thumbnail": "https://i.ytimg.com/vi/peiaOUfaSc4/hqdefault.jpg"
+        },
+        {
+          "videoId": "V2arIJXVqyc",
+          "title": "The Art of Shrink Fit Tooling",
+          "published": "2026-12-21T15:00:24+00:00",
+          "views": 17103,
+          "thumbnail": "https://i.ytimg.com/vi/V2arIJXVqyc/hqdefault.jpg"
+        },
+        {
+          "videoId": "o_-Rt2p06wE",
+          "title": "A Smarter Way to Hold Parts",
+          "published": "2026-12-20T15:00:33+00:00",
+          "views": 11671,
+          "thumbnail": "https://i.ytimg.com/vi/o_-Rt2p06wE/hqdefault.jpg"
+        },
+        {
+          "videoId": "ckVwAlSlTGs",
+          "title": "The Ultimate CNC Shop Vacuum",
+          "published": "2026-12-19T15:00:39+00:00",
+          "views": 30126,
+          "thumbnail": "https://i.ytimg.com/vi/ckVwAlSlTGs/hqdefault.jpg"
+        },
+        {
+          "videoId": "yIC3vmB1Hl4",
+          "title": "Maximize Production With Modular Vises",
+          "published": "2026-12-18T15:00:39+00:00",
+          "views": 38532,
+          "thumbnail": "https://i.ytimg.com/vi/yIC3vmB1Hl4/hqdefault.jpg"
+        },
+        {
+          "videoId": "Vd4qDF-Yupw",
+          "title": "How does a Mist Collector Work?",
+          "published": "2026-12-17T16:00:36+00:00",
+          "views": 7043,
+          "thumbnail": "https://i.ytimg.com/vi/Vd4qDF-Yupw/hqdefault.jpg"
+        },
+        {
+          "videoId": "0dZAWgtej8Q",
+          "title": "Worst Material To CNC Machine",
+          "published": "2026-12-17T15:00:07+00:00",
+          "views": 271032,
+          "thumbnail": "https://i.ytimg.com/vi/0dZAWgtej8Q/hqdefault.jpg"
+        },
+        {
+          "videoId": "j4Hif7rcYzw",
+          "title": "Why Every Production Shop Needs a Tombstone",
+          "published": "2026-12-16T15:00:21+00:00",
+          "views": 12441,
+          "thumbnail": "https://i.ytimg.com/vi/j4Hif7rcYzw/hqdefault.jpg"
+        },
+        {
+          "videoId": "S6lmMHy5sj0",
+          "title": "First Look Walter Vision Laser 👀",
+          "published": "2026-12-15T16:00:02+00:00",
+          "views": 10136,
+          "thumbnail": "https://i.ytimg.com/vi/S6lmMHy5sj0/hqdefault.jpg"
+        },
+        {
+          "videoId": "HoWxc9qVIqQ",
+          "title": "Can you believe 2 SYIL Machines cost the same as 1 HAAS?",
+          "published": "2026-12-15T15:00:34+00:00",
+          "views": 51244,
+          "thumbnail": "https://i.ytimg.com/vi/HoWxc9qVIqQ/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "NYC CNC",
+      "url": "https://www.youtube.com/@nyccnc",
+      "channelId": "UCe0IyK4ntgdPTTjsxjvyHPg",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lNhrkMpxV10C_DobQXRgZHs-qGPYbQX8_eYwhL11i-4l4=s88",
+      "category": "molds_cnc",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "IZ__MZeZ-F4",
+          "title": "Using AI to Turn a 3D Print STL into Real Parametric CAD!",
+          "published": "2026-10-15T23:18:39+00:00",
+          "views": 74359,
+          "thumbnail": "https://i.ytimg.com/vi/IZ__MZeZ-F4/hqdefault.jpg"
+        },
+        {
+          "videoId": "lJdAhp3ks-A",
+          "title": "Shop Update Fall 2026: Home Assistant, Raspberry Pi Gauging, Machine Vision & More!",
+          "published": "2026-10-04T22:16:36+00:00",
+          "views": 72510,
+          "thumbnail": "https://i.ytimg.com/vi/lJdAhp3ks-A/hqdefault.jpg"
+        },
+        {
+          "videoId": "WCV-59Crdxc",
+          "title": "Shop Update April 2026! Automation, Ai, Johnny 5, New Machines!",
+          "published": "2026-04-09T13:50:48+00:00",
+          "views": 32376,
+          "thumbnail": "https://i.ytimg.com/vi/WCV-59Crdxc/hqdefault.jpg"
+        },
+        {
+          "videoId": "2s5Vkot8Scw",
+          "title": "How We Actually Manage Cutting Tools in Fusion 360 (Google Sheets + Tool Libraries)",
+          "published": "2026-01-22T15:52:45+00:00",
+          "views": 8659,
+          "thumbnail": "https://i.ytimg.com/vi/2s5Vkot8Scw/hqdefault.jpg"
+        },
+        {
+          "videoId": "edZ0bbQLlGY",
+          "title": "Shop Update January 2026! Johnny 5, UR10E + Brother S700 and more!",
+          "published": "2026-01-15T15:07:02+00:00",
+          "views": 25841,
+          "thumbnail": "https://i.ytimg.com/vi/edZ0bbQLlGY/hqdefault.jpg"
+        },
+        {
+          "videoId": "DXTv3JB5r2E",
+          "title": "Smart Probing in Fusion 360: Log Any Point and Re-Verify After Machining!",
+          "published": "2025-10-30T14:29:53+00:00",
+          "views": 7881,
+          "thumbnail": "https://i.ytimg.com/vi/DXTv3JB5r2E/hqdefault.jpg"
+        },
+        {
+          "videoId": "NMirLDJmANQ",
+          "title": "I Broke My Finger… So I 3D Printed a Custom Splint!",
+          "published": "2025-08-27T18:00:20+00:00",
+          "views": 7427,
+          "thumbnail": "https://i.ytimg.com/vi/NMirLDJmANQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "osqolzuwoWI",
+          "title": "STOP Repeating values in Fusion 360! Use CAM Parameters!",
+          "published": "2025-08-13T14:01:19+00:00",
+          "views": 8110,
+          "thumbnail": "https://i.ytimg.com/vi/osqolzuwoWI/hqdefault.jpg"
+        },
+        {
+          "videoId": "9lfiViXFuxI",
+          "title": "Fixing Old Parts with Fusion 360 + 3D Printing (It Actually Worked!)",
+          "published": "2025-07-30T12:35:44+00:00",
+          "views": 5769,
+          "thumbnail": "https://i.ytimg.com/vi/9lfiViXFuxI/hqdefault.jpg"
+        },
+        {
+          "videoId": "z3idnmE2rhU",
+          "title": "Johnny 5 ASME servo setup for neck hydraulics!",
+          "published": "2025-07-12T15:42:37+00:00",
+          "views": 7881,
+          "thumbnail": "https://i.ytimg.com/vi/z3idnmE2rhU/hqdefault.jpg"
+        },
+        {
+          "videoId": "oo6jnGZlVgQ",
+          "title": "Johnny 5 electrical gremlins 😡",
+          "published": "2025-07-08T21:03:12+00:00",
+          "views": 5433,
+          "thumbnail": "https://i.ytimg.com/vi/oo6jnGZlVgQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "7RCu48N2c-A",
+          "title": "5-Axis Machining a Johnny-5 Finger on the Haas UMC-350 + Fusion 360 Tips!",
+          "published": "2025-07-03T17:14:34+00:00",
+          "views": 10934,
+          "thumbnail": "https://i.ytimg.com/vi/7RCu48N2c-A/hqdefault.jpg"
+        },
+        {
+          "videoId": "U5TP6ddv-XQ",
+          "title": "Johnny 5 fingers are working!",
+          "published": "2025-07-02T20:55:47+00:00",
+          "views": 8133,
+          "thumbnail": "https://i.ytimg.com/vi/U5TP6ddv-XQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "iiveshJQmBs",
+          "title": "Johnny 5 build update!",
+          "published": "2025-06-26T12:46:56+00:00",
+          "views": 5911,
+          "thumbnail": "https://i.ytimg.com/vi/iiveshJQmBs/hqdefault.jpg"
+        },
+        {
+          "videoId": "Xj0g-B2seEo",
+          "title": "The Hidden Company Powering Your CAM Software (Fusion, Mastercam & More)",
+          "published": "2025-06-11T19:10:50+00:00",
+          "views": 20821,
+          "thumbnail": "https://i.ytimg.com/vi/Xj0g-B2seEo/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "ScannerDanner",
+      "url": "https://www.youtube.com/@ScannerDanner",
+      "channelId": "UCrf6f8hn5oy4alB2WXJCIqA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mKhchrMc1zxieUryE0XiRyrghCFT7bpVLd2oFn6kMDWPc=s88",
+      "category": "autotronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "dvRo44R_2Qk",
+          "title": "I Know What's Wrong, but I'm Not Fixing It! (Mustang 5.0)",
+          "published": "2026-12-19T16:25:28+00:00",
+          "views": 22564,
+          "thumbnail": "https://i.ytimg.com/vi/dvRo44R_2Qk/hqdefault.jpg"
+        },
+        {
+          "videoId": "6DLBjVKuF9E",
+          "title": "Automotive Diagnostics Training - Sign up for $1 #automobile #mechanic",
+          "published": "2026-12-17T17:00:31+00:00",
+          "views": 4902,
+          "thumbnail": "https://i.ytimg.com/vi/6DLBjVKuF9E/hqdefault.jpg"
+        },
+        {
+          "videoId": "PZrTwnoz8yI",
+          "title": "This Bad New Part Fooled Us!",
+          "published": "2026-12-11T22:15:42+00:00",
+          "views": 11759,
+          "thumbnail": "https://i.ytimg.com/vi/PZrTwnoz8yI/hqdefault.jpg"
+        },
+        {
+          "videoId": "f2mY32-MS4I",
+          "title": "How to Test a Fuel Injector Driver with a Test Light",
+          "published": "2026-12-10T13:25:03+00:00",
+          "views": 5651,
+          "thumbnail": "https://i.ytimg.com/vi/f2mY32-MS4I/hqdefault.jpg"
+        },
+        {
+          "videoId": "-M34mRn79Tg",
+          "title": "Mercedes SLK230 No Crank, No Start, No Communication with ECM",
+          "published": "2026-12-05T16:27:40+00:00",
+          "views": 28565,
+          "thumbnail": "https://i.ytimg.com/vi/-M34mRn79Tg/hqdefault.jpg"
+        },
+        {
+          "videoId": "EAfYgGao9qQ",
+          "title": "I Owe Many of You an Apology",
+          "published": "2026-11-30T16:52:04+00:00",
+          "views": 21680,
+          "thumbnail": "https://i.ytimg.com/vi/EAfYgGao9qQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "SD8sOH3kKKM",
+          "title": "Misfire Diagnostics - Basic Tests You HAVE TO Learn (Part 2)",
+          "published": "2026-11-28T16:06:10+00:00",
+          "views": 40671,
+          "thumbnail": "https://i.ytimg.com/vi/SD8sOH3kKKM/hqdefault.jpg"
+        },
+        {
+          "videoId": "X9cTJ1ov5w4",
+          "title": "I Made My Son Lick a 9V Battery... I'm Sorry! 😂#ScannerDanner #AutomotiveDiagnostics #MechanicLife",
+          "published": "2026-11-27T15:15:54+00:00",
+          "views": 3394,
+          "thumbnail": "https://i.ytimg.com/vi/X9cTJ1ov5w4/hqdefault.jpg"
+        },
+        {
+          "videoId": "k5D9CXoPNr0",
+          "title": "No Injector Pulse, But NO Circuit Code? #ScannerDanner #MisfireDiagnosis #AutomotiveDiagnostics",
+          "published": "2026-11-25T12:30:52+00:00",
+          "views": 6706,
+          "thumbnail": "https://i.ytimg.com/vi/k5D9CXoPNr0/hqdefault.jpg"
+        },
+        {
+          "videoId": "Q4auW-m3yo0",
+          "title": "Fuel Injector Not Pulsing? Check This FIRST! #ScannerDanner #FuelInjector #AutomotiveDiagnostics",
+          "published": "2026-11-23T14:31:38+00:00",
+          "views": 5074,
+          "thumbnail": "https://i.ytimg.com/vi/Q4auW-m3yo0/hqdefault.jpg"
+        },
+        {
+          "videoId": "GVbGqiVBlCA",
+          "title": "Misfire Diagnostics - Basic Tests You HAVE TO Learn",
+          "published": "2026-11-21T17:00:22+00:00",
+          "views": 100051,
+          "thumbnail": "https://i.ytimg.com/vi/GVbGqiVBlCA/hqdefault.jpg"
+        },
+        {
+          "videoId": "yGViqP8Tzzk",
+          "title": "Crank Sensor Magnet Fell Out of The Sensor! #automobile #mechanic #nostart #ignitionsystem",
+          "published": "2026-11-19T16:37:01+00:00",
+          "views": 6177,
+          "thumbnail": "https://i.ytimg.com/vi/yGViqP8Tzzk/hqdefault.jpg"
+        },
+        {
+          "videoId": "a2JVgt1N2z0",
+          "title": "Secondary Air Injection System Diagnostics (P0491, P2431) – Chrysler 200",
+          "published": "2026-11-14T17:00:32+00:00",
+          "views": 14733,
+          "thumbnail": "https://i.ytimg.com/vi/a2JVgt1N2z0/hqdefault.jpg"
+        },
+        {
+          "videoId": "gmkRY73yBNk",
+          "title": "10 Volts LOST Through a Battery Connection That Looked Perfect!",
+          "published": "2026-11-07T17:00:28+00:00",
+          "views": 21899,
+          "thumbnail": "https://i.ytimg.com/vi/gmkRY73yBNk/hqdefault.jpg"
+        },
+        {
+          "videoId": "D7aH6_7A-hU",
+          "title": "Trailer Brake Control Module Feedback Signals",
+          "published": "2026-11-05T15:21:34+00:00",
+          "views": 6312,
+          "thumbnail": "https://i.ytimg.com/vi/D7aH6_7A-hU/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "WeberAuto",
+      "url": "https://www.youtube.com/@WeberAuto",
+      "channelId": "UCtr07mdKhsUwVJjL8Kw_q5A",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nhl7POOZMj7DkQV_4YEjeKwBMAgu1m0_vYRjhFM0xdug=s88",
+      "category": "autotronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "M-3PoNRhHek",
+          "title": "Proving Fifth Gear Overdrive: 0.713 to 1 #shorts",
+          "published": "2026-12-25T13:00:07+00:00",
+          "views": 893,
+          "thumbnail": "https://i.ytimg.com/vi/M-3PoNRhHek/hqdefault.jpg"
+        },
+        {
+          "videoId": "AswXJbkuDww",
+          "title": "Part 22: Tesla heat pump system, Four Octovalve Coolant Modes and Integrated Design #shorts",
+          "published": "2026-12-25T00:23:24+00:00",
+          "views": 479,
+          "thumbnail": "https://i.ytimg.com/vi/AswXJbkuDww/hqdefault.jpg"
+        },
+        {
+          "videoId": "7zlRm-Hq45w",
+          "title": "Part 21: Tesla Heat Pump, Coolant Manifold, Electric Pumps and Octovalve #shorts",
+          "published": "2026-12-24T18:27:43+00:00",
+          "views": 833,
+          "thumbnail": "https://i.ytimg.com/vi/7zlRm-Hq45w/hqdefault.jpg"
+        },
+        {
+          "videoId": "pvXchCBKMwg",
+          "title": "Part 20: Tesla Heat Pump, Shutoff Valve, Chiller and Compressor Ports #shorts",
+          "published": "2026-12-24T01:50:33+00:00",
+          "views": 973,
+          "thumbnail": "https://i.ytimg.com/vi/pvXchCBKMwg/hqdefault.jpg"
+        },
+        {
+          "videoId": "qBRfgnqqNE8",
+          "title": "Part 19: Tesla Heat Pump, The Six Stepper Motors and Their Functions #shorts",
+          "published": "2026-12-23T17:56:05+00:00",
+          "views": 902,
+          "thumbnail": "https://i.ytimg.com/vi/qBRfgnqqNE8/hqdefault.jpg"
+        },
+        {
+          "videoId": "izdLyTEuzms",
+          "title": "How an Automatic Handles Idle Stop #shorts",
+          "published": "2026-12-23T13:00:03+00:00",
+          "views": 1501,
+          "thumbnail": "https://i.ytimg.com/vi/izdLyTEuzms/hqdefault.jpg"
+        },
+        {
+          "videoId": "KMD21qx56dY",
+          "title": "Part 18: Tesla Heat Pump, Desiccant Bag and Check Valves #shorts",
+          "published": "2026-12-23T01:55:43+00:00",
+          "views": 1069,
+          "thumbnail": "https://i.ytimg.com/vi/KMD21qx56dY/hqdefault.jpg"
+        },
+        {
+          "videoId": "7m0i9qFJed0",
+          "title": "Part 17: Tesla Heat Pump, Refrigerant States, Sensors and the Receiver Dryer #shorts",
+          "published": "2026-12-22T19:05:39+00:00",
+          "views": 707,
+          "thumbnail": "https://i.ytimg.com/vi/7m0i9qFJed0/hqdefault.jpg"
+        },
+        {
+          "videoId": "3RfrTDQctzw",
+          "title": "Part 16: Tesla Heat Pump, Coolant Modes and the Refrigerant Loop #shorts",
+          "published": "2026-12-22T02:42:51+00:00",
+          "views": 1144,
+          "thumbnail": "https://i.ytimg.com/vi/3RfrTDQctzw/hqdefault.jpg"
+        },
+        {
+          "videoId": "967zJes5Eh4",
+          "title": "Part 15: Tesla Heat Pump, Measured Power and One Modular System #shorts",
+          "published": "2026-12-21T18:33:29+00:00",
+          "views": 1209,
+          "thumbnail": "https://i.ytimg.com/vi/967zJes5Eh4/hqdefault.jpg"
+        },
+        {
+          "videoId": "eja-cO_Q3SM",
+          "title": "Part 14: Tesla Heat Pump, Six Cold Weather Heat Methods #shorts",
+          "published": "2026-12-20T22:04:20+00:00",
+          "views": 2037,
+          "thumbnail": "https://i.ytimg.com/vi/eja-cO_Q3SM/hqdefault.jpg"
+        },
+        {
+          "videoId": "P25KUtd7Lhw",
+          "title": "Part 13: Tesla Heat Pump, The 16th Source of Heat #shorts",
+          "published": "2026-12-20T16:04:24+00:00",
+          "views": 1643,
+          "thumbnail": "https://i.ytimg.com/vi/P25KUtd7Lhw/hqdefault.jpg"
+        },
+        {
+          "videoId": "DQ-zeVA3kKo",
+          "title": "ICON Diagnostics Reel 1: Hybrid/EV Testing with the ICON T10 #shorts",
+          "published": "2026-12-20T01:59:59+00:00",
+          "views": 2967,
+          "thumbnail": "https://i.ytimg.com/vi/DQ-zeVA3kKo/hqdefault.jpg"
+        },
+        {
+          "videoId": "IlwS75NMeTU",
+          "title": "Part 12: Tesla Heat Pump, Saving Heat and the A/C Compressor #shorts",
+          "published": "2026-12-19T21:15:25+00:00",
+          "views": 1558,
+          "thumbnail": "https://i.ytimg.com/vi/IlwS75NMeTU/hqdefault.jpg"
+        },
+        {
+          "videoId": "xI-dKMipBOs",
+          "title": "Part 11: Tesla Heat Pump, Cabin Evaporator and Liquid Cooled Condenser #shorts",
+          "published": "2026-12-19T17:43:25+00:00",
+          "views": 1774,
+          "thumbnail": "https://i.ytimg.com/vi/xI-dKMipBOs/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "South Main Auto LLC",
+      "url": "https://www.youtube.com/@SouthMainAuto",
+      "channelId": "UCtAGzm9e_liY7ko1PBhzTHA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kKBdmyE-YNxjfQNDbqwLAV5kdJVLj0esBb_nTahEDFJtM=s88",
+      "category": "autotronics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "bMlLDBWy1xc",
+          "title": "Buick Has NO HEAT – The Customer Said the Coolant Was Full…",
+          "published": "2026-12-23T23:00:19+00:00",
+          "views": 170518,
+          "thumbnail": "https://i.ytimg.com/vi/bMlLDBWy1xc/hqdefault.jpg"
+        },
+        {
+          "videoId": "2ucv2X7T1eg",
+          "title": "$700 Later And Still No Heat! Did We Finally Fix It? - Part 2",
+          "published": "2026-12-20T17:54:00+00:00",
+          "views": 140287,
+          "thumbnail": "https://i.ytimg.com/vi/2ucv2X7T1eg/hqdefault.jpg"
+        },
+        {
+          "videoId": "-pqWkUzIZr0",
+          "title": "$700 Later At The Kia Dealer... Still No Heat & The Engine Light Is On! - Part 1",
+          "published": "2026-12-18T23:00:00+00:00",
+          "views": 194286,
+          "thumbnail": "https://i.ytimg.com/vi/-pqWkUzIZr0/hqdefault.jpg"
+        },
+        {
+          "videoId": "UuFpLkQiTQ0",
+          "title": "Toyota Dealer Charged $4,500... And the Check Engine Light Is STILL ON!",
+          "published": "2026-12-17T23:00:10+00:00",
+          "views": 252596,
+          "thumbnail": "https://i.ytimg.com/vi/UuFpLkQiTQ0/hqdefault.jpg"
+        },
+        {
+          "videoId": "-G-ImuHeZPY",
+          "title": "What's Up Wednesday 12/9/26",
+          "published": "2026-12-10T01:33:12+00:00",
+          "views": 78861,
+          "thumbnail": "https://i.ytimg.com/vi/-G-ImuHeZPY/hqdefault.jpg"
+        },
+        {
+          "videoId": "b_QGqtjIzY8",
+          "title": "They Said It Needed A Reflash... Let’s Find Out!",
+          "published": "2026-12-09T11:00:31+00:00",
+          "views": 231286,
+          "thumbnail": "https://i.ytimg.com/vi/b_QGqtjIzY8/hqdefault.jpg"
+        },
+        {
+          "videoId": "-FnJICq9VqE",
+          "title": "2016 Subaru Forester: The Infamous Battery Drain Problem!",
+          "published": "2026-12-07T11:00:13+00:00",
+          "views": 162272,
+          "thumbnail": "https://i.ytimg.com/vi/-FnJICq9VqE/hqdefault.jpg"
+        },
+        {
+          "videoId": "K5ZOLNGVJVI",
+          "title": "Toyota Venza: Hard Shifting & No Communication - TCM Replacement!",
+          "published": "2026-12-05T11:00:04+00:00",
+          "views": 122712,
+          "thumbnail": "https://i.ytimg.com/vi/K5ZOLNGVJVI/hqdefault.jpg"
+        },
+        {
+          "videoId": "HyT_b04OVzM",
+          "title": "Toyota Venza: Hard Shifting & No Communication With TCM!",
+          "published": "2026-12-03T23:00:03+00:00",
+          "views": 171975,
+          "thumbnail": "https://i.ytimg.com/vi/HyT_b04OVzM/hqdefault.jpg"
+        },
+        {
+          "videoId": "MOSTE45WOPg",
+          "title": "What's Up Wednesday! 12/2/26",
+          "published": "2026-12-03T01:48:48+00:00",
+          "views": 81525,
+          "thumbnail": "https://i.ytimg.com/vi/MOSTE45WOPg/hqdefault.jpg"
+        },
+        {
+          "videoId": "MIL2t4hecss",
+          "title": "AI In The Automotive Industry: Helpful Tool or Complete Disaster?",
+          "published": "2026-11-28T11:30:18+00:00",
+          "views": 143791,
+          "thumbnail": "https://i.ytimg.com/vi/MIL2t4hecss/hqdefault.jpg"
+        },
+        {
+          "videoId": "_wREtDvxKp0",
+          "title": "2013 Ford F-150: No 4WD - Can We Fix It Without Service Info?",
+          "published": "2026-11-26T15:55:36+00:00",
+          "views": 240961,
+          "thumbnail": "https://i.ytimg.com/vi/_wREtDvxKp0/hqdefault.jpg"
+        },
+        {
+          "videoId": "g0gEHZNynuY",
+          "title": "Chevy Tahoe - We Found The Problem! Look At These Wires!",
+          "published": "2026-11-17T22:30:20+00:00",
+          "views": 159699,
+          "thumbnail": "https://i.ytimg.com/vi/g0gEHZNynuY/hqdefault.jpg"
+        },
+        {
+          "videoId": "wndCopkdnWo",
+          "title": "$2,400 For A WATER PUMP!? You've Got To Be Kidding Me!",
+          "published": "2026-11-13T11:30:25+00:00",
+          "views": 949165,
+          "thumbnail": "https://i.ytimg.com/vi/wndCopkdnWo/hqdefault.jpg"
+        },
+        {
+          "videoId": "afdG-BjxC1U",
+          "title": "Customer Bought This Dodge Charger CHEAP! Now We Know Why...",
+          "published": "2026-11-11T11:30:09+00:00",
+          "views": 387380,
+          "thumbnail": "https://i.ytimg.com/vi/afdG-BjxC1U/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Solar Energy International - SEI",
+      "url": "https://www.youtube.com/@solarenergyvideo",
+      "channelId": "UCqvpjhMwS4BCTAsnOe_ak9w",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m996K4qLzOtQgDDdoDx7rR0Yj8SmsQ5KXmH-_xSDglUQ=s88",
+      "category": "renewable_energy",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "JbXO7u0Oma0",
+          "title": "Making a Change: John Milanski's Solar Journey",
+          "published": "2026-12-17T18:13:17+00:00",
+          "views": 103,
+          "thumbnail": "https://i.ytimg.com/vi/JbXO7u0Oma0/hqdefault.jpg"
+        },
+        {
+          "videoId": "3IgrOAx_JGI",
+          "title": "Your Gift Starts the Next Ripple",
+          "published": "2026-12-16T16:00:31+00:00",
+          "views": 103,
+          "thumbnail": "https://i.ytimg.com/vi/3IgrOAx_JGI/hqdefault.jpg"
+        },
+        {
+          "videoId": "AOdEQoczTt8",
+          "title": "Estructuras de montaje para paneles solares | Instalaciones fotovoltaicas",
+          "published": "2026-12-09T17:32:57+00:00",
+          "views": 99,
+          "thumbnail": "https://i.ytimg.com/vi/AOdEQoczTt8/hqdefault.jpg"
+        },
+        {
+          "videoId": "dbEGXmIdiS8",
+          "title": "Scaling an O&M team? Get new technicians job-ready before they set foot on a utility-scale site.",
+          "published": "2026-12-09T15:00:03+00:00",
+          "views": 119,
+          "thumbnail": "https://i.ytimg.com/vi/dbEGXmIdiS8/hqdefault.jpg"
+        },
+        {
+          "videoId": "p7ffZ1866Iw",
+          "title": "Curso FVOL101 actualizado | Energía solar fotovoltaica residencial, comercial y a gran escala",
+          "published": "2026-12-07T19:13:58+00:00",
+          "views": 158,
+          "thumbnail": "https://i.ytimg.com/vi/p7ffZ1866Iw/hqdefault.jpg"
+        },
+        {
+          "videoId": "8ScvQVl-H-k",
+          "title": "Race Day: Running for Solar Training Scholarships",
+          "published": "2026-11-17T17:01:27+00:00",
+          "views": 146,
+          "thumbnail": "https://i.ytimg.com/vi/8ScvQVl-H-k/hqdefault.jpg"
+        },
+        {
+          "videoId": "LDy9DoMma-E",
+          "title": "Running a 5K to Raise Money for Solar Training Scholarships",
+          "published": "2026-11-09T22:28:14+00:00",
+          "views": 138,
+          "thumbnail": "https://i.ytimg.com/vi/LDy9DoMma-E/hqdefault.jpg"
+        },
+        {
+          "videoId": "cjUwFJcLjOM",
+          "title": "Greentech Renewables Returns to SEI for Another Lab Week",
+          "published": "2026-10-15T14:05:06+00:00",
+          "views": 144,
+          "thumbnail": "https://i.ytimg.com/vi/cjUwFJcLjOM/hqdefault.jpg"
+        },
+        {
+          "videoId": "FrSkTlLvJnc",
+          "title": "Fundamentos de Teoría Eléctrica para Aplicaciones Solares - Lección: Serie y Paralelo.",
+          "published": "2026-09-29T17:20:59+00:00",
+          "views": 254,
+          "thumbnail": "https://i.ytimg.com/vi/FrSkTlLvJnc/hqdefault.jpg"
+        },
+        {
+          "videoId": "Ypqa2wBqMwE",
+          "title": "Prepping PV Modules for Rooftop Installation | SEI Hands-on Lab",
+          "published": "2026-09-28T14:10:32+00:00",
+          "views": 375,
+          "thumbnail": "https://i.ytimg.com/vi/Ypqa2wBqMwE/hqdefault.jpg"
+        },
+        {
+          "videoId": "qphrlGJqNbk",
+          "title": "Wiring PV Modules in Parallel | Free RE102 Course",
+          "published": "2026-09-23T14:08:01+00:00",
+          "views": 580,
+          "thumbnail": "https://i.ytimg.com/vi/qphrlGJqNbk/hqdefault.jpg"
+        },
+        {
+          "videoId": "GxSbZv87v8o",
+          "title": "Alineación de módulos solares: el equilibrio entre estética y eficiencia",
+          "published": "2026-09-01T20:45:30+00:00",
+          "views": 352,
+          "thumbnail": "https://i.ytimg.com/vi/GxSbZv87v8o/hqdefault.jpg"
+        },
+        {
+          "videoId": "wExlcafTTaw",
+          "title": "Solar Module Alignment: Balancing Look and Speed",
+          "published": "2026-08-18T14:40:08+00:00",
+          "views": 970,
+          "thumbnail": "https://i.ytimg.com/vi/wExlcafTTaw/hqdefault.jpg"
+        },
+        {
+          "videoId": "onGR3fN3d9Y",
+          "title": "Cómo detectar una falla a tierra en un Sistema Fotovoltaico",
+          "published": "2026-07-28T17:27:45+00:00",
+          "views": 727,
+          "thumbnail": "https://i.ytimg.com/vi/onGR3fN3d9Y/hqdefault.jpg"
+        },
+        {
+          "videoId": "CiBJDbnwoow",
+          "title": "How to Find a Ground Fault in a PV System",
+          "published": "2026-07-28T14:45:39+00:00",
+          "views": 1538,
+          "thumbnail": "https://i.ytimg.com/vi/CiBJDbnwoow/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "NetworkChuck",
+      "url": "https://www.youtube.com/@NetworkChuck",
+      "channelId": "UC9x0AN7BWHpCDHSm9NiJFJQ",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k01-_GpvVZW8w4ULtaQaa55ls8aMf2a5dXhIe56pjMvG0=s88",
+      "category": "it_networking",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "Uq7dsKzw2zE",
+          "title": "how to actually land a job",
+          "published": "2026-12-23T22:15:19+00:00",
+          "views": 32921,
+          "thumbnail": "https://i.ytimg.com/vi/Uq7dsKzw2zE/hqdefault.jpg"
+        },
+        {
+          "videoId": "42oRA9ubKZs",
+          "title": "hacking + Christmas",
+          "published": "2026-12-23T00:50:35+00:00",
+          "views": 40219,
+          "thumbnail": "https://i.ytimg.com/vi/42oRA9ubKZs/hqdefault.jpg"
+        },
+        {
+          "videoId": "mnYWmnK8_Q8",
+          "title": "Google can see your photos.....",
+          "published": "2026-12-21T16:00:18+00:00",
+          "views": 87623,
+          "thumbnail": "https://i.ytimg.com/vi/mnYWmnK8_Q8/hqdefault.jpg"
+        },
+        {
+          "videoId": "Qh8CQsbSRro",
+          "title": "obey the 3-2-1 method",
+          "published": "2026-12-20T16:00:56+00:00",
+          "views": 60116,
+          "thumbnail": "https://i.ytimg.com/vi/Qh8CQsbSRro/hqdefault.jpg"
+        },
+        {
+          "videoId": "kTzxI8d_vQ0",
+          "title": "Give all your photos to AI……",
+          "published": "2026-12-18T16:00:35+00:00",
+          "views": 65909,
+          "thumbnail": "https://i.ytimg.com/vi/kTzxI8d_vQ0/hqdefault.jpg"
+        },
+        {
+          "videoId": "c0Q4TW7bVcY",
+          "title": "Do You Know What AI Is Running in Your Company Right Now?",
+          "published": "2026-12-12T13:45:17+00:00",
+          "views": 36533,
+          "thumbnail": "https://i.ytimg.com/vi/c0Q4TW7bVcY/hqdefault.jpg"
+        },
+        {
+          "videoId": "lOqIh3iZy6U",
+          "title": "Docker made a VM?? (Docker Sandboxes)",
+          "published": "2026-12-05T23:16:09+00:00",
+          "views": 602896,
+          "thumbnail": "https://i.ytimg.com/vi/lOqIh3iZy6U/hqdefault.jpg"
+        },
+        {
+          "videoId": "kCZQqDtu0J0",
+          "title": "I Deepfaked Myself in 20 Minutes",
+          "published": "2026-12-05T14:30:28+00:00",
+          "views": 38585,
+          "thumbnail": "https://i.ytimg.com/vi/kCZQqDtu0J0/hqdefault.jpg"
+        },
+        {
+          "videoId": "CQKLEqgf9GQ",
+          "title": "3 CCNA Questions Most People Get Wrong",
+          "published": "2026-12-04T21:15:01+00:00",
+          "views": 24000,
+          "thumbnail": "https://i.ytimg.com/vi/CQKLEqgf9GQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "s4Fh_ETx6wE",
+          "title": "n8n Just Made an AI Agent (and It's Open Source)",
+          "published": "2026-12-02T18:30:23+00:00",
+          "views": 2915977,
+          "thumbnail": "https://i.ytimg.com/vi/s4Fh_ETx6wE/hqdefault.jpg"
+        },
+        {
+          "videoId": "t_d8upMZmWE",
+          "title": "Kick a Hacker Off Your Network (Cisco ACL in 30 Seconds)",
+          "published": "2026-12-01T23:37:34+00:00",
+          "views": 36548,
+          "thumbnail": "https://i.ytimg.com/vi/t_d8upMZmWE/hqdefault.jpg"
+        },
+        {
+          "videoId": "QabsECDD8ZM",
+          "title": "You need to start hacking RIGHT NOW! (it's free) — DAY 1 TryHackMe 2026",
+          "published": "2026-12-01T15:50:02+00:00",
+          "views": 353333,
+          "thumbnail": "https://i.ytimg.com/vi/QabsECDD8ZM/hqdefault.jpg"
+        },
+        {
+          "videoId": "qiE3QlP8YDc",
+          "title": "Skylight Calendar? I Built My Own (and It's Better)",
+          "published": "2026-12-01T02:33:16+00:00",
+          "views": 1275958,
+          "thumbnail": "https://i.ytimg.com/vi/qiE3QlP8YDc/hqdefault.jpg"
+        },
+        {
+          "videoId": "_rUMZwo_bY0",
+          "title": "you need to try Nod RIGHT NOW!! (n8n's open-source AI agent)",
+          "published": "2026-11-28T00:26:16+00:00",
+          "views": 559493,
+          "thumbnail": "https://i.ytimg.com/vi/_rUMZwo_bY0/hqdefault.jpg"
+        },
+        {
+          "videoId": "oeDmO6Z-yns",
+          "title": "My 5-Step AI Setup (Steal This)",
+          "published": "2026-11-27T12:00:05+00:00",
+          "views": 312927,
+          "thumbnail": "https://i.ytimg.com/vi/oeDmO6Z-yns/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "David Bombal",
+      "url": "https://www.youtube.com/@DavidBombal",
+      "channelId": "UCP7WmQ_U4GB3K51Od9QvM0w",
+      "avatar": "https://yt3.googleusercontent.com/BHBUxrUCPIYlg0k0m80ik0B72cSvovty6pLH6oQaBW3YsIigZrivjzK9J08BhNff5_xJkS2feQ=s88",
+      "category": "it_networking",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "xYiE5qLtfp0",
+          "title": "This GitHub Bug Report Hid a Secret Message for an AI Agent",
+          "published": "2026-12-13T15:00:14+00:00",
+          "views": 153081,
+          "thumbnail": "https://i.ytimg.com/vi/xYiE5qLtfp0/hqdefault.jpg"
+        },
+        {
+          "videoId": "cY_L4BWX0P0",
+          "title": "AI Turns Stolen AWS Access Into a C2 Channel. Here's How",
+          "published": "2026-12-11T15:00:27+00:00",
+          "views": 81861,
+          "thumbnail": "https://i.ytimg.com/vi/cY_L4BWX0P0/hqdefault.jpg"
+        },
+        {
+          "videoId": "-NpQm8EsyDE",
+          "title": "Stop Giving AI Agents Full Access to Your PC",
+          "published": "2026-12-06T15:00:10+00:00",
+          "views": 167899,
+          "thumbnail": "https://i.ytimg.com/vi/-NpQm8EsyDE/hqdefault.jpg"
+        },
+        {
+          "videoId": "1qBOZInykM0",
+          "title": "VLANs are not enough. You need to isolate all devices.",
+          "published": "2026-12-01T15:00:16+00:00",
+          "views": 445599,
+          "thumbnail": "https://i.ytimg.com/vi/1qBOZInykM0/hqdefault.jpg"
+        },
+        {
+          "videoId": "qYwcI6rnpYA",
+          "title": "Free AI Security Training? Here’s How",
+          "published": "2026-11-16T15:09:07+00:00",
+          "views": 214509,
+          "thumbnail": "https://i.ytimg.com/vi/qYwcI6rnpYA/hqdefault.jpg"
+        },
+        {
+          "videoId": "4MC19u7WFhs",
+          "title": "Why This USB Acts Like a Keyboard",
+          "published": "2026-11-15T18:00:24+00:00",
+          "views": 102034,
+          "thumbnail": "https://i.ytimg.com/vi/4MC19u7WFhs/hqdefault.jpg"
+        },
+        {
+          "videoId": "jIW0Md8ss2M",
+          "title": "How NVIDIA Connects 72 GPUs in One Rack",
+          "published": "2026-11-15T15:00:06+00:00",
+          "views": 334153,
+          "thumbnail": "https://i.ytimg.com/vi/jIW0Md8ss2M/hqdefault.jpg"
+        },
+        {
+          "videoId": "Ae_ImlqXAoQ",
+          "title": "20 petaflops under your desk",
+          "published": "2026-11-12T16:00:19+00:00",
+          "views": 435927,
+          "thumbnail": "https://i.ytimg.com/vi/Ae_ImlqXAoQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "bIASLaYaFzQ",
+          "title": "Ban AI, Lose Google SEARCH?",
+          "published": "2026-11-11T15:00:37+00:00",
+          "views": 16434,
+          "thumbnail": "https://i.ytimg.com/vi/bIASLaYaFzQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "o_19eye8L9o",
+          "title": "He Invented the USB Rubber Ducky to Fix Printers!",
+          "published": "2026-11-08T15:00:14+00:00",
+          "views": 118328,
+          "thumbnail": "https://i.ytimg.com/vi/o_19eye8L9o/hqdefault.jpg"
+        },
+        {
+          "videoId": "MlpxKxO3m48",
+          "title": "The Fake Interview in Binance’s $6.3B Hack",
+          "published": "2026-11-06T18:00:10+00:00",
+          "views": 75635,
+          "thumbnail": "https://i.ytimg.com/vi/MlpxKxO3m48/hqdefault.jpg"
+        },
+        {
+          "videoId": "e9VkRevTM-A",
+          "title": "Why Windows 11 Privacy Is Hard",
+          "published": "2026-11-04T17:00:14+00:00",
+          "views": 44783,
+          "thumbnail": "https://i.ytimg.com/vi/e9VkRevTM-A/hqdefault.jpg"
+        },
+        {
+          "videoId": "38QbRUqTzrQ",
+          "title": "Copilot Told Researchers How to Hack It",
+          "published": "2026-11-02T15:00:03+00:00",
+          "views": 93619,
+          "thumbnail": "https://i.ytimg.com/vi/38QbRUqTzrQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "2pFGYJXhnfw",
+          "title": "Your Smart Device Is Tracking You More Than You Think",
+          "published": "2026-11-01T15:00:22+00:00",
+          "views": 136268,
+          "thumbnail": "https://i.ytimg.com/vi/2pFGYJXhnfw/hqdefault.jpg"
+        },
+        {
+          "videoId": "BzjtyyIOipA",
+          "title": "This Is How NVIDIA's AI Mercedes Drives in Real Traffic",
+          "published": "2026-10-30T15:00:20+00:00",
+          "views": 187104,
+          "thumbnail": "https://i.ytimg.com/vi/BzjtyyIOipA/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "3Blue1Brown",
+      "url": "https://www.youtube.com/@3blue1brown",
+      "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s88",
+      "category": "academic_math_physics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "j2OwxOGwadU",
+          "title": "This solution defies* expectations",
+          "published": "2026-12-16T22:51:55+00:00",
+          "views": 1197579,
+          "thumbnail": "https://i.ytimg.com/vi/j2OwxOGwadU/hqdefault.jpg"
+        },
+        {
+          "videoId": "FRxrnyYaNuc",
+          "title": "16 ants on a circle",
+          "published": "2026-12-11T14:39:45+00:00",
+          "views": 387219,
+          "thumbnail": "https://i.ytimg.com/vi/FRxrnyYaNuc/hqdefault.jpg"
+        },
+        {
+          "videoId": "PjoqI7yKpec",
+          "title": "Unfathomable intricacy arising from simple expressions",
+          "published": "2026-12-10T19:22:53+00:00",
+          "views": 74092,
+          "thumbnail": "https://i.ytimg.com/vi/PjoqI7yKpec/hqdefault.jpg"
+        },
+        {
+          "videoId": "tJM1wvycAXg",
+          "title": "The music of 3blue1brown",
+          "published": "2026-12-08T22:26:15+00:00",
+          "views": 165929,
+          "thumbnail": "https://i.ytimg.com/vi/tJM1wvycAXg/hqdefault.jpg"
+        },
+        {
+          "videoId": "jDa0PE8k-5o",
+          "title": "The three fruits puzzle",
+          "published": "2026-11-30T21:30:49+00:00",
+          "views": 298634,
+          "thumbnail": "https://i.ytimg.com/vi/jDa0PE8k-5o/hqdefault.jpg"
+        },
+        {
+          "videoId": "zqzk43bSdDI",
+          "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+          "published": "2026-11-22T02:02:12+00:00",
+          "views": 4098256,
+          "thumbnail": "https://i.ytimg.com/vi/zqzk43bSdDI/hqdefault.jpg"
+        },
+        {
+          "videoId": "qbsb9DpdZ6s",
+          "title": "This algorithm changed how I think about compression | Compression is Intelligence, part 3",
+          "published": "2026-11-17T16:43:16+00:00",
+          "views": 2150772,
+          "thumbnail": "https://i.ytimg.com/vi/qbsb9DpdZ6s/hqdefault.jpg"
+        },
+        {
+          "videoId": "0IZcjWtWmDA",
+          "title": "Encoding the encyclopedia on a rod",
+          "published": "2026-11-17T16:43:03+00:00",
+          "views": 971083,
+          "thumbnail": "https://i.ytimg.com/vi/0IZcjWtWmDA/hqdefault.jpg"
+        },
+        {
+          "videoId": "V_uq3v6xK-4",
+          "title": "The Sphere Intersection Puzzle",
+          "published": "2026-10-25T14:30:46+00:00",
+          "views": 387673,
+          "thumbnail": "https://i.ytimg.com/vi/V_uq3v6xK-4/hqdefault.jpg"
+        },
+        {
+          "videoId": "LKrwhjOI8Nc",
+          "title": "There's never been a better time to go into math",
+          "published": "2026-10-16T16:15:20+00:00",
+          "views": 3023763,
+          "thumbnail": "https://i.ytimg.com/vi/LKrwhjOI8Nc/hqdefault.jpg"
+        },
+        {
+          "videoId": "ausLKMojXaY",
+          "title": "The Phone Number puzzle",
+          "published": "2026-09-25T13:35:02+00:00",
+          "views": 800034,
+          "thumbnail": "https://i.ytimg.com/vi/ausLKMojXaY/hqdefault.jpg"
+        },
+        {
+          "videoId": "bRQEWPA832A",
+          "title": "The last IMO problem AI could not solve",
+          "published": "2026-09-18T17:14:08+00:00",
+          "views": 791281,
+          "thumbnail": "https://i.ytimg.com/vi/bRQEWPA832A/hqdefault.jpg"
+        },
+        {
+          "videoId": "Nbwv5wHQoj0",
+          "title": "The last IMO problem AI could not solve",
+          "published": "2026-09-18T17:12:53+00:00",
+          "views": 3251227,
+          "thumbnail": "https://i.ytimg.com/vi/Nbwv5wHQoj0/hqdefault.jpg"
+        },
+        {
+          "videoId": "rYyJm1tD3d0",
+          "title": "The jumping pegs puzzle",
+          "published": "2026-08-18T14:54:17+00:00",
+          "views": 593635,
+          "thumbnail": "https://i.ytimg.com/vi/rYyJm1tD3d0/hqdefault.jpg"
+        },
+        {
+          "videoId": "6XPlmCDNLNc",
+          "title": "The 64 sugar cubes puzzle",
+          "published": "2026-07-24T15:05:39+00:00",
+          "views": 360843,
+          "thumbnail": "https://i.ytimg.com/vi/6XPlmCDNLNc/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "The Organic Chemistry Tutor",
+      "url": "https://www.youtube.com/@TheOrganicChemistryTutor",
+      "channelId": "UCEWpbFLzoYGPfuWUMFPSaoA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lOQikQsmqQS3dG9VBvbJ03Eqqw7NshUvDNorj5UAZL6M0=s88",
+      "category": "academic_math_physics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "PyYEHq4Dc5I",
+          "title": "GED Math Practice Test - Study Guide Review Prep",
+          "published": "2026-03-17T09:38:37+00:00",
+          "views": 284842,
+          "thumbnail": "https://i.ytimg.com/vi/PyYEHq4Dc5I/hqdefault.jpg"
+        },
+        {
+          "videoId": "wLzl8qyOW-w",
+          "title": "Related Rates - Water Flows into a Cylindrical Tank",
+          "published": "2026-02-18T11:01:37+00:00",
+          "views": 94472,
+          "thumbnail": "https://i.ytimg.com/vi/wLzl8qyOW-w/hqdefault.jpg"
+        },
+        {
+          "videoId": "Xrlb3HlxX1A",
+          "title": "Derivatives of Inverse Hyperbolic Composite Trig Functions",
+          "published": "2026-02-17T11:01:00+00:00",
+          "views": 24556,
+          "thumbnail": "https://i.ytimg.com/vi/Xrlb3HlxX1A/hqdefault.jpg"
+        },
+        {
+          "videoId": "Kp-WbosWM2w",
+          "title": "How to Evaluate the Derivative of an Inverse Function",
+          "published": "2026-02-16T11:00:25+00:00",
+          "views": 24612,
+          "thumbnail": "https://i.ytimg.com/vi/Kp-WbosWM2w/hqdefault.jpg"
+        },
+        {
+          "videoId": "29wLn0lFCWg",
+          "title": "The Normal Line, Tangent Line, Secant Line, Average and Instantaneous Rate of Change",
+          "published": "2026-02-15T11:00:03+00:00",
+          "views": 16554,
+          "thumbnail": "https://i.ytimg.com/vi/29wLn0lFCWg/hqdefault.jpg"
+        },
+        {
+          "videoId": "IlRRvdK8aPA",
+          "title": "Finding the Linearization of Functions and Value Estimation Using Derivatives",
+          "published": "2026-02-14T11:00:34+00:00",
+          "views": 21243,
+          "thumbnail": "https://i.ytimg.com/vi/IlRRvdK8aPA/hqdefault.jpg"
+        },
+        {
+          "videoId": "VrVjs3Z3nZY",
+          "title": "Rectilinear Motion - Finding the Velocity and Total Distance Given the Particle Position Function",
+          "published": "2026-02-13T11:00:50+00:00",
+          "views": 34401,
+          "thumbnail": "https://i.ytimg.com/vi/VrVjs3Z3nZY/hqdefault.jpg"
+        },
+        {
+          "videoId": "rogU3mxkwQE",
+          "title": "Logarithmic Differentiation of x^4x with a General Formula",
+          "published": "2026-02-12T11:01:26+00:00",
+          "views": 15904,
+          "thumbnail": "https://i.ytimg.com/vi/rogU3mxkwQE/hqdefault.jpg"
+        },
+        {
+          "videoId": "nE_IPKGWqt4",
+          "title": "Derivatives of Composite Natural Log Functions with the Chain Rule",
+          "published": "2026-02-11T11:01:27+00:00",
+          "views": 18877,
+          "thumbnail": "https://i.ytimg.com/vi/nE_IPKGWqt4/hqdefault.jpg"
+        },
+        {
+          "videoId": "cbzs_IFfYeE",
+          "title": "How to Find the Value of K Given the Equation of the Tangent Line",
+          "published": "2026-02-10T11:01:07+00:00",
+          "views": 14261,
+          "thumbnail": "https://i.ytimg.com/vi/cbzs_IFfYeE/hqdefault.jpg"
+        },
+        {
+          "videoId": "vgAFZPFcEHg",
+          "title": "Finding The Second Derivative by Implicit Differentiation",
+          "published": "2026-02-09T11:01:36+00:00",
+          "views": 19106,
+          "thumbnail": "https://i.ytimg.com/vi/vgAFZPFcEHg/hqdefault.jpg"
+        },
+        {
+          "videoId": "pQbT8QwRAkE",
+          "title": "How to Find the Slope of the Tangent Line Using Implicit Differentiation",
+          "published": "2026-02-08T11:01:13+00:00",
+          "views": 17286,
+          "thumbnail": "https://i.ytimg.com/vi/pQbT8QwRAkE/hqdefault.jpg"
+        },
+        {
+          "videoId": "tmD2q4BAxOs",
+          "title": "Evaluating the Derivative of Composite Functions Using the Chain Rule Given a Table of Values",
+          "published": "2026-02-07T11:01:32+00:00",
+          "views": 13538,
+          "thumbnail": "https://i.ytimg.com/vi/tmD2q4BAxOs/hqdefault.jpg"
+        },
+        {
+          "videoId": "PdUXn72_n_g",
+          "title": "Finding The Equation of the Tangent Line of a Composite Radical Function Using the Chain Rule",
+          "published": "2026-02-06T05:00:25+00:00",
+          "views": 11633,
+          "thumbnail": "https://i.ytimg.com/vi/PdUXn72_n_g/hqdefault.jpg"
+        },
+        {
+          "videoId": "nDYXTi1iLsw",
+          "title": "Finding Derivatives of Radical Functions Using the Chain Rule and Quotient Rule",
+          "published": "2026-02-05T11:01:24+00:00",
+          "views": 27627,
+          "thumbnail": "https://i.ytimg.com/vi/nDYXTi1iLsw/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Physics Girl",
+      "url": "https://www.youtube.com/@physicsgirl",
+      "channelId": "UC7DdEm33SyaTDtWYGO2CwdA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mHLaE8gTxfKJQk8IzA0W-eRAhkogyb1B_aU2yzafp3ots=s88",
+      "category": "academic_math_physics",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "TDgLwjbBj2w",
+          "title": "The Easiest Science Experiment Ever",
+          "published": "2026-12-20T14:00:05+00:00",
+          "views": 39896,
+          "thumbnail": "https://i.ytimg.com/vi/TDgLwjbBj2w/hqdefault.jpg"
+        },
+        {
+          "videoId": "-q7P-lLUGg4",
+          "title": "The One Thing That Is Faster Than Light",
+          "published": "2026-12-05T21:42:49+00:00",
+          "views": 1151082,
+          "thumbnail": "https://i.ytimg.com/vi/-q7P-lLUGg4/hqdefault.jpg"
+        },
+        {
+          "videoId": "rnrFR98DDkE",
+          "title": "Five years later and they're here!",
+          "published": "2026-11-30T18:02:23+00:00",
+          "views": 259129,
+          "thumbnail": "https://i.ytimg.com/vi/rnrFR98DDkE/hqdefault.jpg"
+        },
+        {
+          "videoId": "c3Mr7270Nl0",
+          "title": "The Easiest Christmas Magic Trick",
+          "published": "2026-11-22T23:41:36+00:00",
+          "views": 86919,
+          "thumbnail": "https://i.ytimg.com/vi/c3Mr7270Nl0/hqdefault.jpg"
+        },
+        {
+          "videoId": "475VNPc333o",
+          "title": "Physics Girl EXPLAINS - Coandă effect",
+          "published": "2026-11-15T19:44:54+00:00",
+          "views": 74566,
+          "thumbnail": "https://i.ytimg.com/vi/475VNPc333o/hqdefault.jpg"
+        },
+        {
+          "videoId": "7Fo2FEELih8",
+          "title": "My Favorite Christmas Party Trick",
+          "published": "2026-11-08T19:02:46+00:00",
+          "views": 1229283,
+          "thumbnail": "https://i.ytimg.com/vi/7Fo2FEELih8/hqdefault.jpg"
+        },
+        {
+          "videoId": "iye_tnZ_fhs",
+          "title": "I Tried to Film a Video. I Still Haven't Recovered.",
+          "published": "2026-10-27T23:30:37+00:00",
+          "views": 1246318,
+          "thumbnail": "https://i.ytimg.com/vi/iye_tnZ_fhs/hqdefault.jpg"
+        },
+        {
+          "videoId": "6KadJS7DbcE",
+          "title": "Easy Science Demonstration - TRY AT HOME!",
+          "published": "2026-10-24T21:46:42+00:00",
+          "views": 124210,
+          "thumbnail": "https://i.ytimg.com/vi/6KadJS7DbcE/hqdefault.jpg"
+        },
+        {
+          "videoId": "mVwSYBMDH_0",
+          "title": "I Turned a Lemon Into a Battery",
+          "published": "2026-10-18T23:56:47+00:00",
+          "views": 88399,
+          "thumbnail": "https://i.ytimg.com/vi/mVwSYBMDH_0/hqdefault.jpg"
+        },
+        {
+          "videoId": "Z-qxCB0t6-4",
+          "title": "I Had No Idea I'd Lose Everything...",
+          "published": "2026-10-10T22:59:33+00:00",
+          "views": 1657881,
+          "thumbnail": "https://i.ytimg.com/vi/Z-qxCB0t6-4/hqdefault.jpg"
+        },
+        {
+          "videoId": "mQBopx9Cjmc",
+          "title": "The World’s Biggest “Battery” Is Not a Battery",
+          "published": "2026-09-21T22:14:23+00:00",
+          "views": 891217,
+          "thumbnail": "https://i.ytimg.com/vi/mQBopx9Cjmc/hqdefault.jpg"
+        },
+        {
+          "videoId": "AGLE47oRZUk",
+          "title": "BREAKING: A New Phase of Matter",
+          "published": "2026-09-14T01:56:26+00:00",
+          "views": 842061,
+          "thumbnail": "https://i.ytimg.com/vi/AGLE47oRZUk/hqdefault.jpg"
+        },
+        {
+          "videoId": "p7YSGK_V2vM",
+          "title": "This Camera Sees Minutes Into the Past",
+          "published": "2026-09-06T16:23:38+00:00",
+          "views": 119159,
+          "thumbnail": "https://i.ytimg.com/vi/p7YSGK_V2vM/hqdefault.jpg"
+        },
+        {
+          "videoId": "AKt1O4YpZEs",
+          "title": "How Does Light Turn Into Color?",
+          "published": "2026-08-23T19:10:36+00:00",
+          "views": 112420,
+          "thumbnail": "https://i.ytimg.com/vi/AKt1O4YpZEs/hqdefault.jpg"
+        },
+        {
+          "videoId": "S5kffZWjSlE",
+          "title": "I found miles of mirrors in the desert",
+          "published": "2026-06-18T16:46:26+00:00",
+          "views": 118103,
+          "thumbnail": "https://i.ytimg.com/vi/S5kffZWjSlE/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Elzero Web School",
+      "url": "https://www.youtube.com/@ElzeroWebSchool",
+      "channelId": "UCSNkfKl4cU-55Nm-ovsvOHQ",
+      "avatar": "https://yt3.googleusercontent.com/hgXbSgOaBmqVrhsS7w6qFEmwFfNOJ-V8AnURCU3XwvyQ_RKucgYW4VcV1auLeeEDA3rjAYTuzg=s88",
+      "category": "programming",
+      "language": "ar",
+      "videos": [
+        {
+          "videoId": "0X6MydyGXAI",
+          "title": "Learn Reactjs #84 - Improve Courses Search Experience",
+          "published": "2026-12-23T18:30:08+00:00",
+          "views": 3628,
+          "thumbnail": "https://i.ytimg.com/vi/0X6MydyGXAI/hqdefault.jpg"
+        },
+        {
+          "videoId": "AxSsXgjksec",
+          "title": "Learn Reactjs #83 - Create UseDocumentTitle Custom Hook",
+          "published": "2026-12-23T12:00:19+00:00",
+          "views": 2294,
+          "thumbnail": "https://i.ytimg.com/vi/AxSsXgjksec/hqdefault.jpg"
+        },
+        {
+          "videoId": "sBOSACmZIZk",
+          "title": "Learn Reactjs #82 - Scroll To Element With UseRef",
+          "published": "2026-12-22T17:00:40+00:00",
+          "views": 3086,
+          "thumbnail": "https://i.ytimg.com/vi/sBOSACmZIZk/hqdefault.jpg"
+        },
+        {
+          "videoId": "3Snk7umKh88",
+          "title": "Learn Reactjs #81 - UseRef To Focus Form Inputs",
+          "published": "2026-12-22T13:29:05+00:00",
+          "views": 2157,
+          "thumbnail": "https://i.ytimg.com/vi/3Snk7umKh88/hqdefault.jpg"
+        },
+        {
+          "videoId": "TBpQFaOZvoA",
+          "title": "Learn Reactjs #80 - Group Protected Routes",
+          "published": "2026-12-20T20:00:19+00:00",
+          "views": 3913,
+          "thumbnail": "https://i.ytimg.com/vi/TBpQFaOZvoA/hqdefault.jpg"
+        },
+        {
+          "videoId": "GKSvSjA-cNQ",
+          "title": "Learn Reactjs #79 - Return To Requested Page After Login",
+          "published": "2026-12-20T17:13:09+00:00",
+          "views": 3233,
+          "thumbnail": "https://i.ytimg.com/vi/GKSvSjA-cNQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "cBwQhhIUJV8",
+          "title": "Learn Reactjs #78 - Redirect To Profile After Login",
+          "published": "2026-12-19T19:00:38+00:00",
+          "views": 3659,
+          "thumbnail": "https://i.ytimg.com/vi/cBwQhhIUJV8/hqdefault.jpg"
+        },
+        {
+          "videoId": "nLyo5XNKdxw",
+          "title": "Learn Reactjs #77 - Create Protected Route",
+          "published": "2026-12-19T16:01:18+00:00",
+          "views": 2531,
+          "thumbnail": "https://i.ytimg.com/vi/nLyo5XNKdxw/hqdefault.jpg"
+        },
+        {
+          "videoId": "KwEM5EmsmTo",
+          "title": "Learn Reactjs #76 - Move Login And Logout Logic To Provider",
+          "published": "2026-12-19T14:35:12+00:00",
+          "views": 2383,
+          "thumbnail": "https://i.ytimg.com/vi/KwEM5EmsmTo/hqdefault.jpg"
+        },
+        {
+          "videoId": "0OVO8k_TwJQ",
+          "title": "Learn Reactjs #75 - Create UseAuth Custom Hook",
+          "published": "2026-12-18T19:00:10+00:00",
+          "views": 3522,
+          "thumbnail": "https://i.ytimg.com/vi/0OVO8k_TwJQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "MGv-e0LACIA",
+          "title": "Learn Reactjs #74 - Create Auth Provider Component",
+          "published": "2026-12-18T15:00:17+00:00",
+          "views": 2714,
+          "thumbnail": "https://i.ytimg.com/vi/MGv-e0LACIA/hqdefault.jpg"
+        },
+        {
+          "videoId": "wI1BpsYGevM",
+          "title": "Learn Reactjs #73 - Share User Data With Context",
+          "published": "2026-12-18T12:10:48+00:00",
+          "views": 2386,
+          "thumbnail": "https://i.ytimg.com/vi/wI1BpsYGevM/hqdefault.jpg"
+        },
+        {
+          "videoId": "qwSf7FsOU0g",
+          "title": "Learn Reactjs #72 - Update Navbar Based On Login Status",
+          "published": "2026-12-17T18:33:32+00:00",
+          "views": 3199,
+          "thumbnail": "https://i.ytimg.com/vi/qwSf7FsOU0g/hqdefault.jpg"
+        },
+        {
+          "videoId": "FyLS7qEWX58",
+          "title": "Learn Reactjs #71 - Lift User State To App",
+          "published": "2026-12-17T14:37:38+00:00",
+          "views": 2334,
+          "thumbnail": "https://i.ytimg.com/vi/FyLS7qEWX58/hqdefault.jpg"
+        },
+        {
+          "videoId": "lrYC0kTVWxo",
+          "title": "Learn Reactjs #70 - Handle Logout and Empty State Data",
+          "published": "2026-12-16T18:13:28+00:00",
+          "views": 3127,
+          "thumbnail": "https://i.ytimg.com/vi/lrYC0kTVWxo/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/@freecodecamp",
+      "channelId": "UC8butISFwT-Wl7EV0hUK0BQ",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lGRc-05M2OoE1ejQdxeFhyP7OkJg9h4Y-7CK_5je3QqFI=s88",
+      "category": "programming",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "paUPGVfRgb4",
+          "title": "What if we actually crack RSA-2048 encryption? How screwed would we really be?",
+          "published": "2026-12-16T15:54:39+00:00",
+          "views": 72281,
+          "thumbnail": "https://i.ytimg.com/vi/paUPGVfRgb4/hqdefault.jpg"
+        },
+        {
+          "videoId": "mIIqpQvEkH8",
+          "title": "Build AI Agents From Scratch with JavaScript – Full Course",
+          "published": "2026-12-09T17:29:20+00:00",
+          "views": 218933,
+          "thumbnail": "https://i.ytimg.com/vi/mIIqpQvEkH8/hqdefault.jpg"
+        },
+        {
+          "videoId": "DGDjlGCrHB0",
+          "title": "Build iOS & Android Apps Using Parallel AI Agents",
+          "published": "2026-12-04T15:25:01+00:00",
+          "views": 139872,
+          "thumbnail": "https://i.ytimg.com/vi/DGDjlGCrHB0/hqdefault.jpg"
+        },
+        {
+          "videoId": "5tigibIvyFo",
+          "title": "AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent",
+          "published": "2026-12-03T13:42:36+00:00",
+          "views": 400537,
+          "thumbnail": "https://i.ytimg.com/vi/5tigibIvyFo/hqdefault.jpg"
+        },
+        {
+          "videoId": "aFfeYlz90vw",
+          "title": "Cybersecurity for Back End Developers – Full Course",
+          "published": "2026-12-01T14:19:22+00:00",
+          "views": 232838,
+          "thumbnail": "https://i.ytimg.com/vi/aFfeYlz90vw/hqdefault.jpg"
+        },
+        {
+          "videoId": "rCx4SCd4N-s",
+          "title": "Microsoft Azure AI Fundamentals (AI-901) Certification Course",
+          "published": "2026-11-24T15:35:26+00:00",
+          "views": 109998,
+          "thumbnail": "https://i.ytimg.com/vi/rCx4SCd4N-s/hqdefault.jpg"
+        },
+        {
+          "videoId": "ybe6EGe_wjo",
+          "title": "Learn Data Structures and Algorithms in Python with Visualizations",
+          "published": "2026-11-18T12:37:46+00:00",
+          "views": 248768,
+          "thumbnail": "https://i.ytimg.com/vi/ybe6EGe_wjo/hqdefault.jpg"
+        },
+        {
+          "videoId": "ajfQWhGQGLE",
+          "title": "Codex & AI Coding Agents - Learn Agentic Coding",
+          "published": "2026-11-10T12:00:39+00:00",
+          "views": 260718,
+          "thumbnail": "https://i.ytimg.com/vi/ajfQWhGQGLE/hqdefault.jpg"
+        },
+        {
+          "videoId": "eHHxRJulX74",
+          "title": "Godot 4 Roguelike Course – Build a Complete Top-Down Action Game",
+          "published": "2026-11-06T15:22:02+00:00",
+          "views": 146830,
+          "thumbnail": "https://i.ytimg.com/vi/eHHxRJulX74/hqdefault.jpg"
+        },
+        {
+          "videoId": "lR931Iz8Z6U",
+          "title": "Vector Databases Full Course for Beginners – Embeddings, Similarity Search & ChromaDB",
+          "published": "2026-11-03T12:52:54+00:00",
+          "views": 180960,
+          "thumbnail": "https://i.ytimg.com/vi/lR931Iz8Z6U/hqdefault.jpg"
+        },
+        {
+          "videoId": "cqfl38Ip1ho",
+          "title": "How Ethical Hackers Actually Break Into Systems",
+          "published": "2026-10-28T16:45:00+00:00",
+          "views": 377314,
+          "thumbnail": "https://i.ytimg.com/vi/cqfl38Ip1ho/hqdefault.jpg"
+        },
+        {
+          "videoId": "aZglGvBPQGs",
+          "title": "Jev Course – Prefill-Only Inference & Decision Models from Scratch",
+          "published": "2026-10-27T13:05:25+00:00",
+          "views": 99081,
+          "thumbnail": "https://i.ytimg.com/vi/aZglGvBPQGs/hqdefault.jpg"
+        },
+        {
+          "videoId": "JGly6PSK5iw",
+          "title": "Gemini 4 Argon API Crash Course",
+          "published": "2026-10-23T14:10:25+00:00",
+          "views": 130353,
+          "thumbnail": "https://i.ytimg.com/vi/JGly6PSK5iw/hqdefault.jpg"
+        },
+        {
+          "videoId": "gYXLRMycVMk",
+          "title": "MCP Security Fundamentals Course",
+          "published": "2026-10-22T12:08:35+00:00",
+          "views": 123644,
+          "thumbnail": "https://i.ytimg.com/vi/gYXLRMycVMk/hqdefault.jpg"
+        },
+        {
+          "videoId": "kT7nXO32L-Q",
+          "title": "PostgreSQL Hybrid Search Course – Keyword (BM25) + Vector Retrieval",
+          "published": "2026-10-21T10:30:36+00:00",
+          "views": 101420,
+          "thumbnail": "https://i.ytimg.com/vi/kT7nXO32L-Q/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Traversy Media",
+      "url": "https://www.youtube.com/@TraversyMedia",
+      "channelId": "UC29ju8bIPH5as8OGnQzwJyA",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mLysKc36lc_FVk2j777olWvLOjgDz6NCNGdiQBnAKRENM=s88",
+      "category": "programming",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "ciaK4u1QF8o",
+          "title": "How The Web Works & Why It's Important When Building With AI",
+          "published": "2026-12-23T17:23:23+00:00",
+          "views": 28999,
+          "thumbnail": "https://i.ytimg.com/vi/ciaK4u1QF8o/hqdefault.jpg"
+        },
+        {
+          "videoId": "HUeHXAQn4ec",
+          "title": "What Is A Software Factory?",
+          "published": "2026-12-18T16:57:36+00:00",
+          "views": 14780,
+          "thumbnail": "https://i.ytimg.com/vi/HUeHXAQn4ec/hqdefault.jpg"
+        },
+        {
+          "videoId": "Q-vCfijvj2w",
+          "title": "Are Humans Really The Bottleneck In AI Coding?",
+          "published": "2026-12-17T16:24:32+00:00",
+          "views": 65701,
+          "thumbnail": "https://i.ytimg.com/vi/Q-vCfijvj2w/hqdefault.jpg"
+        },
+        {
+          "videoId": "2Gq5Br-FNxs",
+          "title": "Laravel PHP vs Rust vs Go: Same App, Three Versions",
+          "published": "2026-12-09T17:34:55+00:00",
+          "views": 94146,
+          "thumbnail": "https://i.ytimg.com/vi/2Gq5Br-FNxs/hqdefault.jpg"
+        },
+        {
+          "videoId": "0eLu2t8OrtY",
+          "title": "Server Rack & Homelab Tour: What It Actually Runs",
+          "published": "2026-12-07T15:43:26+00:00",
+          "views": 79860,
+          "thumbnail": "https://i.ytimg.com/vi/0eLu2t8OrtY/hqdefault.jpg"
+        },
+        {
+          "videoId": "6Qk9X1qzcm4",
+          "title": "Teaching Code Is Now a Scam, Apparently (Rant)",
+          "published": "2026-11-25T15:40:35+00:00",
+          "views": 163268,
+          "thumbnail": "https://i.ytimg.com/vi/6Qk9X1qzcm4/hqdefault.jpg"
+        },
+        {
+          "videoId": "NNS4a9_nY44",
+          "title": "TypeScript Crash Course 2027: Everything You Need To Know",
+          "published": "2026-11-23T17:06:50+00:00",
+          "views": 99595,
+          "thumbnail": "https://i.ytimg.com/vi/NNS4a9_nY44/hqdefault.jpg"
+        },
+        {
+          "videoId": "PjYcrCEzV6M",
+          "title": "MCP Crash Course: Everything You Need to Know",
+          "published": "2026-11-16T15:30:10+00:00",
+          "views": 71737,
+          "thumbnail": "https://i.ytimg.com/vi/PjYcrCEzV6M/hqdefault.jpg"
+        },
+        {
+          "videoId": "-oBIZFzkqIU",
+          "title": "How Are People Making Games Like This?",
+          "published": "2026-11-09T18:15:31+00:00",
+          "views": 40147,
+          "thumbnail": "https://i.ytimg.com/vi/-oBIZFzkqIU/hqdefault.jpg"
+        },
+        {
+          "videoId": "rhPdfVTA2r0",
+          "title": "Does Your Framework Still Matter?",
+          "published": "2026-11-05T18:08:29+00:00",
+          "views": 55502,
+          "thumbnail": "https://i.ytimg.com/vi/rhPdfVTA2r0/hqdefault.jpg"
+        },
+        {
+          "videoId": "D2R5zjVSgP0",
+          "title": "MCP Explained In 2 Minutes #mcp #ai",
+          "published": "2026-11-01T19:03:11+00:00",
+          "views": 48558,
+          "thumbnail": "https://i.ytimg.com/vi/D2R5zjVSgP0/hqdefault.jpg"
+        },
+        {
+          "videoId": "0ivj5WKqi1I",
+          "title": "Docker Explained In Under 2 Minutes #docker #devops",
+          "published": "2026-10-30T18:23:18+00:00",
+          "views": 27583,
+          "thumbnail": "https://i.ytimg.com/vi/0ivj5WKqi1I/hqdefault.jpg"
+        },
+        {
+          "videoId": "pjwAeBBAF98",
+          "title": "Is This A Good Idea?",
+          "published": "2026-10-29T14:50:42+00:00",
+          "views": 37538,
+          "thumbnail": "https://i.ytimg.com/vi/pjwAeBBAF98/hqdefault.jpg"
+        },
+        {
+          "videoId": "-_-X8wI1ywo",
+          "title": "HTTP in 2 Minutes #coding #http #webdevelopment #backend #frontend #softwaredevelopment",
+          "published": "2026-10-24T16:22:38+00:00",
+          "views": 23977,
+          "thumbnail": "https://i.ytimg.com/vi/-_-X8wI1ywo/hqdefault.jpg"
+        },
+        {
+          "videoId": "RE2c_eH0Sq4",
+          "title": "A Bad Week for the Web: What’s Confirmed and What to Do",
+          "published": "2026-10-23T12:03:11+00:00",
+          "views": 62991,
+          "thumbnail": "https://i.ytimg.com/vi/RE2c_eH0Sq4/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Net Ninja",
+      "url": "https://www.youtube.com/@NetNinja",
+      "channelId": "UCW5YeuERMmlnqo4oq8vwUpg",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mk2Ex-8sW03SBlBX7D1EC5skH0kv9rS3rU9IXq2I-q2Zg=s88",
+      "category": "programming",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "OjXVu14reBE",
+          "title": "CI/CD Tutorial for Beginners #5 - Deploying to Render",
+          "published": "2026-12-22T08:48:56+00:00",
+          "views": 9237,
+          "thumbnail": "https://i.ytimg.com/vi/OjXVu14reBE/hqdefault.jpg"
+        },
+        {
+          "videoId": "ONpRMMma0-c",
+          "title": "CI/CD Tutorial for Beginners #4 - Failing Checks & Branch Protection",
+          "published": "2026-12-21T10:11:07+00:00",
+          "views": 5819,
+          "thumbnail": "https://i.ytimg.com/vi/ONpRMMma0-c/hqdefault.jpg"
+        },
+        {
+          "videoId": "5fHdR7HMDks",
+          "title": "CI/CD Tutorial for Beginners #3 - Adding CI Checks",
+          "published": "2026-12-18T08:49:15+00:00",
+          "views": 6679,
+          "thumbnail": "https://i.ytimg.com/vi/5fHdR7HMDks/hqdefault.jpg"
+        },
+        {
+          "videoId": "k7J2ZLt-Xww",
+          "title": "CI/CD Tutorial for Beginners #2 - Workflows & GitHub Actions",
+          "published": "2026-12-17T08:57:10+00:00",
+          "views": 7985,
+          "thumbnail": "https://i.ytimg.com/vi/k7J2ZLt-Xww/hqdefault.jpg"
+        },
+        {
+          "videoId": "Zofp_-ofido",
+          "title": "CI/CD Tutorial for Beginners #1 - What is CI/CD?",
+          "published": "2026-12-16T11:37:03+00:00",
+          "views": 12200,
+          "thumbnail": "https://i.ytimg.com/vi/Zofp_-ofido/hqdefault.jpg"
+        },
+        {
+          "videoId": "UuiKa65UIBE",
+          "title": "The Jev Crash Course #7 - Examples of Jev in Action",
+          "published": "2026-12-04T09:51:18+00:00",
+          "views": 7742,
+          "thumbnail": "https://i.ytimg.com/vi/UuiKa65UIBE/hqdefault.jpg"
+        },
+        {
+          "videoId": "ixPDNmxH36Y",
+          "title": "The Jev Crash Course #6 - Box Questions (Images)",
+          "published": "2026-12-02T09:20:34+00:00",
+          "views": 6290,
+          "thumbnail": "https://i.ytimg.com/vi/ixPDNmxH36Y/hqdefault.jpg"
+        },
+        {
+          "videoId": "I5b1ABHk3sA",
+          "title": "The Jev Crash Course #5 - Using the TypeSafe Skill",
+          "published": "2026-11-30T09:50:10+00:00",
+          "views": 6731,
+          "thumbnail": "https://i.ytimg.com/vi/I5b1ABHk3sA/hqdefault.jpg"
+        },
+        {
+          "videoId": "FBSY1LPTLLo",
+          "title": "The Jev Crash Course #4 - Adding Jev to an Application",
+          "published": "2026-11-27T11:09:35+00:00",
+          "views": 7546,
+          "thumbnail": "https://i.ytimg.com/vi/FBSY1LPTLLo/hqdefault.jpg"
+        },
+        {
+          "videoId": "wS06dI8zvmc",
+          "title": "The Jev Crash Course #3 - Question Types",
+          "published": "2026-11-25T09:15:22+00:00",
+          "views": 7504,
+          "thumbnail": "https://i.ytimg.com/vi/wS06dI8zvmc/hqdefault.jpg"
+        },
+        {
+          "videoId": "Wn3flUBieBg",
+          "title": "The Jev Crash Course #2 - Jev Playground",
+          "published": "2026-11-24T08:45:24+00:00",
+          "views": 9371,
+          "thumbnail": "https://i.ytimg.com/vi/Wn3flUBieBg/hqdefault.jpg"
+        },
+        {
+          "videoId": "_pRlslfJXCg",
+          "title": "The Jev Crash Course #1 - What is Jev?",
+          "published": "2026-11-23T08:52:51+00:00",
+          "views": 24494,
+          "thumbnail": "https://i.ytimg.com/vi/_pRlslfJXCg/hqdefault.jpg"
+        },
+        {
+          "videoId": "-cvRYrT-ZjI",
+          "title": "\"Anti-Slop\" Designs with Impeccable (a Crash Course) #6 - Other useful Commands",
+          "published": "2026-11-20T10:12:26+00:00",
+          "views": 8733,
+          "thumbnail": "https://i.ytimg.com/vi/-cvRYrT-ZjI/hqdefault.jpg"
+        },
+        {
+          "videoId": "Nm4UksZcSzU",
+          "title": "\"Anti-Slop\" Designs with Impeccable (a Crash Course) #5 - Enable Image Generation",
+          "published": "2026-11-18T10:34:31+00:00",
+          "views": 8753,
+          "thumbnail": "https://i.ytimg.com/vi/Nm4UksZcSzU/hqdefault.jpg"
+        },
+        {
+          "videoId": "fARP5TSCcFk",
+          "title": "\"Anti-Slop\" Designs with Impeccable (a Crash Course) #4 - Live Mode",
+          "published": "2026-11-16T09:40:12+00:00",
+          "views": 10177,
+          "thumbnail": "https://i.ytimg.com/vi/fARP5TSCcFk/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Fireship",
+      "url": "https://www.youtube.com/@Fireship",
+      "channelId": "UCsBjURrPoezykLs9EqgamOA",
+      "avatar": "https://yt3.googleusercontent.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s88",
+      "category": "programming",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "aPqG5OIbiJo",
+          "title": "Anthropic's best model now comes with a very long naughty list...",
+          "published": "2026-12-22T20:12:56+00:00",
+          "views": 2483809,
+          "thumbnail": "https://i.ytimg.com/vi/aPqG5OIbiJo/hqdefault.jpg"
+        },
+        {
+          "videoId": "04MpTEsSTHE",
+          "title": "Did Anthropic just kill Rust?",
+          "published": "2026-12-21T20:12:46+00:00",
+          "views": 1926027,
+          "thumbnail": "https://i.ytimg.com/vi/04MpTEsSTHE/hqdefault.jpg"
+        },
+        {
+          "videoId": "I0wufgGa6VI",
+          "title": "Computers have 11 years left to learn how to count...",
+          "published": "2026-12-18T17:06:49+00:00",
+          "views": 2376931,
+          "thumbnail": "https://i.ytimg.com/vi/I0wufgGa6VI/hqdefault.jpg"
+        },
+        {
+          "videoId": "gDui2Yjezmo",
+          "title": "Jensen's worst month just got even worse...",
+          "published": "2026-12-16T21:15:00+00:00",
+          "views": 1854255,
+          "thumbnail": "https://i.ytimg.com/vi/gDui2Yjezmo/hqdefault.jpg"
+        },
+        {
+          "videoId": "kQf7sUyjQ_o",
+          "title": "OpenAI just crashed Anthropic's trillion-dollar party...",
+          "published": "2026-12-14T17:44:23+00:00",
+          "views": 2607804,
+          "thumbnail": "https://i.ytimg.com/vi/kQf7sUyjQ_o/hqdefault.jpg"
+        },
+        {
+          "videoId": "JQ9DVTD6fGw",
+          "title": "The company that guards your secrets just lost its own...",
+          "published": "2026-12-11T18:08:20+00:00",
+          "views": 1724590,
+          "thumbnail": "https://i.ytimg.com/vi/JQ9DVTD6fGw/hqdefault.jpg"
+        },
+        {
+          "videoId": "UiZvk0CbId4",
+          "title": "Anthropic's mathematician is hiding his work from OpenAI...",
+          "published": "2026-12-09T22:22:11+00:00",
+          "views": 1386732,
+          "thumbnail": "https://i.ytimg.com/vi/UiZvk0CbId4/hqdefault.jpg"
+        },
+        {
+          "videoId": "ICptdNWO4S0",
+          "title": "PHP's biggest defender just rebuilt his life's work in Rust...",
+          "published": "2026-12-07T20:21:17+00:00",
+          "views": 1251902,
+          "thumbnail": "https://i.ytimg.com/vi/ICptdNWO4S0/hqdefault.jpg"
+        },
+        {
+          "videoId": "jB7dhzsucMs",
+          "title": "I tried Amazon's new open-weight model... can it beat China?",
+          "published": "2026-12-04T16:48:06+00:00",
+          "views": 1455824,
+          "thumbnail": "https://i.ytimg.com/vi/jB7dhzsucMs/hqdefault.jpg"
+        },
+        {
+          "videoId": "_uakNjlJ718",
+          "title": "Did AI just crack the 49 year old math that secures the internet?",
+          "published": "2026-12-02T19:53:19+00:00",
+          "views": 2005434,
+          "thumbnail": "https://i.ytimg.com/vi/_uakNjlJ718/hqdefault.jpg"
+        },
+        {
+          "videoId": "Me_NU5PI8Vk",
+          "title": "The biggest launch in gaming history has one major flaw...",
+          "published": "2026-11-30T20:34:51+00:00",
+          "views": 1811322,
+          "thumbnail": "https://i.ytimg.com/vi/Me_NU5PI8Vk/hqdefault.jpg"
+        },
+        {
+          "videoId": "sPGzM3ktJVE",
+          "title": "The wild world of tech in 2027...",
+          "published": "2026-11-27T16:08:25+00:00",
+          "views": 3184767,
+          "thumbnail": "https://i.ytimg.com/vi/sPGzM3ktJVE/hqdefault.jpg"
+        },
+        {
+          "videoId": "Jatwf_XOncE",
+          "title": "17 million lines of AI slop just cracked a 167-year-old math problem...",
+          "published": "2026-11-25T17:19:51+00:00",
+          "views": 2822811,
+          "thumbnail": "https://i.ytimg.com/vi/Jatwf_XOncE/hqdefault.jpg"
+        },
+        {
+          "videoId": "jP9yjEDlc4k",
+          "title": "Opus just lost to the last company you'd expect...",
+          "published": "2026-11-23T19:14:30+00:00",
+          "views": 1935291,
+          "thumbnail": "https://i.ytimg.com/vi/jP9yjEDlc4k/hqdefault.jpg"
+        },
+        {
+          "videoId": "rMaMe32qQkA",
+          "title": "If you’ve deployed anything since 2015, I have bad news...",
+          "published": "2026-11-20T19:49:02+00:00",
+          "views": 1266836,
+          "thumbnail": "https://i.ytimg.com/vi/rMaMe32qQkA/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "name": "AutoCAD",
+      "url": "https://www.youtube.com/@autocad",
+      "channelId": "UCLFaiut3Z6IxD4NvkMt4qHQ",
+      "avatar": "https://yt3.googleusercontent.com/Zf3f8N8G522eqs99niGAUI2rcmNmgy6yc0Y-PzP0bN4TmkK0I5vVCYUtA-bCsTX-SyRQgWCp=s88",
+      "category": "design_cad",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "7W1WG9j-pVw",
+          "title": "Create Roadway Lines All at Once in AutoCAD",
+          "published": "2026-12-23T17:00:28+00:00",
+          "views": 393,
+          "thumbnail": "https://i.ytimg.com/vi/7W1WG9j-pVw/hqdefault.jpg"
+        },
+        {
+          "videoId": "Q0iTP7y4CNQ",
+          "title": "AutoCAD AMA: How is AutoCAD approaching AI-assisted editing?",
+          "published": "2026-12-17T21:00:21+00:00",
+          "views": 411,
+          "thumbnail": "https://i.ytimg.com/vi/Q0iTP7y4CNQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "SQW3M_aVev8",
+          "title": "AutoCAD AMA: How are recent AutoCAD releases improving performance?",
+          "published": "2026-12-17T19:00:17+00:00",
+          "views": 258,
+          "thumbnail": "https://i.ytimg.com/vi/SQW3M_aVev8/hqdefault.jpg"
+        },
+        {
+          "videoId": "PyzHVz2rhLg",
+          "title": "AutoCAD PDF Underlay vs. PDF Import",
+          "published": "2026-12-17T15:44:06+00:00",
+          "views": 641,
+          "thumbnail": "https://i.ytimg.com/vi/PyzHVz2rhLg/hqdefault.jpg"
+        },
+        {
+          "videoId": "_5hWtSxYQdY",
+          "title": "AutoCAD AMA: How does customer feedback shape the AutoCAD roadmap?",
+          "published": "2026-12-16T21:14:13+00:00",
+          "views": 179,
+          "thumbnail": "https://i.ytimg.com/vi/_5hWtSxYQdY/hqdefault.jpg"
+        },
+        {
+          "videoId": "_W9KP2ZY3xc",
+          "title": "Block Generate with AI in AutoCAD on the web (Tech Preview) | Prompt to Practice",
+          "published": "2026-12-16T20:57:55+00:00",
+          "views": 369,
+          "thumbnail": "https://i.ytimg.com/vi/_W9KP2ZY3xc/hqdefault.jpg"
+        },
+        {
+          "videoId": "qf4j1vkpn4s",
+          "title": "Finding the Answers You Need in a DWG | Prompt to Practice",
+          "published": "2026-12-14T17:44:13+00:00",
+          "views": 346,
+          "thumbnail": "https://i.ytimg.com/vi/qf4j1vkpn4s/hqdefault.jpg"
+        },
+        {
+          "videoId": "XhL2yuUjr4Y",
+          "title": "AutoCAD AMA at AU 2026",
+          "published": "2026-12-14T15:39:42+00:00",
+          "views": 549,
+          "thumbnail": "https://i.ytimg.com/vi/XhL2yuUjr4Y/hqdefault.jpg"
+        },
+        {
+          "videoId": "vSQnDvUgud8",
+          "title": "Forma Data Management Essentials, Now Available in AutoCAD LT",
+          "published": "2026-12-10T14:00:17+00:00",
+          "views": 721,
+          "thumbnail": "https://i.ytimg.com/vi/vSQnDvUgud8/hqdefault.jpg"
+        },
+        {
+          "videoId": "77mi-oGSSR0",
+          "title": "AutoCAD Print Settings: Set It and Forget It",
+          "published": "2026-12-09T14:27:27+00:00",
+          "views": 1275,
+          "thumbnail": "https://i.ytimg.com/vi/77mi-oGSSR0/hqdefault.jpg"
+        },
+        {
+          "videoId": "hw6HYOeUdG0",
+          "title": "Finding the Answers You Need in a DWG | Prompt to Practice",
+          "published": "2026-12-07T18:54:26+00:00",
+          "views": 644,
+          "thumbnail": "https://i.ytimg.com/vi/hw6HYOeUdG0/hqdefault.jpg"
+        },
+        {
+          "videoId": "Nggb19VoZMM",
+          "title": "Stop Redrawing the Same Objects in AutoCAD",
+          "published": "2026-12-02T21:13:40+00:00",
+          "views": 507,
+          "thumbnail": "https://i.ytimg.com/vi/Nggb19VoZMM/hqdefault.jpg"
+        },
+        {
+          "videoId": "lVhuqsw_M28",
+          "title": "AutoCAD Layer Management with Autodesk Assistant | Prompt to Practice",
+          "published": "2026-12-01T19:38:17+00:00",
+          "views": 740,
+          "thumbnail": "https://i.ytimg.com/vi/lVhuqsw_M28/hqdefault.jpg"
+        },
+        {
+          "videoId": "YivHQnNX_bc",
+          "title": "Layer Management in AutoCAD | Prompt to Practice",
+          "published": "2026-11-25T22:28:53+00:00",
+          "views": 881,
+          "thumbnail": "https://i.ytimg.com/vi/YivHQnNX_bc/hqdefault.jpg"
+        },
+        {
+          "videoId": "nRKW7jmtlYg",
+          "title": "Let AutoCAD Update Your Title Blocks for You!",
+          "published": "2026-11-25T16:48:42+00:00",
+          "views": 1013,
+          "thumbnail": "https://i.ytimg.com/vi/nRKW7jmtlYg/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "Blender Guru",
+      "url": "https://www.youtube.com/@blenderguru",
+      "channelId": "UCOKHwx1VCdgnxwbjyb9Iu1g",
+      "avatar": "https://yt3.googleusercontent.com/DSzMBU-1G4ZvdLS6YtnItbZliceGWE2uS8VIo2jYcxEDqPtSmYIFcDk6NXgjn99qXoab06XWnw=s88",
+      "category": "design_cad",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "_RLBlFCz3-w",
+          "title": "Did I waste $700,000 making this free software?",
+          "published": "2026-12-13T08:31:32+00:00",
+          "views": 567508,
+          "thumbnail": "https://i.ytimg.com/vi/_RLBlFCz3-w/hqdefault.jpg"
+        },
+        {
+          "videoId": "T-JRRc2F7rA",
+          "title": "Why I use a 3D space mouse",
+          "published": "2026-10-28T23:17:30+00:00",
+          "views": 419710,
+          "thumbnail": "https://i.ytimg.com/vi/T-JRRc2F7rA/hqdefault.jpg"
+        },
+        {
+          "videoId": "4wxmKLDhsnQ",
+          "title": "How to make a private jet in Blender",
+          "published": "2026-10-17T01:55:40+00:00",
+          "views": 818044,
+          "thumbnail": "https://i.ytimg.com/vi/4wxmKLDhsnQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "Gjxafk-Sh7g",
+          "title": "Fluorescence in Blender",
+          "published": "2026-09-24T17:36:32+00:00",
+          "views": 187940,
+          "thumbnail": "https://i.ytimg.com/vi/Gjxafk-Sh7g/hqdefault.jpg"
+        },
+        {
+          "videoId": "qsmDdOi07fI",
+          "title": "I tested viral AI 3D products",
+          "published": "2026-09-21T01:14:40+00:00",
+          "views": 1140107,
+          "thumbnail": "https://i.ytimg.com/vi/qsmDdOi07fI/hqdefault.jpg"
+        },
+        {
+          "videoId": "fmsxusGFyqY",
+          "title": "How to make backrooms in Blender #b3d",
+          "published": "2026-08-31T20:52:17+00:00",
+          "views": 189755,
+          "thumbnail": "https://i.ytimg.com/vi/fmsxusGFyqY/hqdefault.jpg"
+        },
+        {
+          "videoId": "kBsVJSETydU",
+          "title": "How To Make the Backrooms In Blender",
+          "published": "2026-08-30T17:52:44+00:00",
+          "views": 605035,
+          "thumbnail": "https://i.ytimg.com/vi/kBsVJSETydU/hqdefault.jpg"
+        },
+        {
+          "videoId": "JQyDVF5duzo",
+          "title": "The hardest thing to make in Blender",
+          "published": "2026-08-14T23:45:47+00:00",
+          "views": 85860,
+          "thumbnail": "https://i.ytimg.com/vi/JQyDVF5duzo/hqdefault.jpg"
+        },
+        {
+          "videoId": "RwwFIpX7djc",
+          "title": "Why You Can't Render Pokemon Cards in Blender",
+          "published": "2026-08-14T00:36:41+00:00",
+          "views": 845713,
+          "thumbnail": "https://i.ytimg.com/vi/RwwFIpX7djc/hqdefault.jpg"
+        },
+        {
+          "videoId": "ENnEYoUpFfU",
+          "title": "Fundamentals of Lighting in Blender",
+          "published": "2026-05-09T21:38:16+00:00",
+          "views": 231378,
+          "thumbnail": "https://i.ytimg.com/vi/ENnEYoUpFfU/hqdefault.jpg"
+        },
+        {
+          "videoId": "6VeVMtpEekg",
+          "title": "How to make a wrecking ball simulation in Blender #b3d",
+          "published": "2026-02-19T18:39:12+00:00",
+          "views": 250433,
+          "thumbnail": "https://i.ytimg.com/vi/6VeVMtpEekg/hqdefault.jpg"
+        },
+        {
+          "videoId": "z-Xl9tGqH14",
+          "title": "Beginner Blender Tutorial (2026)",
+          "published": "2026-01-14T18:22:51+00:00",
+          "views": 3322144,
+          "thumbnail": "https://i.ytimg.com/vi/z-Xl9tGqH14/hqdefault.jpg"
+        },
+        {
+          "videoId": "WobATxh3i-g",
+          "title": "The Basics of Lighting and Rendering in Blender (Donut Finale)",
+          "published": "2025-12-07T21:00:38+00:00",
+          "views": 133525,
+          "thumbnail": "https://i.ytimg.com/vi/WobATxh3i-g/hqdefault.jpg"
+        },
+        {
+          "videoId": "_-QsGTL7pS0",
+          "title": "How to Scatter in Blender 5.0 (Donut Part 7)",
+          "published": "2025-12-05T20:15:04+00:00",
+          "views": 140788,
+          "thumbnail": "https://i.ytimg.com/vi/_-QsGTL7pS0/hqdefault.jpg"
+        },
+        {
+          "videoId": "yxAqN8TzFbo",
+          "title": "Blender Basic UV Unwrapping Tutorial (Donut Part 6)",
+          "published": "2025-12-04T18:33:40+00:00",
+          "views": 187948,
+          "thumbnail": "https://i.ytimg.com/vi/yxAqN8TzFbo/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "Ali Abdaal",
+      "url": "https://www.youtube.com/@aliabdaal",
+      "channelId": "UCoOae5nYA7VqaXzerajD0lg",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m2xx6mCZwsyjARnkwBKJxEv0FqGxGS2NwWNkjWH__Smw=s88",
+      "category": "study_productivity",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "o5Sg1fEvl2w",
+          "title": "Why most people fail their New Year's resolutions",
+          "published": "2026-12-25T10:00:38+00:00",
+          "views": 2778,
+          "thumbnail": "https://i.ytimg.com/vi/o5Sg1fEvl2w/hqdefault.jpg"
+        },
+        {
+          "videoId": "lrIzNyLQ8Ts",
+          "title": "Don't miss out on any potential leads #ad",
+          "published": "2026-12-24T10:30:01+00:00",
+          "views": 3988,
+          "thumbnail": "https://i.ytimg.com/vi/lrIzNyLQ8Ts/hqdefault.jpg"
+        },
+        {
+          "videoId": "6WdROYyRtfY",
+          "title": "How to start 2027 the right way",
+          "published": "2026-12-24T10:00:24+00:00",
+          "views": 6271,
+          "thumbnail": "https://i.ytimg.com/vi/6WdROYyRtfY/hqdefault.jpg"
+        },
+        {
+          "videoId": "PRrudvsSxH4",
+          "title": "How I do my annual review every year",
+          "published": "2026-12-23T10:00:04+00:00",
+          "views": 14197,
+          "thumbnail": "https://i.ytimg.com/vi/PRrudvsSxH4/hqdefault.jpg"
+        },
+        {
+          "videoId": "gyhtTOu0_ls",
+          "title": "If you're watching this before 1st January, this is your sign",
+          "published": "2026-12-22T19:20:08+00:00",
+          "views": 8515,
+          "thumbnail": "https://i.ytimg.com/vi/gyhtTOu0_ls/hqdefault.jpg"
+        },
+        {
+          "videoId": "2ssukFhcQ68",
+          "title": "10 Habits to Make 2027 Your Best Year Yet",
+          "published": "2026-12-21T14:07:14+00:00",
+          "views": 261286,
+          "thumbnail": "https://i.ytimg.com/vi/2ssukFhcQ68/hqdefault.jpg"
+        },
+        {
+          "videoId": "ud0LX2t3Wug",
+          "title": "Link in description for 30 days free :)",
+          "published": "2026-12-21T13:00:35+00:00",
+          "views": 8180,
+          "thumbnail": "https://i.ytimg.com/vi/ud0LX2t3Wug/hqdefault.jpg"
+        },
+        {
+          "videoId": "Hba37_LHR4E",
+          "title": "Everything feels like work after a while",
+          "published": "2026-12-21T10:00:29+00:00",
+          "views": 14955,
+          "thumbnail": "https://i.ytimg.com/vi/Hba37_LHR4E/hqdefault.jpg"
+        },
+        {
+          "videoId": "-zPFGWNObSw",
+          "title": "The most powerful time management technique I know",
+          "published": "2026-12-20T10:00:04+00:00",
+          "views": 16553,
+          "thumbnail": "https://i.ytimg.com/vi/-zPFGWNObSw/hqdefault.jpg"
+        },
+        {
+          "videoId": "82PQOgyYASk",
+          "title": "Why you should make a vision board this week",
+          "published": "2026-12-19T10:00:00+00:00",
+          "views": 21813,
+          "thumbnail": "https://i.ytimg.com/vi/82PQOgyYASk/hqdefault.jpg"
+        },
+        {
+          "videoId": "3i8Q4LBHkAg",
+          "title": "The biggest goal-setting mistake",
+          "published": "2026-12-18T10:00:08+00:00",
+          "views": 8887,
+          "thumbnail": "https://i.ytimg.com/vi/3i8Q4LBHkAg/hqdefault.jpg"
+        },
+        {
+          "videoId": "GjAMvuopeD8",
+          "title": "How to Actually Achieve Your Goals in 2027 (Evidence-Based)",
+          "published": "2026-12-17T16:40:19+00:00",
+          "views": 329485,
+          "thumbnail": "https://i.ytimg.com/vi/GjAMvuopeD8/hqdefault.jpg"
+        },
+        {
+          "videoId": "mAeBrhplwho",
+          "title": "How to stay consistent with your goals in 2027",
+          "published": "2026-12-17T10:00:11+00:00",
+          "views": 27211,
+          "thumbnail": "https://i.ytimg.com/vi/mAeBrhplwho/hqdefault.jpg"
+        },
+        {
+          "videoId": "Xo6JfDVfSW0",
+          "title": "The underrated way to actually achieve your goals",
+          "published": "2026-12-16T10:00:29+00:00",
+          "views": 14192,
+          "thumbnail": "https://i.ytimg.com/vi/Xo6JfDVfSW0/hqdefault.jpg"
+        },
+        {
+          "videoId": "xmwojGF2dQU",
+          "title": "It's easier to sell $10K than $10",
+          "published": "2026-12-15T10:00:23+00:00",
+          "views": 10565,
+          "thumbnail": "https://i.ytimg.com/vi/xmwojGF2dQU/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "دروس أونلاين",
+      "url": "https://www.youtube.com/@DroosOnline4u",
+      "channelId": "UCEHvaZ336u7TIsUQ2c6SAeQ",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nwE4n9vyXfAvno2VZ8TXieaSUQZJhlKpbp8IzWc0RX_50=s88",
+      "category": "study_productivity",
+      "language": "ar",
+      "videos": [
+        {
+          "videoId": "DU1cqe4WZik",
+          "title": "كنت غلطان ورجعت للورق",
+          "published": "2026-12-23T17:00:37+00:00",
+          "views": 380456,
+          "thumbnail": "https://i.ytimg.com/vi/DU1cqe4WZik/hqdefault.jpg"
+        },
+        {
+          "videoId": "bJMC8TsNdE0",
+          "title": "١٠ جمل عطلوا حياتي",
+          "published": "2026-12-11T17:00:42+00:00",
+          "views": 564316,
+          "thumbnail": "https://i.ytimg.com/vi/bJMC8TsNdE0/hqdefault.jpg"
+        },
+        {
+          "videoId": "gdnCor_b4eA",
+          "title": "٥ ساعات بدون فلاتر مع أبو إسماعيل",
+          "published": "2026-11-30T16:30:30+00:00",
+          "views": 473343,
+          "thumbnail": "https://i.ytimg.com/vi/gdnCor_b4eA/hqdefault.jpg"
+        },
+        {
+          "videoId": "_BAINRCHl3Y",
+          "title": "سر نادر للسعادة وتقليل الحزن",
+          "published": "2026-11-14T17:21:03+00:00",
+          "views": 387195,
+          "thumbnail": "https://i.ytimg.com/vi/_BAINRCHl3Y/hqdefault.jpg"
+        },
+        {
+          "videoId": "1aGpA_gPGGc",
+          "title": "الانجليزي بتاعي باظ لما سافرت",
+          "published": "2026-11-02T17:26:06+00:00",
+          "views": 348704,
+          "thumbnail": "https://i.ytimg.com/vi/1aGpA_gPGGc/hqdefault.jpg"
+        },
+        {
+          "videoId": "bJ5bz2Lfb48",
+          "title": "هدية مجانية من جوجل لو انت لسه طالب 🎁🥳🤩",
+          "published": "2026-10-19T15:51:19+00:00",
+          "views": 366268,
+          "thumbnail": "https://i.ytimg.com/vi/bJ5bz2Lfb48/hqdefault.jpg"
+        },
+        {
+          "videoId": "EmAVhmDUKS8",
+          "title": "المدينة غيرتني وبفكر أرجع للغيط وسر استمراري ١٤ سنة؟",
+          "published": "2026-10-17T15:19:09+00:00",
+          "views": 393960,
+          "thumbnail": "https://i.ytimg.com/vi/EmAVhmDUKS8/hqdefault.jpg"
+        },
+        {
+          "videoId": "BtIVdXy1akc",
+          "title": "اشتريت كلمتين بـ ٣٥ ألف💰",
+          "published": "2026-10-09T11:52:27+00:00",
+          "views": 237944,
+          "thumbnail": "https://i.ytimg.com/vi/BtIVdXy1akc/hqdefault.jpg"
+        },
+        {
+          "videoId": "vj_3V1yik9M",
+          "title": "لماذا ألبس ساعتين؟",
+          "published": "2026-09-18T11:30:40+00:00",
+          "views": 418942,
+          "thumbnail": "https://i.ytimg.com/vi/vj_3V1yik9M/hqdefault.jpg"
+        },
+        {
+          "videoId": "tMxFTbZ3o0U",
+          "title": "من الذي بده البديهيات",
+          "published": "2026-08-31T15:55:18+00:00",
+          "views": 340260,
+          "thumbnail": "https://i.ytimg.com/vi/tMxFTbZ3o0U/hqdefault.jpg"
+        },
+        {
+          "videoId": "cfD0vwTjTzs",
+          "title": "زهقت من قصص الناجحين",
+          "published": "2026-08-21T11:44:10+00:00",
+          "views": 507054,
+          "thumbnail": "https://i.ytimg.com/vi/cfD0vwTjTzs/hqdefault.jpg"
+        },
+        {
+          "videoId": "cNksr_zBxac",
+          "title": "١٠ حاجات ضرورية لو داخل الكلية",
+          "published": "2026-08-10T16:00:29+00:00",
+          "views": 291113,
+          "thumbnail": "https://i.ytimg.com/vi/cNksr_zBxac/hqdefault.jpg"
+        },
+        {
+          "videoId": "UKGE2_qnfZg",
+          "title": "مجموع الثانوية قصير الصلاحية!",
+          "published": "2026-08-01T16:08:10+00:00",
+          "views": 183444,
+          "thumbnail": "https://i.ytimg.com/vi/UKGE2_qnfZg/hqdefault.jpg"
+        },
+        {
+          "videoId": "aC754Zw_w5M",
+          "title": "لماذا أنا آبل فان بوي",
+          "published": "2026-07-21T17:26:35+00:00",
+          "views": 607365,
+          "thumbnail": "https://i.ytimg.com/vi/aC754Zw_w5M/hqdefault.jpg"
+        },
+        {
+          "videoId": "3acWaDehEiU",
+          "title": "كيف تصلح حياتك في يوم واحد",
+          "published": "2026-07-14T16:30:31+00:00",
+          "views": 2532827,
+          "thumbnail": "https://i.ytimg.com/vi/3acWaDehEiU/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Thomas Frank",
+      "url": "https://www.youtube.com/@Thomasfrank",
+      "channelId": "UCG-KntY7aVnIGXYEBQvmBAQ",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nIr5PB90HA3Uoa6w6PNkbMDZVVINovFpKb5hbHd7JwG0nP=s88",
+      "category": "study_productivity",
+      "language": "en",
+      "videos": [
+        {
+          "videoId": "vhqq4U3mnNQ",
+          "title": "I never dread this workout",
+          "published": "2024-06-30T23:40:52+00:00",
+          "views": 28782,
+          "thumbnail": "https://i.ytimg.com/vi/vhqq4U3mnNQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "A5oYUQ-pmQQ",
+          "title": "The ultimate guide to YouTube sponsorships and brand deals",
+          "published": "2024-03-22T15:39:14+00:00",
+          "views": 44984,
+          "thumbnail": "https://i.ytimg.com/vi/A5oYUQ-pmQQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "uED1nKnLBYo",
+          "title": "Why are you scrolling your phone in bed AGAIN?",
+          "published": "2024-03-20T14:19:21+00:00",
+          "views": 78175,
+          "thumbnail": "https://i.ytimg.com/vi/uED1nKnLBYo/hqdefault.jpg"
+        },
+        {
+          "videoId": "QUiXERZGLXA",
+          "title": "How to get everything you want this year",
+          "published": "2024-01-26T15:56:40+00:00",
+          "views": 165407,
+          "thumbnail": "https://i.ytimg.com/vi/QUiXERZGLXA/hqdefault.jpg"
+        },
+        {
+          "videoId": "NpUuuT_EzSs",
+          "title": "I learned to code from scratch in 1 year. Here's how.",
+          "published": "2023-11-24T18:03:38+00:00",
+          "views": 460774,
+          "thumbnail": "https://i.ytimg.com/vi/NpUuuT_EzSs/hqdefault.jpg"
+        },
+        {
+          "videoId": "EGoiYHUvwSQ",
+          "title": "I left my 2 million-subscriber channel. My income doubled.",
+          "published": "2023-10-20T16:25:05+00:00",
+          "views": 243633,
+          "thumbnail": "https://i.ytimg.com/vi/EGoiYHUvwSQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "j3Thqrcw_Ag",
+          "title": "How to Break Your Phone Addiction",
+          "published": "2022-03-01T02:11:03+00:00",
+          "views": 758826,
+          "thumbnail": "https://i.ytimg.com/vi/j3Thqrcw_Ag/hqdefault.jpg"
+        },
+        {
+          "videoId": "BQKfAxFgi-E",
+          "title": "The 10 Best Windows Productivity Apps in 2022",
+          "published": "2022-02-26T19:16:34+00:00",
+          "views": 835686,
+          "thumbnail": "https://i.ytimg.com/vi/BQKfAxFgi-E/hqdefault.jpg"
+        },
+        {
+          "videoId": "I6XFCl2lHbg",
+          "title": "Watch this if you’re having an “off day”",
+          "published": "2022-02-01T01:40:57+00:00",
+          "views": 191799,
+          "thumbnail": "https://i.ytimg.com/vi/I6XFCl2lHbg/hqdefault.jpg"
+        },
+        {
+          "videoId": "cNUPmmc5b3c",
+          "title": "Why it's so hard to stick to your workout routine",
+          "published": "2022-01-31T01:14:18+00:00",
+          "views": 152945,
+          "thumbnail": "https://i.ytimg.com/vi/cNUPmmc5b3c/hqdefault.jpg"
+        },
+        {
+          "videoId": "c92hhEFCcGw",
+          "title": "The Easiest Way to Double Your Productivity",
+          "published": "2022-01-27T15:47:53+00:00",
+          "views": 244957,
+          "thumbnail": "https://i.ytimg.com/vi/c92hhEFCcGw/hqdefault.jpg"
+        },
+        {
+          "videoId": "7EoBX13g0aw",
+          "title": "3 Easy Money Habits I Swear By",
+          "published": "2022-01-17T16:57:50+00:00",
+          "views": 141527,
+          "thumbnail": "https://i.ytimg.com/vi/7EoBX13g0aw/hqdefault.jpg"
+        },
+        {
+          "videoId": "7IczC2_u99A",
+          "title": "Paper Books, Kindle, or Audiobooks: What’s the Best Way to Read?",
+          "published": "2021-12-23T14:38:37+00:00",
+          "views": 347654,
+          "thumbnail": "https://i.ytimg.com/vi/7IczC2_u99A/hqdefault.jpg"
+        },
+        {
+          "videoId": "XImly72tLw0",
+          "title": "How I Automate My Finances",
+          "published": "2021-11-27T18:44:42+00:00",
+          "views": 672872,
+          "thumbnail": "https://i.ytimg.com/vi/XImly72tLw0/hqdefault.jpg"
+        },
+        {
+          "videoId": "TMQZ921XvLg",
+          "title": "A video for anyone feeling behind in life",
+          "published": "2021-11-20T17:40:09+00:00",
+          "views": 752008,
+          "thumbnail": "https://i.ytimg.com/vi/TMQZ921XvLg/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "ZAmericanEnglish",
+      "url": "https://www.youtube.com/@zAmericanEnglish",
+      "channelId": "UCHrD4qdeQc1BbpG6EPqDBcA",
+      "avatar": "https://yt3.googleusercontent.com/NyQ3REFO7rvV-BwxEDcnMxElh5Q-QMIH5EGUU84JVxFPW5pesTq4Ee4bPzW2Lyf25BlwXEE3Fw=s88",
+      "category": "study_productivity",
+      "language": "ar",
+      "videos": [
+        {
+          "videoId": "O-7iE-S8w5Q",
+          "title": "قلق ديفيد من إكتشاف ما بداخل العلبة - مسلسل حوار الأديان الحلقة ٧",
+          "published": "2026-12-25T08:20:06+00:00",
+          "views": 9418,
+          "thumbnail": "https://i.ytimg.com/vi/O-7iE-S8w5Q/hqdefault.jpg"
+        },
+        {
+          "videoId": "84LzDaCxXu8",
+          "title": "ليه شوارع أمريكا مليانة خيام.. وملايين البيوت فاضية جنبها؟ | شفرة امريكا 5",
+          "published": "2026-12-23T11:53:18+00:00",
+          "views": 25721,
+          "thumbnail": "https://i.ytimg.com/vi/84LzDaCxXu8/hqdefault.jpg"
+        },
+        {
+          "videoId": "kcRYZi8Eijk",
+          "title": "بطّل تقول \"I am agree\" و \"I have 25 years\" بالإنجليزي!",
+          "published": "2026-12-20T12:00:06+00:00",
+          "views": 9720,
+          "thumbnail": "https://i.ytimg.com/vi/kcRYZi8Eijk/hqdefault.jpg"
+        },
+        {
+          "videoId": "Rm0pcm1fXP8",
+          "title": "ليه مش بتفهم الأمريكان لما يقولوا \"Jeet yet?\" بدل \"Did you eat yet?\"",
+          "published": "2026-12-19T21:00:07+00:00",
+          "views": 9052,
+          "thumbnail": "https://i.ytimg.com/vi/Rm0pcm1fXP8/hqdefault.jpg"
+        },
+        {
+          "videoId": "mj3_JEpXTGw",
+          "title": "متأكد إنك بتنطق Comfortable و Chocolate غلط!",
+          "published": "2026-12-19T17:00:12+00:00",
+          "views": 6934,
+          "thumbnail": "https://i.ytimg.com/vi/mj3_JEpXTGw/hqdefault.jpg"
+        },
+        {
+          "videoId": "qTPVbj3zkws",
+          "title": "مقترح البيت الإبراهيمي ورد فعل الإمام - سر يخفيه ديفيد : مسلسل حوار الأديان الحلقة ٦",
+          "published": "2026-12-18T06:29:12+00:00",
+          "views": 30624,
+          "thumbnail": "https://i.ytimg.com/vi/qTPVbj3zkws/hqdefault.jpg"
+        },
+        {
+          "videoId": "48Swxn3ZTYM",
+          "title": "وهم الحزبين في أمريكا | ليه الجمهوري والديمقراطي وجهان لعملة واحدة؟ (شفرة أمريكا ٤)",
+          "published": "2026-12-12T10:40:48+00:00",
+          "views": 69870,
+          "thumbnail": "https://i.ytimg.com/vi/48Swxn3ZTYM/hqdefault.jpg"
+        },
+        {
+          "videoId": "JxidWnNdypc",
+          "title": "مسلسل حوار الأديان - ديفيد يلاحظ حب سارة لطارق - الحلقة ٥",
+          "published": "2026-12-08T14:02:47+00:00",
+          "views": 28951,
+          "thumbnail": "https://i.ytimg.com/vi/JxidWnNdypc/hqdefault.jpg"
+        },
+        {
+          "videoId": "G2Z4N-zYe94",
+          "title": "تعلم الكلمات والثقافة مع مسلسل حوار الأديان - ٤ - طارق محاصر من ديفيد وراج؟!",
+          "published": "2026-11-30T09:12:16+00:00",
+          "views": 41171,
+          "thumbnail": "https://i.ytimg.com/vi/G2Z4N-zYe94/hqdefault.jpg"
+        },
+        {
+          "videoId": "6mSfGoY07DA",
+          "title": "بيزنس السجون الخاصة في أمريكا | إزاي حبس البشر بقى تجارة بتكسب مليارات في البورصة؟ (شفرة أمريكا ٣)",
+          "published": "2026-11-26T10:00:10+00:00",
+          "views": 41954,
+          "thumbnail": "https://i.ytimg.com/vi/6mSfGoY07DA/hqdefault.jpg"
+        },
+        {
+          "videoId": "RSbo8dU35Bg",
+          "title": "تعلم الكلمات والثقافة مع مسلسل حوار الأديان - ٣ - فخ صلاة الجمعة في مانهاتن",
+          "published": "2026-11-22T10:12:41+00:00",
+          "views": 40984,
+          "thumbnail": "https://i.ytimg.com/vi/RSbo8dU35Bg/hqdefault.jpg"
+        },
+        {
+          "videoId": "gqnb07OYg5g",
+          "title": "تعلم الكلمات والثقافة مع مسلسل حوار الأديان - ٢-  سر خبطة نص الليل والهمسة الي كشفت وش ديفيد الحقيقي",
+          "published": "2026-11-16T11:02:05+00:00",
+          "views": 54595,
+          "thumbnail": "https://i.ytimg.com/vi/gqnb07OYg5g/hqdefault.jpg"
+        },
+        {
+          "videoId": "P6IwK4lw6aY",
+          "title": "بث مباشر - من القلب",
+          "published": "2026-11-14T13:17:45+00:00",
+          "views": 149465,
+          "thumbnail": "https://i.ytimg.com/vi/P6IwK4lw6aY/hqdefault.jpg"
+        },
+        {
+          "videoId": "6V23R-M6Htk",
+          "title": "مافيا المستشفيات والدواء في أمريكا | ليه المريض الأمريكي بيهرب من عربية الإسعاف؟ شفرة أمريكا",
+          "published": "2026-11-13T12:00:34+00:00",
+          "views": 120329,
+          "thumbnail": "https://i.ytimg.com/vi/6V23R-M6Htk/hqdefault.jpg"
+        },
+        {
+          "videoId": "FSwMmgd9AzA",
+          "title": "تعلم الكلمات والثقافة مع مسلسل حوار الأديان - ١ - مسلم ومسيحي وملحد في شقة واحدة في نيويورك",
+          "published": "2026-11-06T12:00:06+00:00",
+          "views": 104376,
+          "thumbnail": "https://i.ytimg.com/vi/FSwMmgd9AzA/hqdefault.jpg"
+        }
+      ]
+    }
+  ],
+  "failed": [
+    {
+      "id": "3",
+      "name": "شرح PLC بالعربي - Eng. Ahmed Elgammal",
+      "url": "https://www.youtube.com/@AhmedElgammalPLC",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "1",
+      "name": "شرح ميكاترونيكس - Mechatronics Egypt",
+      "url": "https://www.youtube.com/@MechatronicsEgypt",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "6",
+      "name": "العربي للهيدروليك والنيوماتيك",
+      "url": "https://www.youtube.com/@HydraulicArabic",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "9",
+      "name": "تبريد وتكييف بالعربي - Eng. Mohamed Al-Ansi",
+      "url": "https://www.youtube.com/@HVACArabicCourses",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "12",
+      "name": "اسطمبات الحقن والتصنيع - Mold Design Arabic",
+      "url": "https://www.youtube.com/@MoldDesignArabic",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "14",
+      "name": "تكنولوجيا التشغيل وCNC - د. محمد صابر",
+      "url": "https://www.youtube.com/@CNCMachiningArabic",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "16",
+      "name": "تكنولوجيا السيارات والأوتوترونيكس - Eng. Mohamed Masoud",
+      "url": "https://www.youtube.com/@AutotronicsArabic",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "20",
+      "name": "طاقة متجددة بالعربي - Eng. Tamer Gameel",
+      "url": "https://www.youtube.com/@SolarArabicCourses",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "21",
+      "name": "Wind Energy Institute",
+      "url": "https://www.youtube.com/@WindEnergyTech",
+      "reason": "feed has no videos"
+    },
+    {
+      "id": "23",
+      "name": "Free4arab",
+      "url": "https://www.youtube.com/@Free4arab",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "25",
+      "name": "شغف IT - Eng. Ahmad Hassan",
+      "url": "https://www.youtube.com/@ShaghafIT",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "27",
+      "name": "قناة الباشمهندس - رياضيات هندسية",
+      "url": "https://www.youtube.com/@ElBashmohandesMath",
+      "reason": "channel page returned 404"
+    },
+    {
+      "id": "36",
+      "name": "SolidWorks Tutorial Course",
+      "url": "https://www.youtube.com/@SolidWorksTutorialsArabic",
+      "reason": "channel page returned 404"
+    }
+  ]
+}
