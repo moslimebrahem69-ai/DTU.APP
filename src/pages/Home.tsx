@@ -337,7 +337,7 @@ export function Home() {
               key={tool.id}
               type="button"
               onClick={() => navigate(tool.route)}
-              className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 transition-colors active:bg-brand-tint cursor-pointer"
+              className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint cursor-pointer"
             >
               <tool.icon className="h-[18px] w-[18px] text-brand" />
               <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">
@@ -348,7 +348,7 @@ export function Home() {
           <button
             type="button"
             onClick={() => navigate('/ai-tutor')}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 transition-colors active:bg-brand-tint cursor-pointer"
+            className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint cursor-pointer"
           >
             <MessageSquare className="h-[18px] w-[18px] text-brand" />
             <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
