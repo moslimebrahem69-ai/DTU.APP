@@ -415,22 +415,6 @@ export function ProjectsPage() {
     void load();
   }, [phone]);
 
-  if (!phone) {
-    return (
-      <div className="mx-auto max-w-3xl space-y-3 pb-4">
-        <div>
-          <h1 className="text-head font-bold text-ink">مشروعي</h1>
-          <p className="mt-0.5 text-label text-sub">
-            كل مشروع في مكان واحد: المكونات وسعرها، فاضل تجيب إيه بكام، والمهام لحد التسليم.
-          </p>
-        </div>
-        <div className="flex min-h-[calc(100dvh-16rem)] items-center justify-center">
-          <PhoneCard mode="ask" onDone={(v) => setPhone(v)} />
-        </div>
-      </div>
-    );
-  }
-
   const statsByProject = useMemo(() => {
     const map = new Map<string, CardStats>();
     for (const project of rows) {
@@ -483,6 +467,22 @@ export function ProjectsPage() {
     }
     return { sum, count };
   }, [rows, statsByProject]);
+
+  if (!phone) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-3 pb-4">
+        <div>
+          <h1 className="text-head font-bold text-ink">مشروعي</h1>
+          <p className="mt-0.5 text-label text-sub">
+            كل مشروع في مكان واحد: المكونات وسعرها، فاضل تجيب إيه بكام، والمهام لحد التسليم.
+          </p>
+        </div>
+        <div className="flex min-h-[calc(100dvh-16rem)] items-center justify-center">
+          <PhoneCard mode="ask" onDone={(v) => setPhone(v)} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl space-y-3 pb-4 lg:max-w-5xl">
