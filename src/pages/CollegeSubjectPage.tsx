@@ -243,7 +243,7 @@ export function CollegeSubjectPage() {
         </div>
       </motion.div>
 
-      <Tabs defaultValue="semester1" className="w-full">
+      <Tabs defaultValue="semester1" dir="rtl" className="w-full">
         <TabsList className="mb-3 grid h-9 w-full grid-cols-2 rounded-xl border border-hair bg-accent/40 p-0.5">
           <TabsTrigger value="semester1" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الأول</TabsTrigger>
           <TabsTrigger value="semester2" className="rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm">الترم الثاني</TabsTrigger>
