@@ -693,7 +693,9 @@ export function Home() {
       <section className="overflow-hidden rounded-2xl border border-hair bg-card">
         <div className="flex items-baseline justify-between px-3 pb-2 pt-2.5">
           <h2 className="text-body font-bold text-ink">الأدوات</h2>
-          <span className="text-micro text-muted-ink">{tools.length} أدوات</span>
+          <span className="text-micro text-muted-ink tnum">
+            {tools.length.toLocaleString('ar-EG')} أدوات
+          </span>
         </div>
         <div className="grid grid-cols-3 gap-px border-t border-hair bg-hair">
           {tools.map((tool) => (

@@ -15,11 +15,14 @@ import {
 } from 'lucide-react';
 import {
   KIND_LABELS,
+  PART_FORMS,
   STATUS_LABELS,
   STATUS_ORDER,
+  TASK_FORMS,
   addPart,
   addTask,
   arNum,
+  countLabel,
   deletePart,
   deleteProject,
   deleteTask,
@@ -362,8 +365,12 @@ export function ProjectDetailPage() {
   }, [id]);
 
   const totals = useMemo(() => partsTotals(parts), [parts]);
-  const doneTasks = tasks.filter((t) => t.done).length;
-  const taskPercent = tasks.length > 0 ? Math.round((doneTasks / tasks.length) * 100) : 0;
+  // رقم واحد بيحسب منه الهيدر والشريط والعداد، فمستحيل يتناقضوا
+  const progress = useMemo(() => {
+    const total = tasks.length;
+    const done = tasks.reduce((sum, task) => (task.done ? sum + 1 : sum), 0);
+    return { done, total, percent: total > 0 ? Math.round((done / total) * 100) : 0 };
+  }, [tasks]);
 
   async function saveDetails() {
     if (!project) return;
@@ -515,7 +522,7 @@ export function ProjectDetailPage() {
         <BlockHead
           icon={Package}
           title="المكونات"
-          meta={parts.length > 0 ? `${arNum(parts.length)} مكون` : undefined}
+          meta={parts.length > 0 ? countLabel(parts.length, PART_FORMS) : undefined}
           action={<AddButton label="مكون" onClick={() => setAddingPart((v) => !v)} />}
         />
 
@@ -558,7 +565,9 @@ export function ProjectDetailPage() {
                 {totals.remainingCount === 0 ? 'خلصت' : egpFromPiastres(totals.remainingTotal)}
               </div>
               <div className="mt-0.5 text-micro text-muted-ink tnum">
-                {totals.remainingCount === 0 ? 'كل المكونات اتجابت' : `${arNum(totals.remainingCount)} مكون`}
+                {totals.remainingCount === 0
+                  ? 'كل المكونات اتجابت'
+                  : countLabel(totals.remainingCount, PART_FORMS)}
               </div>
             </div>
           </div>
@@ -571,15 +580,15 @@ export function ProjectDetailPage() {
         <BlockHead
           icon={CheckCircle2}
           title="المهام"
-          meta={tasks.length > 0 ? `${arNum(doneTasks)} / ${arNum(tasks.length)}` : undefined}
+          meta={progress.total > 0 ? `${arNum(progress.done)} من ${arNum(progress.total)}` : undefined}
         />
 
         {tasks.length > 0 && (
           <div className="flex items-center gap-2 px-3 pt-2">
             <div className="h-1 flex-1 overflow-hidden rounded-full bg-track">
-              <i className="block h-full rounded-full bg-brand" style={{ width: `${taskPercent}%` }} />
+              <i className="block h-full rounded-full bg-brand" style={{ width: `${progress.percent}%` }} />
             </div>
-            <span className="text-micro font-semibold text-muted-ink tnum">{arNum(taskPercent)}٪</span>
+            <span className="text-micro font-semibold text-muted-ink tnum">{arNum(progress.percent)}٪</span>
           </div>
         )}
 

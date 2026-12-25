@@ -5,9 +5,13 @@ import { FolderKanban, Loader2, Plus, Wallet, X } from 'lucide-react';
 import {
   KIND_LABELS,
   KIND_ORDER,
+  PART_FORMS,
   STATUS_LABELS,
   STATUS_ORDER,
+  TASK_FORMS,
   arNum,
+  countLabel,
+  countWord,
   createProject,
   dueLabel,
   egpFromPiastres,
@@ -116,7 +120,7 @@ function ProjectCard({ project, stats }: { project: Project; stats: CardStats })
               <i className="block h-full rounded-full bg-brand" style={{ width: `${taskPercent}%` }} />
             </div>
             <span className="whitespace-nowrap text-micro font-semibold text-muted-ink tnum">
-              {arNum(stats.tasksDone)} من {arNum(stats.tasks)} مهام
+              {arNum(stats.tasksDone)} من {arNum(stats.tasks)} {countWord(stats.tasks, TASK_FORMS)}
             </span>
           </div>
         )}
@@ -126,7 +130,7 @@ function ProjectCard({ project, stats }: { project: Project; stats: CardStats })
         <StatCell
           label="التكلفة"
           value={stats.parts > 0 ? egpFromPiastres(stats.total) : '—'}
-          hint={stats.parts > 0 ? `${arNum(stats.parts)} مكون` : 'مفيش مكونات مسجلة'}
+          hint={stats.parts > 0 ? countLabel(stats.parts, PART_FORMS) : 'مفيش مكونات مسجلة'}
         />
         <StatCell
           label="فاضل تجيب"
@@ -136,7 +140,7 @@ function ProjectCard({ project, stats }: { project: Project; stats: CardStats })
               ? 'ابدا سجّل المكونات'
               : stats.remainingCount === 0
               ? 'كل المكونات اتجابت'
-              : `${arNum(stats.remainingCount)} مكون`
+              : countLabel(stats.remainingCount, PART_FORMS)
           }
         />
         <StatCell
@@ -410,7 +414,8 @@ export function ProjectsPage() {
           <Loader2 className="h-5 w-5 animate-spin" />
         </div>
       ) : missing ? (
-        <div className="rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
+        <div className="flex min-h-[calc(100dvh-14rem)] items-center justify-center">
+        <div className="w-full rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
           <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand">
             <FolderKanban className="h-5 w-5" />
           </div>
@@ -419,8 +424,10 @@ export function ProjectsPage() {
             محتاج جداول المشاريع في قاعدة البيانات. أول ما تتنفّذ، الصفحة دي هتشتغل على طول وهتلاقي مشاريعك هنا.
           </p>
         </div>
+        </div>
       ) : rows.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
+        <div className="flex min-h-[calc(100dvh-14rem)] items-center justify-center">
+        <div className="w-full rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
           <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand">
             <FolderKanban className="h-5 w-5" />
           </div>
@@ -452,6 +459,7 @@ export function ProjectsPage() {
             ابدأ مشروع
           </button>
         </div>
+        </div>
       ) : (
         <>
           {grandRemaining.count > 0 && (
@@ -459,8 +467,8 @@ export function ProjectsPage() {
               <Wallet className="h-4 w-4 shrink-0 text-brand" />
               <span className="text-label text-sub">
                 فاضل تجيب في مشاريعك:{' '}
-                <b className="text-ink tnum">{egpFromPiastres(grandRemaining.sum)}</b> ({arNum(grandRemaining.count)}{' '}
-                مكون)
+                <b className="text-ink tnum">{egpFromPiastres(grandRemaining.sum)}</b> (
+                {countLabel(grandRemaining.count, PART_FORMS)})
               </span>
             </div>
           )}

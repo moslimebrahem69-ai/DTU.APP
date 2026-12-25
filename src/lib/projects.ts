@@ -203,13 +203,10 @@ export function daysUntilDate(iso: string | null): number | null {
 export function dueLabel(iso: string | null): string | null {
   const d = daysUntilDate(iso);
   if (d === null) return null;
-  if (d < -1) return `متأخر ${arNum(Math.abs(d))} يوم`;
-  if (d === -1) return 'متأخر يوم';
+  if (d < 0) return `متأخر ${countLabel(Math.abs(d), DAY_FORMS)}`;
   if (d === 0) return 'التسليم النهاردة';
   if (d === 1) return 'التسليم بكرة';
-  if (d === 2) return 'باقي يومين';
-  if (d <= 10) return `باقي ${arNum(d)} أيام`;
-  return `باقي ${arNum(d)} يوم`;
+  return `باقي ${countLabel(d, DAY_FORMS)}`;
 }
 
 /* ── أرقام عربية للعرض ───────────────────────────────────────────────────── */
@@ -218,6 +215,31 @@ const countFmt = new Intl.NumberFormat('ar-EG', { useGrouping: false });
 
 export function arNum(n: number): string {
   return countFmt.format(n);
+}
+
+export interface ArForms {
+  one: string;
+  two: string;
+  few: string;
+  many: string;
+}
+
+export const PART_FORMS: ArForms = { one: 'مكون', two: 'مكونين', few: 'مكونات', many: 'مكون' };
+export const TASK_FORMS: ArForms = { one: 'مهمة', two: 'مهمتين', few: 'مهام', many: 'مهمة' };
+export const DAY_FORMS: ArForms = { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يوم' };
+
+/** الكلمة بس، من غير الرقم: ١ مكون، ٢ مكونين، ٣ مكونات، ١١ مكون. */
+export function countWord(n: number, forms: ArForms): string {
+  const abs = Math.abs(n);
+  if (abs === 1) return forms.one;
+  if (abs === 2) return forms.two;
+  if (abs >= 3 && abs <= 10) return forms.few;
+  return forms.many;
+}
+
+/** الرقم والكلمة مع بعض: «٦ مكونات»، «٢ مهمتين»، «١٤ يوم». */
+export function countLabel(n: number, forms: ArForms): string {
+  return `${arNum(n)} ${countWord(n, forms)}`;
 }
 
 /* ── القراءة والكتابة ────────────────────────────────────────────────────── */
