@@ -18,6 +18,7 @@ const POLL_MS = 20_000;
 
 let started = false;
 let timer: number | null = null;
+let lastPingAt = 0;
 
 function sessionId(): string {
   try {
@@ -40,6 +41,10 @@ function sessionId(): string {
 
 function ping(sid: string) {
   if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+  // أرضية 10 ثواني: مونتاج مزدوج أو visibilitychange مش هيبعتوا نبضتين ورا بعض
+  const now = Date.now();
+  if (now - lastPingAt < 10_000) return;
+  lastPingAt = now;
   void supabase.rpc("presence_ping", { p_sid: sid }).then(
     () => undefined,
     () => undefined

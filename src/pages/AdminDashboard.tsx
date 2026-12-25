@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
 import { usePresenceStats } from "../lib/presence";
+import { isAdminEmail } from "../lib/admin";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import {
   Lock,
@@ -223,7 +224,8 @@ export function AdminDashboard() {
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
   const [fetchingData, setFetchingData] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const { stats: presence, ready: presenceReady } = usePresenceStats(Boolean(session));
+  const adminAllowed = isAdminEmail(session?.user?.email);
+  const { stats: presence, ready: presenceReady } = usePresenceStats(Boolean(session) && adminAllowed);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterYear, setFilterYear] = useState("all");
@@ -1037,6 +1039,30 @@ export function AdminDashboard() {
     "w-full bg-accent/20 border border-border/50 text-foreground text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-muted-foreground/50";
   const labelClasses =
     "flex items-center gap-1.5 text-xs font-bold text-muted-foreground mb-1.5 px-1";
+
+  if (session && !adminAllowed) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+        <div className="w-full max-w-md bg-card p-8 rounded-3xl border border-border/50 text-center">
+          <div className="flex justify-center mb-5">
+            <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center text-red-500">
+              <Lock className="w-8 h-8" />
+            </div>
+          </div>
+          <h2 className="text-xl font-black mb-2">الحساب ده مش حساب إدارة</h2>
+          <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+            مسموح بالدخول لحساب الإدارة بس. لو ده حسابك، كلّم مسؤول المنصة.
+          </p>
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-500 rounded-xl hover:bg-red-500/20 transition-colors font-bold text-sm"
+          >
+            <LogOut className="w-4 h-4" /> تسجيل خروج
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!session) {
     return (
