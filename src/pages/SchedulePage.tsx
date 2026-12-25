@@ -14,6 +14,7 @@ import {
 import { useTheme } from '../contexts/ThemeContext';
 import { PrintableSchedule } from '../components/Schedule/PrintableSchedule';
 import { PERIODS, DAYS_MAP, SCHEDULE_DATA, type ScheduleItem } from '../data/scheduleData';
+import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { arNum, countLabel } from '../lib/projects';
 
@@ -46,42 +47,6 @@ function slotTimes(item: ScheduleItem): { start: { hm: string; suffix: string };
   const first = periods[0].time.split(' - ')[0];
   const last = periods[periods.length - 1].time.split(' - ')[1];
   return { start: clock(first), end: clock(last) };
-}
-
-/** محاضرة / معمل / سكشن — الشكل بيفرق بينهم من غير ما تقرا الكلام. */
-function slotKind(item: ScheduleItem): { label: string; tone: string; dot: string } {
-  if (item.type === 'lecture') {
-    return {
-      label: 'محاضرة',
-      tone: 'bg-brand-tint text-brand border-brand-hair',
-      dot: 'bg-brand',
-    };
-  }
-  if ((item.location ?? '').includes('معمل')) {
-    return {
-      label: 'معمل',
-      tone: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400',
-      dot: 'bg-amber-500',
-    };
-  }
-  return {
-    label: 'سكشن',
-    tone: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400',
-    dot: 'bg-emerald-500',
-  };
-}
-
-/** المكان بيتعرض بس لو بيضيف معلومة: «معمل PLC» جوه حصة PLC تكرار، «معمل ت حاسب ١» مش تكرار. */
-function placeAddsInfo(item: ScheduleItem): boolean {
-  const loc = (item.location ?? '').trim();
-  if (!loc) return false;
-  const bare = loc
-    .replace(/^(معمل|مدرج|قاعة|ق)\s+/u, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/^ال/u, '');
-  const course = item.course.replace(/\s+/g, ' ').trim().replace(/^ال/u, '');
-  return bare.toLowerCase() !== course.toLowerCase();
 }
 
 function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {

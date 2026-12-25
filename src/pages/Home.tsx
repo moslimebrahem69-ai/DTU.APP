@@ -42,6 +42,7 @@ import { FINALS_PLAN } from '../data/finalsData';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
+import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes, DAILY_GOAL_MINUTES } from '../lib/focusLog';
 
 type ReactionKey = 'like' | 'heart' | 'fire';
@@ -158,38 +159,6 @@ function timeLabel(hhmm: string): string {
 }
 
 /** المحاضرة القادمة من جدول الكلية الحقيقي، حسب سكشن الطالب. */
-function nextClassFor(section: number, now = new Date()) {
-  const dayIndex: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-
-  for (let offset = 0; offset <= 7; offset++) {
-    const idx = (now.getDay() + offset) % 7;
-    const day = Object.keys(dayIndex).find((d) => dayIndex[d] === idx);
-    if (!day) continue;
-
-    const items = SCHEDULE_DATA
-      .filter((item) => item.day === day && (item.type === 'lecture' || !item.sections || item.sections.includes(section)))
-      .map((item) => {
-        const period = PERIODS.find((p) => p.period === item.periods[0]);
-        const begin = period ? to24(period.time.split(' - ')[0]) : { h: 9, m: 0 };
-        return { item, start: begin.h * 60 + begin.m, period };
-      })
-      .sort((a, b) => a.start - b.start);
-
-    for (const entry of items) {
-      if (offset === 0 && entry.start <= nowMin) continue;
-      return {
-        course: entry.item.course,
-        kind: entry.item.type === 'lecture' ? 'محاضرة' : 'سكشن',
-        time: entry.period ? timeLabel(entry.period.time.split(' - ')[0]) : '',
-        location: entry.item.location || '',
-        day: offset === 0 ? 'النهاردة' : offset === 1 ? 'بكرة' : DAY_LABEL[day] || day,
-      };
-    }
-  }
-  return null;
-}
-
 /** جدول النهاردة للسكشن بتاع الطالب، وأقرب يوم فيه محاضرات لو النهاردة فاضي. */
 function todayPlan(section: number, now = new Date()) {
   const dayIndex: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4 };
@@ -204,9 +173,9 @@ function todayPlan(section: number, now = new Date()) {
         return {
           id: item.id,
           course: item.course,
-          isLecture: item.type === 'lecture',
+          kind: slotKind(item),
           time: period ? timeLabel(period.time.split(' - ')[0]) : '',
-          location: item.location || '',
+          place: placeAddsInfo(item) ? item.location || '' : '',
           start: begin.h * 60 + begin.m,
         };
       })
@@ -746,13 +715,15 @@ export function Home() {
                     {slot.time}
                   </span>
                   <span
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${slot.isLecture ? 'bg-brand' : 'bg-emerald-500'}`}
-                  />
+                    className={`shrink-0 rounded-md border px-1.5 py-px text-micro font-semibold ${slot.kind.tone}`}
+                  >
+                    {slot.kind.label}
+                  </span>
                   <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{slot.course}</span>
-                  {slot.location && (
-                    <span className="flex shrink-0 items-center gap-0.5 text-micro text-muted-ink">
+                  {slot.place && (
+                    <span className="hidden shrink-0 items-center gap-0.5 text-micro text-muted-ink min-[340px]:flex">
                       <MapPin className="h-2.5 w-2.5" />
-                      <span className="max-w-[5.5rem] truncate">{slot.location}</span>
+                      <span className="max-w-[5.5rem] truncate">{slot.place}</span>
                     </span>
                   )}
                 </button>

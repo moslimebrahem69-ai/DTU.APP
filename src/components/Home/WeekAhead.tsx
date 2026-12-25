@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarClock, ChevronLeft, Clock, MapPin } from 'lucide-react';
 import { SCHEDULE_DATA, PERIODS, DAYS_MAP } from '../../data/scheduleData';
+import { slotKind, placeAddsInfo, type SlotKind } from '../../data/slotKind';
 import { readUserExams, daysLeft } from './ExamCountdown';
 import { useStudentProfile } from '../../contexts/StudentProfileContext';
 
@@ -24,7 +25,7 @@ function timeLabel(hhmm: string): string {
 interface DayGroup {
   label: string;
   dateLabel: string;
-  items: Array<{ id: string; time: string; course: string; kind: string; location: string }>;
+  items: Array<{ id: string; time: string; course: string; kind: SlotKind; place: string }>;
 }
 
 /** جدول الطالب الحقيقي: أقرب ٣ أيام فيها محاضرات أو سكاشن لسكشنه. */
@@ -59,8 +60,8 @@ function nextDays(section: number, now = new Date()): DayGroup[] {
         id: item.id,
         time: period ? timeLabel(period.time.split(' - ')[0]) : '',
         course: item.course,
-        kind: item.type === 'lecture' ? 'محاضرة' : 'سكشن',
-        location: item.location || '',
+        kind: slotKind(item),
+        place: placeAddsInfo(item) ? item.location || '' : '',
       })),
     });
   }
@@ -176,13 +177,15 @@ export function WeekAhead({
                   <div key={item.id} className="flex items-center gap-2 text-label text-sub">
                     <span className="tnum w-[4.5rem] shrink-0 text-muted-ink">{item.time}</span>
                     <span className="min-w-0 flex-1 truncate font-semibold text-ink">{item.course}</span>
-                    <span className="shrink-0 rounded-md bg-canvas px-1.5 py-px text-micro text-muted-ink">
-                      {item.kind}
+                    <span
+                      className={`shrink-0 rounded-md border px-1.5 py-px text-micro font-semibold ${item.kind.tone}`}
+                    >
+                      {item.kind.label}
                     </span>
-                    {item.location && (
+                    {item.place && (
                       <span className="hidden min-w-0 items-center gap-0.5 text-micro text-muted-ink sm:flex">
                         <MapPin className="h-2.5 w-2.5 shrink-0" />
-                        <span className="truncate">{item.location}</span>
+                        <span className="truncate">{item.place}</span>
                       </span>
                     )}
                   </div>
