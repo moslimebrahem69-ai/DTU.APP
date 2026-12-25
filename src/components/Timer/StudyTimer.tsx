@@ -6,12 +6,14 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { useTimer } from '../../hooks/useTimer';
+import { useTimer, TIMER_SOUNDS } from '../../hooks/useTimer';
+import { FlipClock } from './FlipClock';
 import { useTheme } from '../../contexts/ThemeContext';
 
 export function StudyTimer() {
   const { t } = useTranslation();
-  const { animationsEnabled } = useTheme();
+  const { animationsEnabled, theme } = useTheme();
+  const isLightTheme = theme !== 'dark';
   const [isFullscreen, setIsFullscreen] = useState(false);
   
   const [mode, setMode] = useState<'timer' | 'clock'>('timer');
@@ -29,6 +31,7 @@ export function StudyTimer() {
     pauseTimer,
     resetTimer,
     playSound,
+    stopSound,
   } = useTimer();
 
   useEffect(() => {
@@ -147,48 +150,18 @@ export function StudyTimer() {
               </div>
             </div>
 
-            {/* Flip Clock Center Grid */}
-            <div className="flex items-center justify-center gap-3 sm:gap-6 my-auto w-full">
-              {mode === 'clock' ? (
-                <>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <div className="absolute top-2 left-3 text-[10px] sm:text-xs font-mono text-zinc-500 font-bold">{clockDigits.ampm}</div>
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.hours}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.minutes}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.seconds}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                </>
-              ) : (
-                <>
-                  {timerDigits.hasHours && (
-                    <>
-                      <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                        <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.part1}</span>
-                        <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                      </div>
-                      <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                    </>
-                  )}
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part2 : timerDigits.part1}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part3 : timerDigits.part2}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                </>
-              )}
+            {/* الساعة الورقية: كل رقم بيتقلب لوحده لما بيتغير */}
+            <div className="flex items-center justify-center my-auto w-full">
+              <FlipClock
+                value={
+                  mode === 'clock'
+                    ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
+                    : timerDigits.hasHours
+                      ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
+                      : `${timerDigits.part1}:${timerDigits.part2}`
+                }
+                style={{ '--fc-size': 'clamp(62px, 15vw, 196px)' } as React.CSSProperties}
+              />
             </div>
 
             {/* Bottom Controls inside Fullscreen */}
@@ -269,17 +242,23 @@ export function StudyTimer() {
           {/* Main Display (Standard Mode Preview) */}
           <div className="text-center mb-6 sm:mb-8 relative z-10">
             <div
-              dir="ltr"
-              className="text-5xl sm:text-7xl md:text-8xl font-mono font-black text-primary mb-4 relative inline-block tracking-widest cursor-pointer group hover:scale-105 transition-transform"
               onClick={() => setIsFullscreen(true)}
               title="اضغط للدخول في وضع الشاشة الكاملة"
+              className="mb-4 inline-block cursor-pointer"
             >
-              {mode === 'clock' 
-                ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
-                : (timerDigits.hasHours ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}` : `${timerDigits.part1}:${timerDigits.part2}`)
-              }
+              <FlipClock
+                value={
+                  mode === 'clock'
+                    ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
+                    : timerDigits.hasHours
+                      ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
+                      : `${timerDigits.part1}:${timerDigits.part2}`
+                }
+                className={isLightTheme ? 'fc-clock-light' : ''}
+                style={{ '--fc-size': 'clamp(58px, 13vw, 104px)' } as React.CSSProperties}
+              />
             </div>
-            
+
             {mode === 'timer' && settings.pomodoroMode && (
               <div className="flex items-center justify-center space-x-2 rtl:space-x-reverse mb-4 flex-wrap gap-y-2">
                 <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" />
@@ -409,32 +388,68 @@ export function StudyTimer() {
 
               {/* Sound Selection */}
               <div className="space-y-3 bg-muted/30 p-3 sm:p-4 rounded-2xl border border-border">
-                <label className="text-xs sm:text-sm font-bold flex items-center">
-                  <Volume2 className="h-4 w-4 ml-2" />
-                  {t('soundLibrary')}
-                </label>
-                <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                  <Select value={settings.soundType} onValueChange={(value) => updateSettings('soundType', value)}>
-                    <SelectTrigger className="flex-1 font-bold rounded-xl">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="bell">{t('bell')}</SelectItem>
-                      <SelectItem value="piano">{t('piano')}</SelectItem>
-                      <SelectItem value="glockenspiel">{t('glockenspiel')}</SelectItem>
-                      <SelectItem value="violin">{t('violin')}</SelectItem>
-                      <SelectItem value="whistle">{t('whistle')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={playSound}
-                    className="px-3 sm:px-4 font-bold rounded-xl shrink-0 cursor-pointer"
+                <div className="flex items-center justify-between gap-3">
+                  <label className="text-xs sm:text-sm font-bold flex items-center">
+                    <Volume2 className="h-4 w-4 ml-2" />
+                    {t('soundLibrary')}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={stopSound}
+                    className="text-[11px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
                   >
-                    <Volume2 className="h-4 w-4 ml-1.5" />
-                    {t('preview')}
-                  </Button>
+                    إيقاف الصوت
+                  </button>
+                </div>
+
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {TIMER_SOUNDS.map((sound) => {
+                    const active = settings.soundType === sound.id;
+                    return (
+                      <div
+                        key={sound.id}
+                        className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 transition-colors ${
+                          active ? 'border-primary/40 bg-primary/5' : 'border-border bg-card'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateSettings('soundType', sound.id)}
+                          className="flex-1 text-right text-[12px] font-semibold cursor-pointer"
+                        >
+                          {t(`sound_${sound.id}`)}
+                          {active && <span className="mr-1.5 text-[10px] font-bold text-primary">مختارة</span>}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateSettings('soundType', sound.id);
+                            playSound();
+                          }}
+                          className="rounded-lg border border-border px-2 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary cursor-pointer"
+                        >
+                          {t('preview')}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-3 pt-1">
+                  <span className="text-[11px] font-semibold text-muted-foreground shrink-0">{t('volume')}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={Math.round((settings.soundVolume ?? 0.9) * 100)}
+                    onChange={(e) => updateSettings('soundVolume', Number(e.target.value) / 100)}
+                    className="h-1.5 w-full cursor-pointer accent-[var(--brand)]"
+                    aria-label={t('volume')}
+                  />
+                  <span className="w-9 shrink-0 text-left text-[11px] font-bold tabular-nums text-muted-foreground">
+                    {Math.round((settings.soundVolume ?? 0.9) * 100)}٪
+                  </span>
                 </div>
               </div>
             </div>

@@ -65,6 +65,7 @@ export default {
         '2xl': '1.125rem',
       },
       fontFamily: {
+        digits: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
         arabic: ['IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
         english: ['IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
         sans: ['IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
