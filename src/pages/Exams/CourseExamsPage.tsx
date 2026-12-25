@@ -399,6 +399,7 @@ export function CourseExamsPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[70] bg-background flex flex-col overflow-hidden"
             style={{ height: "100dvh" }}
+            data-exam-player
           >
             {/* شريط واحد رفيع: عنوان الاختبار + إنهاء وإغلاق. مفيش أي حاجة تانية ثابتة. */}
             <div
