@@ -513,16 +513,7 @@ export function UpdatesPage() {
       </section>
 
       <section>
-        <div className="flex items-baseline justify-between gap-2 px-1">
-          <h2 className="text-micro font-semibold text-muted-ink">تدريبات وإيفنتس</h2>
-          <button
-            type="button"
-            onClick={() => navigate('/trainings')}
-            className="text-micro font-semibold text-brand cursor-pointer"
-          >
-            صفحة التدريبات
-          </button>
-        </div>
+        <h2 className="px-1 text-micro font-semibold text-muted-ink">تدريبات وإيفنتس</h2>
 
         {trainings.length === 0 ? (
           <p className="mt-1 px-1 text-body-sm text-muted-ink">مفيش تدريب متاح دلوقتي.</p>

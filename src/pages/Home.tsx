@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Youtube,
@@ -123,8 +123,6 @@ export function Home() {
     if (typeof window !== 'undefined' && 'Notification' in window) return Notification.permission;
     return 'default';
   });
-  const tailProbeRef = useRef<HTMLDivElement | null>(null);
-  const [tailRoom, setTailRoom] = useState(0);
 
   const nextExam = useMemo(() => {
     const today = new Date();
@@ -183,26 +181,8 @@ export function Home() {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
 
-  useEffect(() => {
-    const measure = () => {
-      const el = tailProbeRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      setTailRoom(Math.max(0, Math.round(window.innerHeight - rect.bottom)));
-    };
-    measure();
-    const t = setTimeout(measure, 600);
-    const t2 = setTimeout(measure, 1600);
-    window.addEventListener('resize', measure);
-    return () => {
-      clearTimeout(t);
-      clearTimeout(t2);
-      window.removeEventListener('resize', measure);
-    };
-  }, []);
-
   return (
-    <div className="flex min-h-[calc(100dvh-6rem)] flex-col gap-8 pb-0">
+    <div className="space-y-8 pb-0">
       {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
@@ -333,9 +313,8 @@ export function Home() {
         )}
       </section>
 
-      {/* ── الأدوات: دوك ٣×٣، سطح واحد ونصف قطر واحد. مثبت تحت الصفحة
-          عشان اليوم الفاضي ما يسيبش فراغ ميت. ─────────────────────── */}
-      <section className="mt-auto">
+      {/* ── الأدوات: دوك ٣×٣، سطح واحد ونصف قطر واحد ─────────────── */}
+      <section>
         <div className="flex items-baseline justify-between gap-2 px-1">
           <h2 className="text-micro font-semibold text-muted-ink">الأدوات</h2>
           <button
@@ -375,8 +354,6 @@ export function Home() {
             <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
           </button>
         </div>
-        <div ref={tailProbeRef} aria-hidden="true" className="h-px w-full" />
-        {tailRoom >= 0 ? null : null}
       </section>
     </div>
   );
