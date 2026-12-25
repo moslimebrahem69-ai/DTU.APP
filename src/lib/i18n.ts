@@ -12,7 +12,7 @@ const resources = {
       aiTools: "أدوات الذكاء الاصطناعي",
       youtubeChannels: "قنوات يوتيوب",
       learningPlatforms: "منصات التعلم",
-      collegeSubjects: "أقسام الكلية",
+      collegeSubjects: "الماتريال",
       studyTimer: "تايمر الدراسة",
       
       // Drawer
@@ -131,7 +131,7 @@ const resources = {
       aiTools: "AI Tools",
       youtubeChannels: "YouTube Channels",
       learningPlatforms: "Learning Platforms", 
-      collegeSubjects: "College Subjects",
+      collegeSubjects: "Material",
       studyTimer: "Study Timer",
       
       // Drawer

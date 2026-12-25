@@ -180,15 +180,21 @@ export function DynamicMaterials({
 
   return (
     <>
-      <div className="mt-5 pt-4 border-t border-border/50 space-y-3">
-        <div className="flex items-center gap-2">
-          <FolderOpen className="w-4 h-4 text-primary" />
-          <h4 className="text-xs sm:text-sm font-bold text-foreground">
-            ماتريال وفيديوهات مضافة حديثاً
+      <div className="mt-3 space-y-2 rounded-xl border border-dashed border-hair bg-accent/20 p-2.5">
+        <div className="flex items-center gap-1.5">
+          <FolderOpen className="w-3.5 h-3.5 text-muted-ink" />
+          <h4 className="text-[10px] font-semibold text-muted-ink">
+            مضاف حديثاً
           </h4>
+          <span className="rounded bg-emerald-500/12 px-1 py-0.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
+            جديد
+          </span>
+          <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+            {materials.length.toLocaleString('ar-EG')}
+          </span>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {materials.map((item, index) => {
             const kind = detectMediaKind(item.file_url, item.category);
 
@@ -198,7 +204,7 @@ export function DynamicMaterials({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
-                className="p-2.5 rounded-xl bg-accent/25 border border-border/40 hover:border-primary/40 transition-all flex items-center justify-between gap-3"
+                className="p-2 rounded-lg bg-card border border-hair hover:border-brand/40 transition-all flex items-center justify-between gap-2.5"
               >
                 <div className="flex items-center gap-2.5 overflow-hidden">
                   <div
