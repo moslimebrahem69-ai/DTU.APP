@@ -65,7 +65,7 @@ function FlipDigit({ digit }: { digit: string }) {
         </>
       )}
 
-      <div className="fc-seam" />
+      {flipping && <div className="fc-seam" />}
     </div>
   );
 }

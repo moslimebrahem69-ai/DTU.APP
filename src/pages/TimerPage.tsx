@@ -1,24 +1,17 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import { StudyTimer } from '../components/Timer/StudyTimer';
-import { useTheme } from '../contexts/ThemeContext';
 
 export function TimerPage() {
   const { t } = useTranslation();
-  const { animationsEnabled } = useTheme();
 
   return (
-    <div>
-      <motion.div
-        initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-        animate={{ y: 0, opacity: 1 }}
-        className="mb-8 text-center"
-      >
-        <h1 className="text-3xl font-bold text-foreground mb-2">{t('studyTimer')}</h1>
-        <p className="text-muted-foreground">
-          تايمر دراسة احترافي مع وضع بومودورو ومكتبة نغمات
+    <div className="space-y-3 pb-8 pt-1">
+      <div>
+        <h1 className="text-[19px] font-bold leading-tight text-ink sm:text-2xl">{t('studyTimer')}</h1>
+        <p className="mt-0.5 text-[11.5px] text-sub">
+          عدّاد للدراسة بوضع بومودورو، وشاشة تركيز كاملة، وخمس نغمات تنبيه
         </p>
-      </motion.div>
+      </div>
 
       <StudyTimer />
     </div>
