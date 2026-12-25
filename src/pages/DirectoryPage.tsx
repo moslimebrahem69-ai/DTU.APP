@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpLeft, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
 import raw from '../data/directory.json';
-import { countLabel } from '../lib/projects';
+import { countLabel, longDate } from '../lib/projects';
 
 type Category = 'electronics' | 'mechanical' | 'fabrication' | 'design' | 'tools';
 
@@ -45,8 +45,6 @@ function waLink(phone: string): string {
   const intl = digits.startsWith('0') ? `20${digits.slice(1)}` : digits;
   return `https://wa.me/${intl}`;
 }
-
-const updatedFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
 
 function EntryCard({ item }: { item: Entry }) {
   const phone = item.phones[0];
@@ -112,6 +110,7 @@ export function DirectoryPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | 'all'>('all');
   const [city, setCity] = useState('all');
+  const [visible, setVisible] = useState(24);
 
   const cities = useMemo(() => {
     const set = new Set(DATA.items.map((item) => item.city).filter(Boolean));
@@ -127,6 +126,11 @@ export function DirectoryPage() {
       const haystack = `${item.name} ${item.area} ${item.city} ${item.address} ${item.note}`.toLowerCase();
       return haystack.includes(q);
     });
+  }, [query, category, city]);
+
+  // مع دليل كبير (١٠٠+ مورد) بنعرض أول ٢٤ وبعدين «اعرض المزيد»، والقايمة بتبدأ من الأول مع أي فلتر
+  useEffect(() => {
+    setVisible(24);
   }, [query, category, city]);
 
   return (
@@ -163,13 +167,13 @@ export function DirectoryPage() {
           </select>
         </div>
 
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="-mx-0.5 mt-2 flex gap-1.5 overflow-x-auto px-0.5 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setCategory(cat.id)}
-              className={`h-7 rounded-full border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
+              className={`h-7 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
                 category === cat.id
                   ? 'border-brand bg-brand text-brand-ink'
                   : 'border-hair bg-card text-sub hover:border-brand/40'
@@ -213,14 +217,24 @@ export function DirectoryPage() {
         </div>
       ) : (
         <div className="grid gap-2 lg:grid-cols-2">
-          {results.map((item) => (
-            <EntryCard key={`${item.name}-${item.city}-${item.area}`} item={item} />
+          {results.slice(0, visible).map((item) => (
+            <EntryCard key={`${item.name}-${item.city}-${item.area}-${item.address}`} item={item} />
           ))}
         </div>
       )}
 
+      {results.length > visible && (
+        <button
+          type="button"
+          onClick={() => setVisible((v) => v + 24)}
+          className="mx-auto flex h-9 items-center justify-center rounded-[10px] border border-hair bg-card px-4 text-label font-semibold text-sub hover:border-brand/40 hover:text-ink cursor-pointer tnum"
+        >
+          اعرض المزيد ({countLabel(results.length - visible, { one: 'مورد', two: 'موردين', few: 'موردين', many: 'مورد' })})
+        </button>
+      )}
+
       <p className="px-1 pt-1 text-center text-micro text-muted-ink">
-        آخر تحديث للدليل: {updatedFmt.format(new Date(`${DATA.updated_at}T00:00:00`))}
+        آخر تحديث للدليل: {longDate(DATA.updated_at)}
       </p>
     </div>
   );

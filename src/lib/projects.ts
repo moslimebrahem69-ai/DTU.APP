@@ -222,6 +222,14 @@ export function partsTotals(parts: Array<Pick<ProjectPart, 'qty' | 'unit_price' 
 /* ── التواريخ ────────────────────────────────────────────────────────────── */
 
 const shortFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' });
+const longMonthFmt = new Intl.DateTimeFormat('ar-EG', { month: 'long' });
+
+/** «٢٥ ديسمبر ٢٠٢٦» — مبنية بالترتيب بإيدينا عشان اليوم والسنة ميتقلبوش في RTL. */
+export function longDate(iso: string | null): string {
+  if (!iso) return '';
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00`);
+  return `${arNum(d.getDate())} ${longMonthFmt.format(d)} ${arNum(d.getFullYear())}`;
+}
 
 export function shortDate(iso: string | null): string {
   if (!iso) return '';
