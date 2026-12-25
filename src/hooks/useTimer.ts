@@ -6,10 +6,24 @@ export interface TimerSettings {
   minutes: number;
   seconds: number;
   soundType: string;
+  soundVolume: number;
   pomodoroMode: boolean;
   workDuration: number;
   breakDuration: number;
 }
+
+/** خمس نغمات مختلفة الطابع، كل واحدة ١٢ ثانية، مرفوعة الصوت من غير قص. */
+export const TIMER_SOUNDS = [
+  { id: 'classic', file: '/sounds/classic.mp3' },
+  { id: 'digital', file: '/sounds/digital.mp3' },
+  { id: 'chime', file: '/sounds/chime.mp3' },
+  { id: 'sweep', file: '/sounds/sweep.mp3' },
+  { id: 'pulse', file: '/sounds/pulse.mp3' },
+] as const;
+
+const SOUND_FILE: Record<string, string> = Object.fromEntries(
+  TIMER_SOUNDS.map((sound) => [sound.id, sound.file])
+);
 
 export function useTimer() {
   const [settings, setSettings] = useState<TimerSettings>(() => {
@@ -20,7 +34,8 @@ export function useTimer() {
           hours: 0,
           minutes: 25,
           seconds: 0,
-          soundType: 'bell',
+          soundType: 'classic',
+          soundVolume: 1,
           pomodoroMode: true,
           workDuration: 25,
           breakDuration: 5,
@@ -44,6 +59,40 @@ export function useTimer() {
 
   const [timeLeft, setTimeLeft] = useState<number>(() => calculateTotalSeconds(settings, currentSession));
   const [isRunning, setIsRunning] = useState(false);
+
+  // قفل الشاشة: طول ما الجلسة شغالة الشاشة مش بتنطفي، عشان المنبّه يلاقي
+  // الصفحة حية. بيتفك أول ما الجلسة تقف أو تتوقف مؤقتاً أو تخلص.
+  useEffect(() => {
+    if (!isRunning || isPaused) return;
+    let lock: { release: () => Promise<void> } | null = null;
+    let cancelled = false;
+    const wakeLock = (navigator as Navigator & {
+      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+    }).wakeLock;
+    const acquire = async () => {
+      if (!wakeLock) return;
+      try {
+        const held = await wakeLock.request('screen');
+        if (cancelled) {
+          void held.release();
+          return;
+        }
+        lock = held;
+      } catch {
+        /* المتصفح رفض القفل، الجلسة بتكمل عادي */
+      }
+    };
+    void acquire();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !lock) void acquire();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      if (lock) void lock.release();
+    };
+  }, [isRunning, isPaused]);
   const [isPaused, setIsPaused] = useState(false);
 
   const workerRef = useRef<Worker | null>(null);
@@ -60,51 +109,39 @@ export function useTimer() {
     localStorage.setItem('dtu-timer-settings', JSON.stringify(newSettings));
   }, []);
 
-  const playSound = useCallback(() => {
-    try {
-      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-
-      const frequencies: Record<string, number[]> = {
-        bell: [800, 600, 400],
-        piano: [523.25, 659.25, 783.99],
-        glockenspiel: [1046.5, 1318.51, 1567.98],
-        violin: [196.0, 293.66, 440.0],
-        whistle: [2000, 1500, 1000],
-      };
-
-      const soundFreqs = frequencies[settings.soundType] || frequencies.bell;
-
-      let noteIndex = 0;
-      const playNote = () => {
-        if (noteIndex < soundFreqs.length) {
-          oscillator.frequency.value = soundFreqs[noteIndex];
-          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-
-          setTimeout(() => {
-            noteIndex++;
-            if (noteIndex < soundFreqs.length) {
-              playNote();
-            }
-          }, 500);
+  /** بيشغّل نغمة من الملفات: صوت حقيقي مسجّل، بمستوى الصوت اللي اختاره،
+   *  وبيعيد من غير ما يقصّ. المعاينة مرة واحدة، والمنبّه بيفضل يرن. */
+  const playSound = useCallback(
+    (options?: { loop?: boolean }) => {
+      const src = SOUND_FILE[settings.soundType] || SOUND_FILE.classic;
+      try {
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current = null;
         }
-      };
+        const audio = new Audio(src);
+        audio.volume = Math.min(1, Math.max(0, settings.soundVolume ?? 1));
+        audio.loop = options?.loop === true;
+        void audio.play().catch(() => {
+          /* المتصفح رافض يشغّل صوت قبل أي لمسة — بنسكت ومش بنكسر التايمر */
+        });
+        audioRef.current = audio;
+      } catch {
+        /* مفيش صوت؟ التايمر بيكمل شغله عادي */
+      }
+    },
+    [settings.soundType, settings.soundVolume]
+  );
 
-      oscillator.start();
-      playNote();
-
-      setTimeout(() => {
-        oscillator.stop();
-      }, soundFreqs.length * 500);
-    } catch (err) {
-      console.log('Audio playback error:', err);
+  const stopSound = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
-  }, [settings.soundType]);
+  }, []);
 
   const showNotification = useCallback((message: string) => {
     if ('Notification' in window && Notification.permission === 'granted') {
@@ -177,7 +214,7 @@ export function useTimer() {
         } else if (type === 'finished') {
           setIsRunning(false);
           setIsPaused(false);
-          playSound();
+          playSound({ loop: true });
 
           // جلسة شغل خلصت: سجّل دقايقها عشان الرئيسية تعرض تقدم اليوم
           if (currentSession === 'work') {
@@ -258,6 +295,10 @@ export function useTimer() {
       if (workerRef.current) {
         workerRef.current.terminate();
       }
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
     };
   }, []);
 
@@ -273,5 +314,6 @@ export function useTimer() {
     pauseTimer,
     resetTimer,
     playSound,
+    stopSound,
   };
 }

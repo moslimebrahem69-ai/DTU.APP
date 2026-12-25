@@ -16,7 +16,8 @@ const Switch = React.forwardRef<
   >
     <SwitchPrimitives.Thumb
       className={cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+        // المقبض يتحرك ناحية نهاية المسار، والنهاية في RTL هي الشمال، والقاعدة في index.css
+        "dtu-switch-thumb pointer-events-none block h-5 w-5 rounded-full bg-background ring-0 transition-transform"
       )}
     />
   </SwitchPrimitives.Root>

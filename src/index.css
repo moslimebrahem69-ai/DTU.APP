@@ -673,3 +673,202 @@ body, html {
     animation: none !important;
   }
 }
+
+/* ── Flip clock ────────────────────────────────────────────────────────────
+   كارت لكل رقم، الخط اللي في نصه هو المفصلة. النص العلوي بيبان الرقم الجديد
+   من ورا الشرحة، والنص السفلي بيفضل على القديم لحد ما الشرحة الجديدة تقفل.
+   الأرقام بخط أحادي العرض عشان مفيش حاجة تتحرك وهي بتتغير. */
+.fc-clock {
+  --fc-size: clamp(58px, 16vw, 132px);
+  --fc-card: var(--card);
+  --fc-ink: var(--ink);
+  --fc-edge: var(--hairline);
+  --fc-crease: rgba(0, 0, 0, 0.07);
+  --fc-crease-move: rgba(0, 0, 0, 0.20);
+  --fc-shade-face: rgba(0, 0, 0, 0.03);
+  --fc-face-shadow: rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-weight: 600;
+  color: var(--fc-ink);
+}
+
+.fc-clock-light {
+  --fc-card: #ffffff;
+  --fc-ink: #14151a;
+  --fc-edge: rgba(0, 0, 0, 0.09);
+  --fc-crease: rgba(0, 0, 0, 0.055);
+  --fc-crease-move: rgba(0, 0, 0, 0.16);
+  --fc-shade-face: rgba(0, 0, 0, 0.035);
+  --fc-face-shadow: rgba(0, 0, 0, 0.1);
+}
+
+.fc-card {
+  position: relative;
+  width: calc(var(--fc-size) * 0.68);
+  height: var(--fc-size);
+  font-size: calc(var(--fc-size) * 0.8);
+  line-height: 1;
+  border-radius: calc(var(--fc-size) * 0.09);
+  background: var(--fc-card);
+  box-shadow: inset 0 0 0 1px var(--fc-edge);
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.fc-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--fc-card);
+  backface-visibility: hidden;
+}
+
+/* النص التحتاني أغمق شعرة من العلوي: بيبان كارت ورق مش طبقة واحدة */
+.fc-bottom {
+  background: var(--fc-card);
+}
+
+.fc-top { top: 0; }
+.fc-bottom { bottom: 0; }
+
+.fc-glyph {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* المفصلة: ثنية في الكارت، مش خط. مفيش أي حاجة معتمة بتترسم على وش الكارت:
+   تظليل ناعم ٣ بكسل من غير أي حرف حاد، فالرقم بيفضل رقم مطبوع واحد،
+   والثنية بتغمق شوية وقت الحركة بس. */
+.fc-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-1.5px);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--fc-crease) 42%,
+    var(--fc-crease) 58%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  transition: height 140ms ease, background 140ms ease;
+}
+
+.fc-card.is-flipping .fc-seam {
+  height: 4px;
+  transform: translateY(-2px);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--fc-crease-move) 40%,
+    var(--fc-crease-move) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.fc-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--fc-card);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* الشرحة النازلة لازم تستر اللي وراها: وش كامل مش شفاف */
+.fc-flap-fall .fc-half {
+  background: var(--fc-card);
+}
+
+.fc-flap-rise .fc-half {
+  background: var(--fc-card);
+  background-image: linear-gradient(var(--fc-shade-face), var(--fc-shade-face));
+}
+
+.fc-flap-fall {
+  top: 0;
+  transform-origin: 50% 100%;
+  animation: fc-fall 140ms cubic-bezier(0.36, 0, 0.66, 1) forwards;
+  box-shadow: 0 6px 10px -6px var(--fc-face-shadow);
+}
+
+.fc-flap-rise {
+  bottom: 0;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  animation: fc-rise 140ms 140ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.fc-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 50%;
+  background: linear-gradient(to bottom, var(--fc-face-shadow), transparent 72%);
+  opacity: 0;
+  animation: fc-shade 280ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes fc-fall {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes fc-rise {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0deg); }
+}
+
+@keyframes fc-shade {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.fc-colon {
+  font-size: calc(var(--fc-size) * 0.42);
+  margin: 0 0.16em;
+  opacity: 0.32;
+  transform: translateY(-0.06em);
+}
+
+/* أرقام التايمر في الوضع العادي: نفس الوش بلا كروت */
+.fc-numerals {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-flap-fall,
+  .fc-flap-rise,
+  .fc-shade {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* مقبض السويتش: يتحرك ناحية نهاية المسار. في RTL النهاية هي الشمال،
+   وترانسفورم الإكس مش بيعرف الاتجاه، فبيتحدد هنا صراحةً. */
+.dtu-switch-thumb[data-state='unchecked'] { transform: translateX(0); }
+.dtu-switch-thumb[data-state='checked'] { transform: translateX(1.25rem); }
+[dir='rtl'] .dtu-switch-thumb[data-state='checked'] { transform: translateX(-1.25rem); }

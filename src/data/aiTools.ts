@@ -153,6 +153,17 @@ export const aiToolsData: AITool[] = [
     tags: ['pdf', 'summary', 'chat']
   },
   {
+    id: '3',
+    name: 'AnkiBrain (Anki AI)',
+    description: 'إنشاء كروت مراجعة (Flashcards) بالذكاء الاصطناعي من الملازم للمراجعة السريعة قبل الامتحانات.',
+    url: 'https://ankibrain.com',
+    category: 'study_tools',
+    subcategory: 'flashcards',
+    paid: false,
+    language: 'both',
+    tags: ['flashcards', 'anki', 'revision']
+  },
+  {
     id: '4',
     name: 'Eightify',
     description: 'تلخيص الشروحات العلمية والفيديوهات الطويلة على يوتيوب إلى نقاط مركزة في ثوانٍ.',
@@ -197,6 +208,17 @@ export const aiToolsData: AITool[] = [
     tags: ['mindmap', 'diagram', 'study']
   },
   {
+    id: '8',
+    name: 'Tubequicks',
+    description: 'تلخيص القنوات التعليمية والسلاسل الشارحة للمواد العملية على يوتيوب واستخراج الملخص.',
+    url: 'https://tubequicks.com',
+    category: 'study_tools',
+    subcategory: 'video_summarizer',
+    paid: false,
+    language: 'en',
+    tags: ['youtube', 'summarizer']
+  },
+  {
     id: '9',
     name: 'PDFgear AI',
     description: 'أداة مجانية بالكامل لقراءة واستخراج الأسئلة وتلخيص ملفات PDF الفنية بدون حدود.',
@@ -217,6 +239,17 @@ export const aiToolsData: AITool[] = [
     paid: false,
     language: 'en',
     tags: ['video', 'clips', 'learning']
+  },
+  {
+    id: '11',
+    name: 'KramZip',
+    description: 'توليد أسئلة مراجعة ليلة الامتحان سريعة واختبارات القصيرة بناءً على السلايدز.',
+    url: 'https://kramzip.com',
+    category: 'study_tools',
+    subcategory: 'quiz_generator',
+    paid: false,
+    language: 'en',
+    tags: ['exam', 'prep', 'quiz']
   },
   // 2. تكنولوجيا الميكاترونيكس (Mechatronics)
   {
@@ -375,6 +408,17 @@ export const aiToolsData: AITool[] = [
     tags: ['cfd', 'simulation', 'ducts']
   },
   {
+    id: '26',
+    name: 'Ductulator AI',
+    description: 'حساب أبعاد مجاري الهواء (Duct Sizing) وسرعة الهواء ومعدل هبوط الضغط.',
+    url: 'https://www.freeductcalc.com',
+    category: 'hvac',
+    subcategory: 'thermal_calc',
+    paid: false,
+    language: 'en',
+    tags: ['duct', 'sizing', 'airflow']
+  },
+  {
     id: '27',
     name: 'Danfoss RefTools AI',
     description: 'مساعد التبريد الميداني لتحديد أعطال الضاغط (Compressor) وصمامات التمدد والضغوط.',
@@ -407,6 +451,17 @@ export const aiToolsData: AITool[] = [
     paid: true,
     language: 'en',
     tags: ['mold', 'cad', 'fusion360', 'cavity']
+  },
+  {
+    id: '30',
+    name: 'G-Code AI Generator & Corrector',
+    description: 'توليد وتصحيح أكواد ماكينات الفرايز والمخارط الـ CNC قبل التشغيل لتفادي التصادم.',
+    url: 'https://www.ncviewer.com',
+    category: 'molds_dies',
+    subcategory: 'cnc_gcode',
+    paid: false,
+    language: 'en',
+    tags: ['cnc', 'gcode', 'milling', 'lathe']
   },
   {
     id: '31',
@@ -610,6 +665,17 @@ export const aiToolsData: AITool[] = [
     tags: ['linux', 'terminal', 'bash']
   },
   {
+    id: '49',
+    name: 'PentestGPT',
+    description: 'مساعد الذكاء الاصطناعي لاختبار الاختراق الأخلاقي وفحص الثغرات الأمنية في IT.',
+    url: 'https://github.com/GreyDoff/PentestGPT',
+    category: 'it_networking',
+    subcategory: 'cybersecurity',
+    paid: false,
+    language: 'en',
+    tags: ['security', 'pentest', 'cyber']
+  },
+  {
     id: '50',
     name: 'Docker & Kubernetes Helper',
     description: 'توليد ملفات Dockerfile وتكاوين Kubernetes لإدارة الخوادم والسيرفرات.',
@@ -708,6 +774,17 @@ export const aiToolsData: AITool[] = [
     paid: false,
     language: 'en',
     tags: ['grammar', 'writing', 'proofreading']
+  },
+  {
+    id: '59',
+    name: 'Tome AI',
+    description: 'توليد عروض تقديمية تفاعلية وقصص مدعومة بالصور الشارحة للمشاريع العملية.',
+    url: 'https://tome.app',
+    category: 'academic_reports',
+    subcategory: 'presentations',
+    paid: false,
+    language: 'en',
+    tags: ['presentation', 'slides', 'ai']
   },
   // 9. البرمجة ومساعدات التطوير العامة
   {
@@ -919,6 +996,17 @@ export const aiToolsData: AITool[] = [
     paid: false,
     language: 'en',
     tags: ['voice', 'transcribe', 'lecture']
+  },
+  {
+    id: '79',
+    name: 'PDF2Audio AI',
+    description: 'تحويل الكتب الدراسية والملفات إلى مقاطع صوتية يمكنك الاستماع إليها أثناء التنقل.',
+    url: 'https://pdf2audio.com',
+    category: 'study_tools',
+    subcategory: 'pdf_summarizer',
+    paid: false,
+    language: 'both',
+    tags: ['pdf', 'audio', 'listen']
   },
   {
     id: '80',

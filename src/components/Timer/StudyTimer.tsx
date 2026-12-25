@@ -6,7 +6,8 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { useTimer } from '../../hooks/useTimer';
+import { useTimer, TIMER_SOUNDS } from '../../hooks/useTimer';
+import { FlipClock } from './FlipClock';
 import { useTheme } from '../../contexts/ThemeContext';
 
 export function StudyTimer() {
@@ -29,6 +30,7 @@ export function StudyTimer() {
     pauseTimer,
     resetTimer,
     playSound,
+    stopSound,
   } = useTimer();
 
   useEffect(() => {
@@ -147,48 +149,19 @@ export function StudyTimer() {
               </div>
             </div>
 
-            {/* Flip Clock Center Grid */}
-            <div className="flex items-center justify-center gap-3 sm:gap-6 my-auto w-full">
-              {mode === 'clock' ? (
-                <>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <div className="absolute top-2 left-3 text-[10px] sm:text-xs font-mono text-zinc-500 font-bold">{clockDigits.ampm}</div>
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.hours}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.minutes}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{clockDigits.seconds}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                </>
-              ) : (
-                <>
-                  {timerDigits.hasHours && (
-                    <>
-                      <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[28vw] sm:w-[22vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                        <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.part1}</span>
-                        <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                      </div>
-                      <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                    </>
-                  )}
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part2 : timerDigits.part1}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                  <span className="text-3xl sm:text-6xl font-bold text-zinc-700">:</span>
-                  <div className="relative bg-[#161616] border border-zinc-800/80 rounded-2xl sm:rounded-3xl w-[38vw] sm:w-[30vw] aspect-[4/3] flex items-center justify-center overflow-hidden">
-                    <span className="text-[20vw] sm:text-[14vw] font-black font-mono text-zinc-100 tracking-tighter leading-none">{timerDigits.hasHours ? timerDigits.part3 : timerDigits.part2}</span>
-                    <div className="absolute inset-x-0 top-1/2 h-[2px] bg-black/90 shadow-[0_1px_2px_rgba(255,255,255,0.05)]" />
-                  </div>
-                </>
-              )}
+            {/* الساعة الورقية: كل رقم بيتقلب لوحده لما بيتغير */}
+            <div className="flex items-center justify-center my-auto w-full">
+              <FlipClock
+                value={
+                  mode === 'clock'
+                    ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
+                    : timerDigits.hasHours
+                      ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
+                      : `${timerDigits.part1}:${timerDigits.part2}`
+                }
+                className="fc-clock-solid"
+                style={{ '--fc-size': 'clamp(62px, 15vw, 196px)' } as React.CSSProperties}
+              />
             </div>
 
             {/* Bottom Controls inside Fullscreen */}
@@ -225,221 +198,242 @@ export function StudyTimer() {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* الواجهة العادية: لوحة واحدة، وخطوط شعرية بين الأقسام */}
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="overflow-hidden rounded-2xl border border-hair bg-card">
+          {/* الشاشة */}
+          <div className="border-b border-hair px-4 py-4 sm:px-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-1 rounded-lg border border-hair bg-accent/40 p-0.5">
+                {(['timer', 'clock'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMode(m)}
+                    className={`rounded-md px-3 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                      mode === m ? 'bg-card text-ink' : 'text-sub hover:text-ink'
+                    }`}
+                  >
+                    {m === 'timer' ? 'التايمر' : 'الساعة'}
+                  </button>
+                ))}
+              </div>
 
-      {/* Main Standard View */}
-      <div className="w-full max-w-4xl mx-auto px-2 sm:px-4">
-        <motion.div
-          initial={animationsEnabled ? { scale: 0.95, opacity: 0, y: 20 } : {}}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="bg-card border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden"
-        >
-          {/* Top Quick Mode Toggle & Fullscreen Button */}
-          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 mb-6 relative z-10 bg-muted/40 p-2 rounded-2xl border border-border">
-            <div className="flex items-center justify-center sm:justify-start space-x-1 rtl:space-x-reverse">
-              <Button
-                variant={mode === 'timer' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setMode('timer')}
-                className="flex-1 sm:flex-none rounded-xl font-bold text-xs cursor-pointer"
+              <button
+                type="button"
+                onClick={() => setIsFullscreen(true)}
+                className="flex items-center gap-1.5 rounded-lg border border-hair px-2.5 py-1.5 text-[11.5px] font-semibold text-sub transition-colors hover:border-brand/40 hover:text-brand cursor-pointer"
               >
-                <TimerIcon className="h-3.5 w-3.5 ml-1.5" /> تايمر الدراسة
-              </Button>
-              <Button
-                variant={mode === 'clock' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setMode('clock')}
-                className="flex-1 sm:flex-none rounded-xl font-bold text-xs cursor-pointer"
-              >
-                <Clock className="h-3.5 w-3.5 ml-1.5" /> الساعة الرقمية
-              </Button>
+                <Maximize2 className="h-3.5 w-3.5" />
+                شاشة كاملة
+              </button>
             </div>
 
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsFullscreen(true)}
-              className="flex items-center justify-center space-x-1.5 rounded-xl hover:shadow-md transition-all border-primary/30 hover:bg-primary/10 text-primary font-bold text-xs py-2.5 sm:py-2 cursor-pointer"
-            >
-              <Maximize2 className="h-4 w-4 ml-1" />
-              <span>شاشة كاملة</span>
-            </Button>
-          </div>
+            <div className="mt-4 flex flex-col items-center">
+              <FlipClock
+                value={
+                  mode === 'clock'
+                    ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
+                    : timerDigits.hasHours
+                      ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
+                      : `${timerDigits.part1}:${timerDigits.part2}`
+                }
+                style={{ '--fc-size': 'clamp(54px, 14vw, 92px)' } as React.CSSProperties}
+              />
 
-          {/* Main Display (Standard Mode Preview) */}
-          <div className="text-center mb-6 sm:mb-8 relative z-10">
-            <div
-              dir="ltr"
-              className="text-5xl sm:text-7xl md:text-8xl font-mono font-black text-primary mb-4 relative inline-block tracking-widest cursor-pointer group hover:scale-105 transition-transform"
-              onClick={() => setIsFullscreen(true)}
-              title="اضغط للدخول في وضع الشاشة الكاملة"
-            >
-              {mode === 'clock' 
-                ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
-                : (timerDigits.hasHours ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}` : `${timerDigits.part1}:${timerDigits.part2}`)
-              }
-            </div>
-            
-            {mode === 'timer' && settings.pomodoroMode && (
-              <div className="flex items-center justify-center space-x-2 rtl:space-x-reverse mb-4 flex-wrap gap-y-2">
-                <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" />
-                <span className="text-base sm:text-lg font-bold">
-                  {t(currentSession === 'work' ? 'workSession' : 'breakSession')}
-                </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
-                  <Target className="inline h-3.5 w-3.5 ml-1" />
-                  {sessionCount} {t('sessions')}
-                </span>
-              </div>
-            )}
-            
-            {mode === 'clock' && (
-              <div className="text-xs sm:text-sm font-bold text-muted-foreground">
-                قوم ذااكر ي صحبي و ملكش دعوه بالساعة 😒
-              </div>
-            )}
-          </div>
-
-          {/* Control Buttons (Only in Timer Mode) */}
-          {mode === 'timer' && (
-            <div className="flex items-center justify-center space-x-3 sm:space-x-4 rtl:space-x-reverse mb-6 sm:mb-8 relative z-10">
-              <Button
-                onClick={isRunning ? pauseTimer : startTimer}
-                size="lg"
-                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl cursor-pointer"
-              >
-                {isRunning ? (
-                  <>
-                    <Pause className="h-5 w-5 ml-2" /> {t('pause')}
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-5 w-5 ml-2" /> {isPaused ? t('resume') : t('start')}
-                  </>
-                )}
-              </Button>
-              
-              <Button
-                onClick={resetTimer}
-                variant="outline"
-                size="lg"
-                className="flex-1 sm:flex-none px-6 sm:px-8 py-3 text-base sm:text-lg hover:shadow-2xl transition-all font-bold rounded-xl sm:rounded-2xl border-border cursor-pointer"
-              >
-                <RotateCcw className="h-5 w-5 ml-2" /> {t('reset')}
-              </Button>
-            </div>
-          )}
-
-          {/* Time Settings (Only in Timer Mode) */}
-          {mode === 'timer' && !isRunning && (
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6 relative z-10 bg-muted/30 p-3 sm:p-4 rounded-2xl border border-border">
-              <div>
-                <label className="block text-[11px] sm:text-xs font-bold mb-1.5 text-muted-foreground">{t('hours')}</label>
-                <Input
-                  type="number"
-                  min="0"
-                  max="23"
-                  value={settings.hours}
-                  onChange={(e) => updateSettings('hours', parseInt(e.target.value) || 0)}
-                  className="text-center font-bold text-base sm:text-lg rounded-xl h-10 sm:h-11 px-1"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] sm:text-xs font-bold mb-1.5 text-muted-foreground">{t('minutes')}</label>
-                <Input
-                  type="number"
-                  min="0"
-                  max="59"
-                  value={settings.minutes}
-                  onChange={(e) => updateSettings('minutes', parseInt(e.target.value) || 0)}
-                  className="text-center font-bold text-base sm:text-lg rounded-xl h-10 sm:h-11 px-1"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] sm:text-xs font-bold mb-1.5 text-muted-foreground">{t('seconds')}</label>
-                <Input
-                  type="number"
-                  min="0"
-                  max="59"
-                  value={settings.seconds}
-                  onChange={(e) => updateSettings('seconds', parseInt(e.target.value) || 0)}
-                  className="text-center font-bold text-base sm:text-lg rounded-xl h-10 sm:h-11 px-1"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Pomodoro Settings */}
-          {mode === 'timer' && (
-            <div className="border-t border-border pt-6 relative z-10">
-              <div className="flex items-center justify-between mb-4 bg-muted/30 p-3 rounded-2xl border border-border">
-                <label className="text-xs sm:text-sm font-bold">{t('pomodoroMode')}</label>
-                <Switch
-                  checked={settings.pomodoroMode}
-                  onCheckedChange={(checked) => updateSettings('pomodoroMode', checked)}
-                />
-              </div>
-
-              {settings.pomodoroMode && (
-                <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
-                  <div>
-                    <label className="block text-[11px] sm:text-xs font-bold mb-1.5 text-muted-foreground">{t('workTime')} ({t('minutes')})</label>
-                    <Input
-                      type="number"
-                      min="1"
-                      max="120"
-                      value={settings.workDuration}
-                      onChange={(e) => updateSettings('workDuration', parseInt(e.target.value) || 25)}
-                      className="text-center font-bold rounded-xl"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] sm:text-xs font-bold mb-1.5 text-muted-foreground">{t('breakTime')} ({t('minutes')})</label>
-                    <Input
-                      type="number"
-                      min="1" 
-                      max="60"
-                      value={settings.breakDuration}
-                      onChange={(e) => updateSettings('breakDuration', parseInt(e.target.value) || 5)}
-                      className="text-center font-bold rounded-xl"
-                    />
-                  </div>
+              {mode === 'timer' && settings.pomodoroMode && (
+                <div className="mt-3 flex items-center gap-2 text-[11.5px] text-sub">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-accent/50 px-2 py-0.5 font-semibold text-ink">
+                    <Target className="h-3 w-3" />
+                    {t(currentSession === 'work' ? 'workSession' : 'breakSession')}
+                  </span>
+                  <span className="tabular-nums">
+                    {sessionCount} {t('sessions')}
+                  </span>
                 </div>
               )}
 
-              {/* Sound Selection */}
-              <div className="space-y-3 bg-muted/30 p-3 sm:p-4 rounded-2xl border border-border">
-                <label className="text-xs sm:text-sm font-bold flex items-center">
-                  <Volume2 className="h-4 w-4 ml-2" />
-                  {t('soundLibrary')}
-                </label>
-                <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                  <Select value={settings.soundType} onValueChange={(value) => updateSettings('soundType', value)}>
-                    <SelectTrigger className="flex-1 font-bold rounded-xl">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="bell">{t('bell')}</SelectItem>
-                      <SelectItem value="piano">{t('piano')}</SelectItem>
-                      <SelectItem value="glockenspiel">{t('glockenspiel')}</SelectItem>
-                      <SelectItem value="violin">{t('violin')}</SelectItem>
-                      <SelectItem value="whistle">{t('whistle')}</SelectItem>
-                    </SelectContent>
-                  </Select>
+              {mode === 'clock' && (
+                <p className="mt-3 text-[11.5px] text-sub">قوم ذااكر ي صحبي و ملكش دعوه بالساعة</p>
+              )}
+            </div>
+
+            {mode === 'timer' && (
+              <>
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  <Button
+                    onClick={isRunning ? pauseTimer : startTimer}
+                    className="min-w-[9rem] rounded-xl px-5 py-2.5 text-sm font-bold cursor-pointer"
+                  >
+                    {isRunning ? (
+                      <>
+                        <Pause className="h-4 w-4 ml-1.5" /> {t('pause')}
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-4 w-4 ml-1.5" /> {isPaused ? t('resume') : t('start')}
+                      </>
+                    )}
+                  </Button>
                   <Button
                     variant="outline"
-                    size="sm"
-                    onClick={playSound}
-                    className="px-3 sm:px-4 font-bold rounded-xl shrink-0 cursor-pointer"
+                    onClick={resetTimer}
+                    className="rounded-xl border-hair px-4 py-2.5 text-sm font-bold cursor-pointer"
                   >
-                    <Volume2 className="h-4 w-4 ml-1.5" />
-                    {t('preview')}
+                    <RotateCcw className="h-4 w-4 ml-1.5" /> {t('reset')}
                   </Button>
+                </div>
+
+                <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-accent/60">
+                  <div
+                    className="h-full rounded-full bg-brand transition-[width] duration-300"
+                    style={{ width: `${calculateProgress()}%` }}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+
+          {mode === 'timer' && (
+            <div className="divide-y divide-hair">
+              {/* الوقت وبومودورو */}
+              <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 sm:px-6">
+                <div>
+                  <div className="mb-2 text-[10px] font-semibold text-muted-ink">{t('studyTimer')}</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([
+                      ['hours', t('hours'), 23],
+                      ['minutes', t('minutes'), 59],
+                      ['seconds', t('seconds'), 59],
+                    ] as const).map(([key, label, max]) => (
+                      <div key={key}>
+                        <label className="mb-1 block text-[10px] font-semibold text-muted-ink">{label}</label>
+                        <Input
+                          type="number"
+                          min="0"
+                          max={max}
+                          value={settings[key]}
+                          onChange={(e) => updateSettings(key, parseInt(e.target.value) || 0)}
+                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11.5px] font-semibold text-ink">{t('pomodoroMode')}</span>
+                    <Switch
+                      checked={settings.pomodoroMode}
+                      onCheckedChange={(checked) => updateSettings('pomodoroMode', checked)}
+                    />
+                  </div>
+                  {settings.pomodoroMode ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="mb-1 block text-[10px] font-semibold text-muted-ink">
+                          {t('workTime')} ({t('minutes')})
+                        </label>
+                        <Input
+                          type="number"
+                          min="1"
+                          max="120"
+                          value={settings.workDuration}
+                          onChange={(e) => updateSettings('workDuration', parseInt(e.target.value) || 25)}
+                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-[10px] font-semibold text-muted-ink">
+                          {t('breakTime')} ({t('minutes')})
+                        </label>
+                        <Input
+                          type="number"
+                          min="1"
+                          max="60"
+                          value={settings.breakDuration}
+                          onChange={(e) => updateSettings('breakDuration', parseInt(e.target.value) || 5)}
+                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-muted-ink">
+                      الجلسة بتشتغل بالوقت اللي فوق، من غير فترات راحة.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* مكتبة النغمات */}
+              <div className="px-4 py-4 sm:px-6">
+                <div className="mb-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-ink">
+                    <Volume2 className="h-3.5 w-3.5 text-muted-ink" />
+                    {t('soundLibrary')}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={stopSound}
+                    className="text-[11px] font-semibold text-muted-ink hover:text-ink cursor-pointer"
+                  >
+                    إيقاف الصوت
+                  </button>
+                </div>
+
+                <div className="grid gap-1.5">
+                  {TIMER_SOUNDS.map((sound) => {
+                    const active = settings.soundType === sound.id;
+                    return (
+                      <div
+                        key={sound.id}
+                        className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 transition-colors ${
+                          active ? 'border-brand/40 bg-brand-tint' : 'border-hair bg-transparent'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateSettings('soundType', sound.id)}
+                          className="flex-1 text-right text-[12px] font-semibold text-ink cursor-pointer"
+                        >
+                          {t(`sound_${sound.id}`)}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateSettings('soundType', sound.id);
+                            playSound();
+                          }}
+                          className="rounded-md border border-hair px-2 py-0.5 text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand cursor-pointer"
+                        >
+                          {t('preview')}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3 flex items-center gap-3">
+                  <span className="shrink-0 text-[10px] font-semibold text-muted-ink">{t('volume')}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={Math.round((settings.soundVolume ?? 1) * 100)}
+                    onChange={(e) => updateSettings('soundVolume', Number(e.target.value) / 100)}
+                    className="h-1.5 w-full cursor-pointer accent-[var(--brand)]"
+                    aria-label={t('volume')}
+                  />
+                  <span className="w-9 shrink-0 text-left text-[11px] font-bold tabular-nums text-muted-ink">
+                    {Math.round((settings.soundVolume ?? 1) * 100)}٪
+                  </span>
                 </div>
               </div>
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </>
   );
