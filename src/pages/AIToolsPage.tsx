@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
+import { MOTION, EASE_OUT, enterTransition } from '../lib/motion';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { ContentCard } from '../components/Common/ContentCard';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
@@ -34,7 +35,7 @@ const itemVariants = {
   exit: {
     opacity: 0,
     scale: 0.96,
-    transition: { duration: 0.12 },
+    transition: { duration: MOTION.press, ease: EASE_OUT },
   },
 };
 
@@ -75,7 +76,7 @@ export function AIToolsPage() {
       <motion.div
         initial={animationsEnabled ? { y: -10, opacity: 0 } : false}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1.0] }}
+        transition={{ duration: MOTION.enter, ease: EASE_OUT }}
         className="mb-3 sm:mb-6 text-right"
       >
         <h1 className="text-xl sm:text-3xl font-black text-foreground tracking-tight mb-1">
@@ -90,7 +91,7 @@ export function AIToolsPage() {
       <motion.div
         initial={animationsEnabled ? { y: 8, opacity: 0 } : false}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.1, ease: 'easeOut' }}
+        transition={enterTransition(2)}
         className="mb-4"
       >
         <SearchAndFilter
@@ -130,7 +131,7 @@ export function AIToolsPage() {
               initial={animationsEnabled ? 'hidden' : false}
               animate="visible"
               exit={animationsEnabled ? 'exit' : undefined}
-              whileHover={animationsEnabled ? { y: -2, transition: { duration: 0.15 } } : undefined}
+              whileHover={animationsEnabled ? { y: -2, transition: { duration: MOTION.hover, ease: EASE_OUT } } : undefined}
             >
               <ContentCard
                 title={tool.name}
@@ -154,7 +155,7 @@ export function AIToolsPage() {
             initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: MOTION.enter, ease: EASE_OUT }}
             className="text-center py-8 sm:py-12"
           >
             <p className="text-xs sm:text-sm text-muted-foreground">لم يتم العثور على أدوات تطابق البحث</p>

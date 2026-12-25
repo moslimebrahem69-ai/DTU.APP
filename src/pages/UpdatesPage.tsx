@@ -22,6 +22,7 @@ import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { KIND_LABELS, fetchActiveTrainings, whenLabel, type Training } from '../lib/trainings';
+import { Stagger } from '../components/Common/Stagger';
 
 type ReactionKey = 'like' | 'heart' | 'fire';
 
@@ -355,7 +356,7 @@ export function UpdatesPage() {
         {visibleAnnouncements.length === 0 ? (
           <p className="mt-1 px-1 text-body-sm text-muted-ink">مفيش إعلانات دلوقتي.</p>
         ) : (
-          <div className="mt-1 divide-y divide-hair border-y border-hair">
+          <Stagger name="announcements" className="mt-1 divide-y divide-hair border-y border-hair">
             {visibleAnnouncements.map((item) => {
               const style = priorityOf(item.priority);
               const IconComp = style.Icon;
@@ -508,7 +509,7 @@ export function UpdatesPage() {
                 </div>
               );
             })}
-          </div>
+          </Stagger>
         )}
       </section>
 

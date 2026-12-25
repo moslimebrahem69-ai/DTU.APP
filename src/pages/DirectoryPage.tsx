@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpLeft, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
 import raw from '../data/directory.json';
 import { countLabel, longDate } from '../lib/projects';
+import { Stagger } from '../components/Common/Stagger';
 
 type Category = 'electronics' | 'mechanical' | 'fabrication' | 'design' | 'tools';
 
@@ -254,11 +255,11 @@ export function DirectoryPage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-2 lg:grid-cols-2">
+        <Stagger name="directory" className="grid gap-2 lg:grid-cols-2">
           {results.slice(0, visible).map((item) => (
             <EntryCard key={`${item.name}-${item.city}-${item.area}-${item.address}`} item={item} />
           ))}
-        </div>
+        </Stagger>
       )}
 
       {results.length > visible && (

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { MOTION, EASE_OUT } from '../../lib/motion';
 
 interface LazyImageProps {
   src: string;
@@ -40,7 +41,7 @@ export function LazyImage({ src, alt, className, placeholder }: LazyImageProps) 
           onLoad={() => setIsLoaded(true)}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: isLoaded ? 1 : 0, scale: isLoaded ? 1 : 0.8 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: MOTION.enter, ease: EASE_OUT }}
           className="w-full h-full object-cover"
         />
       )}

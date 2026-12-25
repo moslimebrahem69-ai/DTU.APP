@@ -26,9 +26,9 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
   const isVideo = aspect !== undefined;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 dir-rtl">
+    <div className="dtu-overlay fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 dir-rtl">
       <div
-        className={`flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-hair bg-card ${
+        className={`dtu-panel flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-hair bg-card ${
           isVideo ? '' : 'h-[88vh]'
         }`}
         style={vertical ? { maxWidth: 'min(100%, calc(78vh * 9 / 16))' } : undefined}

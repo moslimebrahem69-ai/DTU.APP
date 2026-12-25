@@ -22,7 +22,7 @@ const DrawerOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Overlay
     ref={ref}
-    className={cn("fixed inset-0 z-50 bg-background/80", className)}
+    className={cn("dtu-overlay fixed inset-0 z-50 bg-background/80", className)}
     {...props}
   />
 ))
@@ -37,7 +37,7 @@ const DrawerContent = React.forwardRef<
     <DrawerPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background",
+        "dtu-sheet fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-[10px] rounded-b-none border bg-background [--sheet-shift:16px]",
         className
       )}
       {...props}

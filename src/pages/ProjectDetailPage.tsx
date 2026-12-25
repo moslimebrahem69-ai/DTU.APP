@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { RowsSkeleton } from '../components/Common/Skeleton';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -455,8 +456,8 @@ export function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto flex max-w-3xl items-center justify-center rounded-2xl border border-hair bg-card py-12 text-muted-ink">
-        <Loader2 className="h-5 w-5 animate-spin" />
+      <div className="mx-auto max-w-3xl">
+        <RowsSkeleton rows={3} />
       </div>
     );
   }

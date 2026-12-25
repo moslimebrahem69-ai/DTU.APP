@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { RowsSkeleton } from '../components/Common/Skeleton';
 import { supabase } from "../lib/supabase";
 import { trackMaterialView } from "../lib/trackView";
 import {
@@ -160,9 +161,7 @@ export function DynamicMaterials({
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-6">
-        <Loader2 className="w-6 h-6 text-primary animate-spin" />
-      </div>
+      <RowsSkeleton rows={2} />
     );
   }
 

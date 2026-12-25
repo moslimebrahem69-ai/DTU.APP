@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
+import { enterTransition } from '../lib/motion';
 import {
   ArrowUpLeft,
   CalendarPlus,
@@ -187,9 +189,7 @@ export function TrainingsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-hair bg-card py-12 text-muted-ink">
-          <Loader2 className="h-5 w-5 animate-spin" />
-        </div>
+        <RowsSkeleton rows={3} />
       ) : rows.length === 0 ? (
         <EmptyState missing={missing} />
       ) : (
@@ -206,7 +206,7 @@ export function TrainingsPage() {
                   key={item.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.18, delay: Math.min(i * 0.03, 0.2) }}
+                  transition={enterTransition(i)}
                 >
                   <TrainingCard item={item} />
                 </motion.div>

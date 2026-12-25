@@ -22,6 +22,8 @@ import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes } from '../lib/focusLog';
+import { Stagger } from '../components/Common/Stagger';
+import { CountUp } from '../components/Common/CountUp';
 
 interface HomeTool {
   id: string;
@@ -182,7 +184,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="space-y-8 pb-0">
+    <Stagger name="home" className="space-y-8 pb-0">
       {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
@@ -228,7 +230,7 @@ export function Home() {
               <span className="shrink-0 text-title font-bold leading-none text-brand">النهاردة</span>
             ) : (
               <span className="flex shrink-0 items-baseline gap-1">
-                <span className="tnum text-display font-bold leading-none text-ink">{nextExam.n}</span>
+                <CountUp value={nextExam.n} className="tnum text-display font-bold leading-none text-ink" />
                 <span className="text-body-sm text-sub">يوم</span>
               </span>
             )}
@@ -281,7 +283,7 @@ export function Home() {
         </div>
 
         {plan.items.length > 0 ? (
-          <ul className="mt-1">
+          <Stagger as="ul" name="today" className="mt-1">
             {plan.items.map((slot) => (
               <li key={slot.id}>
                 <button
@@ -304,7 +306,7 @@ export function Home() {
                 </button>
               </li>
             ))}
-          </ul>
+          </Stagger>
         ) : (
           <p className="mt-1 px-1 text-body-sm text-muted-ink">
             مفيش محاضرات النهاردة
@@ -331,7 +333,7 @@ export function Home() {
           </button>
         </div>
 
-        <div className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-5">
+        <Stagger name="dock" className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-5">
           {tools.map((tool) => (
             <button
               key={tool.id}
@@ -353,8 +355,8 @@ export function Home() {
             <MessageSquare className="h-[18px] w-[18px] text-brand" />
             <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
           </button>
-        </div>
+        </Stagger>
       </section>
-    </div>
+    </Stagger>
   );
 }
