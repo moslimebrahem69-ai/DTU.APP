@@ -77,14 +77,14 @@ function Pill({
     <button
       type="button"
       onClick={() => openInNewTab(material.url)}
-      className={`group inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${tones[tone]}`}
+      className={`group inline-flex w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${tones[tone]}`}
     >
       <Icon
         className={`h-3.5 w-3.5 shrink-0 ${
           tone === 'amber' ? 'text-amber-600 dark:text-amber-400' : tone === 'muted' ? 'text-muted-ink' : 'text-brand'
         }`}
       />
-      <span className="max-w-[9.5rem] truncate">{material.name}</span>
+      <span className="min-w-0 flex-1 truncate text-start">{material.name}</span>
       <ExternalLink className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
     </button>
   );
@@ -126,8 +126,10 @@ export function CollegeSubjectPage() {
   const yearOrdinal =
     yearId === 'year1' ? 'الأولى' : yearId === 'year2' ? 'الثانية' : 'الثالثة';
 
+  /** صف المادة: عمود ثابت لاسم المادة وعدّاد الروابط، وعمود تاني للروابط
+   *  بيبدأ من نفس النقطة في كل صف. الموبايل كارت مستقل، والديسكتوب صف داخل لوحة واحدة. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const renderCourseCard = (course: Record<string, unknown>, index: number, currentSemester: string) => {
+  const renderCourseRow = (course: Record<string, unknown>, index: number, currentSemester: string) => {
     const { files, exams, old } = splitMaterials(
       (course.materials as MaterialRow[]) || []
     );
@@ -138,73 +140,81 @@ export function CollegeSubjectPage() {
         key={(course.id as string) || (course.name as string)}
         initial={animationsEnabled ? { y: 12, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: animationsEnabled ? index * 0.04 : 0 }}
-        className="mb-3 break-inside-avoid rounded-2xl border border-hair bg-card p-3.5"
+        transition={{ delay: animationsEnabled ? Math.min(index, 8) * 0.03 : 0 }}
+        className="rounded-2xl border border-hair bg-card p-3.5 transition-colors lg:grid lg:first:border-t-0 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-6 lg:rounded-none lg:border-0 lg:border-t lg:border-hair lg:bg-transparent lg:p-0 lg:px-4 lg:py-3.5 lg:hover:bg-accent/20"
       >
-        <div className="mb-2.5 flex items-start justify-between gap-2">
+        {/* عمود اسم المادة */}
+        <div className="flex items-start justify-between gap-2 lg:block lg:pt-0.5">
           <h3 className="text-[13.5px] font-bold leading-snug text-ink">
             {course.name as string}
           </h3>
           {total > 0 && (
-            <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-sub">
+            <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
               {countLabel(total)}
             </span>
           )}
         </div>
 
-        {files.length > 0 && (
-          <div className="mb-2">
-            <div className="mb-1.5 flex items-center gap-1.5">
-              <FolderOpen className="h-3 w-3 text-muted-ink" />
-              <span className="text-[10px] font-semibold text-muted-ink">الملفات</span>
-              <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
-                {files.length.toLocaleString('ar-EG')}
-              </span>
+        {/* عمود الروابط */}
+        <div className="mt-2.5 space-y-2.5 lg:mt-0">
+          {files.length > 0 && (
+            <div>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <FolderOpen className="h-3 w-3 text-muted-ink" />
+                <span className="text-[10px] font-semibold text-muted-ink">الملفات</span>
+                <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+                  {files.length.toLocaleString('ar-EG')}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {files.map((material, i) => (
+                  <Pill key={i} material={material} />
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {files.map((material, i) => (
-                <Pill key={i} material={material} />
-              ))}
+          )}
+
+          {exams.length > 0 && (
+            <div>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <FileCheck2 className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                  الامتحانات السابقة
+                </span>
+                <span className="text-[10px] font-bold tabular-nums text-amber-700/70 dark:text-amber-400/70">
+                  {exams.length.toLocaleString('ar-EG')}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {exams.map((material, i) => (
+                  <Pill key={i} material={material} tone="amber" />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {exams.length > 0 && (
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
-              <FileCheck2 className="h-3 w-3" />
-              الامتحانات السابقة
-              <span className="font-bold tabular-nums opacity-70">
-                {exams.length.toLocaleString('ar-EG')}
-              </span>
-            </span>
-            {exams.map((material, i) => (
-              <Pill key={i} material={material} tone="amber" />
-            ))}
-          </div>
-        )}
+          {old.length > 0 && (
+            <details className="group/old">
+              <summary className="flex w-fit cursor-pointer list-none items-center gap-1 text-[11px] font-semibold text-sub hover:text-ink">
+                <span className="transition-transform group-open/old:rotate-90">›</span>
+                نسخ قديمة ({old.length.toLocaleString('ar-EG')})
+              </summary>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {old.map((material, i) => (
+                  <Pill key={i} material={material} tone="muted" />
+                ))}
+              </div>
+            </details>
+          )}
 
-        {old.length > 0 && (
-          <details className="group/old mt-1">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-[10.5px] font-semibold text-muted-ink hover:text-sub">
-              <span className="transition-transform group-open/old:rotate-90">›</span>
-              نسخ قديمة ({old.length.toLocaleString('ar-EG')})
-            </summary>
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              {old.map((material, i) => (
-                <Pill key={i} material={material} tone="muted" />
-              ))}
-            </div>
-          </details>
-        )}
-
-        {/* مواد المنصة المضافة من لوحة الإدارة */}
-        <DynamicMaterials
-          academicYear={yearId || 'year1'}
-          department={deptId || 'mechatronics'}
-          semester={currentSemester}
-          courseName={course.name as string}
-        />
+          {/* مواد المنصة المضافة من لوحة الإدارة */}
+          <DynamicMaterials
+            academicYear={yearId || 'year1'}
+            department={deptId || 'mechatronics'}
+            semester={currentSemester}
+            courseName={course.name as string}
+          />
+        </div>
       </motion.div>
     );
   };
@@ -240,19 +250,19 @@ export function CollegeSubjectPage() {
         </TabsList>
 
         <TabsContent value="semester1">
-          <div className="columns-1 gap-3 lg:columns-2">
+          <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {courses.semester1.map((course: Record<string, unknown>, index: number) =>
-              renderCourseCard(course, index, 'first')
+              renderCourseRow(course, index, 'first')
             )}
           </div>
         </TabsContent>
 
         <TabsContent value="semester2">
-          <div className="columns-1 gap-3 lg:columns-2">
+          <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {courses.semester2.map((course: Record<string, unknown>, index: number) =>
-              renderCourseCard(course, index, 'second')
+              renderCourseRow(course, index, 'second')
             )}
           </div>
         </TabsContent>
