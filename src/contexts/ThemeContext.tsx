@@ -35,6 +35,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [theme]);
 
+  /* لون شريط المتصفح/النظام بيتبع الثيم المختار جوه التطبيق، مش إعدادات
+     الجهاز بس، عشان مفيش شريط بلون مختلف تحت أو فوق الصفحة. */
+  useEffect(() => {
+    const canvas = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+    if (!canvas) return;
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((tag) => tag.setAttribute('content', canvas));
+  }, [theme]);
+
   useEffect(() => {
     localStorage.setItem('dtu-animations', JSON.stringify(animationsEnabled));
     document.documentElement.setAttribute('data-animations', animationsEnabled.toString());

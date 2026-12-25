@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import {
   Bot,
   Sparkles,
@@ -16,6 +16,7 @@ import {
   ArrowLeft,
   ExternalLink,
   ChevronLeft,
+  ChevronDown,
   FileCheck,
   CheckSquare,
   Calendar,
@@ -156,6 +157,76 @@ export function Header() {
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isTimerFullscreen, setIsTimerFullscreen] = useState(false);
+
+  /* ── شريط التنقل: بيتقاس بالعرض الحقيقي ──────────────────────────
+     كل رابط بياخد عرضه المقاس، وأول ما المساحة تخلص الباقي بيروح
+     لقائمة «المزيد». مفيش رابط بيتغطى على رابط ولا اللوجو بيتزنق. */
+  const navAreaRef = useRef<HTMLDivElement | null>(null);
+  const measureRowRef = useRef<HTMLDivElement | null>(null);
+  const [visibleCount, setVisibleCount] = useState(99);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [searchInline, setSearchInline] = useState(true);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const area = navAreaRef.current;
+      const row = measureRowRef.current;
+      if (!area || !row) return;
+
+      const avail = area.clientWidth;
+      const items = Array.from(row.children) as HTMLElement[];
+      const widths = items.map((el) => el.offsetWidth);
+      const gap = 4;
+      const moreWidth = 92; // زر «المزيد» + المسافة قبله
+
+      let used = 0;
+      let count = 0;
+      for (const w of widths) {
+        if (used + w + gap <= avail) {
+          used += w + gap;
+          count += 1;
+        } else break;
+      }
+      if (count < widths.length) {
+        while (count > 0 && used + moreWidth > avail) {
+          count -= 1;
+          used -= widths[count] + gap;
+        }
+      }
+      setVisibleCount(count);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (navAreaRef.current) ro.observe(navAreaRef.current);
+    if (measureRowRef.current) ro.observe(measureRowRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1200px)");
+    const apply = () => setSearchInline(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const close = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest("[data-more-menu]")) setMoreOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [moreOpen]);
+
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleFullscreenEvent = (e: Event) => {
@@ -354,28 +425,105 @@ export function Header() {
               </h1>
             </motion.div>
 
-            {/* 2. المنتصف: الروابط */}
-            <div className="hidden lg:flex flex-1 justify-center items-center gap-1 xl:gap-2">
-              {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
-                const Icon = item.icon;
-                return (
-                  <motion.button
-                    key={item.path}
-                    onClick={() => navigate(item.path)}
-                    whileHover={animationsEnabled ? { scale: 1.03 } : {}}
-                    whileTap={animationsEnabled ? { scale: 0.97 } : {}}
-                    className={`relative px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent/60"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    <span>{item.label}</span>
-                  </motion.button>
-                );
-              })}
+            {/* 2. المنتصف: الروابط — عرض محسوب، والباقي في «المزيد» */}
+            <div
+              ref={navAreaRef}
+              className="relative hidden min-w-0 flex-1 items-center justify-center lg:flex"
+            >
+              <div className="flex min-w-0 items-center gap-1">
+                {navItems.slice(0, visibleCount).map((item) => {
+                  const isActive = location.pathname === item.path;
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.path}
+                      onClick={() => navigate(item.path)}
+                      className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+
+                {visibleCount < navItems.length && (
+                  <div className="relative shrink-0" data-more-menu>
+                    <button
+                      onClick={() => setMoreOpen((v) => !v)}
+                      aria-haspopup="menu"
+                      aria-expanded={moreOpen}
+                      className={`flex items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        moreOpen
+                          ? "bg-accent text-foreground"
+                          : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                      }`}
+                    >
+                      <span>المزيد</span>
+                      <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+                    </button>
+
+                    <AnimatePresence>
+                      {moreOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.14 }}
+                          role="menu"
+                          className="absolute end-0 top-full z-50 mt-1.5 w-56 overflow-hidden rounded-xl border border-hair bg-card p-1"
+                        >
+                          {navItems.slice(visibleCount).map((item) => {
+                            const Icon = item.icon;
+                            const isActive = location.pathname === item.path;
+                            return (
+                              <button
+                                key={item.path}
+                                role="menuitem"
+                                onClick={() => {
+                                  navigate(item.path);
+                                  setMoreOpen(false);
+                                }}
+                                className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start text-xs font-bold transition-colors cursor-pointer ${
+                                  isActive
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-sub hover:bg-accent/60 hover:text-ink"
+                                }`}
+                              >
+                                <Icon className="h-3.5 w-3.5 shrink-0" />
+                                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                              </button>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )}
+              </div>
+
+              {/* صف قياس مخفي: نفس ستايل الروابط، بيقرأ عرض كل واحد */}
+              <div
+                ref={measureRowRef}
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute start-0 top-0 flex items-center gap-1"
+              >
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <span
+                      key={item.path}
+                      className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-bold"
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span>{item.label}</span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
 
             {/* 3. أقصى اليسار: الأدمن، البحث، الدارك مود، وقائمة الموبايل */}
@@ -390,28 +538,27 @@ export function Header() {
                 <Shield className="h-4 w-4" />
               </button>
 
-              {/* بحث الديسكتوب */}
-              <motion.button
-                onClick={() => setSearchModalOpen(true)}
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                className="hidden lg:flex items-center space-x-2 rtl:space-x-reverse text-label text-muted-foreground hover:text-foreground bg-card hover:border-brand/40 px-3 py-1.5 rounded-lg transition-colors border border-hair cursor-pointer"
-              >
-                <Search className="h-3.5 w-3.5 text-primary" />
-                <span className="truncate max-w-[130px]">بحث سريع...</span>
-                <kbd className="text-[10px] bg-background px-1.5 py-0.5 rounded border border-border/60 text-muted-foreground font-mono">
-                  ⌘K
-                </kbd>
-              </motion.button>
-
-              {/* بحث الموبايل */}
-              <button
-                onClick={() => setSearchModalOpen(true)}
-                className="lg:hidden flex items-center justify-center w-8 h-8 rounded-lg border border-hair bg-card text-sub hover:text-ink transition-colors cursor-pointer"
-                aria-label="Search"
-              >
-                <Search className="h-4 w-4 text-primary" />
-              </button>
+              {/* بحث: حقل كامل لما المساحة تسمح، وأيقونة غير كده */}
+              {searchInline ? (
+                <button
+                  onClick={() => setSearchModalOpen(true)}
+                  className="hidden items-center gap-2 whitespace-nowrap rounded-lg border border-hair bg-card px-3 py-1.5 text-label text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground lg:flex cursor-pointer"
+                >
+                  <Search className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span className="truncate">بحث سريع...</span>
+                  <kbd className="shrink-0 rounded border border-border/60 bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                    ⌘K
+                  </kbd>
+                </button>
+              ) : (
+                <button
+                  onClick={() => setSearchModalOpen(true)}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-hair bg-card text-sub transition-colors hover:text-ink cursor-pointer"
+                  aria-label="بحث"
+                >
+                  <Search className="h-4 w-4 text-primary" />
+                </button>
+              )}
 
               {/* زر الثيم (مشترك موبايل وديسكتوب) */}
               <ThemeToggle />

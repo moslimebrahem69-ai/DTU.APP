@@ -491,3 +491,23 @@ body, html {
     width: auto;
   }
 }
+
+/* ── الموبايل: نفس المقاسات، خطوة أكبر ────────────────────────────────
+   على الشاشة الصغيرة كل حاجة كانت بتتقرأ من قريب أوي. بنرفع سلم الخط
+   كله بنسبة واحدة (10–15%) بدل ما نخترع مقاسات جديدة، فالهيراركي
+   بيفضل زي ما هو والفرق إنه يتقرأ من مسافة. */
+@media (max-width: 640px) {
+  .text-micro { font-size: 0.6875rem; line-height: 1.5; letter-spacing: 0.04em; }
+  .text-label { font-size: 0.75rem; line-height: 1.55; }
+  .text-body-sm { font-size: 0.78125rem; line-height: 1.65; }
+  .text-body { font-size: 0.875rem; line-height: 1.65; }
+  .text-title { font-size: 0.9375rem; line-height: 1.45; }
+  .text-head { font-size: 1.25rem; line-height: 1.35; }
+  .text-display { font-size: 2.125rem; line-height: 1; }
+
+  /* المقاسات الحرة اللي مستخدمة في الكروت والشارات */
+  .text-xs { font-size: 0.8125rem; line-height: 1.6; }
+  .text-sm { font-size: 0.9375rem; line-height: 1.6; }
+  .text-\[10px\] { font-size: 0.75rem; line-height: 1.5; }
+  .text-\[11px\] { font-size: 0.8125rem; line-height: 1.55; }
+}
