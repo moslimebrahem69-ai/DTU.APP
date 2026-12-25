@@ -124,10 +124,24 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
   }
 };
 
-/** فتح في تاب جديد — بيمنع الشاشة الفاضية اللي كانت بتطلع جوه التطبيق. */
+/**
+ * فتح في تاب جديد.
+ *
+ * window.open مع noopener بيرجّع null حسب المواصفة، فالاحتياطي القديم
+ * (location.assign) كان بيسحب التطبيق نفسه للينك — يعني المستخدم بيسيب
+ * التطبيق بدل ما يفتح تاب جنبه. بنستخدم <a target="_blank"> بدلها:
+ * المتصفح بيفتحها في تاب جديد ومفيش قيمة راجعة نقدر نغلط فيها.
+ */
 export function openInNewTab(url: string) {
-  const opened = window.open(url, '_blank', 'noopener,noreferrer');
-  if (!opened) window.location.assign(url);
+  if (!url) return;
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 /**

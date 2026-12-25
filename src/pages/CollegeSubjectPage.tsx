@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { openInNewTab } from '../utils/urlHelper';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { 
@@ -62,8 +63,10 @@ export function CollegeSubjectPage() {
   const yearTitle = yearId === 'year1' ? t('year1') : yearId === 'year2' ?  t('year2') : t('year3');
   const yearDescription = `جميع مواد الفرقة ${yearId === 'year1' ? 'الأولى' : yearId === 'year2' ? 'الثانية' : 'الثالثة'} قسم ${deptName}`;
 
+  /** ملفات المادة كلها لينكات خارجية (درايف في الأغلب). بتفتح في تاب جديد
+   *  عشان التطبيق يفضل مفتوح في التاب اللي معاه. */
   const handleOpenMaterial = (url: string) => {
-    window.open(url, '_self');
+    openInNewTab(url);
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
