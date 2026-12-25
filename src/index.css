@@ -683,9 +683,8 @@ body, html {
   --fc-card: var(--card);
   --fc-ink: var(--ink);
   --fc-edge: var(--hairline);
-  --fc-gap: #0c0f14;
-  --fc-fold-up: rgba(0, 0, 0, 0.34);
-  --fc-fold-down: rgba(0, 0, 0, 0.42);
+  --fc-crease: rgba(0, 0, 0, 0.07);
+  --fc-crease-move: rgba(0, 0, 0, 0.20);
   --fc-shade-face: rgba(0, 0, 0, 0.03);
   --fc-face-shadow: rgba(0, 0, 0, 0.12);
   display: flex;
@@ -701,9 +700,8 @@ body, html {
   --fc-card: #ffffff;
   --fc-ink: #14151a;
   --fc-edge: rgba(0, 0, 0, 0.09);
-  --fc-gap: #f4f5f7;
-  --fc-fold-up: rgba(0, 0, 0, 0.07);
-  --fc-fold-down: rgba(0, 0, 0, 0.12);
+  --fc-crease: rgba(0, 0, 0, 0.055);
+  --fc-crease-move: rgba(0, 0, 0, 0.16);
   --fc-shade-face: rgba(0, 0, 0, 0.035);
   --fc-face-shadow: rgba(0, 0, 0, 0.1);
 }
@@ -750,27 +748,38 @@ body, html {
   font-variant-numeric: tabular-nums;
 }
 
-/* المفصلة: نصين كارت بيتقابلوا. الفتحة بينهم بتبان باللي وراهم،
-   وفي ظل خفيف فوق وتحتها، فالرقم بيكمل عادي وبيبان كارتين مش خط مرسوم. */
+/* المفصلة: ثنية في الكارت، مش خط. مفيش أي حاجة معتمة بتترسم على وش الكارت:
+   تظليل ناعم ٣ بكسل من غير أي حرف حاد، فالرقم بيفضل رقم مطبوع واحد،
+   والثنية بتغمق شوية وقت الحركة بس. */
 .fc-seam {
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
-  height: 1.5px;
-  transform: translateY(-0.75px);
-  background: var(--fc-gap);
-  box-shadow: 0 -1px 2px var(--fc-fold-up), 0 1.5px 3px var(--fc-fold-down);
-  pointer-events: none;
-  z-index: 3;
-  transition: height 140ms ease, transform 140ms ease, box-shadow 140ms ease;
-}
-
-/* وقت الحركة المفصلة بتتعمّق لأنها شغالة */
-.fc-card.is-flipping .fc-seam {
   height: 3px;
   transform: translateY(-1.5px);
-  box-shadow: 0 -2px 3px var(--fc-fold-up), 0 2px 3px var(--fc-fold-down);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--fc-crease) 42%,
+    var(--fc-crease) 58%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  transition: height 140ms ease, background 140ms ease;
+}
+
+.fc-card.is-flipping .fc-seam {
+  height: 4px;
+  transform: translateY(-2px);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--fc-crease-move) 40%,
+    var(--fc-crease-move) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .fc-flap {
