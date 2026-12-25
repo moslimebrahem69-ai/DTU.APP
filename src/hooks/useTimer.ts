@@ -35,7 +35,7 @@ export function useTimer() {
           minutes: 25,
           seconds: 0,
           soundType: 'classic',
-          soundVolume: 0.9,
+          soundVolume: 1,
           pomodoroMode: true,
           workDuration: 25,
           breakDuration: 5,
@@ -59,6 +59,40 @@ export function useTimer() {
 
   const [timeLeft, setTimeLeft] = useState<number>(() => calculateTotalSeconds(settings, currentSession));
   const [isRunning, setIsRunning] = useState(false);
+
+  // قفل الشاشة: طول ما الجلسة شغالة الشاشة مش بتنطفي، عشان المنبّه يلاقي
+  // الصفحة حية. بيتفك أول ما الجلسة تقف أو تتوقف مؤقتاً أو تخلص.
+  useEffect(() => {
+    if (!isRunning || isPaused) return;
+    let lock: { release: () => Promise<void> } | null = null;
+    let cancelled = false;
+    const wakeLock = (navigator as Navigator & {
+      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+    }).wakeLock;
+    const acquire = async () => {
+      if (!wakeLock) return;
+      try {
+        const held = await wakeLock.request('screen');
+        if (cancelled) {
+          void held.release();
+          return;
+        }
+        lock = held;
+      } catch {
+        /* المتصفح رفض القفل، الجلسة بتكمل عادي */
+      }
+    };
+    void acquire();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !lock) void acquire();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      if (lock) void lock.release();
+    };
+  }, [isRunning, isPaused]);
   const [isPaused, setIsPaused] = useState(false);
 
   const workerRef = useRef<Worker | null>(null);
@@ -88,7 +122,7 @@ export function useTimer() {
           audioRef.current = null;
         }
         const audio = new Audio(src);
-        audio.volume = Math.min(1, Math.max(0, settings.soundVolume ?? 0.9));
+        audio.volume = Math.min(1, Math.max(0, settings.soundVolume ?? 1));
         audio.loop = options?.loop === true;
         void audio.play().catch(() => {
           /* المتصفح رافض يشغّل صوت قبل أي لمسة — بنسكت ومش بنكسر التايمر */

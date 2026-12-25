@@ -59,9 +59,10 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     linkedin: 'https://www.linkedin.com/company/creativa-hub-menofia',
     telegram: 'https://t.me/creativa_hub_menofia',
     whatsappGroup: 'https://chat.whatsapp.com/FffS5DQP8Sg9u9493g93rV',
+    facebookPage: 'https://www.facebook.com/creativahubmenoufia',
     facebookGroup: 'https://www.facebook.com/share/g/1AzxMcXZzF/',
     address: 'شبين الكوم — شارع استاد الجامعة الرياضي، أمام الصالة المغطاة، خلف مركز الخدمة العامة',
-    note: 'قنواته منشورة من الفرع نفسه: تيليجرام، مجتمع واتساب، ومجموعة فيسبوك',
+    note: 'قنواته منشورة من الفرع نفسه: تيليجرام، مجتمع واتساب، ومجموعة فيسبوك. صفحة فيسبوك الفرع مضافة كحساب تواصل، مش كمصدر رسمي',
   },
   {
     id: 'cairo-university',

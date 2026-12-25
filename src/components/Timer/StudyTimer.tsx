@@ -421,13 +421,13 @@ export function StudyTimer() {
                     min={0}
                     max={100}
                     step={5}
-                    value={Math.round((settings.soundVolume ?? 0.9) * 100)}
+                    value={Math.round((settings.soundVolume ?? 1) * 100)}
                     onChange={(e) => updateSettings('soundVolume', Number(e.target.value) / 100)}
                     className="h-1.5 w-full cursor-pointer accent-[var(--brand)]"
                     aria-label={t('volume')}
                   />
                   <span className="w-9 shrink-0 text-left text-[11px] font-bold tabular-nums text-muted-ink">
-                    {Math.round((settings.soundVolume ?? 0.9) * 100)}٪
+                    {Math.round((settings.soundVolume ?? 1) * 100)}٪
                   </span>
                 </div>
               </div>
