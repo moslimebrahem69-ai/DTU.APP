@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
+import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import {
   Lock,
   LogOut,
@@ -39,6 +40,7 @@ import {
   MessageSquare,
   Send,
   ShieldCheck,
+  CalendarDays,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Session } from "@supabase/supabase-js";
@@ -119,7 +121,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "upload_material";
+type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -1255,7 +1257,7 @@ export function AdminDashboard() {
         </AnimatePresence>
 
         {/* Main Navigation Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-5 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
           <button
             type="button"
             onClick={() => setActiveTab("manage_materials")}
@@ -1294,6 +1296,18 @@ export function AdminDashboard() {
 
           <button
             type="button"
+            onClick={() => setActiveTab("manage_trainings")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "manage_trainings"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <CalendarDays className="w-4 h-4 shrink-0" /> التدريبات والإيفنتس
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("upload_material")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "upload_material"
@@ -1304,6 +1318,15 @@ export function AdminDashboard() {
             <PlusCircle className="w-4 h-4 shrink-0" /> رفع ماتريال جديد
           </button>
         </div>
+
+        {/* ========================================================= */}
+        {/* TAB: TRAININGS & EVENTS */}
+        {/* ========================================================= */}
+        {activeTab === "manage_trainings" && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+            <TrainingsAdmin />
+          </motion.div>
+        )}
 
         {/* ========================================================= */}
         {/* TAB 1: MANAGE MATERIALS ARCHIVE */}

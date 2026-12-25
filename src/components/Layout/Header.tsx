@@ -22,6 +22,7 @@ import {
   Shield,
   Settings,
   UserRound,
+  CalendarDays,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -293,6 +294,12 @@ export function Header() {
       label: "خطط المذاكرة",
       icon: CheckSquare,
       desc: "قائمة المهام والأهداف اليومية",
+    },
+    {
+      path: "/trainings",
+      label: "التدريبات والإيفنتس",
+      icon: CalendarDays,
+      desc: "تدريبات وإيفنتات وكورسات بتتعلن من الكلية",
     },
     {
       path: "/timer",

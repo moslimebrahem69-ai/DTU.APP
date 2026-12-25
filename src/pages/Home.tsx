@@ -30,6 +30,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
+import { TrainingBanner } from '../components/Home/TrainingBanner';
 import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { FINALS_PLAN } from '../data/finalsData';
@@ -540,6 +541,9 @@ export function Home() {
           )}
         </button>
       </div>
+
+      {/* ── تدريب أو إيفنت قريب ─────────────────────────────────── */}
+      <TrainingBanner />
 
       {/* ── أقرب امتحان ─────────────────────────────────────────── */}
       <section className="rounded-2xl border border-brand-hair bg-brand-tint p-3.5">
