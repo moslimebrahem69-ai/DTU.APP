@@ -28,8 +28,14 @@ export interface CreativaBranch {
   pageLabel?: string;
   linkedin?: string;
   telegram?: string;
-  whatsapp?: string;
-  facebook?: string;
+  /** قناة واتساب (whatsapp.com/channel) */
+  whatsappChannel?: string;
+  /** جروب أو مجتمع واتساب (chat.whatsapp.com) */
+  whatsappGroup?: string;
+  /** صفحة فيسبوك */
+  facebookPage?: string;
+  /** مجموعة فيسبوك */
+  facebookGroup?: string;
   instagram?: string;
   /** تليفون منشور على صفحة الفرع */
   phone?: string;
@@ -52,8 +58,8 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-hub-menofia',
     telegram: 'https://t.me/creativa_hub_menofia',
-    whatsapp: 'https://chat.whatsapp.com/FffS5DQP8Sg9u9493g93rV',
-    facebook: 'https://www.facebook.com/share/g/1AzxMcXZzF/',
+    whatsappGroup: 'https://chat.whatsapp.com/FffS5DQP8Sg9u9493g93rV',
+    facebookGroup: 'https://www.facebook.com/share/g/1AzxMcXZzF/',
     address: 'شبين الكوم — شارع استاد الجامعة الرياضي، أمام الصالة المغطاة، خلف مركز الخدمة العامة',
     note: 'قنواته منشورة من الفرع نفسه: تيليجرام، مجتمع واتساب، ومجموعة فيسبوك',
   },
@@ -81,7 +87,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativamansoura',
     telegram: 'https://t.me/Creativa_Hub_Mansoura',
-    facebook: 'https://www.facebook.com/CreativaManoura/',
+    facebookPage: 'https://www.facebook.com/CreativaManoura/',
     address: 'جامعة المنصورة — بوابة توشكى، أمام كلية فنون جميلة',
     note: 'الفيسبوك والتيليجرام منشورين من قناة الفرع الرسمية',
   },
@@ -105,7 +111,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     cityEn: 'Tanta',
     tier: 2,
     linkedin: 'https://www.linkedin.com/company/creativa-tanta',
-    facebook: 'https://www.facebook.com/profile.php?id=351916734682408',
+    facebookPage: 'https://www.facebook.com/profile.php?id=351916734682408',
     note: 'الفيسبوك متأكد من محتواه (اسم الفرع وبرامج كريتيفا)',
   },
   {
@@ -119,7 +125,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     page: 'https://icealex.com/programs/creativa-damanhour/',
     pageLabel: 'صفحة الفرع عند المشغّل (icealex)',
     linkedin: 'https://www.linkedin.com/company/creativa-hub-damanhour',
-    facebook: 'https://www.facebook.com/profile.php?id=435564442969389',
+    facebookPage: 'https://www.facebook.com/profile.php?id=435564442969389',
     note: 'بيشغّله icealex',
   },
   {
@@ -133,7 +139,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     page: 'https://creativa.gov.eg/locations/banha/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-hub-benha',
-    facebook: 'https://www.facebook.com/profile.php?id=193505180520106',
+    facebookPage: 'https://www.facebook.com/profile.php?id=193505180520106',
     address: 'مراكز إبداع مصر الرقمية — جانب كلية حاسبات ومعلومات بجامعة بنها',
   },
   {
@@ -147,7 +153,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     page: 'https://creativa.gov.eg/locations/alexandria/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-hub-alexandria',
-    facebook: 'https://www.facebook.com/profile.php?id=100717223117494',
+    facebookPage: 'https://www.facebook.com/profile.php?id=100717223117494',
     address: '١ شارع محمود سلامة، كوم الدكة غرب، العطارين، الإسكندرية',
   },
   {
@@ -157,9 +163,11 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     cityAr: 'الإسماعيلية',
     govEn: 'Ismailia',
     cityEn: 'Ismailia',
-    tier: 2,
+    tier: 1,
     linkedin: 'https://www.linkedin.com/company/creativa-innovation-hub-ismailia',
-    facebook: 'https://www.facebook.com/profile.php?id=105909485095745',
+    facebookPage: 'https://www.facebook.com/Creativa.Hub.Ismailia',
+    instagram: 'https://www.instagram.com/creativa.ismailia/',
+    whatsappGroup: 'https://chat.whatsapp.com/LNibBSDonPz7Mhm3G6Vlae',
     phone: '01068044832',
     address: 'جامعة قناة السويس، الإسماعيلية',
     note: 'الفرع مذكور في قائمة معهد الاتصالات، من غير صفحة على موقع كريتيفا',
@@ -175,7 +183,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     page: 'https://creativa.gov.eg/locations/port-said/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-innovation-hub-portsaid',
-    facebook: 'https://www.facebook.com/profile.php?id=195069407028302',
+    facebookPage: 'https://www.facebook.com/profile.php?id=195069407028302',
   },
   {
     id: 'damietta',
@@ -195,11 +203,12 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     cityAr: 'بني سويف',
     govEn: 'Beni Suef',
     cityEn: 'Beni Suef',
-    tier: 2,
+    tier: 1,
     page: 'https://creativa.gov.eg/locations/bani-suef/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-innovation-hub-beni-suef',
-    facebook: 'https://www.facebook.com/profile.php?id=100643823124932',
+    facebookPage: 'https://www.facebook.com/profile.php?id=100643823124932',
+    whatsappChannel: 'https://whatsapp.com/channel/0029VazrqryFSAt4dQlxq500',
     phone: '01551421205',
     address: 'كريتيفا — سيلكون واحة، القرية التكنولوجية، بني سويف',
   },
@@ -213,7 +222,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     tier: 2,
     page: 'https://creativa.gov.eg/locations/fayoum/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
-    facebook: 'https://www.facebook.com/profile.php?id=213212291871567',
+    facebookPage: 'https://www.facebook.com/profile.php?id=213212291871567',
     address: 'الفيوم — شارع بلال، كلية تربية عام، مدخل كلية تربية',
   },
   {
@@ -226,7 +235,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     tier: 2,
     page: 'https://creativa.gov.eg/locations/minia/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
-    facebook: 'https://www.facebook.com/profile.php?id=106249288367380',
+    facebookPage: 'https://www.facebook.com/profile.php?id=106249288367380',
     phone: '01143334811',
     address: 'جامعة المنيا — بوابة الطريق الدائري، بجوار بنزينة وطنية، أمام كلية تربية نوعية',
   },
@@ -250,7 +259,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     tier: 2,
     page: 'https://creativa.gov.eg/locations/sohag/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
-    facebook: 'https://www.facebook.com/profile.php?id=105307708479844',
+    facebookPage: 'https://www.facebook.com/profile.php?id=105307708479844',
     address: 'جامعة سوهاج الجديدة بالكوامل، أمام كلية الهندسة',
   },
   {
@@ -263,7 +272,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     tier: 2,
     page: 'https://creativa.gov.eg/locations/qena/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
-    facebook: 'https://www.facebook.com/profile.php?id=107373271638976',
+    facebookPage: 'https://www.facebook.com/profile.php?id=107373271638976',
     phone: '01171262103',
   },
   {
@@ -276,7 +285,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     tier: 2,
     page: 'https://creativa.gov.eg/locations/aswan/',
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
-    facebook: 'https://www.facebook.com/profile.php?id=106579201658019',
+    facebookPage: 'https://www.facebook.com/profile.php?id=106579201658019',
     address: 'جامعة أسوان، صحارى، طريق المطار',
   },
   {

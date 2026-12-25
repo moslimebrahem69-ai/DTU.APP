@@ -3,6 +3,7 @@ import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
+import creativaMark from '../assets/creativa-tile.png';
 import {
   ArrowUpLeft,
   CalendarPlus,
@@ -206,10 +207,18 @@ export function TrainingsPage() {
             aria-selected={tab === key}
             type="button"
             onClick={() => setTab(key)}
-            className={`h-8 flex-1 rounded-lg text-label font-semibold transition-colors cursor-pointer ${
+            className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg text-label font-semibold transition-colors cursor-pointer ${
               tab === key ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
             }`}
           >
+            {key === 'creativa' && (
+              <img
+                src={creativaMark}
+                alt=""
+                aria-hidden="true"
+                className="h-[22px] w-[22px] shrink-0 rounded-[6px]"
+              />
+            )}
             {label}
           </button>
         ))}

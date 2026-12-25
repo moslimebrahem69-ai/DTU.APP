@@ -6,10 +6,11 @@ import {
   Instagram,
   Linkedin,
   MapPin,
-  MessageCircle,
+  Megaphone,
   Phone,
   Search,
   Send,
+  Users,
   X,
 } from 'lucide-react';
 import { CREATIVA_BRANCHES, type CreativaBranch } from '../../data/creativa';
@@ -26,12 +27,16 @@ interface Chip {
   primary?: boolean;
 }
 
+/** كل نوع قناة ليه شيبته واسمه: قناة واتساب مش جروب واتساب، ومجموعة
+ *  فيسبوك مش صفحة فيسبوك. */
 function chipsFor(branch: CreativaBranch): Chip[] {
   const chips: Chip[] = [];
   if (branch.page) chips.push({ label: 'صفحة الفرع', url: branch.page, Icon: ExternalLink, primary: true });
   if (branch.telegram) chips.push({ label: 'تيليجرام', url: branch.telegram, Icon: Send });
-  if (branch.whatsapp) chips.push({ label: 'واتساب', url: branch.whatsapp, Icon: MessageCircle });
-  if (branch.facebook) chips.push({ label: 'فيسبوك', url: branch.facebook, Icon: Facebook });
+  if (branch.whatsappChannel) chips.push({ label: 'قناة واتساب', url: branch.whatsappChannel, Icon: Megaphone });
+  if (branch.whatsappGroup) chips.push({ label: 'مجتمع واتساب', url: branch.whatsappGroup, Icon: Users });
+  if (branch.facebookPage) chips.push({ label: 'فيسبوك', url: branch.facebookPage, Icon: Facebook });
+  if (branch.facebookGroup) chips.push({ label: 'مجموعة فيسبوك', url: branch.facebookGroup, Icon: Users });
   if (branch.instagram) chips.push({ label: 'إنستجرام', url: branch.instagram, Icon: Instagram });
   if (branch.linkedin) chips.push({ label: 'لينكدإن', url: branch.linkedin, Icon: Linkedin });
   if (branch.phone) chips.push({ label: branch.phone, url: `tel:${branch.phone}`, Icon: Phone });
@@ -40,7 +45,15 @@ function chipsFor(branch: CreativaBranch): Chip[] {
 
 /** سطر واحد بس يوضح درجة الثقة، ومكتوب على حسب اللي معروض فعلاً. */
 function tierLine(branch: CreativaBranch): string {
-  const socials = [branch.telegram, branch.whatsapp, branch.facebook, branch.instagram, branch.linkedin].filter(Boolean);
+  const socials = [
+    branch.telegram,
+    branch.whatsappChannel,
+    branch.whatsappGroup,
+    branch.facebookPage,
+    branch.facebookGroup,
+    branch.instagram,
+    branch.linkedin,
+  ].filter(Boolean);
 
   if (branch.tier === 3) return 'مفيش صفحة أو حساب رسمي منشور للفرع ده';
   if (socials.length === 0) return 'الصفحة الرسمية للفرع — مفيش حسابات تانية منشورة';
