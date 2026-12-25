@@ -1,6 +1,7 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { ExternalLink, X } from 'lucide-react';
-import { openInNewTab, processUrlForEmbed } from '../../utils/urlHelper';
+import { isDriveUrl, openInNewTab, processUrlForEmbed } from '../../utils/urlHelper';
 
 interface UniversalViewerModalProps {
   title: string;
@@ -25,7 +26,7 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
   const vertical = aspect === 'vertical';
   const isVideo = aspect !== undefined;
 
-  return (
+  return createPortal(
     <div className="dtu-overlay fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 dir-rtl">
       <div
         className={`dtu-panel flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-hair bg-card ${
@@ -69,7 +70,9 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
             />
           ) : (
             <div className="flex h-full min-h-[280px] flex-col items-center justify-center gap-2 bg-canvas px-6 text-center">
-              <p className="text-body font-semibold text-ink">الموقع ده مش بيسمح بالعرض جوه التطبيق</p>
+              <p className="text-body font-semibold text-ink">
+                {isDriveUrl(targetUrl) ? 'جوجل درايف مش بيسمح بعرض صفحاته جوه التطبيق' : 'الموقع ده مش بيسمح بالعرض جوه التطبيق'}
+              </p>
               <p className="text-label text-muted-ink">افتحه في تاب جديد وهتلاقيه شغال عادي.</p>
               <button
                 onClick={() => openInNewTab(targetUrl)}
@@ -82,6 +85,7 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -3007,15 +3007,23 @@ export function AdminDashboard() {
                 <iframe
                   srcDoc={previewExam.html_code}
                   title={previewExam.title}
-                  sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"
+                  sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin"
                   className="w-full h-full border-0"
                 />
               ) : (
-                <iframe
-                  src={previewExam.exam_url || ""}
-                  title={previewExam.title}
-                  className="w-full h-full border-0"
-                />
+                <div className="flex h-full min-h-[280px] flex-col items-center justify-center gap-2 bg-canvas px-6 text-center">
+                  <p className="text-sm font-semibold text-ink">الاختبار ده لينك خارجي</p>
+                  <p className="text-xs text-muted-foreground">المعاينة بتفتح في تاب جديد — الروابط الخارجية مش بتتعرض جوه فريم.</p>
+                  <a
+                    href={previewExam.exam_url || ""}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 flex h-10 items-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    افتح الاختبار
+                  </a>
+                </div>
               )}
             </div>
           </div>

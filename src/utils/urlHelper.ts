@@ -27,6 +27,18 @@ const extractYouTubeId = (url: string): string | null => {
   return null;
 };
 
+/** جوجل درايف مش بيسمح بعرض صفحاته جوه iframe — بيبعت X-Frame-Options
+ *  و frame-ancestors، فالمتصفح بيطلع شاشة "refused to connect".
+ *  يعني أي لينك درايف لازم يفتح في تاب جديد، مهما كان شكله. */
+export const isDriveUrl = (url: string): boolean => {
+  if (!url) return false;
+  try {
+    return new URL(url).hostname.toLowerCase().endsWith('drive.google.com');
+  } catch {
+    return url.includes('drive.google.com');
+  }
+};
+
 export const processUrlForEmbed = (url: string): ProcessedUrl => {
   if (!url) return { type: 'external', embedUrl: '', originalUrl: '', isEmbeddable: false };
 
@@ -39,11 +51,12 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
       const folderId = url.includes('/folders/')
         ? url.split('/folders/')[1]?.split('?')[0]
         : url.split('id=')[1]?.split('&')[0];
+      // درايف مش بيتعرض جوه التطبيق: بيتفتح في تاب جديد بدل فريم مرفوض.
       return {
         type: 'drive_folder',
-        embedUrl: `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`,
+        embedUrl: url,
         originalUrl: url,
-        isEmbeddable: true,
+        isEmbeddable: false,
       };
     }
 
@@ -52,9 +65,9 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
       const fileId = url.split('/file/d/')[1]?.split('/')[0];
       return {
         type: 'drive_file',
-        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+        embedUrl: url,
         originalUrl: url,
-        isEmbeddable: true,
+        isEmbeddable: false,
       };
     }
 
