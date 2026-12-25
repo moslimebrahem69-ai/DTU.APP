@@ -3,20 +3,26 @@ import { motion } from 'framer-motion';
 import { toPng } from 'html-to-image';
 import download from 'downloadjs';
 import { 
-  Calendar, Clock, User, MapPin, Filter, Sparkles, CheckCircle2, Download
+  Calendar, Clock, User, MapPin, Filter, Sparkles, CheckCircle2, Download, ChevronDown
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { useTheme } from '../contexts/ThemeContext';
 import { PrintableSchedule } from '../components/Schedule/PrintableSchedule';
 import { PERIODS, DAYS_MAP, SCHEDULE_DATA } from '../data/scheduleData';
+import { useStudentProfile } from '../contexts/StudentProfileContext';
 
 
 export function SchedulePage() {
   const { animationsEnabled } = useTheme();
-  const [selectedSection, setSelectedSection] = useState<number>(1);
+  const { profile } = useStudentProfile();
+  // الجدول بيبدأ على سكشن الطالب اللي سجّله في أول تشغيل.
+  const [selectedSection, setSelectedSection] = useState<number>(profile?.section ?? 1);
   const [selectedDay, setSelectedDay] = useState<'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'ALL'>('ALL');
+  // شريط السكاشن مقفول افتراضيًا: الطالب شايف سكشننه، ويفتحه بس لو عايز يغيّره.
+  const [sectionPickerOpen, setSectionPickerOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const scheduleRef = useRef<HTMLDivElement>(null);
+
 
   const handleSelectToday = () => {
     const todayIndex = new Date().getDay();
@@ -93,7 +99,7 @@ export function SchedulePage() {
           <span>جدول محاضرات وسكاشن الفرقة الثانية - ميكاترونكس</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black text-foreground">
-          الجدول الدراسي التفاعلي 📅
+          الجدول الدراسي التفاعلي
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
           اختر رقم السكشن واليوم لمشاهدة جميع المحاضرات والسكاشن الخاصة بك بدقة متناهية
@@ -111,12 +117,22 @@ export function SchedulePage() {
         <div className="space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1.5">
-                <Filter className="h-4 w-4 text-primary" /> اختر رقم السكشن (1 - 13):
-              </span>
+              <button
+                type="button"
+                onClick={() => setSectionPickerOpen((open) => !open)}
+                className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1.5 cursor-pointer"
+              >
+                <Filter className="h-4 w-4 text-primary" /> تغيير السكشن (1 - 13)
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${
+                    sectionPickerOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
               {selectedSection !== 0 && (
                 <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                  تم اختيار سكشن {selectedSection}
+                  {selectedSection === profile?.section ? 'سكشنك' : 'تم اختيار سكشن'}{' '}
+                  {selectedSection.toLocaleString('ar-EG')}
                 </span>
               )}
             </div>
@@ -137,6 +153,7 @@ export function SchedulePage() {
             )}
           </div>
 
+          {sectionPickerOpen && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar">
             <button
               onClick={() => setSelectedSection(0)}
@@ -162,6 +179,7 @@ export function SchedulePage() {
               </button>
             ))}
           </div>
+          )}
         </div>
 
         {/* Days Filter Buttons */}

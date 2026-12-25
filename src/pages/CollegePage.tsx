@@ -1,9 +1,24 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Users, Cpu, Zap, Snowflake, Wrench, Car, Leaf, Droplets } from 'lucide-react';
+import {
+  BookOpen,
+  Users,
+  Cpu,
+  Zap,
+  Snowflake,
+  Wrench,
+  Car,
+  Leaf,
+  Droplets,
+  ChevronDown,
+  ChevronLeft,
+} from 'lucide-react';
 import { collegeData } from '../data/collegeData';
 import { useTheme } from '../contexts/ThemeContext';
+import { useStudentProfile } from '../contexts/StudentProfileContext';
+import { findDept, findYear } from '../lib/studentProfile';
 import { GlobalSearch } from '../components/Common/GlobalSearch';
 
 // Icon mapping dictionary
@@ -21,103 +36,120 @@ export function CollegePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { animationsEnabled } = useTheme();
+  const { profile } = useStudentProfile();
+  const [showAllYears, setShowAllYears] = useState(false);
+
+  const myYear = findYear(profile?.yearId ?? null);
+  const myDept = findDept(profile?.yearId, profile?.deptId);
+  const otherYears = collegeData.filter((year) => year.id !== profile?.yearId);
 
   return (
-    <div className="space-y-4 sm:space-y-6 pt-2 pb-8">
-      {/* Page Header & Global Search */}
+    <div className="space-y-3 pb-8 pt-1">
+      {/* العنوان + البحث */}
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         className="space-y-2.5"
       >
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('collegeSubjects')}</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            مواد الكلية منظمة بطريقة سهلة للوصول السريع
+          <h1 className="text-head font-bold text-ink">المقررات</h1>
+          <p className="mt-0.5 text-label text-muted-ink">
+            مواد فرقتك وقسمك، وباقي الفرق لو حبيت تبص عليها.
           </p>
         </div>
-
-        {/* Global Search Component */}
-        <div className="pt-1">
-          <GlobalSearch />
-        </div>
+        <GlobalSearch />
       </motion.div>
 
-      {/* Academic Years & Departments Section */}
-      <div className="space-y-5 sm:space-y-8">
-        {collegeData.map((year, yearIndex) => (
-          <motion.div
-            key={year.id}
-            initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: animationsEnabled ? yearIndex * 0.08 : 0 }}
-          >
-            {/* Year Title */}
-            <h2 className="text-base sm:text-lg font-bold text-foreground mb-2.5 flex items-center">
-              <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 rtl:ml-1.5 text-primary" />
-              {t(year.nameKey)}
-            </h2>
-            
-            {/* Departments Grid: 2 columns on mobile, 3 on tablet/desktop */}
-            <div className="college-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
-              {year.departments.map((dept, deptIndex) => {
-                const DeptIcon = departmentIcons[dept.id as keyof typeof departmentIcons] || Users;
-                
-                return (
-                  <motion.button
-                    key={dept.id}
-                    onClick={() => {
-                      if (dept.enabled) {
-                        navigate(`/college/${year.id}/${dept.id}`);
-                      }
-                    }}
-                    initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: animationsEnabled ? (yearIndex * 0.08 + deptIndex * 0.04) : 0 }}
-                    whileHover={animationsEnabled && dept.enabled ? { y: -2 } : {}}
-                    disabled={!dept.enabled}
-                    className={`relative bg-card border border-border/80 rounded-xl p-3 sm:p-4 text-right transition-all duration-200 flex flex-col justify-between ${
-                      dept.enabled 
-                        ? 'hover:shadow-md cursor-pointer active:scale-[0.98]' 
-                        : 'opacity-60 cursor-not-allowed'
-                    }`}
-                  >
-                    <div>
-                      {/* Department Icon & Status Light */}
-                      <div className="flex items-center justify-between mb-2">
-                        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                          dept.enabled 
-                            ? 'bg-primary/10 text-primary' 
-                            : 'bg-muted text-muted-foreground'
-                        }`}>
-                          <DeptIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-                        </div>
-                        
-                        {dept.enabled && (
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                          </span>
-                        )}
-                      </div>
+      {/* مواد الطالب — من بياناته اللي سجّلها */}
+      {myYear && myDept && (
+        <motion.button
+          initial={animationsEnabled ? { y: 10, opacity: 0 } : {}}
+          animate={{ y: 0, opacity: 1 }}
+          onClick={() => navigate(`/college/${myYear.id}/${myDept.id}`)}
+          className="flex w-full items-center gap-3 rounded-2xl border border-brand-hair bg-brand-tint px-3.5 py-3 text-start cursor-pointer"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
+            <BookOpen className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-micro font-semibold text-brand">مقرراتك</span>
+            <span className="mt-0.5 block truncate text-body font-bold text-ink">
+              {myYear.name} · {myDept.name}
+            </span>
+            <span className="mt-0.5 block text-micro text-sub">
+              سكشن {(profile?.section ?? 0).toLocaleString('ar-EG')}، اضغط تفتح المواد
+            </span>
+          </span>
+          <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
+        </motion.button>
+      )}
 
-                      {/* Department Name */}
-                      <h3 className="font-bold text-xs sm:text-sm text-foreground line-clamp-1 mb-0.5">
-                        {t(dept.nameKey)}
-                      </h3>
-                    </div>
-                    
-                    {/* Status Subtitle */}
-                    <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-1">
-                      {dept.enabled ? 'عرض المواد' : t('comingSoon')}
-                    </p>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      {/* باقي الفرق — مقفولة افتراضيًا عشان الصفحة تفضل على مقررات الطالب */}
+      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+        <button
+          type="button"
+          onClick={() => setShowAllYears((prev) => !prev)}
+          className="flex w-full items-center gap-2 px-3.5 py-3 text-start cursor-pointer"
+        >
+          <span className="text-body font-semibold text-ink">تصفح باقي الفرق</span>
+          <span className="text-micro text-muted-ink">
+            {(collegeData.length - 1).toLocaleString('ar-EG')} فرق
+          </span>
+          <ChevronDown
+            className={`ms-auto h-4 w-4 shrink-0 text-muted-ink transition-transform ${
+              showAllYears ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {showAllYears && (
+          <div className="space-y-3 border-t border-hair p-3.5">
+            {otherYears.map((year) => (
+              <div key={year.id}>
+                <h2 className="mb-1.5 flex items-center gap-1.5 text-label font-semibold text-sub">
+                  <BookOpen className="h-3.5 w-3.5 text-muted-ink" />
+                  {t(year.nameKey)}
+                </h2>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {year.departments.map((dept) => {
+                    const DeptIcon = departmentIcons[dept.id as keyof typeof departmentIcons] || Users;
+                    return (
+                      <button
+                        key={dept.id}
+                        onClick={() => {
+                          if (dept.enabled) navigate(`/college/${year.id}/${dept.id}`);
+                        }}
+                        disabled={!dept.enabled}
+                        className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-start transition-colors ${
+                          dept.enabled
+                            ? 'border-hair bg-card hover:border-brand/40 cursor-pointer'
+                            : 'cursor-not-allowed border-hair opacity-55'
+                        }`}
+                      >
+                        <span
+                          className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
+                            dept.enabled ? 'bg-brand-tint text-brand' : 'bg-muted text-muted-ink'
+                          }`}
+                        >
+                          <DeptIcon className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-label font-semibold text-ink">
+                            {t(dept.nameKey)}
+                          </span>
+                          <span className="block truncate text-[9px] text-muted-ink">
+                            {dept.enabled ? 'عرض المواد' : t('comingSoon')}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

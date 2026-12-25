@@ -27,13 +27,14 @@ import {
   Flame,
   Clock,
   TrendingUp,
-  Check,
   ArrowLeft,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
 import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { FINALS_PLAN } from '../data/finalsData';
+import { useStudentProfile } from '../contexts/StudentProfileContext';
+import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { todayFocusMinutes, DAILY_GOAL_MINUTES } from '../lib/focusLog';
 
@@ -90,14 +91,6 @@ const tools = [
   { id: 'exams', title: 'الاختبارات', icon: FileCheck2, route: '/exams' },
   { id: 'platforms', title: 'المنصات', icon: GraduationCap, route: '/platforms' },
   { id: 'timer', title: 'المؤقت', icon: Timer, route: '/timer' },
-];
-
-/* مهام الرئيسية — محتوى مؤقت لحد ما يبقى فيه مصدر حقيقي للمهام */
-const TASKS_KEY = 'dtu-home-tasks-v1';
-const PLACEHOLDER_TASKS = [
-  { id: 't1', title: 'حل شيت 4 — تحليل الدوائر', when: 'اليوم' },
-  { id: 't2', title: 'مراجعة محاضرة الشبكات', when: 'غدًا' },
-  { id: 't3', title: 'تسليم تقرير المعمل', when: 'الاثنين' },
 ];
 
 const DAY_LABEL: Record<string, string> = {
@@ -167,22 +160,16 @@ function nextClassFor(section: number, now = new Date()) {
 
 export function Home() {
   const navigate = useNavigate();
+  const { profile } = useStudentProfile();
 
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [selectedYearFilter, setSelectedYearFilter] = useState<string>(() => {
-    return localStorage.getItem('dtu-student-year') || 'all';
+    return localStorage.getItem('dtu-student-year') || profile?.yearId || 'all';
   });
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [expandedAnnId, setExpandedAnnId] = useState<string | null>(null);
   const [examPanelOpen, setExamPanelOpen] = useState(false);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
-  const [doneTasks, setDoneTasks] = useState<Record<string, boolean>>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(TASKS_KEY) || '{}');
-    } catch {
-      return {};
-    }
-  });
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
       return Notification.permission;
@@ -203,7 +190,7 @@ export function Home() {
   const [commentsByAnn, setCommentsByAnn] = useState<Record<string, AnnouncementComment[]>>({});
   const [loadingCommentsId, setLoadingCommentsId] = useState<string | null>(null);
   const [studentName, setStudentName] = useState<string>(() => {
-    return localStorage.getItem('dtu-student-name') || '';
+    return localStorage.getItem('dtu-student-name') || profile?.fullName || '';
   });
   const [commentInput, setCommentInput] = useState<string>('');
   const [submittingComment, setSubmittingComment] = useState<boolean>(false);
@@ -211,7 +198,10 @@ export function Home() {
   /* ── البيانات الحقيقية ─────────────────────────────────────────── */
   const nextExam = useMemo(() => {
     const today = new Date();
-    const fromPlan = FINALS_PLAN.map((e) => ({
+    const fromPlan = FINALS_PLAN.filter(
+      (e) =>
+        (!e.yearId || e.yearId === profile?.yearId) && (!e.deptId || e.deptId === profile?.deptId)
+    ).map((e) => ({
       id: e.id,
       name: e.course,
       date: e.date,
@@ -228,12 +218,13 @@ export function Home() {
       n: daysLeft(e.date, today),
     }));
     return [...fromPlan, ...fromUser].filter((e) => e.n >= 0).sort((a, b) => a.n - b.n)[0] ?? null;
-  }, []);
+  }, [profile?.yearId, profile?.deptId]);
 
   const nextClass = useMemo(() => {
-    const section = Number(localStorage.getItem('dtu-student-section') || 1);
-    return nextClassFor(section || 1);
-  }, []);
+    return nextClassFor(profile?.section ?? 1);
+  }, [profile?.section]);
+
+  const studentFirstName = useMemo(() => profileFirstName(profile?.fullName ?? ''), [profile?.fullName]);
 
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
@@ -259,7 +250,6 @@ export function Home() {
   }, [nextExam]);
 
   const focusPercent = Math.min(100, Math.round((focusMinutes / DAILY_GOAL_MINUTES) * 100));
-  const tasksDone = PLACEHOLDER_TASKS.filter((task) => doneTasks[task.id]).length;
 
   useEffect(() => {
     const onVisible = () => {
@@ -268,10 +258,6 @@ export function Home() {
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
-
-  useEffect(() => {
-    localStorage.setItem(TASKS_KEY, JSON.stringify(doneTasks));
-  }, [doneTasks]);
 
   /* ── إعلانات المنصة (Supabase) ─────────────────────────────────── */
   useEffect(() => {
@@ -538,7 +524,7 @@ export function Home() {
         </div>
         <div className="min-w-0">
           <div className="truncate text-title font-bold text-ink">
-            {greeting}{studentName ? `، ${studentName}` : ''}
+            {greeting}{studentFirstName ? `، ${studentFirstName}` : ''}
           </div>
           <div className="text-micro text-muted-ink">{todayLabel}</div>
         </div>
@@ -653,37 +639,6 @@ export function Home() {
           <div className="mt-1 text-micro text-muted-ink">الهدف {DAILY_GOAL_MINUTES} دقيقة</div>
         </div>
       </div>
-
-      {/* ── المهام ─────────────────────────────────────────────── */}
-      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
-        <div className="flex items-baseline justify-between px-3 pb-1.5 pt-2.5">
-          <h2 className="text-body font-bold text-ink">المهام</h2>
-          <span className="text-micro text-muted-ink tnum">{tasksDone} من {PLACEHOLDER_TASKS.length}</span>
-        </div>
-        {PLACEHOLDER_TASKS.map((task) => {
-          const done = !!doneTasks[task.id];
-          return (
-            <button
-              key={task.id}
-              type="button"
-              onClick={() => setDoneTasks((prev) => ({ ...prev, [task.id]: !prev[task.id] }))}
-              className="flex w-full items-center gap-2 border-t border-hair px-3 py-2 text-start cursor-pointer"
-            >
-              <span
-                className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[5px] border ${
-                  done ? 'border-brand bg-brand text-brand-ink' : 'border-[#CFD3DC]'
-                }`}
-              >
-                {done && <Check className="h-2.5 w-2.5" />}
-              </span>
-              <span className={`truncate text-body-sm font-medium ${done ? 'text-muted-ink line-through' : 'text-ink'}`}>
-                {task.title}
-              </span>
-              <span className="ms-auto shrink-0 text-micro text-muted-ink">{task.when}</span>
-            </button>
-          );
-        })}
-      </section>
 
       {/* ── الأدوات ────────────────────────────────────────────── */}
       <section className="overflow-hidden rounded-2xl border border-hair bg-card">

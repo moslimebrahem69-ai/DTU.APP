@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bot } from 'lucide-react';
 import { Layout } from './components/Layout/Layout';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { StudentProfileProvider, useStudentProfile } from './contexts/StudentProfileContext';
+import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
 import { LoadingSpinner } from './components/Common/LoadingSpinner';
 import { supabase } from './lib/supabase';
@@ -24,6 +26,7 @@ const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ defa
 const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
 const CourseExamsPage = lazy(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
 const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 // مكون شاشة التحميل
 function AppLoader({ onLoaded }: { onLoaded: () => void }) {
@@ -69,7 +72,8 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
   );
 }
 
-function App() {
+function AppContent() {
+  const { profile } = useStudentProfile();
   const [appIsReady, setAppIsReady] = useState(() => {
     return sessionStorage.getItem('dtu_loaded') === 'true';
   });
@@ -127,11 +131,15 @@ function App() {
   }, []);
 
   return (
-    <ThemeProvider>
+    <>
       <AnimatePresence>
         {!appIsReady && <AppLoader onLoaded={() => setAppIsReady(true)} />}
       </AnimatePresence>
 
+      {/* أول تشغيل: مفيش تطبيق غير بعد ما الطالب يسجّل بياناته */}
+      {appIsReady && !profile && <ProfileGate />}
+
+      {appIsReady && profile && (
       <Router>
         <Layout>
           <Suspense fallback={
@@ -154,14 +162,24 @@ function App() {
               {/* مسارات قسم الاختبارات الإلكترونية */}
               <Route path="/exams" element={<ExamsPage />} />
               <Route path="/exams/:deptId/:yearId/:semesterId/:courseId" element={<CourseExamsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </Layout>
       </Router>
-    </ThemeProvider>
+      )}
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <StudentProfileProvider>
+        <AppContent />
+      </StudentProfileProvider>
+    </ThemeProvider>
+  );
+}

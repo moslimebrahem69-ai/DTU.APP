@@ -27,6 +27,7 @@ import {
   Department,
   Course,
 } from "../../data/collegeData";
+import { useStudentProfile } from "../../contexts/StudentProfileContext";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -56,8 +57,10 @@ function getCoursesForYearAndDept(
 
 export function ExamsPage() {
   const navigate = useNavigate();
-  const [selectedYearId, setSelectedYearId] = useState<string | null>(null);
-  const [selectedDeptId, setSelectedDeptId] = useState<string | null>(null);
+  const { profile } = useStudentProfile();
+  // الاختبارات بتفتح على فرقة الطالب وقسمه، والبريدف كرامب يرجّعه لأي حاجة تانية.
+  const [selectedYearId, setSelectedYearId] = useState<string | null>(profile?.yearId ?? null);
+  const [selectedDeptId, setSelectedDeptId] = useState<string | null>(profile?.deptId ?? null);
   const [selectedSemKey, setSelectedSemKey] = useState<"semester1" | "semester2" | null>(null);
 
   const selectedYear = collegeData.find((y: Year) => y.id === selectedYearId);

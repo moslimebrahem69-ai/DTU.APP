@@ -20,6 +20,8 @@ import {
   CheckSquare,
   Calendar,
   Shield,
+  Settings,
+  UserRound,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -27,6 +29,8 @@ import { Button } from "../ui/button";
 import { useTheme } from "../../contexts/ThemeContext";
 import { ThemeToggle } from "../Common/ThemeToggle";
 import { globalSearch } from "../../data/collegeData";
+import { useStudentProfile } from "../../contexts/StudentProfileContext";
+import { describeProfile, firstName as profileFirstName } from "../../lib/studentProfile";
 
 const normalizeArabicText = (text: string) => {
   if (!text) return "";
@@ -146,6 +150,7 @@ export function Header() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const { profile } = useStudentProfile();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -300,6 +305,12 @@ export function Header() {
       label: "الجدول الدراسي",
       icon: Calendar,
       desc: "جدول المحاضرات والسكاشن التفاعلي",
+    },
+    {
+      path: "/settings",
+      label: "الإعدادات",
+      icon: Settings,
+      desc: "بياناتك الدراسية والمظهر",
     },
   ];
 
@@ -457,6 +468,29 @@ export function Header() {
                     <X className="h-5 w-5" />
                   </button>
                 </div>
+
+                {/* بيانات الطالب — من أول تشغيل، وتتعدل من الإعدادات */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate("/settings#edit");
+                    setMobileDrawerOpen(false);
+                  }}
+                  className="flex w-full items-center gap-2.5 border-b border-hair px-4 py-3 text-start cursor-pointer"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+                    <UserRound className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-body font-semibold text-ink">
+                      {profileFirstName(profile?.fullName ?? '') || 'بياناتي'}
+                    </span>
+                    <span className="block truncate text-micro text-muted-ink">
+                      {describeProfile(profile)}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-micro font-semibold text-brand">تعديل</span>
+                </button>
 
                 {/* Mobile Navigation List */}
                 <div className="p-3 space-y-1.5 overflow-y-auto max-h-[calc(100vh-130px)]">
