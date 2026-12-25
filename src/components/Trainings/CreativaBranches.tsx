@@ -32,6 +32,8 @@ interface Chip {
 function chipsFor(branch: CreativaBranch): Chip[] {
   const chips: Chip[] = [];
   if (branch.page) chips.push({ label: 'صفحة الفرع', url: branch.page, Icon: ExternalLink, primary: true });
+  // التليفون تاني واحد: أقصر طريق للتواصل، وبيخلي صفوف الشيبس تتقفل من غيره لوحده.
+  if (branch.phone) chips.push({ label: branch.phone, url: `tel:${branch.phone}`, Icon: Phone });
   if (branch.telegram) chips.push({ label: 'تيليجرام', url: branch.telegram, Icon: Send });
   if (branch.whatsappChannel) chips.push({ label: 'قناة واتساب', url: branch.whatsappChannel, Icon: Megaphone });
   if (branch.whatsappGroup) chips.push({ label: 'مجتمع واتساب', url: branch.whatsappGroup, Icon: Users });
@@ -39,7 +41,6 @@ function chipsFor(branch: CreativaBranch): Chip[] {
   if (branch.facebookGroup) chips.push({ label: 'مجموعة فيسبوك', url: branch.facebookGroup, Icon: Users });
   if (branch.instagram) chips.push({ label: 'إنستجرام', url: branch.instagram, Icon: Instagram });
   if (branch.linkedin) chips.push({ label: 'لينكدإن', url: branch.linkedin, Icon: Linkedin });
-  if (branch.phone) chips.push({ label: branch.phone, url: `tel:${branch.phone}`, Icon: Phone });
   return chips;
 }
 
@@ -70,7 +71,7 @@ function BranchCard({ branch, index }: { branch: CreativaBranch; index: number }
       initial={enterState}
       animate={enterDone}
       transition={enterTransition(index)}
-      className="flex flex-col rounded-2xl border border-hair bg-card p-3.5"
+      className="rounded-2xl border border-hair bg-card p-3.5"
     >
       <h3 className="text-body font-bold leading-snug text-ink">{branch.nameAr}</h3>
       <p className="mt-0.5 flex items-center gap-1 text-micro text-muted-ink">
@@ -83,9 +84,9 @@ function BranchCard({ branch, index }: { branch: CreativaBranch; index: number }
       {branch.address && <p className="mt-1 text-micro leading-relaxed text-sub">{branch.address}</p>}
       {branch.note && <p className="mt-1 text-micro leading-relaxed text-muted-ink">{branch.note}</p>}
 
-      <div className="mt-auto">
+      <div>
         {chips.length > 0 ? (
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             {chips.map(({ label, url, Icon, primary }) => (
               <a
                 key={label}
@@ -166,7 +167,7 @@ export function CreativaBranches() {
               <h2 className="px-0.5 text-micro font-semibold text-muted-ink">
                 القاهرة الكبرى والدلتا <span className="tnum">({near.length})</span>
               </h2>
-              <Stagger name="creativa-near" className="grid items-stretch gap-2 lg:grid-cols-2">
+              <Stagger name="creativa-near" className="grid items-start gap-2 lg:grid-cols-2">
                 {near.map((branch, i) => (
                   <BranchCard key={branch.id} branch={branch} index={i} />
                 ))}
@@ -179,7 +180,7 @@ export function CreativaBranches() {
               <h2 className="px-0.5 text-micro font-semibold text-muted-ink">
                 باقي الجمهورية <span className="tnum">({rest.length})</span>
               </h2>
-              <Stagger name="creativa-rest" className="grid items-stretch gap-2 lg:grid-cols-2">
+              <Stagger name="creativa-rest" className="grid items-start gap-2 lg:grid-cols-2">
                 {rest.map((branch, i) => (
                   <BranchCard key={branch.id} branch={branch} index={i} />
                 ))}
