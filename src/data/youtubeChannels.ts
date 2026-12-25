@@ -55,16 +55,6 @@ export const youtubeCategories = {
 
 export const youtubeChannelsData: YouTubeChannel[] = [
   {
-    id: '1',
-    name: 'شرح ميكاترونيكس - Mechatronics Egypt',
-    description: 'شرح عملي وتطبيقي لدورات الهيدروليك، النيوماتيك، وأساسيات التحكم الآلي.',
-    url: 'https://www.youtube.com/@MechatronicsEgypt',
-    category: 'mechatronics',
-    language: 'ar',
-    tags: ['mechatronics', 'hydraulics', 'pneumatics', 'automation'],
-    iconName: 'Cpu'
-  },
-  {
     id: '2',
     name: 'GreatScott!',
     description: 'مشاريع إلكترونيات تخصصية، اختبار المكونات، وتصميم الدوائر الكهربائية عملياً.',
@@ -76,12 +66,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '3',
-    name: 'شرح PLC بالعربي - Eng. Ahmed Elgammal',
-    description: 'سلاسل كاملة لشرح برمجيات الـ PLC (Siemens, Delta) وشاشات HMI والإنفرترات.',
-    url: 'https://www.youtube.com/@AhmedElgammalPLC',
+    name: 'PLC بالعربي',
+    description: 'شرح برمجة PLC بالعربي على TIA Portal: المؤقتات، العدادات، Data Blocks، وAnalog Input بتطبيقات عملية.',
+    url: 'https://www.youtube.com/@PLCinArabic',
     category: 'mechatronics',
     language: 'ar',
-    tags: ['plc', 'siemens', 'automation', 'hmi'],
+    tags: ['plc', 'tia-portal', 'automation', 'siemens'],
     iconName: 'Cpu'
   },
   {
@@ -106,12 +96,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '6',
-    name: 'العربي للهيدروليك والنيوماتيك',
-    description: 'شرح قراءة المخططات الهيدروليكية وعناصر التحكم والمحابس والصمامات الصناعية.',
-    url: 'https://www.youtube.com/@HydraulicArabic',
+    name: 'هيدروليكي بالعربي',
+    description: 'أنواع الصمامات والمضخات الهيدروليكية وطريقة بناء نظام هيدروليكي، بشرح مبسط ورسوم متحركة.',
+    url: 'https://www.youtube.com/@HydraulicsArabic',
     category: 'mechatronics',
     language: 'ar',
-    tags: ['hydraulics', 'valves', 'industrial'],
+    tags: ['hydraulics', 'valves', 'pumps', 'industrial'],
     iconName: 'Wrench'
   },
   {
@@ -136,12 +126,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '9',
-    name: 'تبريد وتكييف بالعربي - Eng. Mohamed Al-Ansi',
-    description: 'شرح مادة التبريد والتكييف للطلاب وحساب أحمال التكييف والدورات المركبة.',
-    url: 'https://www.youtube.com/@HVACArabicCourses',
+    name: 'بالعربي Hvac',
+    description: 'أساسيات التبريد والتكييف: انتقال الحرارة، الشيلرات، الضواغط، ووحدات مناولة الهواء.',
+    url: 'https://www.youtube.com/@hvacbl3raby',
     category: 'hvac',
     language: 'ar',
-    tags: ['hvac', 'cooling-load', 'arabic', 'ducts'],
+    tags: ['hvac', 'chillers', 'compressors', 'refrigeration'],
     iconName: 'Snowflake'
   },
   {
@@ -165,16 +155,6 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     iconName: 'Wrench'
   },
   {
-    id: '12',
-    name: 'اسطمبات الحقن والتصنيع - Mold Design Arabic',
-    description: 'شرح تصميم اسطمبات حقن البلاستيك، الصاج (Stamping Dies)، وعناصر الـ Core & Cavity.',
-    url: 'https://www.youtube.com/@MoldDesignArabic',
-    category: 'molds_cnc',
-    language: 'ar',
-    tags: ['molds', 'plastic', 'dies', 'injection'],
-    iconName: 'Wrench'
-  },
-  {
     id: '13',
     name: 'NYC CNC',
     description: 'تعليم برنامج Fusion 360، الـ CAM Milling، واستراتيجيات التشغيل الميكانيكي.',
@@ -186,12 +166,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '14',
-    name: 'تكنولوجيا التشغيل وCNC - د. محمد صابر',
-    description: 'دروس أكاديمية وعملية لعمليات القطع، المخارط، الفرايز، وكتابة أسطر البرمجة.',
-    url: 'https://www.youtube.com/@CNCMachiningArabic',
+    name: 'MOHAMED ABOUSALAH',
+    description: 'تعلّم الماستركام (Mastercam) بالعربي: الخراطة، الـ 5 axis، وتعويض الأدوات خطوة بخطوة.',
+    url: 'https://www.youtube.com/@cncprosolutions',
     category: 'molds_cnc',
     language: 'ar',
-    tags: ['machining', 'cnc', 'lathe', 'gcode'],
+    tags: ['cnc', 'mastercam', 'lathe', '5-axis'],
     iconName: 'Wrench'
   },
   {
@@ -206,12 +186,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '16',
-    name: 'تكنولوجيا السيارات والأوتوترونيكس - Eng. Mohamed Masoud',
-    description: 'شرح منظومات السيارات الحديثة، الحساسات، المحركات، وحساسات الـ ECU.',
-    url: 'https://www.youtube.com/@AutotronicsArabic',
+    name: 'كهرباء السيارات مع علاء',
+    description: 'أعطال كهرباء السيارات الحقيقية: لمبة التشيك، حساسات الكامة، VVT، وتسريب الكهرباء.',
+    url: 'https://www.youtube.com/@AlaaAutoElectric',
     category: 'autotronics',
     language: 'ar',
-    tags: ['ecu', 'sensors', 'autotronics', 'car-repair'],
+    tags: ['automotive', 'electrics', 'diagnostics', 'sensors'],
     iconName: 'Car'
   },
   {
@@ -246,12 +226,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '20',
-    name: 'طاقة متجددة بالعربي - Eng. Tamer Gameel',
-    description: 'تصميم محطات الطاقة الشمسية، حساب أعداد الألواح والبطاريات، وتقييم الإشعاع.',
-    url: 'https://www.youtube.com/@SolarArabicCourses',
+    name: 'م. عبدالكريم أبوسل | الطاقة الشمسية',
+    description: 'كورس PVsyst من الصفر: اختيار موقع المشروع، زاوية الميلان، وتصميم منظومة الطاقة الشمسية.',
+    url: 'https://www.youtube.com/@abdalkareemabusal',
     category: 'renewable_energy',
     language: 'ar',
-    tags: ['solar', 'pvsyst', 'batteries', 'arabic'],
+    tags: ['solar', 'pvsyst', 'design', 'renewable'],
     iconName: 'Sun'
   },
   {
@@ -276,12 +256,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '23',
-    name: 'Free4arab',
-    description: 'أكبر مجمع كورسات عربية مجانية لشرح شهادات Cisco, Microsoft, RedHat, CompTIA.',
-    url: 'https://www.youtube.com/@Free4arab',
+    name: 'شبكات بالعربي',
+    description: 'سلسلة نشأة الشبكات وتطورها: الإنترنت من الكابل للشاشة، الراوتر من الداخل، وARP.',
+    url: 'https://www.youtube.com/@Shabakat.Belarabi',
     category: 'it_networking',
     language: 'ar',
-    tags: ['cisco', 'mcsa', 'networking', 'ccna'],
+    tags: ['networking', 'internet', 'routers', 'protocols'],
     iconName: 'Server'
   },
   {
@@ -295,16 +275,6 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     iconName: 'Server'
   },
   {
-    id: '25',
-    name: 'شغف IT - Eng. Ahmad Hassan',
-    description: 'شرح مبسط للسيرفرات، الشبكات، والحوسبة السحابية لطلاب تكنولوجيا المعلومات.',
-    url: 'https://www.youtube.com/@ShaghafIT',
-    category: 'it_networking',
-    language: 'ar',
-    tags: ['it', 'servers', 'cloud', 'windows-server'],
-    iconName: 'Server'
-  },
-  {
     id: '26',
     name: '3Blue1Brown',
     description: 'أفضل قناة لتخيل الجبر الخطي، التفاضل والتكامل، والرياضيات بمرئيات ثلاثية الأبعاد.',
@@ -312,16 +282,6 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'academic_math_physics',
     language: 'en',
     tags: ['calculus', 'linear-algebra', 'visual-math'],
-    iconName: 'Calculator'
-  },
-  {
-    id: '27',
-    name: 'قناة الباشمهندس - رياضيات هندسية',
-    description: 'شرح الميكانيكا، التفاضل والتكامل، والفيزياء الكهربية للكليات التكنولوجية والهندسية.',
-    url: 'https://www.youtube.com/@ElBashmohandesMath',
-    category: 'academic_math_physics',
-    language: 'ar',
-    tags: ['math', 'calculus', 'physics', 'engineering'],
     iconName: 'Calculator'
   },
   {
@@ -406,12 +366,12 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   },
   {
     id: '36',
-    name: 'SolidWorks Tutorial Course',
-    description: 'تعليم التجسيم ثلاثي الأبعاد وإخراج اللوحات الرسمية بالتفصيل لبرنامج SolidWorks.',
-    url: 'https://www.youtube.com/@SolidWorksTutorialsArabic',
+    name: 'Hesham Ahmed',
+    description: 'كورس SolidWorks 2026 بالعربي من الصفر: النمذجة، الأنماط، والمرايا مع تمارين محلولة.',
+    url: 'https://www.youtube.com/@enghesham2011',
     category: 'design_cad',
     language: 'ar',
-    tags: ['solidworks', '3d', 'cad', 'drawing'],
+    tags: ['solidworks', 'cad', '3d-modeling', 'exercises'],
     iconName: 'Layers'
   },
   {

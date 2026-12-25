@@ -6,6 +6,12 @@ interface UniversalViewerModalProps {
   title: string;
   url: string;
   onClose: () => void;
+  /**
+   * set for videos so the player takes the video's own shape:
+   * 'vertical' for a Short (9:16), 'video' for a normal one (16:9).
+   * Left out for documents and anything else that should fill the frame.
+   */
+  aspect?: 'video' | 'vertical';
 }
 
 /**
@@ -13,13 +19,20 @@ interface UniversalViewerModalProps {
  * المواقع اللي بترفض (زي youtube.com العادي و quizgecko) مبتوصلش هنا خالص —
  * بتفتح في تاب جديد من openSmartLink عشان مفيش شاشة "refused to connect".
  */
-export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ title, url, onClose }) => {
+export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ title, url, onClose, aspect }) => {
   const processed = processUrlForEmbed(url);
   const targetUrl = processed.originalUrl || url;
+  const vertical = aspect === 'vertical';
+  const isVideo = aspect !== undefined;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-3 dir-rtl">
-      <div className="flex h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-hair bg-card">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 dir-rtl">
+      <div
+        className={`flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-hair bg-card ${
+          isVideo ? '' : 'h-[88vh]'
+        }`}
+        style={vertical ? { maxWidth: 'min(100%, calc(78vh * 9 / 16))' } : undefined}
+      >
         {/* Header */}
         <div className="flex items-center justify-between gap-2 border-b border-hair px-3 py-2.5">
           <h3 className="min-w-0 truncate text-body font-semibold text-ink">{title}</h3>
@@ -43,17 +56,19 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
         </div>
 
         {/* Viewport */}
-        <div className="relative flex-1 bg-canvas">
+        <div
+          className={`relative bg-black ${isVideo ? (vertical ? 'aspect-[9/16]' : 'aspect-video') : 'flex-1'}`}
+        >
           {processed.isEmbeddable && processed.embedUrl ? (
             <iframe
               src={processed.embedUrl}
-              className="h-full w-full border-0 bg-white"
+              className="h-full w-full border-0"
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
+            <div className="flex h-full min-h-[280px] flex-col items-center justify-center gap-2 bg-canvas px-6 text-center">
               <p className="text-body font-semibold text-ink">الموقع ده مش بيسمح بالعرض جوه التطبيق</p>
               <p className="text-label text-muted-ink">افتحه في تاب جديد وهتلاقيه شغال عادي.</p>
               <button

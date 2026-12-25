@@ -14,6 +14,7 @@ interface FeedVideo {
   published: string;
   views: number | null;
   thumbnail: string;
+  vertical?: boolean;
 }
 
 interface FeedChannel {
@@ -63,7 +64,7 @@ export function YouTubePage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [languageFilter, setLanguageFilter] = useState('both');
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [selectedItem, setSelectedItem] = useState<{ url: string; title: string } | null>(null);
+  const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
 
   const filteredChannels = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -129,7 +130,13 @@ export function YouTubePage() {
             key={`${channel.channelId}-${video.videoId}`}
             type="button"
             onClick={() =>
-              openSmartLink(`https://www.youtube.com/watch?v=${video.videoId}`, video.title, setSelectedItem)
+              openSmartLink(`https://www.youtube.com/watch?v=${video.videoId}`, video.title, () =>
+                setSelectedItem({
+                  url: `https://www.youtube.com/watch?v=${video.videoId}`,
+                  title: video.title,
+                  vertical: video.vertical === true,
+                })
+              )
             }
             initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
@@ -224,6 +231,7 @@ export function YouTubePage() {
         <UniversalViewerModal
           url={selectedItem.url}
           title={selectedItem.title}
+          aspect={selectedItem.vertical ? 'vertical' : 'video'}
           onClose={() => setSelectedItem(null)}
         />
       )}

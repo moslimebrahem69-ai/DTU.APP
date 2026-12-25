@@ -46,6 +46,24 @@ async function readChannels() {
     .filter((channel) => channel.url.startsWith('https://www.youtube.com/'));
 }
 
+/**
+ * YouTube renders every thumbnail at 16:9, so the video's real shape is not in
+ * the feed. A Shorts page answers 200 while a normal video redirects to /watch,
+ * which is a cheap and reliable way to tell a vertical video from a landscape one.
+ */
+async function isVertical(videoId) {
+  try {
+    const response = await fetch(`https://www.youtube.com/shorts/${videoId}`, {
+      method: 'HEAD',
+      headers: { 'user-agent': UA },
+      redirect: 'manual',
+    });
+    return response.status === 200;
+  } catch {
+    return false;
+  }
+}
+
 async function get(url) {
   const response = await fetch(url, {
     headers: { 'user-agent': UA, 'accept-language': 'ar,en;q=0.8' },
@@ -91,6 +109,7 @@ function readFeed(xml) {
       published,
       views: views ? Number(views) : null,
       thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      vertical: false,
     });
     if (videos.length >= MAX_VIDEOS) break;
   }
@@ -109,6 +128,7 @@ async function refreshChannel(channel) {
   if (feed.status !== 200) return { ok: false, reason: `feed returned ${feed.status}` };
   const videos = readFeed(feed.text);
   if (videos.length === 0) return { ok: false, reason: 'feed has no videos' };
+  for (const video of videos) video.vertical = await isVertical(video.videoId);
 
   return {
     ok: true,
