@@ -1400,4 +1400,37 @@ export const learningPlatformsData: LearningPlatform[] = [
     language: 'en',
     tags: ['شهادة مجانية', 'ذكاء اصطناعي', 'بيانات'],
   },
+  {
+    id: 'hubspot-academy',
+    name: 'HubSpot Academy',
+    description:
+      'شهادات مجانية من HubSpot في التسويق الرقمي والمحتوى والمبيعات وخدمة العملاء: صفحة كل كورس مكتوب عليها FREE Certification Course، والشهادة بتتحط على LinkedIn بعد ما تخلص.',
+    url: 'https://academy.hubspot.com/',
+    category: 'soft_skills',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'تسويق رقمي', 'LinkedIn'],
+  },
+  {
+    id: 'kaggle-learn',
+    name: 'Kaggle Learn',
+    description:
+      'كورسات قصيرة في علم البيانات والذكاء الاصطناعي من Kaggle، وكل كورس من السبعتاشر بيطلع شهادة إتمام مجانية فورًا من الحساب: Completed ثم View Certificate.',
+    url: 'https://www.kaggle.com/learn',
+    category: 'it_programming',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'بيانات', 'بايثون', 'ذكاء اصطناعي'],
+  },
+  {
+    id: 'google-skillshop',
+    name: 'Google Skillshop',
+    description:
+      'تدريب جوجل الرسمي على أدواتها: كورسات Google Ads وGoogle Analytics 4 والامتحانات والشهادات كلها مجانية من غير أي رسوم، والشهادة بتظهر في حسابك.',
+    url: 'https://skillshop.withgoogle.com/',
+    category: 'general_international',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'جوجل', 'تسويق', 'تحليلات'],
+  },
 ];
