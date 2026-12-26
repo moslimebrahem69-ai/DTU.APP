@@ -87,7 +87,7 @@ export const UniversalViewerModal: React.FC<UniversalViewerModalProps> = ({ titl
       src={processed.embedUrl}
       className="absolute inset-0 h-full w-full border-0"
       title={title}
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
     />
   ) : (
