@@ -95,7 +95,7 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
           <h3 className="mt-1 text-title font-bold leading-snug text-ink">{item.title}</h3>
 
           {item.provider && (
-            <p className="mt-0.5 line-clamp-2 text-label leading-relaxed text-muted-ink">{item.provider}</p>
+            <p className="mt-0.5 text-label leading-relaxed text-muted-ink">{item.provider}</p>
           )}
 
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-sub">
