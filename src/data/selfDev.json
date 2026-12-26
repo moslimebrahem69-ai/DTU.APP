@@ -1129,6 +1129,102 @@
       "language": "ar",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/SzhK7Q-pY0U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSSxr3Rf2_X09k084XozCL-GIIil-lC4V",
+      "title": "مجالس القرآن - قصص القرآن - أحمد عامر",
+      "channel": "Ahmed Amer",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLSSxr3Rf2_X09k084XozCL-GIIil-lC4V",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/4HX5U5GRANY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSSxr3Rf2_X3N6l7ZB48N1_hKh9XEtpOt",
+      "title": "قصص السنة - أحمد عامر",
+      "channel": "Ahmed Amer",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLSSxr3Rf2_X3N6l7ZB48N1_hKh9XEtpOt",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Wx63uYjYGt8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLELjIDpvGKyeDRmBrLM0RFr7NQgFDI10w",
+      "title": "بسط بودكاست",
+      "channel": "بسط بودكاست",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 69,
+      "url": "https://www.youtube.com/playlist?list=PLELjIDpvGKyeDRmBrLM0RFr7NQgFDI10w",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/EXNUFp-dsZM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLRJcweuRKcSP17agoZO2AlEyVZhT-1iTU",
+      "title": "بترولي الرمضاني 1447 هـ",
+      "channel": "إذاعة مختلف",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 30,
+      "url": "https://www.youtube.com/playlist?list=PLRJcweuRKcSP17agoZO2AlEyVZhT-1iTU",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/MANpaKBCa3o/maxresdefault.jpg"
+    },
+    {
+      "id": "PLK6R01zBa3vI5ytXwSPITY1Udl6905GrF",
+      "title": "سلسلة اول صفر الموسم الاول",
+      "channel": "Business بالعربي",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLK6R01zBa3vI5ytXwSPITY1Udl6905GrF",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/32JxwW9-gFM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLThAGvYFMhz8",
+      "title": "بودكاست كلام المال",
+      "channel": "TPP Network",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLThAGvYFMhz8",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/uxd5tEl1yWc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLk6A4VdFLxhQpUgbpeKXISXSWmbX-GYy",
+      "title": "نفوس مطمئنة | الموسم الاول | أ.د. طارق الحبيب",
+      "channel": "أ.د. طارق الحبيب",
+      "dept": "podcast",
+      "subject": "الصحة النفسية والعلاقات",
+      "videos": 30,
+      "url": "https://www.youtube.com/playlist?list=PLLk6A4VdFLxhQpUgbpeKXISXSWmbX-GYy",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/YftQrFpsLCo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLk6A4VdFLxi0O5ouMF9d3uIMHe9Mrmdm",
+      "title": "ابواب النفس | أ.د.طارق الحبيب | صوتيات",
+      "channel": "أ.د. طارق الحبيب",
+      "dept": "podcast",
+      "subject": "الصحة النفسية والعلاقات",
+      "videos": 29,
+      "url": "https://www.youtube.com/playlist?list=PLLk6A4VdFLxi0O5ouMF9d3uIMHe9Mrmdm",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/gniiNc-gtXc/maxresdefault.jpg"
     }
   ],
   "channels": {
@@ -1287,6 +1383,30 @@
     "Ali Muhammad Ali": {
       "name": "Ali Muhammad Ali",
       "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kkdSdbOka4IhpY_yuS31a5icElOLsxzAbiHn5z0PGdEok=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Ahmed Amer": {
+      "name": "Ahmed Amer",
+      "avatar": "https://yt3.googleusercontent.com/YZKI35_rDeNZwUjxfPr1N5HikkOYElvhPyhjIQ1dfyzrAyzhLvDSkDjSMsy4gywl31ZOmIxsKw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "بسط بودكاست": {
+      "name": "بسط بودكاست",
+      "avatar": "https://yt3.googleusercontent.com/fN1-E00egdv2ektlyNLsHSwsaLX9-4J0e6pFrVJAXIwzhyYThIlYPJpJqSAcOMQV9-wWQ4Fqyw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "إذاعة مختلف": {
+      "name": "إذاعة مختلف",
+      "avatar": "https://yt3.googleusercontent.com/73c3-iw_Lubnz8tI6uxN17s1p8kOvwwsF5tatPe3JYAw_SRKeJfjprdH2wxHGPz3UHBM9NDxzs0=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Business بالعربي": {
+      "name": "Business بالعربي",
+      "avatar": "https://yt3.googleusercontent.com/lIeQlq6iC1Z541PawJgtgAmDo1xEFptdEZkJhyl_J78KrcrH7IRdibsqZA3g2BJ08zmwuORyjes=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "TPP Network": {
+      "name": "TPP Network",
+      "avatar": "https://yt3.googleusercontent.com/3Z_qPi7VgNr9LOWbTpV2_9-9fe5lZEIzpwU8i3DV2ZkO7Xjac3vAx-7uJz5U52p34_ATAN79vCQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "أ.د. طارق الحبيب": {
+      "name": "أ.د. طارق الحبيب",
+      "avatar": "https://yt3.googleusercontent.com/Tam0D-gNGVzFpg0T3kHFa_ILJ3KXredckgFBNYshrVLVEfvQtS66fFfZ_efOufXG7C28DRZy=s176-c-k-c0x00ffffff-no-rj"
     }
   }
 }

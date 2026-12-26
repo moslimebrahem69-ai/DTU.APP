@@ -751,6 +751,10 @@
     "Walid Taha": {
       "name": "Walid Taha",
       "avatar": "https://yt3.googleusercontent.com/hoU2IJXoXu08X_gpeoMgq_EuvBmqFWXU7fC71axrDN1Fq00xCpA4lH6MoLusP4hOD5DEPWh_=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Dana Allan - دانه علان": {
+      "name": "Dana Allan - دانه علان",
+      "avatar": "https://yt3.googleusercontent.com/cJUyec3qPnxDiDPHQCXJF_SGMNFfFHZL6fBmg3AOU_e-ZJNfAF8HlFHq6IpKd4dzTLWK4p9NdbU=s176-c-k-c0x00ffffff-no-rj"
     }
   },
   "courses": [
@@ -3301,6 +3305,45 @@
       "topic": "free",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/KWXw_geXY2A/maxresdefault.jpg"
+    },
+    {
+      "id": "PLF5RldHWCYjo",
+      "title": "تحدي 100 ساعة إنجاز",
+      "channel": "Dana Allan - دانه علان",
+      "dept": "skills",
+      "subject": "إدارة الوقت والإنتاجية",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLF5RldHWCYjo",
+      "language": "ar",
+      "topic": "time",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/iq7gYThXrdY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLX_227cDRp7It8Vtep7hsV_rd0u9q6K5W",
+      "title": "تطوير المهارات ⭐️",
+      "channel": "Dana Allan - دانه علان",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLX_227cDRp7It8Vtep7hsV_rd0u9q6K5W",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/_moJ8tMo6P8/maxresdefault.jpg"
+    },
+    {
+      "id": "PL7XcDo5dtuRB65DeNshB6LTbMfRpPmZwm",
+      "title": "الفريلانس من الصفر الى الاحتراف",
+      "channel": "ikemya",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PL7XcDo5dtuRB65DeNshB6LTbMfRpPmZwm",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/EtNiaeWr-B0/maxresdefault.jpg"
     }
   ]
 }
