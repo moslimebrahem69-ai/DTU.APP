@@ -24,6 +24,7 @@ interface PrintableScheduleProps {
   deptLabel: string;
   scheduleData: ScheduleItem[];
   periods: PeriodTime[];
+  sectionLabel?: string | null;
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday'];
@@ -35,7 +36,7 @@ const DAYS_ARABIC: Record<string, string> = {
 };
 
 export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableScheduleProps>(
-  ({ yearLabel, deptLabel, scheduleData, periods }, ref) => {
+  ({ yearLabel, deptLabel, scheduleData, periods, sectionLabel }, ref) => {
     return (
       /* الغلاف الخارجي (Wrapper): وظيفته الوحيدة يرمي العنصر بره الشاشة من غير ما يبوظ أبعاده */
       <div style={{ position: 'absolute', top: '-10000px', left: '-10000px', width: 0, height: 0, overflow: 'hidden' }}>
@@ -54,7 +55,7 @@ export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableSchedulePro
                 <GraduationCap className="w-8 h-8 text-blue-600" />
                 الجدول الدراسي
               </h1>
-              <p className="text-gray-600 font-bold text-lg">{yearLabel} - {deptLabel} | جامعة الدلتا التكنولوجية (DTU)</p>
+              <p className="text-gray-600 font-bold text-lg">{yearLabel} - {deptLabel}{sectionLabel ? ` - ${sectionLabel}` : ''} | جامعة الدلتا التكنولوجية (DTU)</p>
             </div>
             <div className="text-left bg-blue-50 px-4 py-2 rounded-xl border border-blue-200">
               <p className="text-sm font-bold text-blue-800">العام الجامعي: 2026/2027</p>

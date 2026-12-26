@@ -152,9 +152,24 @@ export function SchedulePage() {
 
   /* الجدول اللي عندنا جدول الفرقة العام، ومفيش جدول لكل سكشن. فالصفحة
      بتعرض الجدول كله، ومفيش سويتشر بيدّعي إنه بيغيّر حاجة. */
+  /* السكشن فلتر مش لافتة: بنعرض محاضرات الفرقة المشتركة + سكاشن السكشن بتاعه بس.
+     نفس القاعدة اللي الرئيسية وخطة المذاكرة بيستخدموها، عشان الصفحات ما تختلفش. */
+  const mySection = profile?.section ?? null;
+
+  const sectionItems = useMemo(
+    () =>
+      SCHEDULE_DATA.filter(
+        (item) =>
+          item.type === 'lecture' ||
+          !item.sections ||
+          (mySection !== null && item.sections.includes(mySection))
+      ),
+    [mySection]
+  );
+
   const filteredSchedule = useMemo(
-    () => SCHEDULE_DATA.filter((item) => selectedDay === 'ALL' || item.day === selectedDay),
-    [selectedDay]
+    () => sectionItems.filter((item) => selectedDay === 'ALL' || item.day === selectedDay),
+    [sectionItems, selectedDay]
   );
 
   async function handleDownload() {
@@ -176,11 +191,15 @@ export function SchedulePage() {
   const deptLabel = myDept?.name ?? 'قسمك';
   /* الجدول اللي في الملفات لفرقة محددة؛ لو مش فرقة الطالب بنقول كده بصراحة
      بدل ما نكتب اسم فرقته فوق جدول مش بتاعه. */
-  const scheduleIsProfileYear =
+  const rightYearDept =
     SCHEDULE_OWNER_YEAR === profile?.yearId && SCHEDULE_OWNER_DEPT === profile?.deptId;
+  /* جدول السكشن ممكن يكون ناقص حتى لو الفرقة موجودة، فالاتنين شرط للعرض. */
+  const sectionHasData = mySection !== null && sectionItems.length > 0;
+  const scheduleIsProfileYear = rightYearDept && sectionHasData;
 
   const days = selectedDay === 'ALL' ? DAYS_MAP : DAYS_MAP.filter((d) => d.key === selectedDay);
   const totalSlots = scheduleIsProfileYear ? filteredSchedule.length : 0;
+  const sectionLabel = mySection !== null ? `سكشن ${arNum(mySection)}` : 'سكشنك';
 
   return (
     <div className="mx-auto max-w-3xl space-y-3 pb-4">
@@ -188,7 +207,8 @@ export function SchedulePage() {
         ref={scheduleRef}
         yearLabel={yearLabel}
         deptLabel={deptLabel}
-        scheduleData={scheduleIsProfileYear ? SCHEDULE_DATA : []}
+        scheduleData={scheduleIsProfileYear ? sectionItems : []}
+        sectionLabel={sectionHasData ? sectionLabel : null}
         periods={PERIODS}
       />
 
@@ -199,7 +219,7 @@ export function SchedulePage() {
             <h1 className="text-head font-bold text-ink">الجدول</h1>
             <p className="mt-0.5 text-label text-sub">
               {yearLabel} · {deptLabel}
-              {scheduleIsProfileYear ? ` · ${countLabel(totalSlots, SLOT_FORMS)}` : ''}
+              {scheduleIsProfileYear ? ` · ${sectionLabel} · ${countLabel(totalSlots, SLOT_FORMS)}` : ''}
             </p>
           </div>
 
@@ -221,16 +241,21 @@ export function SchedulePage() {
         {/* سطر واحد صادق بدل سويتشر بيدّعي إنه بيغيّر الجدول */}
         <p className="mt-1.5 text-micro leading-relaxed text-muted-ink">
           {scheduleIsProfileYear
-            ? 'ده جدول الفرقة العام — المحاضرات والسكاشن كلها مع بعض، مش مقسوم بالسكشن.'
-            : `مفيش جدول مسجّل لفرقتك (${yearLabel} · ${deptLabel}) لسه. الجدول المتاح على المنصة هو جدول ${SCHEDULE_OWNER_LABEL}، وبيظهر لطلبة الفرقة دي بس.`}
+            ? `ده جدول ${sectionLabel} — المحاضرات المشتركة للسكاشن كلها، والسكاشن اللي ليك لوحدك.`
+            : rightYearDept
+              ? `مفيش جدول مسجّل لـ${sectionLabel} في ${yearLabel} لسه. منعرضش جدول فرقة تانية بدله.`
+              : `مفيش جدول مسجّل لفرقتك (${yearLabel} · ${deptLabel}) لسه. الجدول المتاح على المنصة هو جدول ${SCHEDULE_OWNER_LABEL}، وبيظهر لطلبة الفرقة دي بس.`}
         </p>
       </div>
 
       {!scheduleIsProfileYear && (
         <div className="rounded-2xl border border-hair bg-card px-3.5 py-8 text-center">
-          <p className="text-label font-semibold text-ink">مفيش جدول لفرقتك لسه</p>
+          <p className="text-label font-semibold text-ink">
+            {rightYearDept ? `مفيش جدول لـ${sectionLabel} لسه` : 'مفيش جدول لفرقتك لسه'}
+          </p>
           <p className="mt-1 text-micro leading-relaxed text-muted-ink">
-            جدول المحاضرات والسكاشن بيتسجل فرقة فرقة. أول ما جدول {yearLabel} · {deptLabel} يتسجل هتلاقيه هنا،
+            جدول المحاضرات والسكاشن بيتسجل فرقة فرقة وسكشن سكشن. أول ما جدول{' '}
+            {rightYearDept ? `${yearLabel} · ${sectionLabel}` : `${yearLabel} · ${deptLabel}`} يتسجل هتلاقيه هنا،
             ومتقدر تنزّله صورة.
           </p>
         </div>
