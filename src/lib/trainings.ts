@@ -7,7 +7,7 @@ import { clockLabel, isMidnight } from './clock';
    (docs/sql/trainings.sql) القراءة بترجع missing=true والواجهة بتعرض
    الحالة الفاضية بدل ما تبان مكسورة. */
 
-export type TrainingKind = 'training' | 'event' | 'course';
+export type TrainingKind = 'training' | 'internship' | 'event' | 'competition' | 'course';
 
 export interface Training {
   id: string;
@@ -36,8 +36,10 @@ export interface Training {
   fee?: string | null;
   /** بديل السطر الافتراضي لو مفيش ميعاد */
   dateNote?: string | null;
-  /** بديل شارة آخر موعد لو مفيش موعد معلن */
+  /** بديل شارة آخر موعد لو مفيش موعد معلن، أو تفاصيل موعد موجود */
   deadlineNote?: string | null;
+  /** 'open' = التقديم مفتوح (أخضر)، 'info' = معلومة عادية (رمادي) */
+  deadlineNoteTone?: 'open' | 'info' | null;
 }
 
 /** في تاريخ محدد ولا لسه بيتأكد؟ */
@@ -47,11 +49,13 @@ export function hasDate(t: Training): t is Training & { starts_at: string } {
 
 export const KIND_LABELS: Record<TrainingKind, string> = {
   training: 'تدريب',
+  internship: 'تدريب',
   event: 'إيفنت',
+  competition: 'مسابقة',
   course: 'كورس',
 };
 
-export const KIND_ORDER: TrainingKind[] = ['training', 'event', 'course'];
+export const KIND_ORDER: TrainingKind[] = ['training', 'internship', 'event', 'competition', 'course'];
 
 export const YEAR_OPTIONS = [
   { id: 'all', label: 'كل الفرق' },

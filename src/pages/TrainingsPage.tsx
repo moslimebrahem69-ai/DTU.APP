@@ -30,7 +30,7 @@ import {
 
 function KindBadge({ kind }: { kind: Training['kind'] }) {
   const tone =
-    kind === 'training'
+    kind === 'training' || kind === 'internship'
       ? 'bg-brand-tint text-brand border-brand-hair'
       : kind === 'event'
       ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400'
@@ -87,7 +87,13 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <KindBadge kind={item.kind} />
-            {!muted && dated && (
+            {/* آخر موعد هو أهم حاجة في الإعلان، فبيتقري من أول الكارت */}
+            {!muted && deadline && (
+              <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-micro font-semibold text-amber-700 dark:text-amber-400">
+                {deadline}
+              </span>
+            )}
+            {!muted && !deadline && dated && (
               <span className="text-micro font-semibold text-muted-ink">{whenLabel(item.starts_at)}</span>
             )}
           </div>
@@ -136,21 +142,15 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
             </div>
           )}
 
-          {!deadline && item.deadlineNote && !muted && (
-            <div className="mt-1 text-label font-semibold text-emerald-600 dark:text-emerald-400">
-              {item.deadlineNote}
-            </div>
-          )}
-
-          {deadline && !muted && (
+          {item.deadlineNote && !muted && (
             <div
-              className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-micro font-semibold ${
-                deadline === 'التقديم اتقفل'
-                  ? 'bg-muted text-muted-foreground'
-                  : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+              className={`mt-1 text-label ${
+                item.deadlineNoteTone === 'open'
+                  ? 'font-semibold text-emerald-600 dark:text-emerald-400'
+                  : 'text-muted-ink'
               }`}
             >
-              {deadline}
+              {item.deadlineNote}
             </div>
           )}
 
@@ -229,10 +229,14 @@ export function TrainingsPage() {
     for (const item of rows) {
       (isPast(item) ? old : up).push(item);
     }
-    /* اللي ميعاده لسه بيتأكد بيجي الأول: هو الجديد اللي لسه بيتعلن */
-    const stamp = (t: Training) => (t.starts_at ? new Date(t.starts_at).getTime() : -8.64e15);
-    up.sort((a, b) => stamp(a) - stamp(b));
-    old.sort((a, b) => stamp(b) - stamp(a));
+    /* الأقرب تقديمه الأول: آخر موعد معلن، وبعده ميعاد البدء، وبعده اللي من غير تاريخ */
+    const rank = (t: Training) => {
+      if (t.deadline) return new Date(t.deadline).getTime();
+      if (t.starts_at) return 9e15 + new Date(t.starts_at).getTime();
+      return 1.8e16;
+    };
+    up.sort((a, b) => rank(a) - rank(b));
+    old.sort((a, b) => rank(b) - rank(a));
     return { upcoming: up, past: old };
   }, [rows]);
 
