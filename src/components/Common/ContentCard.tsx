@@ -189,7 +189,7 @@ export function ContentCard({
 
         {/* خيارات المشاركة: واتساب وتيليجرام بنفس اللينكات اللي التطبيق بيعتمد عليها، مش شيت النظام */}
         {shareOpen && (
-          <div className={`relative z-10 mt-1.5 grid gap-1.5 ${canNativeShare ? 'grid-cols-2' : 'grid-cols-3'}`}>
+          <div className={`relative z-10 mt-1.5 grid gap-1.5 ${canNativeShare ? 'grid-cols-3' : 'grid-cols-2'}`}>
             <a
               href={whatsappHref}
               target="_blank"
@@ -210,14 +210,6 @@ export function ContentCard({
               <Send className="h-3.5 w-3.5 text-sky-500" />
               {t('telegram')}
             </a>
-            <button
-              type="button"
-              onClick={copyLink}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-brand/40 cursor-pointer"
-            >
-              <Copy className="h-3.5 w-3.5 text-muted-ink" />
-              {t('copyLink')}
-            </button>
             {canNativeShare && (
               <button
                 type="button"
