@@ -8,6 +8,8 @@ export interface YouTubeChannel {
   language: 'ar' | 'en' | 'both';
   tags: string[];
   iconName?: string;
+  avatar?: string;
+  videoCount?: number;
 }
 
 export const youtubeCategories = {
@@ -863,21 +865,25 @@ export const youtubeChannelsData: YouTubeChannel[] = [
   {
     id: '112',
     name: 'Manar Radwan',
-    description: 'قناة د. منار رضوان: ماتلاب وHMI والدوائر الكهربية بالعربي، كورسات قصيرة مرتبة للمذاكرة.',
+    description: 'قناة م. منار رضوان: ماتلاب وHMI والدوائر الكهربية بالعربي، كورسات قصيرة مرتبة للمذاكرة.',
     url: 'https://www.youtube.com/@manar_Elsayed',
     category: 'mechatronics',
     language: 'ar',
     tags: ['matlab', 'hmi', 'circuits', 'arabic'],
-    iconName: 'Youtube'
+    iconName: 'Youtube',
+    avatar: 'https://yt3.googleusercontent.com/lVgdUn1zMc3kBEgyXXkvLe2gxv9ju9-qeENqZQzeL8K330ASgl6xh7gWSJ5pMGMzQxIq35ZH=s176-c-k-c0x00ffffff-no-rj',
+    videoCount: 36
   },
   {
     id: '113',
     name: 'Sabry Elgammal',
     description: 'قناة م. صبري الجمال: أساسيات SolidWorks والرسم ثلاثي الأبعاد، وأنظمة الهيدروليك والنيوماتيك، وماتلاب.',
     url: 'https://www.youtube.com/@sabry.elgammal',
-    category: 'manufacturing',
+    category: 'mechatronics',
     language: 'ar',
     tags: ['solidworks', '3d cad', 'hydraulics', 'matlab', 'arabic'],
-    iconName: 'Youtube'
+    iconName: 'Youtube',
+    avatar: 'https://yt3.googleusercontent.com/5i_cyx-9s52eTvtcBUlJ20ZQHwS64hJxDqB0mlCXwmHkLEhWKv9Gsxd8rS0zqu5nAPTYbXiLQw=s176-c-k-c0x00ffffff-no-rj',
+    videoCount: 51
   },
 ];

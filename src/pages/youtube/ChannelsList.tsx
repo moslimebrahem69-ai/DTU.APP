@@ -55,8 +55,11 @@ export function ChannelsList({ search, category }: { search: string; category: s
         {list.map((c) => {
           const Icon = CATEGORY_ICONS[c.category] ?? BookOpen;
           const feed = feedFor(c.name);
-          const meta = feed && feed.videos.length > 0
-            ? `${ar(feed.videos.length)} فيديو`
+          /* الصورة والعدد: اللي في داتا القناة الأول، وبعده الفيد. */
+          const avatar = c.avatar ?? feed?.avatar;
+          const count = c.videoCount ?? (feed && feed.videos.length > 0 ? feed.videos.length : null);
+          const meta = count
+            ? `${ar(count)} فيديو`
             : c.language === 'ar'
             ? 'عربي'
             : c.language === 'en'
@@ -71,9 +74,9 @@ export function ChannelsList({ search, category }: { search: string; category: s
               title={c.name}
               className="group flex flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-1.5 pb-2.5 pt-3 text-center transition-colors duration-[180ms] ease-[cubic-bezier(.22,1,.36,1)] hover:border-brand/40 active:scale-[0.97] active:duration-[120ms] cursor-pointer"
             >
-              {feed?.avatar ? (
+              {avatar ? (
                 <img
-                  src={feed.avatar}
+                  src={avatar}
                   alt=""
                   loading="lazy"
                   className="h-14 w-14 shrink-0 rounded-full border border-hair object-cover"
