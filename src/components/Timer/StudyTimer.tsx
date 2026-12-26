@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Play, Pause, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft } from 'lucide-react';
@@ -36,6 +37,22 @@ export function StudyTimer() {
   useEffect(() => {
     const event = new CustomEvent('dtu_timer_fullscreen', { detail: { isFullscreen } });
     window.dispatchEvent(event);
+  }, [isFullscreen]);
+
+  /* شاشة التركيز: بنقفل السكرول على html و body، وإلا الصفحة اللي ورا بتفضل بتتحرك
+     تحت الطبقة السودة، وشريط السكرول بيفضل مكشوف في الجناب. */
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
   }, [isFullscreen]);
 
   useEffect(() => {
@@ -111,93 +128,107 @@ export function StudyTimer() {
   const timerDigits = getTimerDigits();
   const clockDigits = getClockDigits(currentTime);
 
+  /* مقاس ساعة شاشة التركيز: بيتحسب من العرض المتاح والارتفاع المتاح مع بعض.
+     vw لوحدها كانت بتسيب الساعة ٦٢px على الموبايل — نفس مقاس الساعة الصغيرة جوه الصفحة.
+     كل رقم عرضه 0.68 من المقاس، والفواصل بينهم 0.14em، فبنقسم المساحة على مجموعهم. */
+  const focusDigits = mode === 'clock' || timerDigits.hasHours ? 6 : 4;
+  const focusFactor = focusDigits * 0.68 + (focusDigits - 2) * 0.112 + 0.08;
+  const focusSize = `min(calc((100vw - 40px) / ${focusFactor.toFixed(2)}), calc(100vh - 244px), 196px)`;
+
   return (
     <>
       {/* Fullscreen Flip Clock Ambient Mode */}
-      <AnimatePresence>
-        {isFullscreen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-black text-white flex flex-col items-center justify-between p-4 sm:p-6 select-none overflow-hidden"
-            dir="ltr"
-          >
-            {/* Top Floating Header with Back Button & Mode Switcher */}
-            <div className="w-full flex items-center justify-between max-w-7xl px-4 py-3 bg-zinc-950/80 border border-zinc-900 rounded-2xl">
-              <button
-                onClick={() => setIsFullscreen(false)}
-                className="flex items-center gap-2 text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>الوضع العادي</span>
-              </button>
+      {createPortal(
+        <AnimatePresence>
+          {isFullscreen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[9999] m-0 overflow-hidden bg-black text-white select-none"
+              dir="ltr"
+            >
+              {/* الشريط اللي فوق — ملزوق في حرف الشاشة، مش بيزحزح الساعة */}
+              <div className="absolute inset-x-0 top-0 z-10 p-4 sm:p-6 [@media(max-height:500px)]:p-2.5">
+                <div className="mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl border border-zinc-900 bg-zinc-950/80 px-4 py-3">
+                  <button
+                    onClick={() => setIsFullscreen(false)}
+                    className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-300 transition-all hover:bg-zinc-800 hover:text-white cursor-pointer"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    <span>الوضع العادي</span>
+                  </button>
 
-              <div className="flex items-center bg-zinc-900 border border-zinc-800 p-1 rounded-xl shadow-inner">
-                <button
-                  onClick={() => setMode('timer')}
-                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${mode === 'timer' ? 'bg-zinc-700 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'}`}
-                >
-                  التايمر
-                </button>
-                <button
-                  onClick={() => setMode('clock')}
-                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${mode === 'clock' ? 'bg-zinc-700 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'}`}
-                >
-                  الساعة
-                </button>
+                  <div className="flex items-center rounded-xl border border-zinc-800 bg-zinc-900 p-1 shadow-inner">
+                    <button
+                      onClick={() => setMode('timer')}
+                      className={`rounded-lg px-4 py-1.5 text-xs font-bold transition-all cursor-pointer ${mode === 'timer' ? 'bg-zinc-700 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'}`}
+                    >
+                      التايمر
+                    </button>
+                    <button
+                      onClick={() => setMode('clock')}
+                      className={`rounded-lg px-4 py-1.5 text-xs font-bold transition-all cursor-pointer ${mode === 'clock' ? 'bg-zinc-700 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'}`}
+                    >
+                      الساعة
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* الساعة الورقية: كل رقم بيتقلب لوحده لما بيتغير */}
-            <div className="flex items-center justify-center my-auto w-full">
-              <FlipClock
-                value={
-                  mode === 'clock'
-                    ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
-                    : timerDigits.hasHours
-                      ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
-                      : `${timerDigits.part1}:${timerDigits.part2}`
-                }
-                className="fc-clock-solid"
-                style={{ '--fc-size': 'clamp(62px, 15vw, 196px)' } as React.CSSProperties}
-              />
-            </div>
+              {/* الساعة الورقية في نص الشاشة بالظبط */}
+              <div className="absolute inset-0 grid place-items-center px-4">
+                <FlipClock
+                  value={
+                    mode === 'clock'
+                      ? `${clockDigits.hours}:${clockDigits.minutes}:${clockDigits.seconds}`
+                      : timerDigits.hasHours
+                        ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
+                        : `${timerDigits.part1}:${timerDigits.part2}`
+                  }
+                  className="fc-clock-solid"
+                  style={{ '--fc-size': focusSize } as React.CSSProperties}
+                />
+              </div>
 
-            {/* Bottom Controls inside Fullscreen */}
-            <div className="w-full max-w-md flex flex-col space-y-2.5 pb-2">
-              {mode === 'timer' && (
-                <>
-                  <div className="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className="h-full bg-zinc-500 rounded-full transition-all duration-300"
-                      style={{ width: `${calculateProgress()}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <Button
-                      onClick={isRunning ? pauseTimer : startTimer}
-                      size="sm"
-                      className="flex-1 py-4 text-xs sm:text-sm rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold border border-zinc-700 cursor-pointer"
-                    >
-                      {isRunning ? <Pause className="h-4 w-4 ml-1.5" /> : <Play className="h-4 w-4 ml-1.5" />}
-                      {isRunning ? 'إيقاف مؤقت' : (isPaused ? 'استكمال' : 'ابدأ التركيز')}
-                    </Button>
-                    <Button
-                      onClick={resetTimer}
-                      variant="outline"
-                      size="sm"
-                      className="flex-1 py-4 text-xs sm:text-sm rounded-xl bg-transparent border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-900 font-bold cursor-pointer"
-                    >
-                      <RotateCcw className="h-4 w-4 ml-1.5" /> إعادة ضبط
-                    </Button>
-                  </div>
-                </>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {/* الأزرار تحت */}
+              <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 [@media(max-height:500px)]:p-2.5">
+                <div className="mx-auto flex w-full max-w-md flex-col space-y-2.5">
+                  {mode === 'timer' && (
+                    <>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                        <div
+                          className="h-full rounded-full bg-zinc-500 transition-all duration-300"
+                          style={{ width: `${calculateProgress()}%` }}
+                        />
+                      </div>
+                      <div className="flex items-center justify-center gap-3">
+                        <Button
+                          dir="rtl"
+                          onClick={isRunning ? pauseTimer : startTimer}
+                          className="h-12 flex-1 gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-xs font-bold text-white hover:bg-zinc-700 sm:text-sm cursor-pointer"
+                        >
+                          {isRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                          {isRunning ? 'إيقاف مؤقت' : (isPaused ? 'استكمال' : 'ابدأ التركيز')}
+                        </Button>
+                        <Button
+                          dir="rtl"
+                          onClick={resetTimer}
+                          variant="outline"
+                          className="h-12 flex-1 gap-1.5 rounded-xl border-zinc-800 bg-transparent text-xs font-bold text-zinc-400 hover:bg-zinc-900 hover:text-white sm:text-sm cursor-pointer"
+                        >
+                          <RotateCcw className="h-4 w-4" /> إعادة ضبط
+                        </Button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
       {/* الواجهة العادية: لوحة واحدة، وخطوط شعرية بين الأقسام */}
       <div className="mx-auto w-full max-w-3xl">
         <div className="overflow-hidden rounded-2xl border border-hair bg-card">
