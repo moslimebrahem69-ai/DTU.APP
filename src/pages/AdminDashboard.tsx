@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
 import { usePresenceState } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
+import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
 import {
   Lock,
   LogOut,
@@ -124,7 +125,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify";
+type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -1415,6 +1416,18 @@ export function AdminDashboard() {
 
           <button
             type="button"
+            onClick={() => setActiveTab("feedback")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "feedback"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <MessageSquare className="w-4 h-4 shrink-0" /> الفيدباك
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("upload_material")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "upload_material"
@@ -1574,6 +1587,8 @@ export function AdminDashboard() {
         {/* ========================================================= */}
         {/* TAB: TRAININGS & EVENTS */}
         {/* ========================================================= */}
+        {activeTab === "feedback" && <FeedbackAdmin />}
+
         {activeTab === "manage_trainings" && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <TrainingsAdmin />

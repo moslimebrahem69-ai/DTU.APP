@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, Github, Linkedin, Facebook, Phone, MessageCircle } from 'lucide-react';
 import { openSmartLink } from '../utils/urlHelper';
+import { FeedbackForm } from '../components/Feedback/FeedbackForm';
 
 const PHONE_LOCAL = '01017098353';
 const PHONE_INTL = '201017098353';
@@ -48,6 +49,8 @@ export function AboutPage() {
           </p>
         </div>
       </section>
+
+      <FeedbackForm />
 
       {/* اللينكات: صفوف زي باقي صفحات التطبيق */}
       <section className="overflow-hidden rounded-2xl border border-hair bg-card">
