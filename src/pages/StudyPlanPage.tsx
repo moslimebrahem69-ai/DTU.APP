@@ -225,6 +225,19 @@ export function StudyPlanPage() {
 
   const isEmpty = plan.tasks.length === 0;
 
+  const normalCount = useMemo(
+    () => normalWeekDrafts(subjects, profile?.section ?? 1, today, plan.tasks, today).length,
+    [subjects, profile?.section, today, plan.tasks]
+  );
+  const examWeekCount = useMemo(
+    () => examWeekDrafts(exams, subjects, plan.tasks, today).length,
+    [exams, subjects, plan.tasks, today]
+  );
+  const examPrepCount = useMemo(
+    () => (nextExam ? examPrepDrafts(nextExam, subjects, plan.tasks, today).length : 0),
+    [nextExam, subjects, plan.tasks, today]
+  );
+
   return (
     <div className="mx-auto max-w-3xl space-y-2.5 pb-10 lg:max-w-4xl">
       {/* ── الترويسة ─────────────────────────────────────────────── */}
@@ -336,12 +349,70 @@ export function StudyPlanPage() {
 
       {isEmpty ? (
         <>
-          <EmptyState
-            hasSubjects={subjects.length > 0}
-            onTemplate={applyNormalWeek}
-            onAdd={() => openNew(today)}
-          />
+          <EmptyState onAdd={() => openNew(today)} />
+
+          {/* قوالب جاهزة من نفس اللي في الكود، بتقول كام مهمة هتضيف */}
+          <section>
+            <div className="mb-1.5 flex items-center justify-between px-0.5">
+              <span className="text-label font-semibold text-ink">أو ابدأ من قالب جاهز</span>
+              <span className="text-[10px] text-muted-ink">بيتحسب من موادك وامتحاناتك</span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 md:gap-3">
+              <TemplateCard
+                title="أسبوع عادي"
+                note="مهام من جدول محاضراتك"
+                count={normalCount}
+                icon={<LayoutTemplate className="h-3.5 w-3.5" />}
+                onClick={applyNormalWeek}
+              />
+              <TemplateCard
+                title="أسبوع امتحانات"
+                note="مراجعة قبل الامتحانات"
+                count={examWeekCount}
+                icon={<ListChecks className="h-3.5 w-3.5" />}
+                onClick={applyExamWeek}
+              />
+              <TemplateCard
+                title="استعداد لامتحان"
+                note={nextExam ? nextExam.course : 'مفيش امتحان قريب'}
+                count={examPrepCount}
+                icon={<Target className="h-3.5 w-3.5" />}
+                onClick={() => nextExam && applyExamPrep(nextExam)}
+              />
+            </div>
+          </section>
+
+          <WeekStrip days={days} exams={exams} today={today} />
+
           {nextExam && <ExamCard exam={nextExam} onPrep={() => applyExamPrep(nextExam)} />}
+
+          {exams.length > 1 && (
+            <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+              <div className="border-b border-hair px-3 py-2 text-label font-semibold text-ink">
+                الامتحانات اللي بعدها
+              </div>
+              {exams.slice(1, 3).map((exam) => (
+                <button
+                  key={exam.id}
+                  type="button"
+                  onClick={() => applyExamPrep(exam)}
+                  className="flex w-full items-center gap-2 border-b border-hair px-3 py-2 text-start last:border-b-0 cursor-pointer"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-label font-semibold text-ink">{exam.course}</span>
+                    <span className="block text-[10px] text-muted-ink">
+                      {dayName(exam.date)} {dayNumber(exam.date)} {monthName(exam.date)}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-center">
+                    <span className="block text-body font-bold leading-none text-brand tnum">{exam.daysLeft}</span>
+                    <span className="block text-[9px] text-muted-ink">يوم</span>
+                  </span>
+                  <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-muted-ink" />
+                </button>
+              ))}
+            </section>
+          )}
         </>
       ) : tab === 'day' ? (
         <>
@@ -709,6 +780,75 @@ function TaskRow({
   );
 }
 
+function TemplateCard({
+  title,
+  note,
+  count,
+  icon,
+  onClick,
+}: {
+  title: string;
+  note: string;
+  count: number;
+  icon: ReactNode;
+  onClick: () => void;
+}) {
+  const empty = count === 0;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={empty}
+      className="flex flex-col rounded-xl border border-hair bg-card p-2.5 text-start transition-colors enabled:hover:border-brand/40 disabled:opacity-45 cursor-pointer disabled:cursor-default md:min-h-[164px] md:justify-between md:p-4"
+    >
+      <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-tint text-brand md:h-9 md:w-9">{icon}</span>
+      <span className="mt-1.5 block text-label font-bold text-ink md:mt-3 md:text-body">{title}</span>
+      <span className="mt-0.5 block text-[10px] leading-snug text-muted-ink md:text-micro">{empty ? 'مفيش حاجة تتحط' : note}</span>
+      {!empty && (
+        <span className="mt-1.5 inline-flex w-fit items-center rounded-full bg-canvas px-1.5 py-0.5 text-[10px] font-semibold text-sub tnum md:px-2 md:text-micro">
+          {count} مهمة
+        </span>
+      )}
+    </button>
+  );
+}
+
+function WeekStrip({ days, exams, today }: { days: string[]; exams: UpcomingExam[]; today: string }) {
+  const examDays = new Set(exams.map((e) => e.date));
+  return (
+    <section className="rounded-2xl border border-hair bg-card px-2 py-2.5">
+      <div className="mb-1.5 flex items-center justify-between px-1">
+        <span className="text-micro font-semibold text-ink">أسبوعك</span>
+        <span className="text-[10px] text-muted-ink">النقطة معناها يوم امتحان</span>
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        {days.map((day) => {
+          const isToday = day === today;
+          const hasExam = examDays.has(day);
+          return (
+            <div
+              key={day}
+              className={`rounded-lg px-0.5 py-1.5 text-center ${
+                isToday ? 'bg-brand-tint' : 'bg-canvas'
+              }`}
+            >
+              <div className={`truncate text-[9px] font-semibold ${isToday ? 'text-brand' : 'text-muted-ink'}`}>
+                {dayName(day).replace(/^ال/, '')}
+              </div>
+              <div className={`mt-0.5 text-label font-bold tnum ${isToday ? 'text-brand' : 'text-ink'}`}>
+                {dayNumber(day)}
+              </div>
+              <div className="mt-1 flex h-1.5 items-center justify-center">
+                {hasExam && <i className="h-1.5 w-1.5 rounded-full bg-brand" />}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function ExamCard({ exam, onPrep }: { exam: UpcomingExam; onPrep: () => void }) {
   return (
     <section className="flex flex-col rounded-2xl border border-brand-hair bg-brand-tint p-3.5">
@@ -1020,15 +1160,7 @@ function TargetRow({ label, value, onBump }: { label: string; value: number; onB
   );
 }
 
-function EmptyState({
-  hasSubjects,
-  onTemplate,
-  onAdd,
-}: {
-  hasSubjects: boolean;
-  onTemplate: () => void;
-  onAdd: () => void;
-}) {
+function EmptyState({ onAdd }: { onAdd: () => void }) {
   return (
     <section className="rounded-2xl border border-hair bg-card p-5 text-center">
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-tint text-brand">
@@ -1039,15 +1171,6 @@ function EmptyState({
         ابدأ بقالب مبني على جدول محاضراتك ومواعيد امتحاناتك، أو ضيف أول مهمة بنفسك.
       </p>
       <div className="mt-3.5 grid gap-1.5">
-        <button
-          type="button"
-          onClick={onTemplate}
-          disabled={!hasSubjects}
-          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand text-body-sm font-semibold disabled:opacity-40 cursor-pointer ${ON_BRAND}`}
-        >
-          <CalendarCheck2 className="h-4 w-4" />
-          ابدأ بأسبوع عادي من جدولي
-        </button>
         <button
           type="button"
           onClick={onAdd}

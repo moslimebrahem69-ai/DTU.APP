@@ -15,11 +15,56 @@ import {
   ChevronDown,
   ChevronLeft,
 } from 'lucide-react';
-import { collegeData } from '../data/collegeData';
+import {
+  collegeData,
+  year1MechatronicsCourses,
+  year1RenewableCourses,
+  year2MechatronicsCourses,
+  year3MechatronicsCourses,
+  type Course,
+} from '../data/collegeData';
 import { useTheme } from '../contexts/ThemeContext';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { findDept, findYear } from '../lib/studentProfile';
 import { GlobalSearch } from '../components/Common/GlobalSearch';
+
+/* المواد الموجودة فعلاً في الملفات، مفتاحها فرقة:قسم */
+const COURSE_SETS: Record<string, Record<string, Course[]>> = {
+  'year1:mechatronics': year1MechatronicsCourses,
+  'year1:renewable': year1RenewableCourses,
+  'year2:mechatronics': year2MechatronicsCourses,
+  'year3:mechatronics': year3MechatronicsCourses,
+};
+
+const courseSet = (yearId: string, deptId: string) => COURSE_SETS[`${yearId}:${deptId}`];
+
+const countCourses = (set?: Record<string, Course[]>) =>
+  set ? Object.values(set).reduce((total, list) => total + list.length, 0) : 0;
+
+const subjectsOf = (set?: Record<string, Course[]>) => {
+  if (!set) return [];
+  const seen = new Set<string>();
+  return Object.values(set)
+    .flat()
+    .filter((course) => (seen.has(course.id) ? false : (seen.add(course.id), true)));
+};
+
+const matCount = (n: number) => (n === 1 ? 'مادة' : n === 2 ? 'مادتين' : n <= 10 ? 'مواد' : 'مادة');
+
+/* سطر واحد بيقول إيه المتاح دلوقتي فعلاً، من غير ما ندي حاجة مش موجودة */
+const coverageLine = () => {
+  const byDept = new Map<string, string[]>();
+  collegeData.forEach((year) => {
+    const yearNumber = year.id.replace('year', '');
+    year.departments.forEach((dept) => {
+      if (countCourses(courseSet(year.id, dept.id)) === 0) return;
+      const list = byDept.get(dept.name) ?? [];
+      list.push(yearNumber === '1' ? '١' : yearNumber === '2' ? '٢' : '٣');
+      byDept.set(dept.name, list);
+    });
+  });
+  return [...byDept.entries()].map(([dept, years]) => `${dept} ${years.join(' و')}`).join('، ');
+};
 
 // Icon mapping dictionary
 const departmentIcons = {
@@ -42,6 +87,7 @@ export function CollegePage() {
   const myYear = findYear(profile?.yearId ?? null);
   const myDept = findDept(profile?.yearId, profile?.deptId);
   const otherYears = collegeData.filter((year) => year.id !== profile?.yearId);
+  const mySubjects = myYear && myDept ? subjectsOf(courseSet(myYear.id, myDept.id)) : [];
 
   return (
     <div className="space-y-3 pb-8 pt-1">
@@ -58,6 +104,9 @@ export function CollegePage() {
           </p>
         </div>
         <GlobalSearch />
+        <p className="text-[10.5px] leading-relaxed text-muted-ink">
+          المواد المتاحة دلوقتي: {coverageLine()}
+        </p>
       </motion.div>
 
       {/* مواد الطالب — من بياناته اللي سجّلها */}
@@ -82,6 +131,34 @@ export function CollegePage() {
           </span>
           <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
         </motion.button>
+      )}
+
+      {/* المواد نفسها — نظرة قبل ما يدخل */}
+      {mySubjects.length > 0 && (
+        <motion.section
+          initial={animationsEnabled ? { y: 10, opacity: 0 } : {}}
+          animate={{ y: 0, opacity: 1 }}
+          className="rounded-2xl border border-hair bg-card p-3"
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-label font-semibold text-ink">المواد اللي جوه</span>
+            <span className="text-micro text-muted-ink">
+              <span className="tnum">{mySubjects.length.toLocaleString('ar-EG')}</span> {matCount(mySubjects.length)} في الترمين
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {mySubjects.map((course) => (
+              <button
+                key={course.id}
+                type="button"
+                onClick={() => navigate(`/college/${myYear?.id}/${myDept?.id}`)}
+                className="rounded-lg border border-hair bg-canvas px-2 py-1 text-[11px] font-medium text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer"
+              >
+                {course.name}
+              </button>
+            ))}
+          </div>
+        </motion.section>
       )}
 
       {/* باقي الفرق — مقفولة افتراضيًا عشان الصفحة تفضل على مقررات الطالب */}
@@ -138,7 +215,11 @@ export function CollegePage() {
                             {t(dept.nameKey)}
                           </span>
                           <span className="block truncate text-[9px] text-muted-ink">
-                            {dept.enabled ? 'عرض المواد' : t('comingSoon')}
+                            {(() => {
+                              const n = countCourses(courseSet(year.id, dept.id));
+                              if (n > 0) return `${n.toLocaleString('ar-EG')} ${matCount(n)}`;
+                              return dept.enabled ? 'عرض المواد' : t('comingSoon');
+                            })()}
                           </span>
                         </span>
                       </button>
