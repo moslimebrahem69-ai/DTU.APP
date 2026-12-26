@@ -59,30 +59,30 @@ export function AboutPage() {
   return (
     <div className="pb-10">
       {/* هيرو بعرض الشاشة */}
-      <section className="relative -mx-4 -mt-4 overflow-hidden sm:-mx-6 lg:-mx-8">
-        <div className="relative min-h-[460px] sm:min-h-[520px]">
+      <section className="relative -mx-4 sm:-mx-6 lg:-mx-8">
+        <div className="relative overflow-hidden">
           {/* الخلفية */}
           <div className="absolute inset-0 bg-[#12112b]" />
           <div className="absolute inset-0 opacity-90 [background:radial-gradient(120%_100%_at_88%_0%,#6d5bd0_0%,#2a2358_45%,#12112b_100%)]" />
           <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:44px_44px]" />
 
-          <div className="relative mx-auto flex h-full max-w-[1180px] flex-col-reverse items-center gap-6 px-5 py-8 sm:flex-row sm:items-stretch sm:gap-10 sm:px-8 sm:py-12">
+          <div className="relative mx-auto flex max-w-[1080px] flex-col-reverse items-center justify-center gap-6 px-5 pb-24 pt-7 sm:flex-row sm:items-center sm:gap-16 sm:px-8 sm:pb-24 sm:pt-14">
             {/* الكلام */}
-            <div className="flex min-w-0 flex-1 flex-col justify-center text-center sm:text-start">
+            <div className="flex min-w-0 flex-col justify-center text-center sm:max-w-[430px] sm:text-start">
               <p className="text-micro font-semibold uppercase tracking-[0.18em] text-white/50">صاحب المنصة</p>
-              <h1 className="mt-2 text-[34px] font-bold leading-[1.15] text-white sm:text-[46px]">
+              <h1 className="mt-2 text-[32px] font-bold leading-[1.15] text-white sm:text-[46px] lg:text-[52px]">
                 {t('aboutBuilder')}
               </h1>
               <p className="mt-2 text-body-sm font-medium text-white/70 sm:text-body">
                 ميكاترونكس · سنة تانية · جامعة الدلتا التكنولوجية
               </p>
-              <p className="mt-4 max-w-[30ch] text-body leading-relaxed text-white/85 sm:text-title sm:leading-snug">
+              <p className="mt-4 max-w-[32ch] text-body leading-relaxed text-white/85 sm:text-title sm:leading-snug">
                 بنيت المنصة دي لزمايلي، عشان المحاضرات والامتحانات متبقاش متفرقة.
               </p>
             </div>
 
             {/* الصورة */}
-            <div className="relative w-[210px] shrink-0 sm:w-[300px] lg:w-[340px]">
+            <div className="relative w-[165px] shrink-0 sm:w-[250px] lg:w-[300px]">
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#4a3d93] via-[#6d5bd0] to-[#c9a66b] shadow-2xl">
                 {PHOTO_READY ? (
                   <img src="/moslim-portrait.jpg" alt="مسلم إبراهيم" className="h-full w-full object-cover" />
@@ -97,14 +97,14 @@ export function AboutPage() {
         </div>
 
         {/* شريط الأرقام */}
-        <div className="mx-auto -mt-10 max-w-[1180px] px-4 sm:px-8">
+        <div className="relative z-10 mx-auto -mt-12 max-w-[1180px] px-4 sm:px-8">
           <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-hair bg-hair shadow-xl sm:grid-cols-6">
             {stats.map(({ v, l }) => (
               <div key={l} className="bg-card px-2 py-3 text-center">
-                <p className="text-[26px] font-bold leading-none tabular-nums text-ink sm:text-[30px]">
+                <p className="text-[26px] font-bold leading-none tabular-nums text-ink sm:text-[34px] lg:text-[38px]">
                   {(v as number).toLocaleString('ar-EG')}
                 </p>
-                <p className="mt-1 text-[10px] font-semibold text-muted-ink">{l}</p>
+                <p className="mt-1.5 text-[10px] font-semibold text-muted-ink sm:text-[11px]">{l}</p>
               </div>
             ))}
           </div>
