@@ -410,6 +410,12 @@ export function Header() {
       icon: BookOpen,
       desc: "من الفكرة لموقع بيتباع: كتالوج خدمات وبرومبتات وتشيك ليست",
     },
+    {
+      path: "/about",
+      label: "عن اللي عمل المنصة",
+      icon: UserRound,
+      desc: "مسلم إبراهيم: طالب ميكاترونكس وبنى المنصة لزمايله",
+    },
   ];
 
   if (isTimerFullscreen) {

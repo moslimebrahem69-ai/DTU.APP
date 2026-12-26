@@ -15,6 +15,7 @@ const resources = {
       freelance: "الفريلانس والشغل",
       prompts: "برومبتات لينكدإن",
       vibeCourse: "كورس الفريلانس",
+      aboutBuilder: "مسلم إبراهيم",
       collegeSubjects: "الماتريال",
       studyTimer: "تايمر الدراسة",
       
@@ -143,6 +144,7 @@ const resources = {
       freelance: "Freelance and Work",
       prompts: "LinkedIn Prompts",
       vibeCourse: "Freelance Course",
+      aboutBuilder: "Moslim Ebrahim",
       collegeSubjects: "Material",
       studyTimer: "Study Timer",
       
