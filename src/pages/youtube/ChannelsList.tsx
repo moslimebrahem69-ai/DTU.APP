@@ -1,6 +1,7 @@
 import { BookOpen, Box, Car, Cpu, Network, Wind, Zap } from 'lucide-react';
 import { youtubeChannelsData, youtubeCategories } from '../../data/youtubeChannels';
 import youtubeFeed from '../../data/youtubeVideos.json';
+import { IconCircle } from './IconCircle';
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 
@@ -82,9 +83,7 @@ export function ChannelsList({ search, category }: { search: string; category: s
                   className="h-14 w-14 shrink-0 rounded-full border border-hair object-cover"
                 />
               ) : (
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-brand-hair bg-brand-tint text-brand">
-                  <Icon className="h-6 w-6" />
-                </span>
+                <IconCircle Icon={Icon} />
               )}
 
               <span className="line-clamp-2 min-h-[2.1em] text-[12px] font-semibold leading-snug text-ink">

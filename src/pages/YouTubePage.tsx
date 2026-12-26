@@ -7,6 +7,8 @@ import { UniversalViewerModal } from '../components/Common/UniversalViewerModal'
 import { youtubeCategories } from '../data/youtubeChannels';
 import { ChannelsList } from './youtube/ChannelsList';
 import { ChannelCard } from './youtube/ChannelCard';
+import { IconCircle } from './youtube/IconCircle';
+import { subjectIcon } from './youtube/subjectIcon';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
 import { useTheme } from '../contexts/ThemeContext';
@@ -174,6 +176,7 @@ export function YouTubePage() {
 
       {tab === 'videos' ? (
         <>
+          <div className="mx-auto w-full max-w-[680px]">
           <SearchAndFilter
             searchTerm={searchTerm}
             onSearchChange={(value) => {
@@ -194,7 +197,7 @@ export function YouTubePage() {
             }}
           />
 
-          <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-3 flex w-full flex-col gap-6">
             {shown.map(({ video, channel }, index) => (
               <motion.button
                 key={`${channel.channelId}-${video.videoId}`}
@@ -227,16 +230,16 @@ export function YouTubePage() {
                   </span>
                 </div>
 
-                <div className="mt-2 flex items-start gap-2">
+                <div className="mt-2.5 flex items-start gap-3">
                   <img
                     src={channel.avatar}
                     alt=""
                     loading="lazy"
-                    className="h-8 w-8 shrink-0 rounded-full border border-hair object-cover"
+                    className="h-9 w-9 shrink-0 rounded-full border border-hair object-cover"
                   />
                   <span className="min-w-0">
-                    <span className="line-clamp-2 block text-body font-semibold leading-snug text-ink">{video.title}</span>
-                    <span className="mt-0.5 block truncate text-micro text-sub">{channel.name}</span>
+                    <span className="line-clamp-2 block text-body font-semibold leading-snug text-ink" dir="auto">{video.title}</span>
+                    <span className="mt-0.5 block truncate text-micro text-sub" dir="auto">{channel.name}</span>
                     <span className="block truncate text-micro text-muted-ink">
                       {viewsLabel(video.views)}
                       {video.views !== null && ' · '}
@@ -276,6 +279,8 @@ export function YouTubePage() {
               </button>
             </div>
           )}
+
+          </div>
 
           {filteredChannels.length > 0 && (
             <section className="mt-8">
@@ -340,17 +345,24 @@ export function YouTubePage() {
                 transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
                 className="flex flex-col gap-2 rounded-xl border border-hair bg-card p-3 text-start"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand">
-                    {course.subject}
-                  </span>
-                  <span className="shrink-0 text-[10px] text-muted-ink">
-                    {nf.format(course.videos)} فيديو
-                  </span>
+                <div className="flex items-start gap-2.5">
+                  <IconCircle Icon={subjectIcon(course.subject, course.dept)} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand" dir="auto">
+                        {course.subject}
+                      </span>
+                      <span className="shrink-0 text-[10px] text-muted-ink">
+                        {nf.format(course.videos)} فيديو
+                      </span>
+                    </div>
+                    <span className="mt-1 line-clamp-2 block text-body font-semibold leading-snug text-ink" dir="auto">
+                      {course.title}
+                    </span>
+                  </div>
                 </div>
-                <span className="line-clamp-2 text-body font-semibold leading-snug text-ink">{course.title}</span>
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-micro text-sub">@{course.channel}</span>
+                  <span className="truncate text-micro text-sub" dir="ltr">@{course.channel}</span>
                   <span className="flex shrink-0 items-center gap-1 text-micro font-semibold text-brand">
                     <Play className="h-3 w-3 fill-brand text-brand" />
                     افتح الكورس
