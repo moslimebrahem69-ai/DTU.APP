@@ -3659,6 +3659,306 @@
       "videos": 22,
       "url": "https://www.youtube.com/playlist?list=PLPetX780TO6o",
       "thumbnail": "https://i.ytimg.com/vi/TYdFmGJXmrI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLX8J6xGFX2Kg",
+      "title": "شرح PLC بالعربي للمبتدئين من الصفر | دورة PLC سيمنس (TIA Portal) – دروس مجانية",
+      "channel": "Kahrobot | كهروبوت ",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLX8J6xGFX2Kg",
+      "thumbnail": "https://i.ytimg.com/vi/zqKsVh-5qVo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLCzlTtcMCKNI",
+      "title": "دورة التحكم الصناعي بالعربي: PLC سيمنز من الصفر (دروس مجانية)",
+      "channel": "Kahrobot | كهروبوت ",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLCzlTtcMCKNI",
+      "thumbnail": "https://i.ytimg.com/vi/zqKsVh-5qVo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLnsNoCk4SSAsfUo3-uYZa5_tlFqCy85-J",
+      "title": "PLC BASICS - اساسيات البرمجة",
+      "channel": "Remon Kamal - ريمون كمال",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 46,
+      "url": "https://www.youtube.com/playlist?list=PLnsNoCk4SSAsfUo3-uYZa5_tlFqCy85-J",
+      "thumbnail": "https://i.ytimg.com/vi/K0DNALVVwkE/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ9fDziPhwaRjgt4dHqvkpiy",
+      "title": "PID Controller | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ9fDziPhwaRjgt4dHqvkpiy",
+      "thumbnail": "https://i.ytimg.com/vi/kPKPbmyWDSY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLI78ZBihrkE0yaREU2Q-NoizoAA7LsRzr",
+      "title": "Distributed Control System (DCS)",
+      "channel": "Instrumentation Tools",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLI78ZBihrkE0yaREU2Q-NoizoAA7LsRzr",
+      "thumbnail": "https://i.ytimg.com/vi/u4z9L1YroQk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLI78ZBihrkE39Xm6vuNyKqR44wuArj7OK",
+      "title": "Control Valve Calibration",
+      "channel": "Instrumentation Tools",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLI78ZBihrkE39Xm6vuNyKqR44wuArj7OK",
+      "thumbnail": "https://i.ytimg.com/vi/OifGRzba1c0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLACN6YPGs9C-LxgEMBuuttYk37iYAoJ3h",
+      "title": "instrumentation online course | Instrumentation Training | Learn Process Instrumentation | Instrumentation and Control | Instrumentation Calibration",
+      "channel": "Instrumentation Academy",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLACN6YPGs9C-LxgEMBuuttYk37iYAoJ3h",
+      "thumbnail": "https://i.ytimg.com/vi/zdDUM3ORzPs/maxresdefault.jpg"
+    },
+    {
+      "id": "PLStdzQ7kTz1Iu-Xdz1D_2G8snjbai__k0",
+      "title": "كورس الأجهزة Instrumentation",
+      "channel": "كهرباء اونلاين",
+      "dept": "mechatronics",
+      "subject": "الأتمتة الصناعية",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLStdzQ7kTz1Iu-Xdz1D_2G8snjbai__k0",
+      "thumbnail": "https://i.ytimg.com/vi/sEYpgA84yCA/hqdefault.jpg"
+    },
+    {
+      "id": "PLEsisZxbZudhxxgl8fxxL6Lrky2xVkN-P",
+      "title": "electronic 3 شرح عربى",
+      "channel": "Mohamed Zaghloul",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLEsisZxbZudhxxgl8fxxL6Lrky2xVkN-P",
+      "thumbnail": "https://i.ytimg.com/vi/h0feg-oiTxY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLEsisZxbZudirQAL9w1hDJ0O-aAWFnN7O",
+      "title": "Electromagnetic waves شرح عربى",
+      "channel": "Mohamed Zaghloul",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLEsisZxbZudirQAL9w1hDJ0O-aAWFnN7O",
+      "thumbnail": "https://i.ytimg.com/vi/W_gVSaqw-Uo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWNDWPAClRVoIZzsX-SkR5Br0_ZtRscxZ",
+      "title": "Arduino - Everyone's favorite microcontroller",
+      "channel": "DroneBot Workshop",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 53,
+      "url": "https://www.youtube.com/playlist?list=PLWNDWPAClRVoIZzsX-SkR5Br0_ZtRscxZ",
+      "thumbnail": "https://i.ytimg.com/vi/rQSEHY6vbkY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWNDWPAClRVqNUIuJylljkQfFSeIpuxUi",
+      "title": "ESP-32 - Advanced microcontroller with WiFi & Bluetooth",
+      "channel": "DroneBot Workshop",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLWNDWPAClRVqNUIuJylljkQfFSeIpuxUi",
+      "thumbnail": "https://i.ytimg.com/vi/xPlN_Tk3VLQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PL1KVSZBJtW0pBFu379TuXztnFIB2rmctK",
+      "title": "Arduino Tutorials",
+      "channel": "How To Mechatronics",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PL1KVSZBJtW0pBFu379TuXztnFIB2rmctK",
+      "thumbnail": "https://i.ytimg.com/vi/7spK_BkMJys/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKiPVBef5qMVW60hU1iHletX",
+      "title": "Electronic Circuit Design",
+      "channel": "The Engineering Mindset",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKiPVBef5qMVW60hU1iHletX",
+      "thumbnail": "https://i.ytimg.com/vi/9pvNuptmzyQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKh6Vvnq2Y3m_fHNXhiXh4dM",
+      "title": "Electricity Basics",
+      "channel": "The Engineering Mindset",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKh6Vvnq2Y3m_fHNXhiXh4dM",
+      "thumbnail": "https://i.ytimg.com/vi/3KePcASD0NQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLr_CZLgMkHeWc8wQBM5WKC3BImcgWQfeX",
+      "title": "ElectroBOOM 101",
+      "channel": "ElectroBOOM",
+      "dept": "mechatronics",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLr_CZLgMkHeWc8wQBM5WKC3BImcgWQfeX",
+      "thumbnail": "https://i.ytimg.com/vi/OSCKBmkrH_g/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfP1GxQ1lPaRqIYGNxxnWBu_s5IJobvqJ",
+      "title": "SolidWorks 3D Modeling CAD Course For Beginners -",
+      "channel": "SolidWorks Tutorial ☺",
+      "dept": "mechatronics",
+      "subject": "التصميم الميكانيكي والـ CAD والتصنيع",
+      "videos": 88,
+      "url": "https://www.youtube.com/playlist?list=PLfP1GxQ1lPaRqIYGNxxnWBu_s5IJobvqJ",
+      "thumbnail": "https://i.ytimg.com/vi/CYyzmCEQHzI/maxresdefault.jpg"
+    },
+    {
+      "id": "PL6PplMTH29SFzpLwVZui8SlFMKsmPsjHj",
+      "title": "Whiteant",
+      "channel": "BuildYourCNC",
+      "dept": "mechatronics",
+      "subject": "التصميم الميكانيكي والـ CAD والتصنيع",
+      "videos": 26,
+      "url": "https://www.youtube.com/playlist?list=PL6PplMTH29SFzpLwVZui8SlFMKsmPsjHj",
+      "thumbnail": "https://i.ytimg.com/vi/vFLLqS0DkSc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLTJ1eYE-1xd309LrEzRiCPBH1MoIocv89",
+      "title": "تحكم هيدروليك ونيوماتيك",
+      "channel": "ابو عبدالعزيز",
+      "dept": "mechatronics",
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLTJ1eYE-1xd309LrEzRiCPBH1MoIocv89",
+      "thumbnail": "https://i.ytimg.com/vi/svdsbL4PLL4/hqdefault.jpg"
+    },
+    {
+      "id": "PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk",
+      "title": "Classical Control Theory",
+      "channel": "Brian Douglas",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 46,
+      "url": "https://www.youtube.com/playlist?list=PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk",
+      "thumbnail": "https://i.ytimg.com/vi/oBc_BHxw78s/maxresdefault.jpg"
+    },
+    {
+      "id": "PLxdnSsBqCrrFIx6Kv6jol4UMGUGj94DXd",
+      "title": "AE511 - Classical Control Theory",
+      "channel": "Christopher Lum",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 66,
+      "url": "https://www.youtube.com/playlist?list=PLxdnSsBqCrrFIx6Kv6jol4UMGUGj94DXd",
+      "thumbnail": "https://i.ytimg.com/vi/Lee9QEMmU7g/maxresdefault.jpg"
+    },
+    {
+      "id": "PLJqRpPcJQ_g3aUUMShfC70MpEr8OHWDjb",
+      "title": "Unit 6, Mechatronics:  Actuators Overview and Selection",
+      "channel": "Lutfi Al-Sharif",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLJqRpPcJQ_g3aUUMShfC70MpEr8OHWDjb",
+      "thumbnail": "https://i.ytimg.com/vi/lqjOvMmMjhA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLJqRpPcJQ_g3PaUYpRvmWUZaw6dyWH0TU",
+      "title": "Unit 6, Mechatronics:  System Dynamics and PID Controllers",
+      "channel": "Lutfi Al-Sharif",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLJqRpPcJQ_g3PaUYpRvmWUZaw6dyWH0TU",
+      "thumbnail": "https://i.ytimg.com/vi/r693zvy4mLY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLpwJoq86vov863LzMRdXjPexoLoCwq6gC",
+      "title": "Balancing Robots",
+      "channel": "James Bruton",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 32,
+      "url": "https://www.youtube.com/playlist?list=PLpwJoq86vov863LzMRdXjPexoLoCwq6gC",
+      "thumbnail": "https://i.ytimg.com/vi/ntkT41rJFI4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLuXY3ddo_8nzUEI7-BS3M86AaAH9X04zC",
+      "title": "سلسلة تعلم اساسيات البرمجة في ساعة",
+      "channel": "Codezilla",
+      "dept": "mechatronics",
+      "subject": "البرمجة ومهارات المشاريع",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLuXY3ddo_8nzUEI7-BS3M86AaAH9X04zC",
+      "thumbnail": "https://i.ytimg.com/vi/8QQdIieD4tw/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZJkSyc12jDY",
+      "title": "Electronics Circuit Tutorial - DC Fundamentals",
+      "channel": "EEVblog",
+      "dept": "mechatronics",
+      "subject": "البرمجة ومهارات المشاريع",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLZJkSyc12jDY",
+      "thumbnail": "https://i.ytimg.com/vi/YdbhnmA4M9g/maxresdefault.jpg"
+    },
+    {
+      "id": "PLXvLToQzgzdea0sQXmpY8k4tfiXpkYIwO",
+      "title": "How to Design & Build Your Own Board - Step by Step ( Complete Tutorial )",
+      "channel": "Robert Feranec",
+      "dept": "mechatronics",
+      "subject": "البرمجة ومهارات المشاريع",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLXvLToQzgzdea0sQXmpY8k4tfiXpkYIwO",
+      "thumbnail": "https://i.ytimg.com/vi/_x2fzKEjUGQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLywQASI2kjdLg67-S8oArRSCya0lvmX9q",
+      "title": "شرح اوتوكاد 2025 من البداية للإحتراف",
+      "channel": "Hesham Ahmed",
+      "dept": "mechatronics",
+      "subject": "التصميم الميكانيكي والـ CAD والتصنيع",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLg67-S8oArRSCya0lvmX9q",
+      "thumbnail": "https://i.ytimg.com/vi/c0mnHmnlTTM/hqdefault.jpg"
+    },
+    {
+      "id": "PL1KVSZBJtW0q_NCe39jKmlvntkRTaSjsi",
+      "title": "Solidworks",
+      "channel": "How To Mechatronics",
+      "dept": "mechatronics",
+      "subject": "التصميم الميكانيكي والـ CAD والتصنيع",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PL1KVSZBJtW0q_NCe39jKmlvntkRTaSjsi",
+      "thumbnail": "https://i.ytimg.com/vi/qKZLx1wtFCk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfP1GxQ1lPaTW_SMWJup9HDt2tzGsZWga",
+      "title": "SolidWorks Topics",
+      "channel": "SolidWorks Tutorial ☺",
+      "dept": "mechatronics",
+      "subject": "التصميم الميكانيكي والـ CAD والتصنيع",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLfP1GxQ1lPaTW_SMWJup9HDt2tzGsZWga",
+      "thumbnail": "https://i.ytimg.com/vi/doAZ9gw7TY4/maxresdefault.jpg"
     }
   ],
   "skipped": [
