@@ -4129,6 +4129,296 @@
       "videos": 72,
       "url": "https://www.youtube.com/playlist?list=PLSk65P3GJH-_0I6v9_lJ5A1vU5Gc4ymOx",
       "thumbnail": "https://i.ytimg.com/vi/3TVEM-bwQAM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLPt2dINI2MIb6Le_yaMH17C6NMlhYZlqU",
+      "title": "CSkilled - Database",
+      "channel": "Arabic Competitive Programming",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLPt2dINI2MIb6Le_yaMH17C6NMlhYZlqU",
+      "thumbnail": "https://i.ytimg.com/vi/TU9SVnpsh9c/maxresdefault.jpg"
+    },
+    {
+      "id": "PLPt2dINI2MIayAafeRHZPVhIoL7yZTyB9",
+      "title": "Algorithms - Crash Course - خوارزميات بالعربى",
+      "channel": "Arabic Competitive Programming",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLPt2dINI2MIayAafeRHZPVhIoL7yZTyB9",
+      "thumbnail": "https://i.ytimg.com/vi/mURktueKdmU/hqdefault.jpg"
+    },
+    {
+      "id": "PLWKjhJtqVAbmUE5IqyfGYEYjrZBYzaT4m",
+      "title": "C / C++",
+      "channel": "freeCodeCamp.org",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLWKjhJtqVAbmUE5IqyfGYEYjrZBYzaT4m",
+      "thumbnail": "https://i.ytimg.com/vi/KJgsSFOSQv0/maxresdefault.jpg"
+    },
+    {
+      "id": "PL2Pq82trWJJUEtSnZ4z3FuvyyiHje55s8",
+      "title": "قواعد البيانات Databases",
+      "channel": "أكاديمية حسوب",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PL2Pq82trWJJUEtSnZ4z3FuvyyiHje55s8",
+      "thumbnail": "https://i.ytimg.com/vi/OYF0960x3MU/maxresdefault.jpg"
+    },
+    {
+      "id": "PL2Pq82trWJJVCfbqHtPY_b36lLAnmTA7q",
+      "title": "تعلم البرمجة",
+      "channel": "أكاديمية حسوب",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 25,
+      "url": "https://www.youtube.com/playlist?list=PL2Pq82trWJJVCfbqHtPY_b36lLAnmTA7q",
+      "thumbnail": "https://i.ytimg.com/vi/AF8eVG0I9pw/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBZBJbE_rGRV8D7XZ08LK6z-4zPoWzu5H",
+      "title": "Data Structures and Algorithms",
+      "channel": "CS Dojo",
+      "dept": "it",
+      "subject": "أساسيات البرمجة وهياكل البيانات وقواعد البيانات",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLBZBJbE_rGRV8D7XZ08LK6z-4zPoWzu5H",
+      "thumbnail": "https://i.ytimg.com/vi/bum_19loj9A/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWKjhJtqVAblKO_wHAvlpZwAYvYPbHKOp",
+      "title": "Front End Web Development",
+      "channel": "freeCodeCamp.org",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLWKjhJtqVAblKO_wHAvlpZwAYvYPbHKOp",
+      "thumbnail": "https://i.ytimg.com/vi/RGOj5yH7evk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWKjhJtqVAbn21gs5UnLhCQ82f923WCgM",
+      "title": "Back End Developer Learning Path",
+      "channel": "freeCodeCamp.org",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLWKjhJtqVAbn21gs5UnLhCQ82f923WCgM",
+      "thumbnail": "https://i.ytimg.com/vi/tN6oJu2DqCM/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8q8h6vqfkSVeuw14BwrtJRIg3tAwq0ds",
+      "title": "كورس أساسيات رياكت | React.js Basics Course (Arabic)",
+      "channel": "Yehia Tech يحيى تك",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PL8q8h6vqfkSVeuw14BwrtJRIg3tAwq0ds",
+      "thumbnail": "https://i.ytimg.com/vi/fJSFus0pxZI/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8q8h6vqfkSXcfaCL_nqsbLkDnodHpBG8",
+      "title": "كورس جافاسكريبت JavaScript/Node.js (Arabic)",
+      "channel": "Yehia Tech يحيى تك",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PL8q8h6vqfkSXcfaCL_nqsbLkDnodHpBG8",
+      "thumbnail": "https://i.ytimg.com/vi/2EAV2cB3FWY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLF55hyd-4ZZg",
+      "title": "كورس تطوير المواقع  web development",
+      "channel": "OctuCode",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLF55hyd-4ZZg",
+      "thumbnail": "https://i.ytimg.com/vi/27s5Ru_LUsY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLoP3S2S1qTfDK-YyWQG4vt7g1o_qtuSBM",
+      "title": "كورس جافا سكريبت: تعلم JavaScript من الصفر للإحتراف",
+      "channel": "OctuCode",
+      "dept": "it",
+      "subject": "تطوير الويب والفرونت إند والباك إند",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLoP3S2S1qTfDK-YyWQG4vt7g1o_qtuSBM",
+      "thumbnail": "https://i.ytimg.com/vi/t8KM13X2io8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLped9VG7STA-SnQv4X9lauBZGH4rW8ICF",
+      "title": "CCNA 200-301",
+      "channel": "Abeer Hosni",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 83,
+      "url": "https://www.youtube.com/playlist?list=PLped9VG7STA-SnQv4X9lauBZGH4rW8ICF",
+      "thumbnail": "https://i.ytimg.com/vi/d9fJcL9CReA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBRAW04NoS-g",
+      "title": "Modern Network Engineer .. هندسة الشبكات فى العالم الحديث",
+      "channel": "Ahmed Nazmy",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLBRAW04NoS-g",
+      "thumbnail": "https://i.ytimg.com/vi/AKMI9zu86gc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiiZ-K1N6BDEhynIKjAoaTma9LWxz1aYg",
+      "title": "أساسيات الشبكات عالسبورة",
+      "channel": "IT With Hossam",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLiiZ-K1N6BDEhynIKjAoaTma9LWxz1aYg",
+      "thumbnail": "https://i.ytimg.com/vi/7YGNrvLN6v0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiiZ-K1N6BDEAPv1SPoHCzaPk3oErbYeD",
+      "title": "تطبيق عملى مكثف / Cisco Mega Labs",
+      "channel": "IT With Hossam",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLiiZ-K1N6BDEAPv1SPoHCzaPk3oErbYeD",
+      "thumbnail": "https://i.ytimg.com/vi/Vn6Ch2xSeTc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLlr6jKKdyK2JnowvqzPrguVH2wj-AMP5",
+      "title": "Virtual Local Area Network (VLAN)",
+      "channel": "Information Technology",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLLlr6jKKdyK2JnowvqzPrguVH2wj-AMP5",
+      "thumbnail": "https://i.ytimg.com/vi/8d9zlqB5bqk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLKT__MCUeixHdi68-r0jjPyzYvLOzwdZ",
+      "title": "Cybersecurity 101",
+      "channel": "The Cyber Mentors",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 21,
+      "url": "https://www.youtube.com/playlist?list=PLLKT__MCUeixHdi68-r0jjPyzYvLOzwdZ",
+      "thumbnail": "https://i.ytimg.com/vi/1Crx8nIHX40/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLKT__MCUeix0GnPaWo7lIl3Y6ANBCexU",
+      "title": "Intro to Digital Forensics",
+      "channel": "The Cyber Mentors",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLLKT__MCUeix0GnPaWo7lIl3Y6ANBCexU",
+      "thumbnail": "https://i.ytimg.com/vi/yZ-hOPbN2FE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLDjng0_4bmMQgeomsJIyUZTt7YM9UfLt",
+      "title": "Crash Courses",
+      "channel": "Grant Collins",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLLDjng0_4bmMQgeomsJIyUZTt7YM9UfLt",
+      "thumbnail": "https://i.ytimg.com/vi/2eEe5LnEbks/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLDjng0_4bmPGtTs1S6l2PcnU8dHjKf4X",
+      "title": "5 Day Cybersecurity Homelab",
+      "channel": "Grant Collins",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLLDjng0_4bmPGtTs1S6l2PcnU8dHjKf4X",
+      "thumbnail": "https://i.ytimg.com/vi/0wRl25jy_Ro/maxresdefault.jpg"
+    },
+    {
+      "id": "PLRs8fqjYD5IIvCX2z25aDxd0pQRCSE0TT",
+      "title": "Learn Cybersecurity",
+      "channel": "PC Security Channel",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLRs8fqjYD5IIvCX2z25aDxd0pQRCSE0TT",
+      "thumbnail": "https://i.ytimg.com/vi/Wh_DJTaDq6U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLjNa0M2Ibomm0RYbPJ5RB7dJlQUTRmDou",
+      "title": "Zero to Hero: Getting Into Cybersecurity",
+      "channel": "Cyberspatial",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLjNa0M2Ibomm0RYbPJ5RB7dJlQUTRmDou",
+      "thumbnail": "https://i.ytimg.com/vi/Kx4y9c7w2JQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVbI8CrX8igI",
+      "title": "كورس الأمن السيبراني",
+      "channel": "OctuCode",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLVbI8CrX8igI",
+      "thumbnail": "https://i.ytimg.com/vi/mtID8OoZG8c/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLlr6jKKdyK3zua5T0xFUscrC7GQh8Y7A",
+      "title": "Information Security 101",
+      "channel": "Information Technology",
+      "dept": "it",
+      "subject": "الأمن السيبراني",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLLlr6jKKdyK3zua5T0xFUscrC7GQh8Y7A",
+      "thumbnail": "https://i.ytimg.com/vi/qMV62ND16PI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLv3VqjyehAoQfMw4RrfoP0fy8BBB--ABv",
+      "title": "Webology علم الويب",
+      "channel": "Ali Shahin",
+      "dept": "it",
+      "subject": "توجيه المسار المهني وسوق العمل في الـ IT",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLv3VqjyehAoQfMw4RrfoP0fy8BBB--ABv",
+      "thumbnail": "https://i.ytimg.com/vi/1fSAAzrxK6E/maxresdefault.jpg"
+    },
+    {
+      "id": "PLv3VqjyehAoStye9X0NZKALq08kWgkg_x",
+      "title": "معلومات من داخل شركة البرمجة",
+      "channel": "Ali Shahin",
+      "dept": "it",
+      "subject": "توجيه المسار المهني وسوق العمل في الـ IT",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLv3VqjyehAoStye9X0NZKALq08kWgkg_x",
+      "thumbnail": "https://i.ytimg.com/vi/bNennjtfroc/maxresdefault.jpg"
+    },
+    {
+      "id": "PL2Pq82trWJJWNCG1xxNzDLUZ1J6Owi9Fp",
+      "title": "المبرمج في سوق العمل",
+      "channel": "أكاديمية حسوب",
+      "dept": "it",
+      "subject": "توجيه المسار المهني وسوق العمل في الـ IT",
+      "videos": 21,
+      "url": "https://www.youtube.com/playlist?list=PL2Pq82trWJJWNCG1xxNzDLUZ1J6Owi9Fp",
+      "thumbnail": "https://i.ytimg.com/vi/-kW0nbW7VxY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBZBJbE_rGRX34xJpiFrEz0jKLx53Ph_Q",
+      "title": "How to Learn to Code by CS Dojo",
+      "channel": "CS Dojo",
+      "dept": "it",
+      "subject": "توجيه المسار المهني وسوق العمل في الـ IT",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLBZBJbE_rGRX34xJpiFrEz0jKLx53Ph_Q",
+      "thumbnail": "https://i.ytimg.com/vi/mElVGah7Epg/maxresdefault.jpg"
     }
   ],
   "skipped": [
