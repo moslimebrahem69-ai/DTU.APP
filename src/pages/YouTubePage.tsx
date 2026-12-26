@@ -66,7 +66,10 @@ const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
 const SKILLS = (softSkills as { courses: Course[] }).courses;
 const SKILL_CHANNELS = (softSkills as { channels: Record<string, { name: string; avatar: string }> }).channels;
 /* تطوير ذات: ملخصات كتب وبودكاست وثقافة، قسم لوحده جانب الهندسة والمهارات */
-const SELFDEV = (selfDev as { courses: Course[] }).courses;
+const SELFDEV_ALL = (selfDev as { courses: Course[] }).courses;
+const SELFDEV = SELFDEV_ALL.filter((course) => course.dept !== 'podcast');
+/* بودكاست: قسم لوحده، والقوائم جاية من نفس الملف */
+const PODCAST = SELFDEV_ALL.filter((course) => course.dept === 'podcast');
 const SELFDEV_CHANNELS = (selfDev as { channels: Record<string, { name: string; avatar: string }> }).channels;
 const PAGE_SIZE = 24;
 
@@ -124,6 +127,8 @@ function CourseThumbnail({ course, avatar }: { course: Course; avatar?: string }
         src={src}
         alt=""
         loading="lazy"
+        referrerPolicy="no-referrer"
+        decoding="async"
         onError={() => {
           if (!retry && course.thumbnail && /maxresdefault/.test(course.thumbnail)) setRetry(true);
           else setBroken(true);
@@ -164,7 +169,7 @@ export function YouTubePage() {
   const { profile } = useStudentProfile();
   const [tab, setTab] = useState<'videos' | 'courses' | 'channels'>('videos');
   /* قسمين جانب بعض في تاب الكورسات: الهندسة، والمهارات. */
-  const [section, setSection] = useState<'engineering' | 'skills' | 'selfdev'>('engineering');
+  const [section, setSection] = useState<'engineering' | 'skills' | 'selfdev' | 'podcast'>('engineering');
   const [searchTerm, setSearchTerm] = useState('');
   // العربي هو الافتراضي: الطالب بيفتح الصفحة يلاقي محتوى بلغته.
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -212,14 +217,14 @@ export function YouTubePage() {
   }, [filteredChannels, searchTerm]);
 
   const courseSubjects = useMemo(() => {
-    const source = section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : COURSES;
+    const source = section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : section === 'podcast' ? PODCAST : COURSES;
     const list = [...new Set(source.map((course) => course.subject))].sort((a, b) => a.localeCompare(b, 'ar'));
     return ['all', ...list];
   }, [section]);
 
   const courses = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    const rows = (section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : COURSES).filter((course) => {
+    const rows = (section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : section === 'podcast' ? PODCAST : COURSES).filter((course) => {
       const depts = course.departments && course.departments.length ? course.departments : [course.dept];
       const matchesDept = section !== 'engineering' || deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
@@ -240,6 +245,9 @@ export function YouTubePage() {
     }
     if (section === 'selfdev') {
       return rows.sort((a, b) => a.subject.localeCompare(b.subject, 'ar') || a.title.localeCompare(b.title, 'ar'));
+    }
+    if (section === 'podcast') {
+      return rows.sort((a, b) => a.channel.localeCompare(b.channel, 'ar') || a.title.localeCompare(b.title, 'ar'));
     }
     /* الكورسات المصرية والعربية الأول، وبعدها الباقي، وكل مجموعة مرتّبة بالعنوان. */
     return rows.sort((a, b) => {
@@ -435,7 +443,7 @@ export function YouTubePage() {
       ) : tab === 'courses' ? (
         <>
           <div className="mb-3 flex gap-1 rounded-full border border-hair bg-card p-1">
-            {([['engineering', 'الهندسة'], ['skills', 'مهارات'], ['selfdev', 'تطوير ذات']] as const).map(([id, name]) => (
+            {([['engineering', 'الهندسة'], ['skills', 'مهارات'], ['selfdev', 'تطوير ذات'], ['podcast', 'بودكاست']] as const).map(([id, name]) => (
               <button
                 key={id}
                 type="button"
@@ -480,7 +488,7 @@ export function YouTubePage() {
 
             {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده. */}
             <div
-              className="mt-1.5 flex snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className={`${section === 'podcast' ? 'hidden' : 'flex'} mt-1.5 snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
             >
               <span className="w-2 shrink-0" aria-hidden />

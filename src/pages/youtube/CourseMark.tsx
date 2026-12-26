@@ -25,6 +25,8 @@ export function CourseMark({
         src={src}
         alt=""
         loading={priority ? 'eager' : 'lazy'}
+        referrerPolicy="no-referrer"
+        decoding="async"
         onError={() => {
           if (!retry) setRetry(true);
           else setFailed(true);
