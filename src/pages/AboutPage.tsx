@@ -1,9 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowUpLeft, Github, Linkedin, Facebook, Phone, MessageCircle } from 'lucide-react';
+import { ChevronLeft, Github, Linkedin, Facebook, Phone, MessageCircle } from 'lucide-react';
 import { openSmartLink } from '../utils/urlHelper';
-
-/* الصورة: نسخة المستر الخارجية. الفلاج ده بيتقفل لحد ما يوافق على الريتندر. */
-const PHOTO_READY = true;
 
 const PHONE_LOCAL = '01017098353';
 const PHONE_INTL = '201017098353';
@@ -14,82 +11,114 @@ const LINKS = [
   { name: 'Facebook', url: 'https://www.facebook.com/1F51FLGJFY', Icon: Facebook },
 ];
 
-/* صفحة المساهم في مجلة، مش لوحة بيانات: صورة طويلة على الحرف، والاسم هو الصفحة. */
+/* صفحة عادية من صفحات التطبيق: نفس العنوان ونفس الكروت ونفس عرض الحاوية،
+   والصورة جوه كارت صغير — مش صفحة شخصية بتصميم لوحدها. */
 export function AboutPage() {
   const { t } = useTranslation();
 
-  const linkClass =
-    'group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted-ink transition-colors hover:text-ink hover:underline underline-offset-[6px] decoration-1 cursor-pointer';
+  const rowClass =
+    'flex w-full items-center gap-2.5 border-b border-hair px-3.5 py-2.5 text-start transition-colors last:border-b-0 hover:bg-canvas/60 cursor-pointer';
 
   return (
-    <div className="relative -mx-4 -mt-4 min-h-[calc(100vh-3.5rem)] pb-16 sm:-mx-6 lg:-mx-8">
-      {/* سطح الصفحة: بيغطي شريط الرجوع كمان، عشان مفيش خط بين الرمادي والدافي */}
-      <div className="pointer-events-none absolute inset-x-0 -top-14 bottom-0 bg-[#f7f3ea] dark:bg-[#0c0c0d]" />
-
-      <div className="relative grid lg:grid-cols-[1fr_40%]">
-        {/* الصورة: طويلة، من غير كارت ولا إطار، وبتمس حرف الشاشة */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#e9e3d6] lg:col-start-2 lg:row-start-1 lg:max-w-[548px] lg:justify-self-end dark:bg-[#171614]">
-          {PHOTO_READY ? (
-            <img
-              src="/moslim-portrait.png"
-              alt="مسلم إبراهيم"
-              className="absolute inset-0 h-full w-full object-cover object-top"
-            />
-          ) : (
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="text-[64px] font-bold text-[#b9ae99] dark:text-[#3a3730]">م</span>
-            </div>
-          )}
-        </div>
-
-        {/* الكلام */}
-        <div className="flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-16 lg:col-start-1 lg:row-start-1 lg:px-16 lg:py-20 xl:px-24">
-          <h1 className="text-[42px] font-bold leading-[1.04] text-ink sm:text-[58px] lg:text-[76px] xl:text-[80px]">
-            {t('aboutBuilder')}
-          </h1>
-
-          <p className="mt-6 max-w-[32ch] text-[16px] leading-[1.9] text-muted-ink sm:mt-7 sm:text-[17px]">
-            بنيت المنصة دي لزمايلي، عشان المحاضرات والامتحانات متبقاش متفرقة.
-          </p>
-
-          <div className="mt-10 flex flex-col items-start gap-1 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2">
-            {LINKS.map(({ name, url, Icon }) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => openSmartLink(url, name, () => window.open(url, '_blank', 'noopener'))}
-                className={`${linkClass} py-2 sm:py-0`}
-              >
-                <Icon className="h-[14px] w-[14px] shrink-0 opacity-70" />
-                {name}
-                <ArrowUpLeft className="h-[11px] w-[11px] opacity-0 transition-opacity group-hover:opacity-60" />
-              </button>
-            ))}
-
-            <a href={`tel:+${PHONE_INTL}`} className={`${linkClass} py-2 sm:py-0`}>
-              <Phone className="h-[14px] w-[14px] shrink-0 opacity-70" />
-              <span dir="ltr">{PHONE_LOCAL}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() =>
-                openSmartLink(`https://wa.me/${PHONE_INTL}`, 'واتساب', () =>
-                  window.open(`https://wa.me/${PHONE_INTL}`, '_blank', 'noopener')
-                )
-              }
-              className={`${linkClass} py-2 sm:py-0`}
-            >
-              <MessageCircle className="h-[14px] w-[14px] shrink-0 opacity-70" />
-              واتساب
-            </button>
-          </div>
-
-          <p className="mt-12 text-[12.5px] leading-relaxed text-muted-ink/70 sm:mt-14">
-            أي غلط أو اقتراح؟ كلمني.
-          </p>
-        </div>
+    <div className="mx-auto max-w-3xl space-y-3 pb-4 lg:max-w-5xl">
+      <div>
+        <h1 className="text-head font-bold text-ink">عن اللي عمل المنصة</h1>
+        <p className="mt-0.5 text-label text-sub">
+          مسلم إبراهيم، طالب ميكاترونكس، وبنى المنصة دي لزمايله عشان المحاضرات والامتحانات متبقاش متفرقة.
+        </p>
       </div>
+
+      {/* كارت التعريف: الصورة صغيرة جوه الكارت، والكلام هو اللي بيقود */}
+      <section className="rounded-2xl border border-hair bg-card p-3.5">
+        <div className="flex items-center gap-3.5">
+          <img
+            src="/moslim-portrait.png"
+            alt="مسلم إبراهيم"
+            className="h-[132px] w-[132px] shrink-0 rounded-2xl object-cover object-top sm:h-[168px] sm:w-[168px]"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="text-title font-bold leading-snug text-ink">{t('aboutBuilder')}</div>
+            <div className="mt-0.5 text-micro text-muted-ink">طالب ميكاترونكس</div>
+            <p className="mt-2 text-body-sm leading-relaxed text-sub">
+              بنيت المنصة دي بنفسي: الصفحات، والماتريال، وخطط المذاكرة.
+            </p>
+            <p className="mt-1.5 text-micro text-muted-ink">أي غلط أو اقتراح؟ كلمني على طول.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* اللينكات: صفوف زي باقي صفحات التطبيق */}
+      <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+        <div className="border-b border-hair px-3.5 py-2 text-label font-semibold text-ink">تقدر تلاقيني على</div>
+
+        {LINKS.map(({ name, url, Icon }) => (
+          <button
+            key={name}
+            type="button"
+            onClick={() => openSmartLink(url, name, () => window.open(url, '_blank', 'noopener'))}
+            className={rowClass}
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+              <Icon className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1 text-body-sm font-semibold text-ink">{name}</span>
+            <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
+          </button>
+        ))}
+
+        <a href={`tel:+${PHONE_INTL}`} className={rowClass}>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+            <Phone className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1 text-body-sm font-semibold text-ink">تليفون</span>
+          <span className="shrink-0 text-micro text-muted-ink tnum" dir="ltr">
+            {PHONE_LOCAL}
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onClick={() =>
+            openSmartLink(`https://wa.me/${PHONE_INTL}`, 'واتساب', () =>
+              window.open(`https://wa.me/${PHONE_INTL}`, '_blank', 'noopener')
+            )
+          }
+          className={rowClass}
+        >
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+            <MessageCircle className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1 text-body-sm font-semibold text-ink">واتساب</span>
+          <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
+        </button>
+      </section>
+
+      {/* تواصل سريع: نفس أزرار دليل الموردين */}
+      <section className="rounded-2xl border border-hair bg-card p-3.5">
+        <div className="text-label font-semibold text-ink">محتاج حاجة في المنصة؟</div>
+        <p className="mt-0.5 text-micro text-muted-ink">ابعت لي على واتساب وأنا برد على طول.</p>
+        <div className="mt-2.5 flex items-center gap-1.5">
+          <a
+            href={`tel:+${PHONE_INTL}`}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-brand px-2 text-body-sm font-semibold text-brand-ink hover:opacity-90"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            اتصل
+          </a>
+          <button
+            type="button"
+            onClick={() =>
+              openSmartLink(`https://wa.me/${PHONE_INTL}`, 'واتساب', () =>
+                window.open(`https://wa.me/${PHONE_INTL}`, '_blank', 'noopener')
+              )
+            }
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-hair px-2 text-body-sm font-semibold text-sub hover:border-brand/40 hover:text-ink cursor-pointer"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            واتساب
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
