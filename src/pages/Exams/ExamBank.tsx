@@ -10,7 +10,7 @@ export function ExamBank() {
   const [picked, setPicked] = useState<Record<string, number>>({});
 
   return (
-    <section className="mt-4">
+    <section className="mx-auto mt-4 w-full max-w-[800px]">
       <div className="mb-2 flex items-center gap-1.5">
         <BookOpenCheck className="h-4 w-4 text-brand" />
         <h2 className="text-title font-bold text-ink">بنك الأسئلة من الماتريال</h2>
@@ -29,9 +29,9 @@ export function ExamBank() {
                 setOpen(isOpen ? null : s.id);
                 setVisible(10);
               }}
-              className="tap-44 flex w-full items-center justify-between gap-2 px-3 py-2.5 text-start cursor-pointer"
+              className="tap-44 flex w-full items-center gap-2 px-3 py-2.5 text-start cursor-pointer"
             >
-              <span className="min-w-0">
+              <span className="min-w-0 shrink">
                 <span className="text-body-sm font-bold text-ink">{s.name}</span>
                 <span className="mt-0.5 flex items-center gap-1 text-micro text-muted-ink">
                   <FileText className="h-2.5 w-2.5" />
