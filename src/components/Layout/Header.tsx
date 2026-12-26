@@ -32,6 +32,7 @@ import { Button } from "../ui/button";
 import { useTheme } from "../../contexts/ThemeContext";
 import { ThemeToggle } from "../Common/ThemeToggle";
 import { globalSearch } from "../../data/collegeData";
+import { NotificationBell } from "./NotificationBell";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { describeProfile, firstName as profileFirstName } from "../../lib/studentProfile";
 
@@ -578,6 +579,9 @@ export function Header() {
                   <Search className="h-4 w-4 text-primary" />
                 </button>
               )}
+
+              {/* الإشعارات */}
+              <NotificationBell />
 
               {/* زر الثيم (مشترك موبايل وديسكتوب) */}
               <ThemeToggle />

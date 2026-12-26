@@ -848,4 +848,15 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     tags: ['python', 'programming', 'algorithms', 'arabic'],
     iconName: 'Youtube'
   },
+
+  {
+    id: '111',
+    name: 'Ahmed Saleh',
+    description: 'أتمتة صناعية بالعربي: كورس PLC للمبتدئين، وكورس متقدم، وبرمجة STL وSCL للمتحكمات.',
+    url: 'https://www.youtube.com/@AhmedSalehPLC',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['plc','automation','stl','scl','arabic'],
+    iconName: 'Youtube'
+  },
 ];

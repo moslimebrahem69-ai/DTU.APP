@@ -937,6 +937,24 @@
       "subject": "Python (مادة البرمجة)",
       "videos": 51,
       "url": "https://www.youtube.com/playlist?list=PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ"
+    },
+    {
+      "id": "PL6HHjcOxnH1gPkS7V6vSI-zMpyzZ1fUna",
+      "title": "PLC For Beginners",
+      "channel": "Ahmed Saleh",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PL6HHjcOxnH1gPkS7V6vSI-zMpyzZ1fUna"
+    },
+    {
+      "id": "PL6HHjcOxnH1iVh8n4zuMmSQKGLrfDZm4X",
+      "title": "PLC Advanced Course",
+      "channel": "Ahmed Saleh",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PL6HHjcOxnH1iVh8n4zuMmSQKGLrfDZm4X"
     }
   ],
   "skipped": [
