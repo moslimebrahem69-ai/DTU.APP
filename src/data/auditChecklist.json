@@ -1,0 +1,1131 @@
+{
+"categories": [
+{
+"id": "01",
+"name": ""
+},
+{
+"id": "02",
+"name": ""
+},
+{
+"id": "03",
+"name": ""
+},
+{
+"id": "04",
+"name": ""
+},
+{
+"id": "05",
+"name": ""
+},
+{
+"id": "06",
+"name": ""
+},
+{
+"id": "07",
+"name": ""
+},
+{
+"id": "08",
+"name": ""
+},
+{
+"id": "09",
+"name": ""
+},
+{
+"id": "10",
+"name": ""
+},
+{
+"id": "11",
+"name": ""
+},
+{
+"id": "12",
+"name": ""
+},
+{
+"id": "13",
+"name": ""
+},
+{
+"id": "14",
+"name": ""
+},
+{
+"id": "15",
+"name": ""
+}
+],
+"items": [
+{
+"id": "01.01",
+"cat": "01",
+"t": "Consistent brand identity across all pages."
+},
+{
+"id": "01.02",
+"cat": "01",
+"t": "Consistent color palette and typography."
+},
+{
+"id": "01.03",
+"cat": "01",
+"t": "Clear visual hierarchy."
+},
+{
+"id": "01.04",
+"cat": "01",
+"t": "Appropriate spacing, margins, and padding."
+},
+{
+"id": "01.05",
+"cat": "01",
+"t": "Consistent alignment and grid structure."
+},
+{
+"id": "01.06",
+"cat": "01",
+"t": "Consistent buttons, cards, forms, and components."
+},
+{
+"id": "01.07",
+"cat": "01",
+"t": "High-quality and relevant images."
+},
+{
+"id": "01.08",
+"cat": "01",
+"t": "No distorted, pixelated, or broken images."
+},
+{
+"id": "01.09",
+"cat": "01",
+"t": "Appropriate contrast between text and backgrounds."
+},
+{
+"id": "01.10",
+"cat": "01",
+"t": "No unnecessary animations or decorative elements."
+},
+{
+"id": "01.11",
+"cat": "01",
+"t": "No overlapping or clipped content."
+},
+{
+"id": "01.12",
+"cat": "01",
+"t": "No generic AI-generated design patterns that conflict with the brand."
+},
+{
+"id": "01.13",
+"cat": "01",
+"t": "Consistent header, navigation, and footer."
+},
+{
+"id": "01.14",
+"cat": "01",
+"t": "Professional appearance across all pages."
+},
+{
+"id": "02.01",
+"cat": "02",
+"t": "Clear website purpose within the first few seconds."
+},
+{
+"id": "02.02",
+"cat": "02",
+"t": "Clearly defined target audience."
+},
+{
+"id": "02.03",
+"cat": "02",
+"t": "Clear and understandable navigation."
+},
+{
+"id": "02.04",
+"cat": "02",
+"t": "Logical user journey from entry to conversion."
+},
+{
+"id": "02.05",
+"cat": "02",
+"t": "Visible and meaningful calls to action."
+},
+{
+"id": "02.06",
+"cat": "02",
+"t": "Minimum unnecessary interaction steps."
+},
+{
+"id": "02.07",
+"cat": "02",
+"t": "Consistent interaction patterns."
+},
+{
+"id": "02.08",
+"cat": "02",
+"t": "Clear feedback after user actions."
+},
+{
+"id": "02.09",
+"cat": "02",
+"t": "Helpful error messages."
+},
+{
+"id": "02.10",
+"cat": "02",
+"t": "Appropriate loading indicators."
+},
+{
+"id": "02.11",
+"cat": "02",
+"t": "Well-designed empty states."
+},
+{
+"id": "02.12",
+"cat": "02",
+"t": "Clear success and confirmation messages."
+},
+{
+"id": "02.13",
+"cat": "02",
+"t": "No confusing or dead-end pages."
+},
+{
+"id": "02.14",
+"cat": "02",
+"t": "Users can complete essential tasks independently."
+},
+{
+"id": "02.15",
+"cat": "02",
+"t": "No misleading buttons or deceptive interaction patterns."
+},
+{
+"id": "03.01",
+"cat": "03",
+"t": "Website works correctly on desktop, tablet, and mobile."
+},
+{
+"id": "03.02",
+"cat": "03",
+"t": "No horizontal scrolling on mobile."
+},
+{
+"id": "03.03",
+"cat": "03",
+"t": "Responsive navigation and mobile menu."
+},
+{
+"id": "03.04",
+"cat": "03",
+"t": "Readable typography on small screens."
+},
+{
+"id": "03.05",
+"cat": "03",
+"t": "Touch-friendly buttons and interactive elements."
+},
+{
+"id": "03.06",
+"cat": "03",
+"t": "Images resize correctly."
+},
+{
+"id": "03.07",
+"cat": "03",
+"t": "Forms remain usable on mobile devices."
+},
+{
+"id": "03.08",
+"cat": "03",
+"t": "Tables adapt appropriately to smaller screens."
+},
+{
+"id": "03.09",
+"cat": "03",
+"t": "Pop-ups and modals remain within screen boundaries."
+},
+{
+"id": "03.10",
+"cat": "03",
+"t": "Primary calls to action remain accessible."
+},
+{
+"id": "03.11",
+"cat": "03",
+"t": "Arabic RTL layouts work correctly where applicable."
+},
+{
+"id": "03.12",
+"cat": "03",
+"t": "Language switching works consistently where applicable."
+},
+{
+"id": "04.01",
+"cat": "04",
+"t": "All buttons perform their intended actions."
+},
+{
+"id": "04.02",
+"cat": "04",
+"t": "All navigation links work correctly."
+},
+{
+"id": "04.03",
+"cat": "04",
+"t": "All internal and external links are valid."
+},
+{
+"id": "04.04",
+"cat": "04",
+"t": "Search functionality works correctly."
+},
+{
+"id": "04.05",
+"cat": "04",
+"t": "Filters and sorting work correctly."
+},
+{
+"id": "04.06",
+"cat": "04",
+"t": "Forms validate user inputs."
+},
+{
+"id": "04.07",
+"cat": "04",
+"t": "Required fields are clearly indicated."
+},
+{
+"id": "04.08",
+"cat": "04",
+"t": "Invalid inputs produce meaningful feedback."
+},
+{
+"id": "04.09",
+"cat": "04",
+"t": "Calculators produce independently verified results."
+},
+{
+"id": "04.10",
+"cat": "04",
+"t": "Interactive components update correctly."
+},
+{
+"id": "04.11",
+"cat": "04",
+"t": "Downloads and uploads function as intended."
+},
+{
+"id": "04.12",
+"cat": "04",
+"t": "No visible JavaScript errors."
+},
+{
+"id": "04.13",
+"cat": "04",
+"t": "No placeholder buttons or fake functionality."
+},
+{
+"id": "04.14",
+"cat": "04",
+"t": "No unnecessary placeholder content."
+},
+{
+"id": "04.15",
+"cat": "04",
+"t": "Refreshing the page does not cause unexpected data loss."
+},
+{
+"id": "04.16",
+"cat": "04",
+"t": "Browser back and forward navigation works correctly."
+},
+{
+"id": "05.01",
+"cat": "05",
+"t": "All required backend services are implemented."
+},
+{
+"id": "05.02",
+"cat": "05",
+"t": "Frontend actions communicate correctly with the backend."
+},
+{
+"id": "05.03",
+"cat": "05",
+"t": "APIs return appropriate responses."
+},
+{
+"id": "05.04",
+"cat": "05",
+"t": "Business logic is implemented correctly."
+},
+{
+"id": "05.05",
+"cat": "05",
+"t": "Server-side input validation is implemented."
+},
+{
+"id": "05.06",
+"cat": "05",
+"t": "Errors are handled without exposing sensitive technical information."
+},
+{
+"id": "05.07",
+"cat": "05",
+"t": "Failed requests are handled appropriately."
+},
+{
+"id": "05.08",
+"cat": "05",
+"t": "Duplicate submissions are prevented where necessary."
+},
+{
+"id": "05.09",
+"cat": "05",
+"t": "Authentication works correctly."
+},
+{
+"id": "05.10",
+"cat": "05",
+"t": "Authorization is enforced on the server."
+},
+{
+"id": "05.11",
+"cat": "05",
+"t": "Session management works correctly."
+},
+{
+"id": "05.12",
+"cat": "05",
+"t": "Notifications and email services work correctly."
+},
+{
+"id": "05.13",
+"cat": "05",
+"t": "File upload restrictions are implemented."
+},
+{
+"id": "05.14",
+"cat": "05",
+"t": "External integrations are properly configured."
+},
+{
+"id": "05.15",
+"cat": "05",
+"t": "No mock backend functionality is presented as real."
+},
+{
+"id": "05.16",
+"cat": "05",
+"t": "Backend logs support troubleshooting without exposing sensitive data."
+},
+{
+"id": "06.01",
+"cat": "06",
+"t": "Database structure matches product requirements."
+},
+{
+"id": "06.02",
+"cat": "06",
+"t": "Tables and relationships are correctly defined."
+},
+{
+"id": "06.03",
+"cat": "06",
+"t": "Data is stored and retrieved correctly."
+},
+{
+"id": "06.04",
+"cat": "06",
+"t": "Create, Read, Update, and Delete operations work correctly."
+},
+{
+"id": "06.05",
+"cat": "06",
+"t": "Data remains available after refreshing or reopening the website where persistence is required."
+},
+{
+"id": "06.06",
+"cat": "06",
+"t": "Duplicate records are prevented where appropriate."
+},
+{
+"id": "06.07",
+"cat": "06",
+"t": "Required fields and data constraints are enforced."
+},
+{
+"id": "06.08",
+"cat": "06",
+"t": "User data is properly isolated."
+},
+{
+"id": "06.09",
+"cat": "06",
+"t": "Database access permissions are correctly configured."
+},
+{
+"id": "06.10",
+"cat": "06",
+"t": "Supabase Row Level Security policies are enabled and tested where applicable."
+},
+{
+"id": "06.11",
+"cat": "06",
+"t": "Firebase Security Rules are correctly configured where applicable."
+},
+{
+"id": "06.12",
+"cat": "06",
+"t": "Data deletion and retention requirements are supported."
+},
+{
+"id": "06.13",
+"cat": "06",
+"t": "Backup and recovery mechanisms are available and tested."
+},
+{
+"id": "06.14",
+"cat": "06",
+"t": "No unnecessary personal information is collected."
+},
+{
+"id": "07.01",
+"cat": "07",
+"t": "Clear and professional dashboard layout."
+},
+{
+"id": "07.02",
+"cat": "07",
+"t": "Logical organization of administrative functions."
+},
+{
+"id": "07.03",
+"cat": "07",
+"t": "Meaningful KPI cards and summary statistics."
+},
+{
+"id": "07.04",
+"cat": "07",
+"t": "Accurate dashboard statistics based on actual data."
+},
+{
+"id": "07.05",
+"cat": "07",
+"t": "Functional charts and reports."
+},
+{
+"id": "07.06",
+"cat": "07",
+"t": "Clear sidebar navigation."
+},
+{
+"id": "07.07",
+"cat": "07",
+"t": "Effective search, filtering, and sorting."
+},
+{
+"id": "07.08",
+"cat": "07",
+"t": "Functional pagination for large datasets."
+},
+{
+"id": "07.09",
+"cat": "07",
+"t": "User management works correctly."
+},
+{
+"id": "07.10",
+"cat": "07",
+"t": "Content management works correctly."
+},
+{
+"id": "07.11",
+"cat": "07",
+"t": "Add, edit, view, and delete operations work correctly."
+},
+{
+"id": "07.12",
+"cat": "07",
+"t": "Bulk actions are available where appropriate."
+},
+{
+"id": "07.13",
+"cat": "07",
+"t": "Confirmation messages appear before destructive actions."
+},
+{
+"id": "07.14",
+"cat": "07",
+"t": "Appropriate role-based access control."
+},
+{
+"id": "07.15",
+"cat": "07",
+"t": "Administrative actions are logged where necessary."
+},
+{
+"id": "07.16",
+"cat": "07",
+"t": "Data export functionality works correctly."
+},
+{
+"id": "07.17",
+"cat": "07",
+"t": "Exported reports contain accurate information."
+},
+{
+"id": "07.18",
+"cat": "07",
+"t": "Empty, loading, success, and error states are properly designed."
+},
+{
+"id": "07.19",
+"cat": "07",
+"t": "Admin dashboard is usable across relevant screen sizes."
+},
+{
+"id": "07.20",
+"cat": "07",
+"t": "No technical expertise is unnecessarily required for routine administrative tasks."
+},
+{
+"id": "08.01",
+"cat": "08",
+"t": "Registration process works correctly."
+},
+{
+"id": "08.02",
+"cat": "08",
+"t": "Login and logout work correctly."
+},
+{
+"id": "08.03",
+"cat": "08",
+"t": "Password reset functionality works correctly."
+},
+{
+"id": "08.04",
+"cat": "08",
+"t": "Email verification works where required."
+},
+{
+"id": "08.05",
+"cat": "08",
+"t": "User profiles can be updated correctly."
+},
+{
+"id": "08.06",
+"cat": "08",
+"t": "Unauthorized users cannot access protected pages or APIs."
+},
+{
+"id": "08.07",
+"cat": "08",
+"t": "Normal users cannot access administrative functions."
+},
+{
+"id": "08.08",
+"cat": "08",
+"t": "Users cannot access or modify another user's data without authorization."
+},
+{
+"id": "08.09",
+"cat": "08",
+"t": "Expired sessions are handled appropriately."
+},
+{
+"id": "08.10",
+"cat": "08",
+"t": "Authentication errors provide useful but secure feedback."
+},
+{
+"id": "08.11",
+"cat": "08",
+"t": "Passwords are handled through secure authentication mechanisms."
+},
+{
+"id": "09.01",
+"cat": "09",
+"t": "HTTPS is correctly configured in production."
+},
+{
+"id": "09.02",
+"cat": "09",
+"t": "No exposed API keys or secret credentials."
+},
+{
+"id": "09.03",
+"cat": "09",
+"t": "Environment variables are securely configured."
+},
+{
+"id": "09.04",
+"cat": "09",
+"t": "Sensitive credentials are not included in publicly accessible frontend code."
+},
+{
+"id": "09.05",
+"cat": "09",
+"t": "Database permissions follow the principle of least privilege."
+},
+{
+"id": "09.06",
+"cat": "09",
+"t": "Appropriate protection against SQL injection."
+},
+{
+"id": "09.07",
+"cat": "09",
+"t": "Appropriate protection against cross-site scripting (XSS)."
+},
+{
+"id": "09.08",
+"cat": "09",
+"t": "Appropriate protection against cross-site request forgery (CSRF), where applicable."
+},
+{
+"id": "09.09",
+"cat": "09",
+"t": "Rate limiting is implemented for sensitive or abuse-prone endpoints."
+},
+{
+"id": "09.10",
+"cat": "09",
+"t": "Dependencies are reviewed for known vulnerabilities."
+},
+{
+"id": "09.11",
+"cat": "09",
+"t": "File uploads are securely handled."
+},
+{
+"id": "09.12",
+"cat": "09",
+"t": "Sensitive information is not exposed through error messages."
+},
+{
+"id": "09.13",
+"cat": "09",
+"t": "Privacy policy is available where required."
+},
+{
+"id": "09.14",
+"cat": "09",
+"t": "Cookie consent is implemented where legally required."
+},
+{
+"id": "09.15",
+"cat": "09",
+"t": "Personal data is collected only when necessary."
+},
+{
+"id": "09.16",
+"cat": "09",
+"t": "Data access and deletion procedures are defined."
+},
+{
+"id": "10.01",
+"cat": "10",
+"t": "Website loads within an acceptable time."
+},
+{
+"id": "10.02",
+"cat": "10",
+"t": "Images are appropriately compressed."
+},
+{
+"id": "10.03",
+"cat": "10",
+"t": "Modern image formats are used where appropriate."
+},
+{
+"id": "10.04",
+"cat": "10",
+"t": "Lazy loading is implemented for suitable assets."
+},
+{
+"id": "10.05",
+"cat": "10",
+"t": "No unnecessarily large JavaScript bundles."
+},
+{
+"id": "10.06",
+"cat": "10",
+"t": "No unnecessary API requests."
+},
+{
+"id": "10.07",
+"cat": "10",
+"t": "Database queries are optimized."
+},
+{
+"id": "10.08",
+"cat": "10",
+"t": "Pagination is implemented for large datasets."
+},
+{
+"id": "10.09",
+"cat": "10",
+"t": "Caching is appropriately configured."
+},
+{
+"id": "10.10",
+"cat": "10",
+"t": "No unnecessary background processes."
+},
+{
+"id": "10.11",
+"cat": "10",
+"t": "Animations do not negatively affect usability."
+},
+{
+"id": "10.12",
+"cat": "10",
+"t": "Website performance is tested using Lighthouse or equivalent tools."
+},
+{
+"id": "10.13",
+"cat": "10",
+"t": "Core Web Vitals are reviewed."
+},
+{
+"id": "10.14",
+"cat": "10",
+"t": "Performance is tested under realistic mobile network conditions."
+},
+{
+"id": "11.01",
+"cat": "11",
+"t": "Meaningful images include appropriate alternative text."
+},
+{
+"id": "11.02",
+"cat": "11",
+"t": "Form inputs have accessible labels."
+},
+{
+"id": "11.03",
+"cat": "11",
+"t": "Heading structure is logical."
+},
+{
+"id": "11.04",
+"cat": "11",
+"t": "Keyboard navigation works correctly."
+},
+{
+"id": "11.05",
+"cat": "11",
+"t": "Focus indicators are visible."
+},
+{
+"id": "11.06",
+"cat": "11",
+"t": "Text and background contrast are sufficient."
+},
+{
+"id": "11.07",
+"cat": "11",
+"t": "Information is not communicated through color alone."
+},
+{
+"id": "11.08",
+"cat": "11",
+"t": "Interactive elements have descriptive accessible names."
+},
+{
+"id": "11.09",
+"cat": "11",
+"t": "Screen reader compatibility is reviewed."
+},
+{
+"id": "11.10",
+"cat": "11",
+"t": "Modals handle keyboard focus correctly."
+},
+{
+"id": "11.11",
+"cat": "11",
+"t": "Reduced-motion preferences are respected where applicable."
+},
+{
+"id": "11.12",
+"cat": "11",
+"t": "Relevant WCAG accessibility requirements are reviewed."
+},
+{
+"id": "12.01",
+"cat": "12",
+"t": "Each public page has an appropriate page title."
+},
+{
+"id": "12.02",
+"cat": "12",
+"t": "Relevant meta descriptions are available."
+},
+{
+"id": "12.03",
+"cat": "12",
+"t": "URLs are clear and meaningful."
+},
+{
+"id": "12.04",
+"cat": "12",
+"t": "Heading hierarchy is properly structured."
+},
+{
+"id": "12.05",
+"cat": "12",
+"t": "XML sitemap is configured where appropriate."
+},
+{
+"id": "12.06",
+"cat": "12",
+"t": "Robots.txt is correctly configured."
+},
+{
+"id": "12.07",
+"cat": "12",
+"t": "Canonical URLs are defined where necessary."
+},
+{
+"id": "12.08",
+"cat": "12",
+"t": "Public pages can be indexed as intended."
+},
+{
+"id": "12.09",
+"cat": "12",
+"t": "Private pages are excluded from indexing and protected by access controls."
+},
+{
+"id": "12.10",
+"cat": "12",
+"t": "Open Graph metadata is configured."
+},
+{
+"id": "12.11",
+"cat": "12",
+"t": "Social media sharing previews work correctly."
+},
+{
+"id": "12.12",
+"cat": "12",
+"t": "Favicon is configured."
+},
+{
+"id": "12.13",
+"cat": "12",
+"t": "Broken links are identified and corrected."
+},
+{
+"id": "12.14",
+"cat": "12",
+"t": "Structured data is implemented where relevant."
+},
+{
+"id": "13.01",
+"cat": "13",
+"t": "Website content matches the client's business."
+},
+{
+"id": "13.02",
+"cat": "13",
+"t": "All contact information is accurate."
+},
+{
+"id": "13.03",
+"cat": "13",
+"t": "Pricing information is correct."
+},
+{
+"id": "13.04",
+"cat": "13",
+"t": "No spelling or grammatical errors."
+},
+{
+"id": "13.05",
+"cat": "13",
+"t": "No fabricated testimonials."
+},
+{
+"id": "13.06",
+"cat": "13",
+"t": "No unsupported statistics or business claims."
+},
+{
+"id": "13.07",
+"cat": "13",
+"t": "No remaining Lorem Ipsum content."
+},
+{
+"id": "13.08",
+"cat": "13",
+"t": "All photographs and assets are appropriately licensed."
+},
+{
+"id": "13.09",
+"cat": "13",
+"t": "Services and products are clearly described."
+},
+{
+"id": "13.10",
+"cat": "13",
+"t": "Terms and conditions are available where required."
+},
+{
+"id": "13.11",
+"cat": "13",
+"t": "Content is consistent across supported languages."
+},
+{
+"id": "13.12",
+"cat": "13",
+"t": "Website messaging supports the intended business objectives."
+},
+{
+"id": "14.01",
+"cat": "14",
+"t": "AI features perform their intended tasks."
+},
+{
+"id": "14.02",
+"cat": "14",
+"t": "AI-generated outputs are relevant and appropriately validated."
+},
+{
+"id": "14.03",
+"cat": "14",
+"t": "Unsupported assumptions are clearly identified."
+},
+{
+"id": "14.04",
+"cat": "14",
+"t": "Loading and processing states are available."
+},
+{
+"id": "14.05",
+"cat": "14",
+"t": "AI service failures are handled gracefully."
+},
+{
+"id": "14.06",
+"cat": "14",
+"t": "Model usage costs and limits are considered."
+},
+{
+"id": "14.07",
+"cat": "14",
+"t": "AI credentials are securely protected."
+},
+{
+"id": "14.08",
+"cat": "14",
+"t": "Sensitive client data is handled appropriately."
+},
+{
+"id": "14.09",
+"cat": "14",
+"t": "Prompt injection risks are evaluated."
+},
+{
+"id": "14.10",
+"cat": "14",
+"t": "AI agents operate within appropriate permissions."
+},
+{
+"id": "14.11",
+"cat": "14",
+"t": "Sensitive external actions require human approval where necessary."
+},
+{
+"id": "14.12",
+"cat": "14",
+"t": "AI-generated decisions are subject to appropriate human review."
+},
+{
+"id": "15.01",
+"cat": "15",
+"t": "Production environment is correctly configured."
+},
+{
+"id": "15.02",
+"cat": "15",
+"t": "Domain and DNS configuration work correctly."
+},
+{
+"id": "15.03",
+"cat": "15",
+"t": "SSL certificate is valid."
+},
+{
+"id": "15.04",
+"cat": "15",
+"t": "Production environment variables are configured."
+},
+{
+"id": "15.05",
+"cat": "15",
+"t": "Test and production environments are appropriately separated."
+},
+{
+"id": "15.06",
+"cat": "15",
+"t": "No unnecessary development or debugging tools are publicly exposed."
+},
+{
+"id": "15.07",
+"cat": "15",
+"t": "Production database is correctly connected."
+},
+{
+"id": "15.08",
+"cat": "15",
+"t": "Custom 404 and error pages are available."
+},
+{
+"id": "15.09",
+"cat": "15",
+"t": "Monitoring and error tracking are configured."
+},
+{
+"id": "15.10",
+"cat": "15",
+"t": "Backup and rollback procedures are defined."
+},
+{
+"id": "15.11",
+"cat": "15",
+"t": "Source code is organized and maintainable."
+},
+{
+"id": "15.12",
+"cat": "15",
+"t": "Project documentation is available."
+},
+{
+"id": "15.13",
+"cat": "15",
+"t": "Client handover instructions are prepared."
+},
+{
+"id": "15.14",
+"cat": "15",
+"t": "Hosting, domain, and maintenance responsibilities are documented."
+},
+{
+"id": "15.15",
+"cat": "15",
+"t": "Final end-to-end testing has been completed."
+}
+]
+}

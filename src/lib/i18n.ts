@@ -14,6 +14,7 @@ const resources = {
       learningPlatforms: "منصات التعلم",
       freelance: "الفريلانس والشغل",
       prompts: "برومبتات لينكدإن",
+      vibeCourse: "كورس الفريلانس",
       collegeSubjects: "الماتريال",
       studyTimer: "تايمر الدراسة",
       
@@ -141,6 +142,7 @@ const resources = {
       learningPlatforms: "Learning Platforms", 
       freelance: "Freelance and Work",
       prompts: "LinkedIn Prompts",
+      vibeCourse: "Freelance Course",
       collegeSubjects: "Material",
       studyTimer: "Study Timer",
       

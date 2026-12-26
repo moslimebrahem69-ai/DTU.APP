@@ -403,6 +403,12 @@ export function Header() {
       icon: Sparkles,
       desc: "برومبتات جاهزة لبوست و About ونقاط خبرة",
     },
+    {
+      path: "/course",
+      label: "كورس الفريلانس",
+      icon: BookOpen,
+      desc: "من الفكرة لموقع بيتباع: كتالوج خدمات وبرومبتات وتشيك ليست",
+    },
   ];
 
   if (isTimerFullscreen) {

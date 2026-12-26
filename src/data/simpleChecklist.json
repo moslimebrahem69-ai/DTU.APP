@@ -1,0 +1,306 @@
+{
+"categories": [
+{
+"id": "1",
+"name": "Look & feel"
+},
+{
+"id": "2",
+"name": "Clear message"
+},
+{
+"id": "3",
+"name": "Mobile"
+},
+{
+"id": "4",
+"name": "Everything works"
+},
+{
+"id": "5",
+"name": "Data & forms (if the site saves data)"
+},
+{
+"id": "6",
+"name": "Safety"
+},
+{
+"id": "7",
+"name": "Speed & search"
+},
+{
+"id": "8",
+"name": "AI features (only if the site uses AI)"
+},
+{
+"id": "9",
+"name": "Content & honesty"
+},
+{
+"id": "10",
+"name": "Launch & handover"
+}
+],
+"items": [
+{
+"id": "1.1",
+"cat": "1",
+"t": "Same colors, fonts and logo on every page"
+},
+{
+"id": "1.2",
+"cat": "1",
+"t": "Text is easy to read (size and contrast)"
+},
+{
+"id": "1.3",
+"cat": "1",
+"t": "Images are clear — not stretched, blurry or broken"
+},
+{
+"id": "1.4",
+"cat": "1",
+"t": "Nothing overlaps or is cut off"
+},
+{
+"id": "1.5",
+"cat": "1",
+"t": "Buttons and cards look the same across pages"
+},
+{
+"id": "1.6",
+"cat": "1",
+"t": "It looks like the client’s brand, not a generic AI template"
+},
+{
+"id": "2.1",
+"cat": "2",
+"t": "Visitors understand what the site is about in 5 seconds"
+},
+{
+"id": "2.2",
+"cat": "2",
+"t": "Main button (Call / WhatsApp / Book / Order) is easy to find"
+},
+{
+"id": "2.3",
+"cat": "2",
+"t": "Menu is simple and every page is easy to reach"
+},
+{
+"id": "2.4",
+"cat": "2",
+"t": "No “Lorem ipsum”, placeholder text or test data left"
+},
+{
+"id": "2.5",
+"cat": "2",
+"t": "No spelling mistakes in Arabic or English"
+},
+{
+"id": "3.1",
+"cat": "3",
+"t": "Works on a phone with no sideways scrolling"
+},
+{
+"id": "3.2",
+"cat": "3",
+"t": "Mobile menu opens and closes correctly"
+},
+{
+"id": "3.3",
+"cat": "3",
+"t": "Buttons are big enough to tap"
+},
+{
+"id": "3.4",
+"cat": "3",
+"t": "Forms are easy to fill on a phone"
+},
+{
+"id": "3.5",
+"cat": "3",
+"t": "Arabic (right-to-left) layout is correct, if used"
+},
+{
+"id": "4.1",
+"cat": "4",
+"t": "Every button does something real (no fake buttons)"
+},
+{
+"id": "4.2",
+"cat": "4",
+"t": "Every link opens the right page — no broken links"
+},
+{
+"id": "4.3",
+"cat": "4",
+"t": "Forms check inputs and show clear messages"
+},
+{
+"id": "4.4",
+"cat": "4",
+"t": "A success message appears after sending a form"
+},
+{
+"id": "4.5",
+"cat": "4",
+"t": "WhatsApp, phone and map links open correctly"
+},
+{
+"id": "4.6",
+"cat": "4",
+"t": "Calculators give correct results (checked by hand)"
+},
+{
+"id": "4.7",
+"cat": "4",
+"t": "Refreshing the page does not break anything"
+},
+{
+"id": "4.8",
+"cat": "4",
+"t": "Back button in the browser works"
+},
+{
+"id": "5.1",
+"cat": "5",
+"t": "Submitted data is really saved (not just a demo form)"
+},
+{
+"id": "5.2",
+"cat": "5",
+"t": "Data is still there after refresh or next day"
+},
+{
+"id": "5.3",
+"cat": "5",
+"t": "Only the owner/admin can see submitted data"
+},
+{
+"id": "5.4",
+"cat": "5",
+"t": "Login and logout work (if there are accounts)"
+},
+{
+"id": "5.5",
+"cat": "5",
+"t": "Only necessary personal data is collected"
+},
+{
+"id": "5.6",
+"cat": "5",
+"t": "Client knows where the data is and when it will be deleted"
+},
+{
+"id": "6.1",
+"cat": "6",
+"t": "Site opens with https:// (padlock)"
+},
+{
+"id": "6.2",
+"cat": "6",
+"t": "No API keys or passwords visible in the code or page"
+},
+{
+"id": "6.3",
+"cat": "6",
+"t": "Error messages do not show technical details"
+},
+{
+"id": "6.4",
+"cat": "6",
+"t": "Privacy note is available if the site collects personal data"
+},
+{
+"id": "7.1",
+"cat": "7",
+"t": "Page loads quickly on mobile data"
+},
+{
+"id": "7.2",
+"cat": "7",
+"t": "Images are compressed (not huge files)"
+},
+{
+"id": "7.3",
+"cat": "7",
+"t": "Each page has a clear title and description"
+},
+{
+"id": "7.4",
+"cat": "7",
+"t": "Favicon (small tab icon) is set"
+},
+{
+"id": "7.5",
+"cat": "7",
+"t": "Sharing the link on WhatsApp/Facebook shows a good preview"
+},
+{
+"id": "8.1",
+"cat": "8",
+"t": "AI feature works and gives useful answers"
+},
+{
+"id": "8.2",
+"cat": "8",
+"t": "A friendly message appears if the AI fails"
+},
+{
+"id": "8.3",
+"cat": "8",
+"t": "AI API key is hidden (server side / secrets)"
+},
+{
+"id": "8.4",
+"cat": "8",
+"t": "Users are told not to paste private information"
+},
+{
+"id": "8.5",
+"cat": "8",
+"t": "AI output is reviewed by a person when it matters"
+},
+{
+"id": "9.1",
+"cat": "9",
+"t": "Contact details, prices and hours are correct"
+},
+{
+"id": "9.2",
+"cat": "9",
+"t": "No fake reviews, ratings or made-up numbers"
+},
+{
+"id": "9.3",
+"cat": "9",
+"t": "Photos and music are owned or properly licensed"
+},
+{
+"id": "9.4",
+"cat": "9",
+"t": "Terms (edits, delivery, online period) are clear"
+},
+{
+"id": "10.1",
+"cat": "10",
+"t": "Domain and hosting work and are paid for"
+},
+{
+"id": "10.2",
+"cat": "10",
+"t": "Client knows who owns the domain, hosting and code"
+},
+{
+"id": "10.3",
+"cat": "10",
+"t": "Final test done on 2 phones and 1 laptop"
+},
+{
+"id": "10.4",
+"cat": "10",
+"t": "Client received the link, login details safely and simple instructions"
+}
+]
+}

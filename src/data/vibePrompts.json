@@ -1,0 +1,186 @@
+{
+"parts": {
+"A": "تصميم وبحث مرجعي",
+"B": "برومبتات البناء الأول",
+"C": "برومبتات التحسين",
+"D": "برومبتات التحديات الأربعة",
+"E": "حل المشاكل والاختبار"
+},
+"items": [
+{
+"id": "A1",
+"part": "A",
+"title": "Visual reference analysis",
+"use": "You have a reference website or screenshot the client likes.",
+"body": "Act as a senior UI/UX designer. Analyze the attached website reference and identify its visual hierarchy, grid structure, typography, spacing, navigation, imagery, component patterns, and call-to-action strategy. Translate these observations into an original design specification suitable for my client's brand. Do not copy proprietary assets, logos, content, or the exact interface. Include desktop and mobile design recommendations."
+},
+{
+"id": "A2",
+"part": "A",
+"title": "Website style brief from a PRD",
+"use": "You have a PRD but no design direction yet.",
+"body": "Act as a senior UI/UX designer. Using the PRD below, write a website style brief with: brand personality, target audience, primary and secondary colours (hex codes and roles), typography (heading, body and Arabic fonts), layout direction, photography direction, component style, accessibility requirements (WCAG AA contrast, labels, keyboard use), responsive behaviour, and three design-vocabulary keywords. Check every text/background colour pair for at least 4.5:1 contrast and flag any pair that fails.\n\n[Paste PRD]"
+},
+{
+"id": "B1",
+"part": "B",
+"title": "SkillBridge Academy: complete initial development prompt",
+"use": "Live Lovable demonstration (Module 05).",
+"body": "Act as a senior frontend developer and UI/UX designer.\n\nCreate a modern, professional, mobile-responsive website prototype for a fictional digital skills training center called SkillBridge Academy.\n\nThe website should target university students, fresh graduates, and aspiring freelancers.\n\nThe main objective is to communicate available training programs clearly and encourage prospective participants to express interest.\n\nCreate a visually polished homepage containing:\n\n- Responsive navigation.\n- A strong hero section with a clear headline and primary call to action.\n- An introduction to SkillBridge Academy.\n- Featured training program cards.\n- A section explaining the learning experience and program benefits.\n- A frequently asked questions section.\n- A registration interest form interface.\n- Contact information placeholders.\n- A professional footer.\n\nUse a clean editorial design style with strong typography, clear visual hierarchy, generous white space, consistent components, and authentic education-related photography where properly licensed assets are available.\n\nUse a cohesive fictional brand identity with deep navy, warm orange, white, and neutral gray.\n\nPrioritize mobile-first responsiveness and accessibility.\n\nUse semantic headings, meaningful button labels, accessible form labels, keyboard-friendly interactions, and appropriate text contrast.\n\nEnsure navigation links, buttons, and interface interactions behave as expected.\n\nThe registration form should function as a frontend demonstration only. Clearly indicate that submitted information is not being sent or stored.\n\nDo not implement databases, authentication, payment gateways, or external integrations.\n\nDo not invent real testimonials, accreditations, partnerships, or business statistics.\n\nThe final result should be a polished website prototype suitable for presenting to a potential freelance client.\n\nAfter generation, summarize the implemented sections, remaining limitations, and recommended improvements."
+},
+{
+"id": "B2",
+"part": "B",
+"title": "Short standardised prompt for comparing tools",
+"use": "Same prompt in Lovable, Bolt.new and v0 (Module 07). Short to save credits.",
+"body": "Create a responsive one-page website for SkillBridge Academy, a fictional digital skills training center for students aged 18–30. Include: navigation, hero with one primary call to action, four program cards, FAQ, and an interest form that clearly says nothing is sent or stored. Deep navy and warm orange, editorial typography, generous white space, accessible contrast. No database, login or payments. No invented testimonials or stats."
+},
+{
+"id": "B3",
+"part": "B",
+"title": "v0: hero and featured program cards",
+"use": "v0 mini demonstration.",
+"body": "Generate a professional landing page hero section and featured program cards for SkillBridge Academy, a fictional digital skills training center for university students and aspiring freelancers. Deep navy (#14234B) and warm orange (#F08A3C) with white and neutral gray. Editorial typography: a large serif headline and a clean sans-serif body. One primary call to action (\"Explore programs\") and one secondary (\"Register your interest\"). Four program cards showing title, level, duration and \"Fees: to be confirmed\". Mobile-first, accessible contrast (navy text on orange buttons), visible focus states. Do not invent statistics or testimonials.\nUse one at a time. Name what to preserve. Check the preview and test manually after each."
+},
+{
+"id": "C01",
+"part": "C",
+"title": "Visual refinement",
+"use": "",
+"body": "Review the existing website and improve its visual hierarchy, typography, spacing, and section structure. Preserve the current functionality and brand identity. Reduce unnecessary decorative elements and create a more polished, editorial design."
+},
+{
+"id": "C02",
+"part": "C",
+"title": "Improve photography",
+"use": "",
+"body": "Review all website images and replace irrelevant or inconsistent visual assets with appropriate, properly licensed education-related photographs. Maintain consistent cropping, image quality, and visual direction. Do not invent real people, testimonials, or institutional achievements."
+},
+{
+"id": "C03",
+"part": "C",
+"title": "Mobile responsiveness",
+"use": "",
+"body": "Inspect the website at mobile, tablet, and desktop viewport sizes. Correct horizontal scrolling, overlapping elements, unreadable typography, improperly sized images, and navigation issues. Preserve the existing content and functionality."
+},
+{
+"id": "C04",
+"part": "C",
+"title": "User experience",
+"use": "",
+"body": "Review the website from the perspective of a first-time prospective student. Identify unclear navigation, weak calls to action, confusing sections, and unnecessary interaction steps. Implement targeted improvements to make the user journey clearer."
+},
+{
+"id": "C05",
+"part": "C",
+"title": "Accessibility",
+"use": "",
+"body": "Review the website for common accessibility issues, including text contrast, heading structure, keyboard navigation, visible focus indicators, image alternative text, and form labels. Correct identifiable issues and report anything that still requires manual verification."
+},
+{
+"id": "C06",
+"part": "C",
+"title": "Brand consistency",
+"use": "",
+"body": "Audit the existing website against the defined brand identity. Ensure consistent colors, typography, button styles, icon usage, spacing, and reusable components. Do not introduce unrelated visual styles."
+},
+{
+"id": "C07",
+"part": "C",
+"title": "Arabic RTL support",
+"use": "",
+"body": "Create an Arabic-language version of the existing interface. Preserve the English version and add a clear language-switching control. Ensure correct RTL layout direction, appropriate Arabic typography, mirrored directional components where needed, and readable content. Do not change existing functionality."
+},
+{
+"id": "C08",
+"part": "C",
+"title": "Requirements audit",
+"use": "",
+"body": "Compare the current website against the original Product Requirements Document and acceptance criteria. Produce a table showing each requirement, implementation status, identified issue, and recommended correction. Implement confirmed missing requirements without introducing additional scope."
+},
+{
+"id": "C09",
+"part": "C",
+"title": "Final quality review",
+"use": "",
+"body": "Perform a structured review of the existing website prototype. Identify broken navigation, nonfunctional buttons, layout inconsistencies, responsive issues, placeholder content, and unsupported claims. Correct issues where possible and provide a list of remaining limitations."
+},
+{
+"id": "C10",
+"part": "C",
+"title": "Controlled modification",
+"use": "",
+"body": "Modify only the hero section. Improve the headline, supporting text, image composition, and primary call to action. Do not modify any other sections, functionality, colors, or project configuration."
+},
+{
+"id": "C11",
+"part": "C",
+"title": "Remove unsupported claims (from the demo)",
+"use": "The first output contains invented statistics, testimonials or awards.",
+"body": "Remove all statistics, testimonials, awards, partner logos and rankings that were not provided in my brief. Replace them with neutral, factual content about the programs. Replace gradients with the defined navy and orange palette. Do not change the layout, sections or functionality.\nAdapt to your PRD. Keep the constraints and the final summary request."
+},
+{
+"id": "D1",
+"part": "D",
+"title": "Scenario A · Photographer portfolio",
+"use": "",
+"body": "Act as a senior frontend developer and UI/UX designer. Create a responsive portfolio website prototype for [name], a fictional freelance photographer in [city] specialising in [portraits / products / events].\nObjective: show the best work and increase booking inquiries.\nSections: hero, about, photography portfolio grouped by category, services, contact, booking inquiry call to action and form.\nDesign: premium editorial style, large images, minimal navigation, strong typography, generous white space, neutral palette with one accent colour [hex].\nImages: use placeholders labelled \"Client photo\" unless I provide licensed photos.\nUse semantic headings, accessible form labels, meaningful button labels, keyboard-friendly interactions and at least 4.5:1 text contrast. Mobile-first: single column and no horizontal scrolling at 390 px.\nAny form is a frontend demonstration only and must state that nothing is sent or stored.\nDo not implement databases, authentication, payments or external integrations. Do not invent testimonials, awards, client logos, statistics or prices; use clearly marked placeholders.\nAfter generation, summarize the implemented sections, remaining limitations and recommended improvements."
+},
+{
+"id": "D2",
+"part": "D",
+"title": "Scenario B · Restaurant website",
+"use": "",
+"body": "Act as a senior frontend developer and UI/UX designer. Create a responsive website prototype for [name], a fictional local restaurant in [area] that receives repetitive WhatsApp questions about the menu, hours and location.\nObjective: answer common questions and make it easy to call, order or get directions.\nSections: hero, restaurant introduction, digital menu as real text with prices as placeholders, featured meals, opening hours, location, contact or ordering call to action.\nDesign: warm colours, authentic food photography direction, highly readable menu, large tap targets, mobile-first.\nUse semantic headings, accessible form labels, meaningful button labels, keyboard-friendly interactions and at least 4.5:1 text contrast. Mobile-first: single column and no horizontal scrolling at 390 px.\nAny form is a frontend demonstration only and must state that nothing is sent or stored.\nDo not implement databases, authentication, payments or external integrations. Do not invent testimonials, awards, client logos, statistics or prices; use clearly marked placeholders.\nAfter generation, summarize the implemented sections, remaining limitations and recommended improvements."
+},
+{
+"id": "D3",
+"part": "D",
+"title": "Scenario C · Training center website",
+"use": "",
+"body": "Act as a senior frontend developer and UI/UX designer. Create a responsive website prototype for [name], a fictional training provider promoting its courses to [audience].\nObjective: explain the programs and collect registration interest.\nSections: hero, available programs as cards with level and duration, program benefits, about, FAQ, registration interest form, contact.\nDesign: modern educational style, clear information hierarchy, learning-related photography direction, [colours].\nUse semantic headings, accessible form labels, meaningful button labels, keyboard-friendly interactions and at least 4.5:1 text contrast. Mobile-first: single column and no horizontal scrolling at 390 px.\nAny form is a frontend demonstration only and must state that nothing is sent or stored.\nDo not implement databases, authentication, payments or external integrations. Do not invent testimonials, awards, client logos, statistics or prices; use clearly marked placeholders.\nAfter generation, summarize the implemented sections, remaining limitations and recommended improvements."
+},
+{
+"id": "D4",
+"part": "D",
+"title": "Scenario D · Consulting agency website",
+"use": "",
+"body": "Act as a senior frontend developer and UI/UX designer. Create a responsive website prototype for [name], a fictional small business consulting agency that wants more qualified client inquiries.\nObjective: communicate expertise and business value, and collect inquiries.\nSections: hero, company introduction, services, business value, one illustrative case study clearly labelled as a fictional example, inquiry form, contact.\nDesign: professional corporate identity, clean typography, strong business messaging, professional photography direction, [colours].\nUse semantic headings, accessible form labels, meaningful button labels, keyboard-friendly interactions and at least 4.5:1 text contrast. Mobile-first: single column and no horizontal scrolling at 390 px.\nAny form is a frontend demonstration only and must state that nothing is sent or stored.\nDo not implement databases, authentication, payments or external integrations. Do not invent testimonials, awards, client logos, statistics or prices; use clearly marked placeholders.\nAfter generation, summarize the implemented sections, remaining limitations and recommended improvements."
+},
+{
+"id": "E1",
+"part": "E",
+"title": "Preview not showing",
+"use": "The preview is blank or stuck (suggested in Bolt’s own documentation).",
+"body": "The preview is not showing, fix this."
+},
+{
+"id": "E2",
+"part": "E",
+"title": "A change broke something",
+"use": "After restoring the previous version from history, try a narrower request.",
+"body": "The last change affected sections I did not ask to change. Modify only [section name]. Preserve all other sections, colours, content and functionality exactly as they are. Before changing code, tell me which files you will edit."
+},
+{
+"id": "E3",
+"part": "E",
+"title": "Report a bug precisely",
+"use": "Something does not work as expected.",
+"body": "Bug: when I [action] on [device / screen width], [what happens]. Expected: [what should happen]. Fix only this issue and do not change anything else. Afterwards, tell me how I can verify the fix."
+},
+{
+"id": "E4",
+"part": "E",
+"title": "Generate test cases",
+"use": "Before manual testing.",
+"body": "Based on the requirements and acceptance criteria below, list 8 manual test cases for this website as a table: feature, test action, expected result. Include navigation, buttons, form validation, mobile menu, keyboard use and one test at 390 px width. Do not mark any test as passed; I will run them myself.\n\n[Paste acceptance criteria]"
+},
+{
+"id": "E5",
+"part": "E",
+"title": "Prepare the client pitch",
+"use": "After testing.",
+"body": "Help me prepare a 90-second pitch for this website prototype. Answer: who the client is, the problem, the target users, what I built, my design decisions, how I improved the first AI output, what I tested, and what I would improve before professional delivery. Use only the facts below; do not invent results.\n\n[Paste your notes]"
+}
+]
+}
