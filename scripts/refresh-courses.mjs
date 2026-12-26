@@ -65,9 +65,9 @@ const SOURCES = [
   { handle: 'ZAmericanEnglish', dept: 'general', subjects: [{ re: /english|انجل|انجليز|grammar|vocab|listening|speaking/i, subject: 'انجليزي لكل الأقسام' }] },
 ];
 
-const get = async (url) => {
-  const response = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'ar,en;q=0.8' }, redirect: 'follow' });
-  return { status: response.status, text: await response.text() };
+const get = async (url, method = 'GET') => {
+  const response = await fetch(url, { method, headers: { 'user-agent': UA, 'accept-language': 'ar,en;q=0.8' }, redirect: 'follow' });
+  return { status: response.status, text: method === 'HEAD' ? '' : await response.text() };
 };
 
 const decode = (value) =>
@@ -121,7 +121,20 @@ async function readPlaylist(playlistId) {
     text.match(/([0-9,]+)\s*(?:فيديو|videos)/);
   const videos = Number(String(countMatch?.[1] ?? '').replace(/[^\d]/g, '')) || 0;
   if (!title || title.endsWith('YouTube')) return null;
-  return { title, owner, videos };
+  // First video of the playlist: its real thumbnail is the card image, since a
+  // playlist has no thumbnail of its own.
+  const firstVideo =
+    (text.match(/"contentId":"([A-Za-z0-9_-]{11})"/) || text.match(/"videoId":"([A-Za-z0-9_-]{11})"/) || [])[1] || '';
+  return { title, owner, videos, firstVideo };
+}
+
+/** أعلى جودة صورة موجودة فعلًا لهذا الفيديو. */
+async function thumbFor(videoId) {
+  for (const name of ['maxresdefault', 'sddefault', 'hqdefault']) {
+    const { status } = await get(`https://i.ytimg.com/vi/${videoId}/${name}.jpg`, 'HEAD');
+    if (status === 200) return `https://i.ytimg.com/vi/${videoId}/${name}.jpg`;
+  }
+  return undefined;
 }
 
 async function main() {
@@ -166,6 +179,7 @@ async function main() {
         subject: subject.subject,
         videos: info.videos,
         url: `https://www.youtube.com/playlist?list=${playlistId}`,
+        thumbnail: info.firstVideo ? await thumbFor(info.firstVideo) : undefined,
       });
     }
   }
