@@ -250,7 +250,6 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'renewable',
     language: 'en',
     tags: ['wind', 'turbine', 'green-energy'],
-    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kIf0PlGxS9LwKxppQVov5u0hFtgPeNCW-rOh6gNvvnKpT4SStrhyfLIw9gMGgjS8B-Hw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Sun'
   },
   {

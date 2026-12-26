@@ -174,7 +174,7 @@ const CATALOGUE_ENTRY = /\{\n\s+id: '([^']*)',([\s\S]*?)\n  \}/g;
 /* قنوات يوتيوب نفسها بتحطّ لها صورة حرف بدل صورة حقيقية (قناة فاضية أو
    placeholder). الحرف ده مش وش حد ولا لوجو، فبنسيبها على أيقونة القسم.
    لو القناة بقت لها صورة حقيقية بعدين، بنشيل الـid من هنا. */
-const NO_PHOTO = new Set(['jeff-hanson-2014']);
+const NO_PHOTO = new Set(['jeff-hanson-2014', '21']);
 
 function catalogueEntries(source) {
   const entries = [];
