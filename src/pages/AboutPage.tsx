@@ -42,8 +42,13 @@ export function AboutPage() {
             <p className="mt-2 text-body-sm leading-relaxed text-sub">
               بنيت المنصة دي بنفسي: الصفحات، والماتريال، وخطط المذاكرة.
             </p>
-            <p className="mt-1.5 text-micro text-muted-ink">أي غلط أو اقتراح؟ كلمني على طول.</p>
+            <p className="mt-1.5 text-micro text-muted-ink sm:hidden">أي غلط أو اقتراح؟ كلمني على طول.</p>
           </div>
+
+          {/* على الديسكتوب الكارت بيستخدم عرضه زي صفوف الإعدادات: الكلام في الأول والملاحظة في الآخر */}
+          <p className="hidden shrink-0 self-end pb-1 text-micro text-muted-ink sm:block">
+            أي غلط أو اقتراح؟ كلمني على طول.
+          </p>
         </div>
       </section>
 
