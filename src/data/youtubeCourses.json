@@ -383,16 +383,6 @@
       "thumbnail": "https://i.ytimg.com/vi/U2Crc_mc810/hqdefault.jpg"
     },
     {
-      "id": "PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP",
-      "title": "#أساسيات #تبريد و#تكييف الهواء",
-      "channel": "elmohands123",
-      "dept": "hvac",
-      "subject": "التبريد والتكييف",
-      "videos": 37,
-      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP",
-      "thumbnail": "https://i.ytimg.com/vi/B-kRPMpPmP8/maxresdefault.jpg"
-    },
-    {
       "id": "PLGjDiFXgDkB1IU4Dsp62jku_XyR0jluGy",
       "title": "الفديوهات الخاصة بي صيانة التكيييف في السيارات",
       "channel": "AlaaAutoElectric",
@@ -901,16 +891,6 @@
       "videos": 30,
       "url": "https://www.youtube.com/playlist?list=PLlVaMQmz5NpCk5IEbnioPHkCB14zRRGtd",
       "thumbnail": "https://i.ytimg.com/vi/BZFZvZG8zKM/sddefault.jpg"
-    },
-    {
-      "id": "PL6FPxL5CnQeVJMXEhjdRP9o-RKEIEQC3o",
-      "title": "دورة PLC للمبتدئين كامل | كورس معهد الساليزيان (دون بوسكو)",
-      "channel": "Learn Engineering Online",
-      "dept": "mechatronics",
-      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
-      "videos": 71,
-      "url": "https://www.youtube.com/playlist?list=PL6FPxL5CnQeVJMXEhjdRP9o-RKEIEQC3o",
-      "thumbnail": "https://i.ytimg.com/vi/Phz9-aYiLio/maxresdefault.jpg"
     },
     {
       "id": "PLu-_gh7ewISwQsCKdGslBdBJ8XEytqyna",
@@ -3609,6 +3589,26 @@
       "videos": 8,
       "url": "https://www.youtube.com/playlist?list=PLph3akWRZO9QjdlZzocOxKC_njMM-1rNK",
       "thumbnail": "https://i.ytimg.com/vi/vyZtnqpQaGo/maxresdefault.jpg"
+    },
+    {
+      "id": "PL1Yhzscimgi1cnTL-QDSgnLpKzV0h-m3T",
+      "title": "مبادئ تكييف الهواء",
+      "channel": "Osama Khayata",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PL1Yhzscimgi1cnTL-QDSgnLpKzV0h-m3T",
+      "thumbnail": "https://i.ytimg.com/vi/582sUcwmblM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLStdzQ7kTz1Ifhmxz668PJfywGWuUPnwl",
+      "title": "دورة PLC باللغة العربية — مهندس سمير سعيد",
+      "channel": "كهرباء اونلاين",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 27,
+      "url": "https://www.youtube.com/playlist?list=PLStdzQ7kTz1Ifhmxz668PJfywGWuUPnwl",
+      "thumbnail": "https://i.ytimg.com/vi/93GYRImmwrA/maxresdefault.jpg"
     }
   ],
   "skipped": [

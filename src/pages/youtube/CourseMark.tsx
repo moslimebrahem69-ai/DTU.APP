@@ -16,13 +16,19 @@ export function CourseMark({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  /* محاولة تانية بمقاس تاني قبل ما نرسم أي بديل: نفس علاج صور الكورسات. */
+  const [retry, setRetry] = useState(false);
+  const src = avatar && retry ? avatar.replace(/=s\d+[^/]*$/, '=s88-c-k-c0x00ffffff-no-rj') : avatar;
   if (avatar && !failed) {
     return (
       <img
-        src={avatar}
+        src={src}
         alt=""
         loading={priority ? 'eager' : 'lazy'}
-        onError={() => setFailed(true)}
+        onError={() => {
+          if (!retry) setRetry(true);
+          else setFailed(true);
+        }}
         className="h-14 w-14 shrink-0 rounded-full border border-hair object-cover"
       />
     );

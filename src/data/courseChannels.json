@@ -74,5 +74,481 @@
   "Sabry Elgammal": {
     "name": "Sabry Elgammal",
     "avatar": "https://yt3.googleusercontent.com/5i_cyx-9s52eTvtcBUlJ20ZQHwS64hJxDqB0mlCXwmHkLEhWKv9Gsxd8rS0zqu5nAPTYbXiLQw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Abdelrahman Hashesh": {
+    "name": "Abdelrahman Hashesh",
+    "avatar": "https://yt3.googleusercontent.com/ooQJ8RtUzT9nioff4oMrB7MRaCNex4KS6WvWsb2DQLT85MsKutfRoF_TU6KuuMQDnbO5PLaKgA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "El Mekaneky": {
+    "name": "El Mekaneky",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ni1r5xKb7w51Tki6Cvq73SoLCyi7gJBTPrQBVEvRLLynE=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Khan Academy": {
+    "name": "Khan Academy",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_l3GggKOWViCBpDs9APIsK6MHB2Mu-ECo5dUEU-Vay2gg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "MIT OpenCourseWare": {
+    "name": "MIT OpenCourseWare",
+    "avatar": "https://yt3.googleusercontent.com/swNtJDBP8xHP_zwrbL4tCUQt02B-7Mr8XggFMBjANHn_Q5aUtPmxPs8f8Ag3wO2O-rJpsQQGpA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Mathispower4u": {
+    "name": "Mathispower4u",
+    "avatar": "https://yt3.googleusercontent.com/vOs5JfuPwZBcogUUO3NvLO-i-P-37jiPnIeZjQ587ZmGZjs2z6VR09l-r79nWwJKxLWlb_3cVNI=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Luvreet Sangha": {
+    "name": "Luvreet Sangha",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kl3bcLD6fPj5KYDJkEDn6pcObfcNgEVrKyblMRkigmLpXU=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Eng Mostafa Marzouk": {
+    "name": "Eng Mostafa Marzouk",
+    "avatar": "https://yt3.googleusercontent.com/tNKC5HjMFlZ00GqOlFSngqM6m1OkSjmkA4o1zrBdoKNiPb4DU8kv3OhmpealpatpXMxM9yR8=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Eng Fathy Abdelaziz": {
+    "name": "Eng Fathy Abdelaziz",
+    "avatar": "https://yt3.googleusercontent.com/vyUaPuT6wFRAw55VFzrZCbDs8Y7XrIsjf1OdJa1qSJ6Gx9FIAIgBpFt-gAhLZ--HCGkV9Ym1ybM=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "د. محمد عابدين ( لشرح الرياضيات )": {
+    "name": "د. محمد عابدين ( لشرح الرياضيات )",
+    "avatar": "https://yt3.googleusercontent.com/n3cwgba3XXtMsvJfZ1WbW1gbOmcxqye7dnhZWJkqHGUK09AKZIGpm5g24XFxXmxQL9v6C1l1Ug=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Michel van Biezen": {
+    "name": "Michel van Biezen",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nm6eyW6D9Zwenkgl4mnmT62xqFkTyaL6yljc_exBGj_As=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Prof C Herbert Physics": {
+    "name": "Prof C Herbert Physics",
+    "avatar": "https://yt3.googleusercontent.com/7DfnmDnpsm1cD7WaDLVBHimvOh0b26K_B60f3ShXiO7SBn9-8qd8Qd96LG0Z4AieMZuMGfCggQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Chad's Prep": {
+    "name": "Chad's Prep",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nD8nRkHHjZ08GWXT7x-byGNw91elgKTGgwVz261BmGagI=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "YaleCourses": {
+    "name": "YaleCourses",
+    "avatar": "https://yt3.googleusercontent.com/2gJaF02ULU8brqUFCUijpQ_k7rlTsh9-tkEChejiglngunEexgEcMjhOcgH8lach4APCzGOG=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Yasser El-Batawy ياسر البطاوى": {
+    "name": "Yasser El-Batawy ياسر البطاوى",
+    "avatar": "https://yt3.googleusercontent.com/r6stBd97Tb7Eti4Znd54WubUykxSAIRYimMVbHRBlCcmhI7X5lOtYCpt17XHMA2PvPm9EG0llw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "المقررات المفتوحة - Open Courses": {
+    "name": "المقررات المفتوحة - Open Courses",
+    "avatar": "https://yt3.googleusercontent.com/BX4HSdbou2sUJwJpPL6VVaEVDui_scqhIzaCL_Ojw8eH1vAxPIl548oRSW4bo6dKcXS3iPXBpA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "si-manual": {
+    "name": "si-manual",
+    "avatar": "https://yt3.googleusercontent.com/xX47gRHRz1ZJQ5VgphHNQty7Uo3acLmS3To1jBBAa3eg36FmpwwrwS_4WAMzl9inCg5kVSx5=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "المهندس فراس أبو جاموس": {
+    "name": "المهندس فراس أبو جاموس",
+    "avatar": "https://yt3.googleusercontent.com/ZD5QUS7s2wk1ouKH3wytJWRsPuOmO7mXBnBcCgSpl_OEAqridVICV9CfZEW82s8tKIYcrJsF=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "The Engineering Mindset": {
+    "name": "The Engineering Mindset",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kfAij6p5pW1Mz69fluoU2bNEWRy4jFoom9BtIcX3e02g=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "RealPars": {
+    "name": "RealPars",
+    "avatar": "https://yt3.googleusercontent.com/eSb2wpxspo7aJUaBMJAHxBo71Jjl-132RDqn4tiTWPERhAGApU2u5syD9MrXa4CgEM_3bSJ9jw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Novid": {
+    "name": "Novid",
+    "avatar": "https://yt3.googleusercontent.com/BMaZlClWlXOCGQ6ZeOT1OaY0rFJFU81I5fpKuiadASW02Yt4c8AxuBkD0Fip8tlveue3o7Qa_A=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "ALL ABOUT ELECTRONICS": {
+    "name": "ALL ABOUT ELECTRONICS",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_msN0fmVfCxf47J-LVexvDo-EW1413tSO1X9LXLZUvV8g=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Neso Academy": {
+    "name": "Neso Academy",
+    "avatar": "https://yt3.googleusercontent.com/1iRrlRhV7RMLlyeLSeYaHjtvql01jATABgZtWeX3GyFcJJNNYp3ICYPgdyUOE6U4Y4PLXee594Q=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Engineering Funda": {
+    "name": "Engineering Funda",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_niDZjhTF2TI0-dTYyyHdtXDyQaZIf6x5p-bDWtvx5oHnQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Walid Issa": {
+    "name": "Walid Issa",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lNt5eEZyEehS1C0WMvok5wlO7E2CxGLnHRAxHLnkZtzkE=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "رأفت الهيتي raafat alheety": {
+    "name": "رأفت الهيتي raafat alheety",
+    "avatar": "https://yt3.googleusercontent.com/RPsLsNY2TeWnXCiI0H81QQwUQquW1oZ8XXZZ4a7DWJzuQCUZH2zez0hh7KOErG1Wdk2WBemkuQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "RootSaid - Robotics, Electronics & Technology": {
+    "name": "RootSaid - Robotics, Electronics & Technology",
+    "avatar": "https://yt3.googleusercontent.com/T07QfEW9xZhLar8GlsDPYBvcXqxaZY8pQy7_XORNBPdbusJ-RLS9Kxf7R8PcMcxH1LqHihr3=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Hegamurl": {
+    "name": "Hegamurl",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kHReMZv5EZ_QCOm09ZLynwMJ1YaFcQT70KwWd6nRWCjJo=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "تقنيات-الهيتي": {
+    "name": "تقنيات-الهيتي",
+    "avatar": "https://yt3.googleusercontent.com/IXooPWNE77qb1DBN1OZSU6Mc_qmELEuZHBu71eamJwTjCGYOXMnAfgt1DviQFUv04PBiAKY1uw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Only Logic": {
+    "name": "Only Logic",
+    "avatar": "https://yt3.googleusercontent.com/iM2Z2ifvztJaPV06flhVe9Qfl2qIlMDLlXuYdaBnx4GVX2fgbAsiN9SmIWMiq6Rh0Xb2giM1Yg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "SCADA World": {
+    "name": "SCADA World",
+    "avatar": "https://yt3.googleusercontent.com/o7LREx9o3BzeZKYRDV4c5SLwrnKFyQ7N6biJHHY398JuhrymE2hiJbdR1watLjDUmmMmCtt_4w=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "IT and Automation Academy": {
+    "name": "IT and Automation Academy",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mWPLOLPQHf-WbhCMNgw9QQ9pClwN-TaKiwQB9K4L8gID8=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Heavy Raafat": {
+    "name": "Heavy Raafat",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kgo8Tf79FSOUWVnl9sA3xf-fUhYGUZnbRHLA9N0fZCW9E=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "WELHYD": {
+    "name": "WELHYD",
+    "avatar": "https://yt3.googleusercontent.com/k0NWuBQy4hEx1RPDc9DE_pqU95sFakxrVowfMbI-e0KfwQCRBqxb7_cbeHIyR52e3PcyP-8T=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Mechanical Courses": {
+    "name": "Mechanical Courses",
+    "avatar": "https://yt3.googleusercontent.com/KtJMtK6t9RoewJ4u4yMBwMwXBEy8LxORGnjV9kb6xr8piHk4yYeCuxHLQydBKQbwnnII8HQq78k=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Jim Pytel": {
+    "name": "Jim Pytel",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nGqbfIfNqo_yUDzE2dTgmgupARCTwHs4vYM9frq6kj4Q8=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "IMI Industrial Automation": {
+    "name": "IMI Industrial Automation",
+    "avatar": "https://yt3.googleusercontent.com/emR9JNmu1eciyst7dqegWiy-FEC8oaD--BQ6RbXrY2MzPJ9vsEmNHGLpVjHRBP-TcM8lQpUIkR8=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Chinmay Academy": {
+    "name": "Chinmay Academy",
+    "avatar": "https://yt3.googleusercontent.com/lm6eSSdepk7Yq10fLX3v23a6QmaBOuDdjpjzwdDF9EfnaamuAmYOycxLxk7mqltwgupjojn3=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Safey El-Deen Abdo": {
+    "name": "Safey El-Deen Abdo",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_khah8cD6xdfb2fuq-qYJ7glkIgYblCZkodTuJdixMRroc=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Dr. Abdelrahman Farghly": {
+    "name": "Dr. Abdelrahman Farghly",
+    "avatar": "https://yt3.googleusercontent.com/VtTBj2PRu7BYiTTcJP6kAcHhUw9lU86O7dWqWGit8HIOnPiJQAAkvKAo_xuvfUwl4I0_8pgyxg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "R K THENUA": {
+    "name": "R K THENUA",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lTcR1MdrhPb6tg9v9aFotv2RJsyoFXm5Er-MvyvuYvDG4=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Learning Vibes": {
+    "name": "Learning Vibes",
+    "avatar": "https://yt3.googleusercontent.com/WhDn5LrQ7KzMER35vFfrODaC-4zh6PU78OiwRjaYOt76JeDaSdCnGLjDTGsttvHWysfa8DlA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "هندساوي - Handasawy": {
+    "name": "هندساوي - Handasawy",
+    "avatar": "https://yt3.googleusercontent.com/KP0nLPMTuItcJZqhImUhzixCN6-aDho0dzLXwlQqzK8tyR8rYZDQxY66ZqZGa8uzYjymQeWbsg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "اشرف منصور": {
+    "name": "اشرف منصور",
+    "avatar": "https://yt3.googleusercontent.com/oDzat3_WMiZM2IaAyjcPhGWGzTn4bgNdPMulSwmfaYvgnWXzD0Gw1LvGUZZm7Pp1am-OCGwaAQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "CAD CAM Tutorials": {
+    "name": "CAD CAM Tutorials",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kW1uDd0ibVclgqAxmyizKjC-YsTfeTJ2kGOR3N7i2YSXw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "TIKLE'S ACADEMY": {
+    "name": "TIKLE'S ACADEMY",
+    "avatar": "https://yt3.googleusercontent.com/AE2Npiqz6S6N_rG_iJZKASSdGZoNgj8wfnd0gl5kDrE6cguArP9inxd6t_6MOM-hz1StjaSJ_g=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Hesham Ahmed": {
+    "name": "Hesham Ahmed",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kIjYg4QhGiAblwiUmQX4xySjuHvADrQ1ZHrCWxuW5Nk6A=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Too Tall Toby": {
+    "name": "Too Tall Toby",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kLYrRjhtd0VWcB7kgxqyt4STstJPPwVdanyotl2BbFHQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Practical Machinist": {
+    "name": "Practical Machinist",
+    "avatar": "https://yt3.googleusercontent.com/szh-pkwbxZJB-J82xR64TUnjgzSYCsC3rqXL5GjIWM6-lZk8OOOcSOU9XcTqjGp_Fvj7jAHLtQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Tom Stikkelman": {
+    "name": "Tom Stikkelman",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lcGt08mUQ-Nq01xhI6IKmC0S8rkC2c0KKSe61ioNX2gg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Vijay Singh: CNC Trainer": {
+    "name": "Vijay Singh: CNC Trainer",
+    "avatar": "https://yt3.googleusercontent.com/CcEM3iu4xMuEpe-D6zvwCgWM2AJqGzeNDMoC-JnYOjNEKr1Hu2IbtJ2ZreTq7fOfqkl45kdmZJo=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Northwestern Robotics": {
+    "name": "Northwestern Robotics",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nh5brep8AQqVeLtEfideds9BRFhs3Y8lqTEmJghbsEXg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Aleksandar Haber PhD": {
+    "name": "Aleksandar Haber PhD",
+    "avatar": "https://yt3.googleusercontent.com/r8XXk6-G-yoq-y3OVj3PekunYEFp93CPeVjnxutm0LC6dUtXDsuG-6B0Uv5hrGrWSApu40jBVw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "NPTEL-NOC IITM": {
+    "name": "NPTEL-NOC IITM",
+    "avatar": "https://yt3.googleusercontent.com/1GIaSfkzAHwxzdRgTahbNS1CkhNlPyVmW-YImEPPgzhBwHkkAzuTSoZqJUlhJKDZtibSNI8O=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Arun Dayal Udai": {
+    "name": "Arun Dayal Udai",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nw4iqg_YYzlWd4PGSVyZNqSHgbb1mjO16OlF_pC9364Go=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "هايل الايوبي": {
+    "name": "هايل الايوبي",
+    "avatar": "https://yt3.googleusercontent.com/vqNWQe7DRbSTT4BSTYc7juLJTuVh302dDHI4MYmwZNXRaojfqaHmuoiKEzVfBtQCdbdZc3YYWg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "IIT Madras - BS in Electronic Systems": {
+    "name": "IIT Madras - BS in Electronic Systems",
+    "avatar": "https://yt3.googleusercontent.com/OPW30KoFgX1wQAhjN37_P0r2jOIauIioSUWJNbkRvDVGlkxkn-miusxc1b4R_yl6j9MgzHol0Q=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "RGPV Official": {
+    "name": "RGPV Official",
+    "avatar": "https://yt3.googleusercontent.com/3JtuCQc4M4PlnfEgnuVqr4dwrVz3kZIAySjOCODNIlv1RF7yfeKMRoUQnS6HgihJJTgXz8oofQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "NPTEL - Indian Institute of Science, Bengaluru": {
+    "name": "NPTEL - Indian Institute of Science, Bengaluru",
+    "avatar": "https://yt3.googleusercontent.com/4I8Ce3KXUdtRbtkGs-Oduem4-3AcfAY2MrIfKfLDWr4zp8qofbZFcKkrdXHM5uE9juEDUDiiVkc=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Paul McWhorter": {
+    "name": "Paul McWhorter",
+    "avatar": "https://yt3.googleusercontent.com/TpXM0ZsXs-enEgx8vdm48IDI4M1RGzIKE-XIBIjaU0yXEq1ot31x6Ttbbp1P-f1EQr1diM-MEZw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "STM32World": {
+    "name": "STM32World",
+    "avatar": "https://yt3.googleusercontent.com/ORrwC3RLJGiStTRgx0DVyQ-7-Pl1X1EQEeEeAEDES2Jpvo_cSEUtLXsSTylF4fSYXOWVqxVU=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Ahmed Eldeeb": {
+    "name": "Ahmed Eldeeb",
+    "avatar": "https://yt3.googleusercontent.com/gD2Y9V2Qvva1xkFj3CB2U1BBvKqnU1rLED994sr2QdMfx3wRizVYZ-PjvWTkjNcCvKA1m2a5WXY=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Mike Shah": {
+    "name": "Mike Shah",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m8LOFtEDwOybLI9O0OCTUikPclJBXe2LY-XEOFmyLSYVE=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Jenny's Lectures CS IT": {
+    "name": "Jenny's Lectures CS IT",
+    "avatar": "https://yt3.googleusercontent.com/G_0IAqOglBkQz1-AFWsxxiRrT7DjPfrQksCMs-I82D6wCOrG1PCa9LjntW9zW5TodRLccBr6ew=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "aymen hadouara": {
+    "name": "aymen hadouara",
+    "avatar": "https://yt3.googleusercontent.com/u90KMtPCzSuixkOQZKC3xtFAF40uJ2YonVM5ju97jeJSQUyQmt8EoztVTJP5Fey_BERt3TXL=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "عبد الله علوش Abdullah Aloush": {
+    "name": "عبد الله علوش Abdullah Aloush",
+    "avatar": "https://yt3.googleusercontent.com/8q1Lfgbj9mCPJDFqwiUfqwtH_Xx8UoxAtq0JfvpDG5udd2QbMv0k64l1WlfGEPgpLTe8FAVg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Elzero Web School": {
+    "name": "Elzero Web School",
+    "avatar": "https://yt3.googleusercontent.com/hgXbSgOaBmqVrhsS7w6qFEmwFfNOJ-V8AnURCU3XwvyQ_RKucgYW4VcV1auLeeEDA3rjAYTuzg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "nptelhrd": {
+    "name": "nptelhrd",
+    "avatar": "https://yt3.googleusercontent.com/iFMQ9SN_23uYwtkBvu18KMCBK6hb8u0ioqETSVrufKsHMZQDLLOsc_7my3w-8TvQmZXNxJDWOQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Jeff Hanson": {
+    "name": "Jeff Hanson",
+    "avatar": "https://yt3.googleusercontent.com/NEqcePyNUDfqyaAkhsEJMaUBZxwZVqgpoIbmPX4MqcEEIZYWL1TWzlvhWfdaQDkCcro41w4Gww=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Engineering Deciphered": {
+    "name": "Engineering Deciphered",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m0l7SApc7KlTvwa2TdRi1nb0aIfWOJ_gUBIOV7gnju3w=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Interspeech": {
+    "name": "Interspeech",
+    "avatar": "https://yt3.googleusercontent.com/r9gDi1LkfOIrwsRm0ToQkjBfrEy4_VZyES_HoPgLZ8MtAjfl03TStHzAsuCGMPoAbF6z_42xjA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "BBC Learning English": {
+    "name": "BBC Learning English",
+    "avatar": "https://yt3.googleusercontent.com/ANAs2cAwxesjyoe3vsyhZGzlTafbicnuGMzPNSAuJdpTwg8CesHkViMTCrYqAJEGaKXG6_KEUg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Humanities and Social Sciences": {
+    "name": "Humanities and Social Sciences",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nHXd3EPG4miutB8scb0q3zdrxHNs7RcycWRx1xiMk=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "HVAC ZOOM": {
+    "name": "HVAC ZOOM",
+    "avatar": "https://yt3.googleusercontent.com/Oj7_YLuEtOzALgz4LRS8j1e8ubY7-EJ_kXB531qS6fjfncGywwHV1hpq3CYXJ5riddFqLL-Z=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "mido sharp صيانه التكييف": {
+    "name": "mido sharp صيانه التكييف",
+    "avatar": "https://yt3.googleusercontent.com/vZCa2KCZXjiDFnaJfjkPX8KSDLJHkr1-kyAwVytAF5jkiam6_DftrR_bnpmqzO6EC2q4kRMVwA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Learning MEP": {
+    "name": "Learning MEP",
+    "avatar": "https://yt3.googleusercontent.com/WUbiwGtI7cBlfoX3ze8CR-4NjglsWFuRwWVmnz1cJt9Spl0p4XNQSebI9JhI-PdCjZAiFc00=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "AC Service Tech LLC": {
+    "name": "AC Service Tech LLC",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mkuhQNFPHkXunBDbKNrooAk9qTkTqO-ivuA63RkWXuNCI=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Love2HVAC with Ty Branaman": {
+    "name": "Love2HVAC with Ty Branaman",
+    "avatar": "https://yt3.googleusercontent.com/4fOISmwLi3q-e9FKPkzyoo0xJSoobjTC7E3HbI4JvZfKCmdm8-SjsyCxmFzm6D05qFUsSqu0=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Refrigeration Mentor": {
+    "name": "Refrigeration Mentor",
+    "avatar": "https://yt3.googleusercontent.com/XLGgqVY9E1yaZ3m15Yo-aiIjaze0RJLERvf4RPhhHzP_WpYIV5mBHtwUyruhobWur35Qe2LVAw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Farman HVAC School": {
+    "name": "Farman HVAC School",
+    "avatar": "https://yt3.googleusercontent.com/MxPCmQffTHzdzPjufml1mY5C-NKp_AkRCTSAQpHTNxEY_pklCxvPpdBowb-uBM2NbCpqTtpD=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "HVAC School": {
+    "name": "HVAC School",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nogUAkv5tyWhpih1HTtQ440wrVutv6sewDz3XnDurM3A=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Taddy Digest": {
+    "name": "Taddy Digest",
+    "avatar": "https://yt3.googleusercontent.com/G3V-LS7eF6gHfg97f8ft3E7Egg-dm51PW7UZp2Jb0JNSV-Bjos0G88fDB_zktFbrjZ_fDjPBEw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Zebra Learnings": {
+    "name": "Zebra Learnings",
+    "avatar": "https://yt3.googleusercontent.com/TVgnAbAH-wdAjddlupiM4a-dCx69NSXj4aWFeTU2z5oIo3nEHOx3ibGNTgbYcp_estIZP6atX5o=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "شاهد وتعلم البديع": {
+    "name": "شاهد وتعلم البديع",
+    "avatar": "https://yt3.googleusercontent.com/7TpPC14DwiFilAaYNAkfnFUNBqZp8tRoFKvdZIQOPAfEm3msMUieihLaAiyUovbD5O8vuo_Omvo=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Mahdy Hussein": {
+    "name": "Mahdy Hussein",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k0e84HtGWMNpb8ueYuTugnjZVSpMPOmZZurpW0MTkzCQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "esam ibrahim": {
+    "name": "esam ibrahim",
+    "avatar": "https://yt3.googleusercontent.com/hZxwHywpOLMCZHQ-HFl-1g9TA-8dHQr9JpEZTKkgHqMi2162f1CGAzWSSGLIITvDu-hn7dOENg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "yahia mahmoud": {
+    "name": "yahia mahmoud",
+    "avatar": "https://yt3.googleusercontent.com/T-sxXVpQAptz0XUxL2UmxIbyFUAjmLhR5m02v2NTFuhRbj3mMvG540cZK4_pj6iV1LOVA5UUumo=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "ScannerDanner": {
+    "name": "ScannerDanner",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mKhchrMc1zxieUryE0XiRyrghCFT7bpVLd2oFn6kMDWPc=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Snap-on Diagnostics": {
+    "name": "Snap-on Diagnostics",
+    "avatar": "https://yt3.googleusercontent.com/EienoFbGJ3swMU7cxXpnkMneBeNFbvweBPuHclG3Jl_nBcKYd0t6aHpp6FcB3Ig7Vjfb418bFg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "WeberAuto": {
+    "name": "WeberAuto",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nhl7POOZMj7DkQV_4YEjeKwBMAgu1m0_vYRjhFM0xdug=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "CollegeAutomotiveClasses": {
+    "name": "CollegeAutomotiveClasses",
+    "avatar": "https://yt3.googleusercontent.com/7wIhrKWaj_WSMs15afaiGu1AZ4SvegjgC5mlptqSEuT8Cr4MZpxJ2Y99vXCf6N7O2bUUkivLVA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "NPTEL IIT Delhi": {
+    "name": "NPTEL IIT Delhi",
+    "avatar": "https://yt3.googleusercontent.com/Syrs7NmApo3jrEqObPWaqqPi6NpvLnQMJXsgGY-U5t3n30SynjvNqSkPoRJ-nwgUnF-HPXMwBg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "MATLAB": {
+    "name": "MATLAB",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_khah8cD6xdfb2fuq-qYJ7glkIgYblCZkodTuJdixMRroc=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "siu automotive": {
+    "name": "siu automotive",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mlUAXPRsS5z5-QvqJkGvyl5h5OgI-Iygii4eiqwQZNUg0=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Justin Bradley": {
+    "name": "Justin Bradley",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mKhchrMc1zxieUryE0XiRyrghCFT7bpVLd2oFn6kMDWPc=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "أحمد خفاجي رؤية أخري": {
+    "name": "أحمد خفاجي رؤية أخري",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_knPgZ9k95rEmTIIUbdoyU7hJ7cFSPdIwEEKTKAON3tlA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "حاتم ابو حسن": {
+    "name": "حاتم ابو حسن",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lYyRHY2z-R_ZrlsE822JjxTAJm0PqostGu8e8RE1it5A=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "ورشة صيانة التبريد والتكييف": {
+    "name": "ورشة صيانة التبريد والتكييف",
+    "avatar": "https://yt3.googleusercontent.com/wo9LiW7csdNeTPgajmk6x9aiXFSMbFLA-gxDn00VVBjyAcvDkc47gZuIDsUUahvb9FcutMNpbA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "صيانه التكييف ( محمد سعيد)": {
+    "name": "صيانه التكييف ( محمد سعيد)",
+    "avatar": "https://yt3.googleusercontent.com/OQl5NNRzJJSGlag87uNULlNYUfOj13z9gOpCeQVAsTaPxkZ-o1S-2fs2O09-3xT1sXY-9MdEgQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Senior Mechanical Engineer HVAC-MEP -Facility": {
+    "name": "Senior Mechanical Engineer HVAC-MEP -Facility",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lK7-7Ur5FGMLS6RE4hwzErFU2jM1AiOLxNuQNp_NKl0-w=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "عالم التكييف المركزي والشيلرات samir salah": {
+    "name": "عالم التكييف المركزي والشيلرات samir salah",
+    "avatar": "https://yt3.googleusercontent.com/i-5FEaoXkGIC0Bzlk7PJciyv1RiG5PZjMP8FiR6jnT-whqYMhcneLhZ1lAvlzLPwEimsjdDA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "عمار سرور": {
+    "name": "عمار سرور",
+    "avatar": "https://yt3.googleusercontent.com/RPsLsNY2TeWnXCiI0H81QQwUQquW1oZ8XXZZ4a7DWJzuQCUZH2zez0hh7KOErG1Wdk2WBemkuQ=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Mo'men Beshary": {
+    "name": "Mo'men Beshary",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mFSdUpKEn-UWE2S7f_zU4hJLCewL3B3G8qmdlPeADlRU4=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "المهندس حسن اصلاح وصيانة السيارات": {
+    "name": "المهندس حسن اصلاح وصيانة السيارات",
+    "avatar": "https://yt3.googleusercontent.com/xpBwOpqliJhE407f-1tAmrPOXeDaZcQZM_NlQ9c-Q_REixpoT_iO-ZTvqhJpHVwpzWyQv-9tmg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "AM ZO": {
+    "name": "AM ZO",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k0sdKG0hnvz3BEU4_Ahts9Ygu3QiQ4M6rXLioTr4-wmHk=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "ابو جهاد لصيانة السيارات": {
+    "name": "ابو جهاد لصيانة السيارات",
+    "avatar": "https://yt3.googleusercontent.com/FEhvX3ohzvWhHdyojXtuxOHmFdnsqTgFgQvhKLrd6ZJJMlWR-8cFpPJs4mXOlehDLp1doK6aSY8=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "الورشة الفنية لكهرباء السيارات": {
+    "name": "الورشة الفنية لكهرباء السيارات",
+    "avatar": "https://yt3.googleusercontent.com/j9lb2o2OsORyKzUcyD9qDdGNSjFZ1lcjiHkNbXuc7HisBNVUJQYUP2wz6n9fryd0wU-ct8Mhii4=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Taha Saif  ( طه سيف )": {
+    "name": "Taha Saif  ( طه سيف )",
+    "avatar": "https://yt3.googleusercontent.com/xFFmA__hsBsmhoq2meA6hVHDxCjSEI4zFn9BLZFkbEPQh584cvOK-PO1CKKb0Lw2oF_BCmh2Lw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Yousef Alharbi": {
+    "name": "Yousef Alharbi",
+    "avatar": "https://yt3.googleusercontent.com/0TatohnUS_RR24t1wX6Vh_nf9KRWonxSAYLafWdV1S69i6c5cpkUDolqzpkodrkIB6GroJXvlls=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Soltan Mhisen": {
+    "name": "Soltan Mhisen",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mcuzXG1bfV910m2eTnQ9RX3iyEjx5scX3fanwquWL3agE=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "چون صموئيل - JOHN SAMUEL": {
+    "name": "چون صموئيل - JOHN SAMUEL",
+    "avatar": "https://yt3.googleusercontent.com/LpF48m3gS5Juv51pASnAiUIw1kPpmBviyz_h_5MeLlQNiB9A1HSf_TVNJdDLQy8d95mC8GNSsdU=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Engosoft Global": {
+    "name": "Engosoft Global",
+    "avatar": "https://yt3.googleusercontent.com/ouwUje6w48sREFbuXsNduXk5oEV69BzfSYSarZxHoYXEYnBYhHx5OMYBSWdoSCeR-FDEueGFgI4=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "عالم الكهرباء": {
+    "name": "عالم الكهرباء",
+    "avatar": "https://yt3.googleusercontent.com/bc9FOjdyJEMWtOb8OH4TMVGAf3m5R1km1uwObrdGJ6IJ-AM_3Z4FXJXm2IDb0bHlGacIqFnU=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Elgendy Autotronics Center": {
+    "name": "Elgendy Autotronics Center",
+    "avatar": "https://yt3.googleusercontent.com/BcevcZ7kTVzQeaRbkbieRFs4ZdLLapA6hkqWkYidUrmdBnpR5-BWsAJooWtaP_-gjLcd4j0pPA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Hamed Farag": {
+    "name": "Hamed Farag",
+    "avatar": "https://yt3.googleusercontent.com/nULMm_Rh9YFtZ0TsVHN1_Cx2RFiukRq1vRget9CiDm2BLBhWPga1wiGDJn_E-Ol1PqhE7eLV=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "المهندسخانة Almohandes Khana": {
+    "name": "المهندسخانة Almohandes Khana",
+    "avatar": "https://yt3.googleusercontent.com/89RsXPTXPzSxRW3FlgFjf7PMzbuLT6S7TymZw7nTMzqBEOUAiCK0Stn6f64GkltiXW0NI-rgCTM=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Engineers House بيت المهندسين": {
+    "name": "Engineers House بيت المهندسين",
+    "avatar": "https://yt3.googleusercontent.com/LKTEsCFjdHXpqg-jde3YIPGHXoIStHChVKti0L-8dXlxBOX1YTbjR7m73iP-Xc6gfDxDnetuqA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Engineering Pioneers": {
+    "name": "Engineering Pioneers",
+    "avatar": "https://yt3.googleusercontent.com/JoQ6Vnhw_ViCB0vRQ-iMOcS842DHtjBEMhvnKlAPslcEO44S9AxrePZoLvIm-uFJynpx97HC=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Osama Khayata": {
+    "name": "Osama Khayata",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nBj8E2G6P77jC2dj_Qw95-rvpPsL9jbByxv-BLMiqAsd8l=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "كهرباء اونلاين": {
+    "name": "كهرباء اونلاين",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nyFF_0ITcJd0iL9GNJ6Gf9NBZvC3xmAvJv2MjPaSdS-YQ=s176-c-k-c0x00ffffff-no-rj"
   }
 }
