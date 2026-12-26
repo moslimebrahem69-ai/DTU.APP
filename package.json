@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "refresh:youtube": "node scripts/refresh-youtube.mjs",
     "refresh:courses": "node scripts/refresh-courses.mjs",
-    "refresh:course-meta": "node scripts/refresh-course-meta.mjs"
+    "refresh:course-meta": "node scripts/refresh-course-meta.mjs",
+    "seed:drive-watch": "node scripts/seed-drive-watch.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
