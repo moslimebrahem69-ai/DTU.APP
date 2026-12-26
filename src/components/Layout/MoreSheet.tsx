@@ -3,9 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Home,
-  BookOpen,
-  FileCheck2,
-  CalendarDays,
   CalendarRange,
   ListChecks,
   Timer,
@@ -26,9 +23,10 @@ import {
 import { MOTION, EASE_OUT, EASE_IN } from '../../lib/motion';
 
 /* ── شيت «المزيد» ─────────────────────────────────────────────────────────
-   ده باب كل حاجة في التطبيق: كل مسار موجود، مش التسعة كروت اللي على
-   الرئيسية بس. بيتفتح من تحت، بيتقفل بالضغط برّه أو بالسحب لتحت،
-   والصفحة اللي إنت فيها بتاخد نفس علامة الشريط السفلي. */
+   ده باب كل حاجة مش موجودة في الشريط تحت: الوجهات الأربعة اللي في الشريط
+   مش بتتكرر هنا، عشان الشيت يبقى للي مش واصل بضغطة. بيتفتح من تحت،
+   بيتقفل بالضغط برّه أو بالسحب لتحت، والصفحة اللي إنت فيها بتاخد نفس
+   علامة الشريط السفلي. */
 
 type MenuItem = {
   to: string;
@@ -38,10 +36,6 @@ type MenuItem = {
 };
 
 const MENU: MenuItem[] = [
-  { to: '/', label: 'الرئيسية', Icon: Home, match: (p) => p === '/' },
-  { to: '/college', label: 'الماتريال', Icon: BookOpen, match: (p) => p.startsWith('/college') },
-  { to: '/exams', label: 'الاختبارات', Icon: FileCheck2, match: (p) => p.startsWith('/exams') },
-  { to: '/schedule', label: 'الجدول', Icon: CalendarDays, match: (p) => p.startsWith('/schedule') },
   { to: '/study-plan', label: 'خطط المذاكرة', Icon: ListChecks, match: (p) => p.startsWith('/study-plan') },
   { to: '/trainings', label: 'التدريبات', Icon: CalendarRange, match: (p) => p.startsWith('/trainings') },
   { to: '/timer', label: 'المؤقت', Icon: Timer, match: (p) => p.startsWith('/timer') },
