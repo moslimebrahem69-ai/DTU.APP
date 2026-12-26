@@ -34,6 +34,8 @@ export interface Training {
   mode?: string | null;
   /** الرسوم: التقديم مجاني وإيه اللي بيتدفع بعد القبول */
   fee?: string | null;
+  /** التدريب مجاني بالكامل: بيتقرا شارة «مجاني» جنب التاريخ قبل ما الطالب يفتح الكارت */
+  free?: boolean | null;
   /** بديل السطر الافتراضي لو مفيش ميعاد */
   dateNote?: string | null;
   /** بديل شارة آخر موعد لو مفيش موعد معلن، أو تفاصيل موعد موجود */
@@ -160,14 +162,19 @@ export function daysUntil(iso: string): number {
   return Math.round((target - today) / 86_400_000);
 }
 
+/* أرقام عربية-هندية: عدّ الأيام لازم يشبه شارة التاريخ اللي جنبه (٢٩ يناير) */
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export const arDigits = (value: number | string): string =>
+  String(value).replace(/\d/g, (digit) => AR_DIGITS[Number(digit)]);
+
 export function whenLabel(iso: string): string {
   const d = daysUntil(iso);
-  if (d < 0) return `فات من ${Math.abs(d) === 1 ? 'يوم' : `${Math.abs(d)} أيام`}`;
+  if (d < 0) return `فات من ${Math.abs(d) === 1 ? 'يوم' : `${arDigits(Math.abs(d))} أيام`}`;
   if (d === 0) return 'النهاردة';
   if (d === 1) return 'بكرة';
   if (d === 2) return 'بعد يومين';
-  if (d <= 10) return `بعد ${d} أيام`;
-  return `بعد ${d} يوم`;
+  if (d <= 10) return `بعد ${arDigits(d)} أيام`;
+  return `بعد ${arDigits(d)} يوم`;
 }
 
 /** انتهى ولا لسه؟ المقارنة بنهاية التدريب لو موجودة، وإلا ببدايته. */

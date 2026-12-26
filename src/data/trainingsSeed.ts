@@ -282,6 +282,33 @@ const RESEARCHED: Training[] = [
     deadlineNote: "لا يوجد موعد إغلاق منشور؛ التسجيل عبر youth@egypes.com",
     deadlineNoteTone: "info",
   },
+  {
+    id: "seed-engineers-house-students-initiative-2027",
+    title: "مبادرة الطلاب 2027 — تدريب مجاني 4 أسابيع في أوتوكاد وريفيت وأساسيات MEP",
+    description:
+      "تدريب أونلاين مجاني لطلاب هندسة الميكانيكا: أساسيات AutoCAD، وقراءة اللوحات الهندسية، ومقدمة عن BIM وأساسيات Revit، ومحاضرات تفاعلية عن مجالات MEP. ومعاه 20 منحة كاملة لكورس من دبلومة MEP بسحب علني، والاحتفال يوم 1 يوليو 2027.",
+    kind: "training",
+    starts_at: "2027-01-29T00:00:00+02:00",
+    ends_at: null,
+    location: "أونلاين",
+    application_url: "https://engineershouse.org/students-initiative-2027/",
+    deadline: null,
+    academic_year: "all",
+    department: "all",
+    is_active: true,
+    created_at: "2026-12-26T21:20:00.000Z",
+    provider: "بيت المهندسين للتدريب والاستشارات والدعم الفني (Engineers House)",
+    duration: "4 أسابيع",
+    eligibility:
+      "طلاب هندسة ميكانيكا بجميع تخصصاتها، والجامعات والكليات التكنولوجية، من الفرقة الأولى تخصص حتى التخرج.",
+    mode: "أونلاين، محاضرات تفاعلية",
+    fee: "التدريب مجاني بالكامل. شركة تدريب خاصة، والشهادة برسوم.",
+    free: true,
+    dateNote: "يبدأ 29 يناير 2027 ومدته 4 أسابيع، والاحتفال يوم 1 يوليو 2027.",
+    deadlineNote: "التقديم مفتوح، ومفيش آخر موعد معلن.",
+    deadlineNoteTone: "open",
+  },
 ];
+
 
 export const SEED_TRAININGS: Training[] = [BUE_WINTER, ...RESEARCHED];
