@@ -531,7 +531,8 @@ export function UpdatesPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-body-sm font-semibold leading-snug text-ink">{t.title}</span>
                   <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
-                    {KIND_LABELS[t.kind]} · {whenLabel(t.starts_at)}
+                    {KIND_LABELS[t.kind]}
+                    {t.starts_at ? ` · ${whenLabel(t.starts_at)}` : ''}
                     {t.location ? ` · ${t.location}` : ''}
                   </span>
                 </span>

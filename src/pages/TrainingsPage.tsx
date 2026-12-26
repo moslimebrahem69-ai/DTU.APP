@@ -19,6 +19,7 @@ import {
   dayNumber,
   fetchActiveTrainings,
   fullDate,
+  hasDate,
   isPast,
   monthName,
   timeRangeLabel,
@@ -54,27 +55,51 @@ function DateBlock({ iso, muted }: { iso: string; muted?: boolean }) {
   );
 }
 
+/* الميعاد لسه بيتأكد: بلوك بنفس مقاس بلوك التاريخ، عشان الكروت تفضل مستوية */
+function PendingDateBlock() {
+  return (
+    <div className="flex w-[3.75rem] shrink-0 flex-col items-center justify-center rounded-xl border border-dashed border-hair bg-canvas py-2 text-muted-ink">
+      <CalendarDays className="h-4 w-4" />
+      <span className="mt-1 whitespace-nowrap text-micro font-semibold leading-none">الموعد</span>
+    </div>
+  );
+}
+
 function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
   const deadline = deadlineLabel(item);
+  const dated = hasDate(item);
+
+  const meta: Array<[string, string]> = [];
+  if (item.duration) meta.push(['المدة', item.duration]);
+  if (item.eligibility) meta.push(['متاح لـ', item.eligibility]);
+  if (item.mode) meta.push(['الحضور', item.mode]);
+  if (item.fee) meta.push(['الرسوم', item.fee]);
+  if (item.certificate) meta.push(['الشهادة', item.certificate]);
+  if (item.supervisor) meta.push(['المشرف', item.supervisor]);
+
   return (
     <div
       className={`rounded-2xl border bg-card p-3 ${muted ? 'border-hair opacity-80' : 'border-hair'}`}
     >
       <div className="flex items-start gap-3">
-        <DateBlock iso={item.starts_at} muted={muted} />
+        {dated ? <DateBlock iso={item.starts_at} muted={muted} /> : <PendingDateBlock />}
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <KindBadge kind={item.kind} />
-            {!muted && (
+            {!muted && dated && (
               <span className="text-micro font-semibold text-muted-ink">{whenLabel(item.starts_at)}</span>
             )}
           </div>
 
           <h3 className="mt-1 text-title font-bold leading-snug text-ink">{item.title}</h3>
 
+          {item.provider && (
+            <p className="mt-0.5 line-clamp-2 text-label leading-relaxed text-muted-ink">{item.provider}</p>
+          )}
+
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-sub">
-            {timeRangeLabel(item.starts_at, item.ends_at) && (
+            {dated && timeRangeLabel(item.starts_at, item.ends_at) && (
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3 w-3 shrink-0" />
                 {timeRangeLabel(item.starts_at, item.ends_at)}
@@ -83,7 +108,7 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
             {item.location && (
               <span className="inline-flex min-w-0 items-center gap-1">
                 <MapPin className="h-3 w-3 shrink-0" />
-                <span className="truncate">{item.location}</span>
+                <span className="line-clamp-2">{item.location}</span>
               </span>
             )}
           </div>
@@ -92,7 +117,30 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
             <p className="mt-1.5 line-clamp-3 text-body-sm text-sub">{item.description}</p>
           )}
 
-          <div className="mt-1 text-label text-muted-ink">{fullDate(item.starts_at)}</div>
+          {meta.length > 0 && (
+            <dl className="mt-2 space-y-1 rounded-xl border border-hair bg-canvas px-2.5 py-2 text-label">
+              {meta.map(([key, value]) => (
+                <div key={key} className="flex gap-2">
+                  <dt className="w-[3.5rem] shrink-0 text-muted-ink">{key}</dt>
+                  <dd className="min-w-0 flex-1 leading-relaxed text-sub">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {dated ? (
+            <div className="mt-1 text-label text-muted-ink">{fullDate(item.starts_at)}</div>
+          ) : (
+            <div className="mt-1 text-label text-muted-ink">
+              {item.dateNote ?? 'الميعاد لسه بيتأكد، وهننزّله أول ما يتثبت'}
+            </div>
+          )}
+
+          {!deadline && item.deadlineNote && !muted && (
+            <div className="mt-1 text-label font-semibold text-emerald-600 dark:text-emerald-400">
+              {item.deadlineNote}
+            </div>
+          )}
 
           {deadline && !muted && (
             <div
@@ -118,16 +166,18 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
                 قدّم من هنا
               </a>
             )}
-            <button
-              type="button"
-              onClick={() => downloadIcs(item)}
-              className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-[10px] border border-hair px-3 text-body-sm font-semibold text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer ${
-                item.application_url && !muted ? '' : 'flex-1'
-              }`}
-            >
-              <CalendarPlus className="h-3.5 w-3.5" />
-              ضيفه للتقويم
-            </button>
+            {dated && (
+              <button
+                type="button"
+                onClick={() => downloadIcs(item)}
+                className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-[10px] border border-hair px-3 text-body-sm font-semibold text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer ${
+                  item.application_url && !muted ? '' : 'flex-1'
+                }`}
+              >
+                <CalendarPlus className="h-3.5 w-3.5" />
+                ضيفه للتقويم
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -179,8 +229,10 @@ export function TrainingsPage() {
     for (const item of rows) {
       (isPast(item) ? old : up).push(item);
     }
-    up.sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
-    old.sort((a, b) => new Date(b.starts_at).getTime() - new Date(a.starts_at).getTime());
+    /* اللي ميعاده لسه بيتأكد بيجي الأول: هو الجديد اللي لسه بيتعلن */
+    const stamp = (t: Training) => (t.starts_at ? new Date(t.starts_at).getTime() : -8.64e15);
+    up.sort((a, b) => stamp(a) - stamp(b));
+    old.sort((a, b) => stamp(b) - stamp(a));
     return { upcoming: up, past: old };
   }, [rows]);
 

@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { SEED_TRAININGS } from '../data/trainingsSeed';
 import { clockLabel, isMidnight } from './clock';
 
 /* ── التدريبات والإيفنتس: النوع والقراءة والتواريخ ─────────────────────────
@@ -13,7 +14,8 @@ export interface Training {
   title: string;
   description: string | null;
   kind: TrainingKind;
-  starts_at: string;
+  /** فاضي = الميعاد لسه بيتأكد، والكارت بيعرض كده بدل تاريخ مخترع */
+  starts_at: string | null;
   ends_at: string | null;
   location: string | null;
   application_url: string | null;
@@ -22,6 +24,25 @@ export interface Training {
   department: string;
   is_active: boolean;
   created_at: string;
+  /* تفاصيل بترن في الكارت لو موجودة (مش أعمدة في جدول Supabase) */
+  provider?: string | null;
+  duration?: string | null;
+  eligibility?: string | null;
+  certificate?: string | null;
+  supervisor?: string | null;
+  /** الحضور: ميداني أو أونلاين، والسكن، وإمتى بيتحددوا */
+  mode?: string | null;
+  /** الرسوم: التقديم مجاني وإيه اللي بيتدفع بعد القبول */
+  fee?: string | null;
+  /** بديل السطر الافتراضي لو مفيش ميعاد */
+  dateNote?: string | null;
+  /** بديل شارة آخر موعد لو مفيش موعد معلن */
+  deadlineNote?: string | null;
+}
+
+/** في تاريخ محدد ولا لسه بيتأكد؟ */
+export function hasDate(t: Training): t is Training & { starts_at: string } {
+  return Boolean(t.starts_at);
 }
 
 export const KIND_LABELS: Record<TrainingKind, string> = {
@@ -78,10 +99,22 @@ export async function fetchActiveTrainings(): Promise<FetchResult> {
     .eq('is_active', true)
     .order('starts_at', { ascending: true });
 
+  /* الصفوف المنزّلة مع التطبيق بتظهر حتى لو الجدول لسه مش متعمل */
   if (error) {
-    return { rows: [], missing: looksMissing(error.message, error.code), error: error.message };
+    return {
+      rows: SEED_TRAININGS,
+      missing: looksMissing(error.message, error.code),
+      error: error.message,
+    };
   }
-  return { rows: (data as Training[]) ?? [], missing: false, error: null };
+
+  const dbRows = (data as Training[]) ?? [];
+  const seen = new Set(dbRows.map((row) => row.id));
+  return {
+    rows: [...SEED_TRAININGS.filter((row) => !seen.has(row.id)), ...dbRows],
+    missing: false,
+    error: null,
+  };
 }
 
 /* ── التواريخ ─────────────────────────────────────────────────────────── */
@@ -135,6 +168,7 @@ export function whenLabel(iso: string): string {
 
 /** انتهى ولا لسه؟ المقارنة بنهاية التدريب لو موجودة، وإلا ببدايته. */
 export function isPast(t: Training): boolean {
+  if (!hasDate(t)) return false;
   const end = t.ends_at || t.starts_at;
   return new Date(end).getTime() < Date.now();
 }
@@ -150,6 +184,7 @@ export function deadlineLabel(t: Training): string | null {
 
 /** البانر على الرئيسية بيظهر للحاجات اللي بتبدأ خلال 3 أيام. */
 export function isSoon(t: Training): boolean {
+  if (!hasDate(t)) return false;
   if (isPast(t)) return false;
   const d = daysUntil(t.starts_at);
   return d >= 0 && d <= 3;
@@ -179,6 +214,7 @@ function escapeIcs(text: string): string {
 
 /** يبني VCALENDAR صالح: العنوان، البداية والنهاية، المكان، وتنبيه قبلها بساعة. */
 export function buildIcs(t: Training): string {
+  if (!hasDate(t)) return '';
   const start = toUtcStamp(t.starts_at);
   const endIso = t.ends_at || new Date(new Date(t.starts_at).getTime() + 60 * 60 * 1000).toISOString();
   const end = toUtcStamp(endIso);
@@ -213,7 +249,9 @@ export function buildIcs(t: Training): string {
 
 /** ينزّل ملف .ics على الجهاز؛ بيفتح في تقويم iOS وأندرويد وGoogle. */
 export function downloadIcs(t: Training): void {
-  const blob = new Blob([buildIcs(t)], { type: 'text/calendar;charset=utf-8' });
+  const ics = buildIcs(t);
+  if (!ics) return;
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

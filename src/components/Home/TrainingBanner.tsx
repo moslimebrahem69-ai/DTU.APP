@@ -70,9 +70,10 @@ export function TrainingBanner() {
     }
   };
 
-  const tomorrow = whenLabel(item.starts_at) === 'بكرة';
+  const startsAt = item.starts_at;
+  const tomorrow = startsAt ? whenLabel(startsAt) === 'بكرة' : false;
   // التدريبات المتخزنة بتاريخ من غير ساعة مش بنعرضلها وقت، بدل «12:00 ص».
-  const when = timeRangeLabel(item.starts_at, item.ends_at);
+  const when = startsAt ? timeRangeLabel(startsAt, item.ends_at) : null;
 
   return (
     <section className="rounded-2xl border border-brand-hair bg-brand-tint p-3">
@@ -89,7 +90,7 @@ export function TrainingBanner() {
           <div className="flex items-center gap-1.5">
             <span className="text-micro font-semibold text-brand">
               {KIND_LABELS[item.kind]}
-              {!tomorrow && ` · ${whenLabel(item.starts_at)}`}
+              {startsAt && !tomorrow && ` · ${whenLabel(startsAt)}`}
             </span>
             {tomorrow && (
               <span className="rounded-full bg-brand px-1.5 py-px text-micro font-bold text-brand-ink">
