@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ExternalLink, Copy, Share2, Star } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ExternalLink, Copy, Share2, Star, Check, MessageCircle, Send } from 'lucide-react';
 import { SiteLogo } from './SiteLogo';
 import { openSmartLink } from '../../utils/urlHelper';
 import { motion, Variants } from 'framer-motion';
@@ -45,27 +45,39 @@ export function ContentCard({
     );
   };
 
-  const handleCopyLink = async () => {
+  const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
+  const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+
+  /* نفس تأكيد زر البرومبت: علامة صح خضرا لمده ثانيتين، وبعدها يرجع لأصله */
+  const copyLink = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(url);
+      ok = true;
     } catch (err) {
       console.error('Failed to copy: ', err);
     }
+    if (!ok) return;
+    setCopied(true);
+    setShareOpen(false);
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: title,
-          text: description,
-          url: url,
-        });
-      } catch (err) {
-        console.error('Error sharing: ', err);
-      }
-    } else {
-      handleCopyLink();
+  const shareText = `${title} — ${description}`;
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`;
+  const telegramHref = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+
+  const handleNativeShare = async () => {
+    try {
+      await navigator.share({ title, text: description, url });
+      setShareOpen(false);
+    } catch (err) {
+      console.error('Error sharing: ', err);
     }
   };
 
@@ -138,35 +150,86 @@ export function ContentCard({
         
         {/* Action Buttons */}
         <div className="flex items-center gap-1.5 relative z-10">
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             onClick={handleOpenLink}
-            className="flex-1 h-8 sm:h-9 text-xs font-bold rounded-lg"
+            className="flex-1 h-9 text-xs font-bold rounded-lg"
           >
             <ExternalLink className="h-3.5 w-3.5 mr-1 rtl:ml-1" />
             زيارة
           </Button>
-          
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleCopyLink}
-            className="h-8 w-8 sm:h-9 sm:w-9 p-0 rounded-lg shrink-0"
-            title={t('copyLink') || 'نسخ'}
+
+          {/* نسخ: بيتحول لعلامة صح خضرا لما ينجح، زي زر البرومبت */}
+          <button
+            type="button"
+            onClick={copyLink}
+            aria-live="polite"
+            className={`tap-44 inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+              copied
+                ? 'border-emerald-600 bg-emerald-600 text-white'
+                : 'border-hair bg-card text-sub hover:border-brand/40 hover:text-ink'
+            }`}
           >
-            <Copy className="h-3.5 w-3.5" />
-          </Button>
-          
-          <Button
-            variant="outline" 
-            size="sm"
-            onClick={handleShare}
-            className="h-8 w-8 sm:h-9 sm:w-9 p-0 rounded-lg shrink-0"
-            title={t('share') || 'مشاركة'}
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? t('copied') : t('copyLink')}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShareOpen((v) => !v)}
+            aria-expanded={shareOpen}
+            className={`tap-44 inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+              shareOpen ? 'border-brand/50 bg-brand-tint text-brand' : 'border-hair bg-card text-sub hover:border-brand/40 hover:text-ink'
+            }`}
           >
             <Share2 className="h-3.5 w-3.5" />
-          </Button>
+            {t('share')}
+          </button>
         </div>
+
+        {/* خيارات المشاركة: واتساب وتيليجرام بنفس اللينكات اللي التطبيق بيعتمد عليها، مش شيت النظام */}
+        {shareOpen && (
+          <div className={`relative z-10 mt-1.5 grid gap-1.5 ${canNativeShare ? 'grid-cols-2' : 'grid-cols-3'}`}>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setShareOpen(false)}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-emerald-600/40"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
+              {t('whatsapp')}
+            </a>
+            <a
+              href={telegramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setShareOpen(false)}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-sky-500/40"
+            >
+              <Send className="h-3.5 w-3.5 text-sky-500" />
+              {t('telegram')}
+            </a>
+            <button
+              type="button"
+              onClick={copyLink}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-brand/40 cursor-pointer"
+            >
+              <Copy className="h-3.5 w-3.5 text-muted-ink" />
+              {t('copyLink')}
+            </button>
+            {canNativeShare && (
+              <button
+                type="button"
+                onClick={handleNativeShare}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-brand/40 cursor-pointer"
+              >
+                <Share2 className="h-3.5 w-3.5 text-muted-ink" />
+                {t('moreOptions')}
+              </button>
+            )}
+          </div>
+        )}
       </motion.div>
 
       {showInternalModal && (

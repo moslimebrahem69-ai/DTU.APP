@@ -95,7 +95,10 @@ const resources = {
       // Actions
       copy: "نسخ",
       share: "مشاركة",
-      copyLink: "نسخ الرابط",
+      copyLink: "نسخ",
+      whatsapp: "واتساب",
+      copied: "تم النسخ",
+      moreOptions: "خيارات تانية",
       linkCopied: "تم نسخ الرابط!",
       
       // College
@@ -226,7 +229,10 @@ const resources = {
       // Actions
       copy: "Copy",
       share: "Share", 
-      copyLink: "Copy Link",
+      copyLink: "Copy",
+      whatsapp: "WhatsApp",
+      copied: "Copied",
+      moreOptions: "More",
       linkCopied: "Link copied!",
       
       // College
