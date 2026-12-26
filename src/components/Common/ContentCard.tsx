@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Copy, Share2, Star, Check, MessageCircle, Send } from 'lucide-react';
+import { ExternalLink, Copy, Share2, Star, Check, Mail } from 'lucide-react';
+import { WhatsAppMark, FacebookMark, TelegramMark, XMark, LinkedInMark, RedditMark } from './BrandIcons';
 import { SiteLogo } from './SiteLogo';
 import { openSmartLink } from '../../utils/urlHelper';
 import { motion, Variants } from 'framer-motion';
@@ -68,9 +69,20 @@ export function ContentCard({
     copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
   };
 
+  /* نفس المحتوى في كل قناة: اسم الأداة ووصفها ولينك الأداة نفسه */
   const shareText = `${title} — ${description}`;
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`;
-  const telegramHref = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+  const shareBody = `${shareText}\n${url}`;
+  const encText = encodeURIComponent(shareText);
+  const encUrl = encodeURIComponent(url);
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(shareBody)}`;
+  const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+  const telegramHref = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
+  const xHref = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encText}`;
+  const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+  const redditHref = `https://www.reddit.com/submit?url=${encUrl}&title=${encodeURIComponent(title)}`;
+  const mailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(shareBody)}`;
+  const shareBtn =
+    'inline-flex h-9 items-center justify-center rounded-lg border border-hair bg-card transition-colors hover:border-brand/40 hover:bg-canvas cursor-pointer';
 
   const handleNativeShare = async () => {
     try {
@@ -148,76 +160,74 @@ export function ContentCard({
           {description}
         </p>
         
-        {/* Action Buttons */}
+        {/* الأزرار رموز بس، من غير كلام جنبها، وكل واحد ليه aria-label */}
         <div className="flex items-center gap-1.5 relative z-10">
           <Button
             size="sm"
             onClick={handleOpenLink}
-            className="flex-1 h-9 text-xs font-bold rounded-lg"
+            aria-label={t('visit')}
+            title={t('visit')}
+            className="h-9 w-9 shrink-0 rounded-lg p-0"
           >
-            <ExternalLink className="h-3.5 w-3.5 mr-1 rtl:ml-1" />
-            زيارة
+            <ExternalLink className="h-4 w-4" />
           </Button>
 
           {/* نسخ: بيتحول لعلامة صح خضرا لما ينجح، زي زر البرومبت */}
           <button
             type="button"
             onClick={copyLink}
-            aria-live="polite"
-            className={`tap-44 inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+            aria-label={copied ? t('copied') : t('copyLink')}
+            title={copied ? t('copied') : t('copyLink')}
+            className={`tap-44 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
               copied
                 ? 'border-emerald-600 bg-emerald-600 text-white'
                 : 'border-hair bg-card text-sub hover:border-brand/40 hover:text-ink'
             }`}
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? t('copied') : t('copyLink')}
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setShareOpen((v) => !v)}
             aria-expanded={shareOpen}
-            className={`tap-44 inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+            aria-label={t('share')}
+            title={t('share')}
+            className={`tap-44 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
               shareOpen ? 'border-brand/50 bg-brand-tint text-brand' : 'border-hair bg-card text-sub hover:border-brand/40 hover:text-ink'
             }`}
           >
-            <Share2 className="h-3.5 w-3.5" />
-            {t('share')}
+            <Share2 className="h-4 w-4" />
           </button>
         </div>
 
-        {/* خيارات المشاركة: واتساب وتيليجرام بنفس اللينكات اللي التطبيق بيعتمد عليها، مش شيت النظام */}
+        {/* قنوات المشاركة: لينكات حقيقية لكل قناة، شبكة ٤ في السطر عشان مايبقاش حيطة أيقونات على الموبايل */}
         {shareOpen && (
-          <div className={`relative z-10 mt-1.5 grid gap-1.5 ${canNativeShare ? 'grid-cols-3' : 'grid-cols-2'}`}>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setShareOpen(false)}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-emerald-600/40"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
-              {t('whatsapp')}
+          <div className="relative z-10 mt-1.5 grid grid-cols-4 gap-1.5">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} title={t('whatsapp')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <WhatsAppMark className="h-4 w-4 text-[#25D366]" />
             </a>
-            <a
-              href={telegramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setShareOpen(false)}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-sky-500/40"
-            >
-              <Send className="h-3.5 w-3.5 text-sky-500" />
-              {t('telegram')}
+            <a href={facebookHref} target="_blank" rel="noopener noreferrer" aria-label={t('facebook')} title={t('facebook')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <FacebookMark className="h-4 w-4 text-[#1877F2]" />
+            </a>
+            <a href={telegramHref} target="_blank" rel="noopener noreferrer" aria-label={t('telegram')} title={t('telegram')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <TelegramMark className="h-4 w-4 text-[#26A5E4]" />
+            </a>
+            <a href={xHref} target="_blank" rel="noopener noreferrer" aria-label={t('twitter')} title={t('twitter')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <XMark className="h-4 w-4 text-ink" />
+            </a>
+            <a href={linkedinHref} target="_blank" rel="noopener noreferrer" aria-label={t('linkedin')} title={t('linkedin')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <LinkedInMark className="h-4 w-4 text-[#0A66C2]" />
+            </a>
+            <a href={redditHref} target="_blank" rel="noopener noreferrer" aria-label={t('reddit')} title={t('reddit')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <RedditMark className="h-4 w-4 text-[#FF4500]" />
+            </a>
+            <a href={mailHref} aria-label={t('email')} title={t('email')} onClick={() => setShareOpen(false)} className={shareBtn}>
+              <Mail className="h-4 w-4 text-sub" />
             </a>
             {canNativeShare && (
-              <button
-                type="button"
-                onClick={handleNativeShare}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-hair bg-card text-[11.5px] font-semibold text-ink transition-colors hover:border-brand/40 cursor-pointer"
-              >
-                <Share2 className="h-3.5 w-3.5 text-muted-ink" />
-                {t('moreOptions')}
+              <button type="button" onClick={handleNativeShare} aria-label={t('moreOptions')} title={t('moreOptions')} className={shareBtn}>
+                <Share2 className="h-4 w-4 text-muted-ink" />
               </button>
             )}
           </div>

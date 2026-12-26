@@ -99,6 +99,12 @@ const resources = {
       whatsapp: "واتساب",
       copied: "تم النسخ",
       moreOptions: "خيارات تانية",
+      visit: "زيارة",
+      facebook: "فيسبوك",
+      twitter: "X",
+      linkedin: "لينكد إن",
+      reddit: "ريديت",
+      email: "إيميل",
       linkCopied: "تم نسخ الرابط!",
       
       // College
@@ -233,6 +239,12 @@ const resources = {
       whatsapp: "WhatsApp",
       copied: "Copied",
       moreOptions: "More",
+      visit: "Visit",
+      facebook: "Facebook",
+      twitter: "X",
+      linkedin: "LinkedIn",
+      reddit: "Reddit",
+      email: "Email",
       linkCopied: "Link copied!",
       
       // College
