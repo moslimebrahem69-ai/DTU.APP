@@ -16,6 +16,7 @@ import { useCourseProgress, pullProgress } from '../lib/courseProgress';
 import courseChannels from '../data/courseChannels.json';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
+import softSkills from '../data/softSkills.json';
 import { useTheme } from '../contexts/ThemeContext';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { openInNewTab, openSmartLink } from '../utils/urlHelper';
@@ -53,11 +54,16 @@ interface Course {
   thumbnail?: string;
   language?: string;
   description?: string;
+  /** قسم المهارات بس: الموضوع والثقة في التحقق. */
+  topic?: string;
+  confidence?: string;
 }
 
 const CHANNELS = (youtubeFeed as { channels: FeedChannel[] }).channels;
 const COURSE_CHANNELS = courseChannels as Record<string, { name: string; avatar: string }>;
 const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
+const SKILLS = (softSkills as { courses: Course[] }).courses;
+const SKILL_CHANNELS = (softSkills as { channels: Record<string, { name: string; avatar: string }> }).channels;
 const PAGE_SIZE = 24;
 
 /* الكورس العربي: اللغة متسجّلة عربي، أو العنوان/اسم القناة بالحروف العربية.
@@ -146,6 +152,8 @@ export function YouTubePage() {
   const { animationsEnabled } = useTheme();
   const { profile } = useStudentProfile();
   const [tab, setTab] = useState<'videos' | 'courses' | 'channels'>('videos');
+  /* قسمين جانب بعض في تاب الكورسات: الهندسة، والمهارات. */
+  const [section, setSection] = useState<'engineering' | 'skills'>('engineering');
   const [searchTerm, setSearchTerm] = useState('');
   // العربي هو الافتراضي: الطالب بيفتح الصفحة يلاقي محتوى بلغته.
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -193,15 +201,16 @@ export function YouTubePage() {
   }, [filteredChannels, searchTerm]);
 
   const courseSubjects = useMemo(() => {
-    const list = [...new Set(COURSES.map((course) => course.subject))].sort((a, b) => a.localeCompare(b, 'ar'));
+    const source = section === 'skills' ? SKILLS : COURSES;
+    const list = [...new Set(source.map((course) => course.subject))].sort((a, b) => a.localeCompare(b, 'ar'));
     return ['all', ...list];
-  }, []);
+  }, [section]);
 
   const courses = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    const rows = COURSES.filter((course) => {
+    const rows = (section === 'skills' ? SKILLS : COURSES).filter((course) => {
       const depts = course.departments && course.departments.length ? course.departments : [course.dept];
-      const matchesDept = deptFilter === 'all' || depts.includes(deptFilter);
+      const matchesDept = section === 'skills' || deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
       if (subjectFilter !== 'all' && course.subject !== subjectFilter) return false;
       if (!term) return true;
@@ -211,12 +220,19 @@ export function YouTubePage() {
         course.channel.toLowerCase().includes(term)
       );
     });
+    /* المهارات كلها عربي: اللي اتأكد منه الأول، واللي محتاج مراجعة يظهر في الآخر. */
+    if (section === 'skills') {
+      return rows.sort((a, b) => {
+        const byCheck = Number(a.confidence === 'check') - Number(b.confidence === 'check');
+        return byCheck || a.title.localeCompare(b.title, 'ar');
+      });
+    }
     /* الكورسات المصرية والعربية الأول، وبعدها الباقي، وكل مجموعة مرتّبة بالعنوان. */
     return rows.sort((a, b) => {
       const byArabic = Number(isArabicCourse(b)) - Number(isArabicCourse(a));
       return byArabic || a.title.localeCompare(b.title, 'ar');
     });
-  }, [searchTerm, deptFilter, subjectFilter]);
+  }, [searchTerm, deptFilter, subjectFilter, section]);
 
   const shownCourses = courses.slice(0, visibleCourses);
 
@@ -404,7 +420,26 @@ export function YouTubePage() {
         </>
       ) : tab === 'courses' ? (
         <>
-          <div className="mb-3">
+          <div className="mb-3 flex gap-1 rounded-full border border-hair bg-card p-1">
+            {([['engineering', 'الهندسة'], ['skills', 'مهارات']] as const).map(([id, name]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setSection(id);
+                  setSubjectFilter('all');
+                  setVisibleCourses(PAGE_SIZE);
+                }}
+                className={`flex-1 rounded-full px-3 py-1.5 text-micro font-semibold transition-colors ${
+                  section === id ? 'bg-brand text-brand-ink' : 'text-sub'
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+
+          <div className={`mb-3 ${section === 'skills' ? 'hidden' : ''}`}>
             <div
               className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
@@ -456,7 +491,7 @@ export function YouTubePage() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shownCourses.map((course, index) => {
-              const channelInfo = COURSE_CHANNELS[course.channel];
+              const channelInfo = COURSE_CHANNELS[course.channel] ?? SKILL_CHANNELS[course.channel];
               const total = lessons[course.id]?.length ?? 0;
               const finished = total ? (progress[course.id] ?? []).filter((n) => n < total).length : 0;
               const percent = total ? Math.round((finished / total) * 100) : 0;

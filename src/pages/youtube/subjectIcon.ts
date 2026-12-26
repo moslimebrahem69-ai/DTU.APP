@@ -1,5 +1,15 @@
 import {
   BatteryCharging,
+  Banknote,
+  Briefcase,
+  Brain,
+  Compass as CompassIcon,
+  HeartHandshake,
+  Lightbulb,
+  Megaphone,
+  Sparkles,
+  Timer,
+  Users,
   BookOpen,
   Bot,
   Box,
@@ -62,6 +72,17 @@ const SUBJECT_ICONS: Record<string, LucideIcon> = {
   'ديناميكا المركبات': Gauge,
   'نظام التعليق والهيكل': Wrench,
   'نظام التوجيه': Compass,
+  /* قسم المهارات: قسم لوحده جانب الهندسة، وله أيقوناته. */
+  'تطوير الذات': Sparkles,
+  'مهارات التواصل': Users,
+  'إدارة الوقت والإنتاجية': Timer,
+  'علم النفس': Brain,
+  'التعامل مع البشر': HeartHandshake,
+  'التفكير النقدي وحل المشكلات': Lightbulb,
+  'السيرة الذاتية والوظائف': Briefcase,
+  'الفريلانس والعمل الحر': CompassIcon,
+  'التسويق الرقمي': Megaphone,
+  'المهارات المالية الشخصية': Banknote,
 };
 
 const DEPT_ICONS: Record<string, LucideIcon> = {
@@ -72,6 +93,7 @@ const DEPT_ICONS: Record<string, LucideIcon> = {
   renewable: Zap,
   it: Network,
   general: BookOpen,
+  skills: Sparkles,
 };
 
 export function subjectIcon(subject: string, dept: string): LucideIcon {
