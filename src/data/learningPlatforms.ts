@@ -1334,4 +1334,37 @@ export const learningPlatformsData: LearningPlatform[] = [
     language: 'en',
     tags: ['مسارات', 'خرايط', 'تنظيم التعلم', 'مجاني'],
   },
+  {
+    id: 'openhpi',
+    name: 'openHPI — معهد هاسو بلاتنر',
+    description:
+      'منصة معهد هاسو بلاتنر (HPI) في ألمانيا: كورسات علوم حاسب وذكاء اصطناعي وأمن سيبراني بمستوى جامعي. الشهادة نفسها مجانية — الموقع بيقول إن كل الكورسات والمواد وشهادات الإتمام مجانية ١٠٠٪.',
+    url: 'https://open.hpi.de/',
+    category: 'it_programming',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'علوم حاسب', 'ذكاء اصطناعي', 'ألمانيا'],
+  },
+  {
+    id: 'ibm-skillsbuild',
+    name: 'IBM SkillsBuild',
+    description:
+      'تعلّم مجاني بالكامل من IBM في الذكاء الاصطناعي والأمن السيبراني والبيانات، وكورساته متاحة بعشرين لغة. الشهادات الرقمية جزء من التعلّم المجاني مش حاجة بتتدفع لوحدها.',
+    url: 'https://skillsbuild.org/',
+    category: 'it_programming',
+    paid: false,
+    language: 'both',
+    tags: ['شهادة مجانية', 'IBM', 'ذكاء اصطناعي', 'أمن سيبراني'],
+  },
+  {
+    id: 'hp-life',
+    name: 'HP LIFE (مؤسسة HP)',
+    description:
+      'برنامج تدريب مجاني من مؤسسة HP في مهارات البيزنس والرقمنة وريادة الأعمال. الموقع بيقولها صريحة: شهادة إتمام مجانية مع كل كورس تخلصه.',
+    url: 'https://www.life-global.org/',
+    category: 'soft_skills',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'مهارات', 'بيزنس', 'ريادة أعمال'],
+  },
 ];
