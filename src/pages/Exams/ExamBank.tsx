@@ -57,6 +57,9 @@ export function ExamBank() {
                         <div className="mt-1.5 space-y-1">
                           {q.o.map((o, i) => {
                             const sel = picked[key] === i;
+                            const graded = q.a !== undefined && picked[key] !== undefined;
+                            const right = graded && q.a === i;
+                            const wrong = graded && sel && q.a !== i;
                             return (
                               <button
                                 key={i}
@@ -64,7 +67,13 @@ export function ExamBank() {
                                 onClick={() => setPicked((p) => ({ ...p, [key]: i }))}
                                 dir="ltr"
                                 className={`tap-44 flex w-full items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-micro leading-relaxed cursor-pointer ${
-                                  sel ? 'border-brand bg-brand-tint text-ink' : 'border-hair bg-card text-sub'
+                                  right
+                                    ? 'border-emerald-500/50 bg-emerald-500/12 text-ink'
+                                    : wrong
+                                      ? 'border-rose-500/50 bg-rose-500/12 text-ink'
+                                      : sel
+                                        ? 'border-brand bg-brand-tint text-ink'
+                                        : 'border-hair bg-card text-sub'
                                 }`}
                               >
                                 <span className="font-semibold text-brand">{'ABCD'[i]}.</span>
@@ -72,6 +81,11 @@ export function ExamBank() {
                               </button>
                             );
                           })}
+                          {q.a !== undefined && picked[key] !== undefined && (
+                            <p className="mt-1 text-micro font-semibold text-muted-ink">
+                              {picked[key] === q.a ? 'صح' : 'غلط — الصح ' + 'ABCD'[q.a] + '.'}
+                            </p>
+                          )}
                         </div>
                       </div>
                     );

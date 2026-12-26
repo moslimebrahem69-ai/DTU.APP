@@ -1,5 +1,5 @@
 // بنك أسئلة مستخرج من ملفات الماتريال في درايف. كل سؤال متسجل من الملف اللي جه منه.
-export type BankQuestion = { n: number; q: string; o: string[]; sec: string };
+export type BankQuestion = { n: number; q: string; o: string[]; sec: string; a?: number };
 export type BankSubject = { id: string; name: string; count: number; source: string; sourceUrl: string; note: string; questions: BankQuestion[] };
 
 export const EXAM_BANK: BankSubject[] = [
@@ -1044,6 +1044,121 @@ export const EXAM_BANK: BankSubject[] = [
         "False"
       ],
       "sec": "عمليات التصنيع"
+    }
+  ]
+}
+,
+{
+  "id": "materials-quiz",
+  "name": "اختيار المواد — كويز بالإجابات",
+  "count": 10,
+  "source": "كويز (بالحل) اختيار المواد.pdf",
+  "sourceUrl": "https://drive.google.com/file/d/1svk4u6mw1GHr_7JLJo_HU-BDzgxenLgu/view",
+  "note": "١٠ أسئلة من كويز المادة، والإجابة الصح معلّمة في الملف الأصلي فالصفحة بتصحح اختيارك فورًا. الملف صور مش نص، فاتقرأ صفحة صفحة. في سؤال ٤ الاختيارات كانت مقسومة غلط في الملف (Ceramics D Composite)، فصلتها زي ما هي واضحة في الملف.",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Steel-reinforced concrete, Vinyl-coated are example of composite materials",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 2,
+      "q": "Materials which contain iron as a base are called",
+      "o": [
+        "Ferrous metal.",
+        "Ceramics",
+        "Composite",
+        "NON ferrous metal."
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 3,
+      "q": "Engineering materials are defined as \"Solid substances from which useful things or objects are made by manufacturing process\"",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 4,
+      "q": "High electrical and thermal conductivity are general properties of",
+      "o": [
+        "Ferrous metal.",
+        "Ceramics",
+        "Composite",
+        "NON ferrous metal."
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 5,
+      "q": "Low electrical conductivity and high temperature resistance are properties of plastics",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 1,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 6,
+      "q": "Plastics are those which are inorganic, non-metallic materials.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 1,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 7,
+      "q": "Structures, Airplanes and Trains are applications of Composite materials",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 1,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 8,
+      "q": "Different materials possess different properties to meet the various requirements for engineering purposes.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 9,
+      "q": "Copper is ferrous metal",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 1,
+      "sec": "كويز المادة"
+    },
+    {
+      "n": 10,
+      "q": "Composite materials are the Combination of two or more organic or in-organic Components",
+      "o": [
+        "True",
+        "False"
+      ],
+      "a": 0,
+      "sec": "كويز المادة"
     }
   ]
 }
