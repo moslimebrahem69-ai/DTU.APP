@@ -391,7 +391,7 @@ export function StudyPlanPage() {
               <div className="border-b border-hair px-3 py-2 text-label font-semibold text-ink">
                 الامتحانات اللي بعدها
               </div>
-              {exams.slice(1, 3).map((exam) => (
+              {exams.slice(1).map((exam) => (
                 <button
                   key={exam.id}
                   type="button"
@@ -402,6 +402,7 @@ export function StudyPlanPage() {
                     <span className="block truncate text-label font-semibold text-ink">{exam.course}</span>
                     <span className="block text-[10px] text-muted-ink">
                       {dayName(exam.date)} {dayNumber(exam.date)} {monthName(exam.date)}
+                      {exam.start ? ` · ${examTimeLabel(exam)}` : ''}
                     </span>
                   </span>
                   <span className="shrink-0 text-center">
@@ -849,6 +850,18 @@ function WeekStrip({ days, exams, today }: { days: string[]; exams: UpcomingExam
   );
 }
 
+/** 10:00 و15:00 → «10:00 ص – 3:00 م»، بنفس عُرف الساعة في التطبيق: أرقام لاتينية و ص/م. */
+function examTimeLabel(exam: { start?: string; end?: string }): string {
+  if (!exam.start || !exam.end) return '';
+  const one = (time: string) => {
+    const [h, m] = time.split(':').map(Number);
+    const suffix = h < 12 ? 'ص' : 'م';
+    const hour12 = h % 12 === 0 ? 12 : h % 12;
+    return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
+  };
+  return `${one(exam.start)} – ${one(exam.end)}`;
+}
+
 function ExamCard({ exam, onPrep }: { exam: UpcomingExam; onPrep: () => void }) {
   return (
     <section className="flex flex-col rounded-2xl border border-brand-hair bg-brand-tint p-3.5">
@@ -861,7 +874,8 @@ function ExamCard({ exam, onPrep }: { exam: UpcomingExam; onPrep: () => void }) 
           <div className="mt-1 line-clamp-2 text-body font-bold leading-snug text-ink">{exam.course}</div>
           <div className="mt-0.5 text-micro text-sub">
             {dayName(exam.date)} {dayNumber(exam.date)} {monthName(exam.date)}
-            {exam.hall ? ` · ${exam.hall}` : ''}
+            {exam.start ? ` · ${examTimeLabel(exam)}` : ''}
+            {exam.halls ? ` · قاعات ${exam.halls.split('–').join(' إلى ')}` : exam.hall ? ` · ${exam.hall}` : ''}
           </div>
         </div>
         <div className="shrink-0 text-center">

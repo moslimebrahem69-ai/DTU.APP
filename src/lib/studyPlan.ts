@@ -198,6 +198,10 @@ export interface UpcomingExam {
   date: string;
   daysLeft: number;
   hall?: string;
+  /** من 10 لـ 3، بصيغة 24 ساعة */
+  start?: string;
+  end?: string;
+  halls?: string;
 }
 
 function normalize(text: string): string {
@@ -236,6 +240,9 @@ export function upcomingExams(
     courseId: matchSubject(subjects, exam.course)?.id ?? '',
     date: exam.date,
     hall: exam.hall,
+    start: exam.start,
+    end: exam.end,
+    halls: exam.halls,
   }));
 
   const fromUser = readUserExams().map((exam) => ({
