@@ -38,8 +38,19 @@ export function ExamBank() {
                   {s.source}
                 </span>
               </span>
-              <span className="shrink-0 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-micro font-semibold text-brand">
-                {ar(s.count)} سؤال
+              <span className="flex shrink-0 items-center gap-1">
+                <span className="rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-micro font-semibold text-brand">
+                  {ar(s.count)} سؤال
+                </span>
+                <span
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                    s.questions.some((q) => q.a !== undefined)
+                      ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                      : 'border-hair bg-canvas text-muted-ink'
+                  }`}
+                >
+                  {s.questions.some((q) => q.a !== undefined) ? 'بيصحح' : 'تدريب بدون تصحيح'}
+                </span>
               </span>
             </button>
 
@@ -54,6 +65,11 @@ export function ExamBank() {
                         <p dir="ltr" className="text-start text-label font-semibold leading-relaxed text-ink">
                           {q.n}. {q.q}
                         </p>
+                        {q.o.length === 0 && (
+                          <p className="mt-1 text-micro text-muted-ink">
+                            سؤال مقالي — اكتب الحل في ورقة. الملف مفيهوش إجابة.
+                          </p>
+                        )}
                         <div className="mt-1.5 space-y-1">
                           {q.o.map((o, i) => {
                             const sel = picked[key] === i;
@@ -84,6 +100,13 @@ export function ExamBank() {
                           {q.a !== undefined && picked[key] !== undefined && (
                             <p className="mt-1 text-micro font-semibold text-muted-ink">
                               {picked[key] === q.a ? 'صح' : 'غلط — الصح ' + 'ABCD'[q.a] + '.'}
+                            </p>
+                          )}
+                          {q.a === undefined && q.o.length > 0 && (
+                            <p className="mt-1 text-micro text-muted-ink">
+                              {picked[key] === undefined
+                                ? 'الملف مفيهوش مفتاح إجابات، فده تدريب بس: اختار اللي تعرفه وسجّل اختيارك.'
+                                : 'اختيارك اتسجل. الملف مفيهوش مفتاح إجابات، فالصح مش هيتحسب هنا.'}
                             </p>
                           )}
                         </div>
