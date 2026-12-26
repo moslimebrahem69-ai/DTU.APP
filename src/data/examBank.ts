@@ -1162,4 +1162,273 @@ export const EXAM_BANK: BankSubject[] = [
     }
   ]
 }
+,
+{
+  "id": "hydraulics-sheets",
+  "name": "هيدروليك ونيوماتيك — أسئلة الشيتات",
+  "count": 43,
+  "source": "شيت (1) و(2) و(3) هيدروليك.pdf",
+  "sourceUrl": "https://drive.google.com/drive/folders/1n5PXTzqI-ResrQCOFi-UCR-4tsf5vUzg",
+  "note": "٤٣ سؤال من شيتات الهيدروليك الثلاثة، زي ما هي في الملفات. الملفات مفيهاش إجابات، فالصفحة بتعرض الأسئلة للتدريب فقط.",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Define internal, external, and open-channel flows.",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 2,
+      "q": "What is a fluid? How does it differ from a solid? How does a gas differ from a liquid?",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 3,
+      "q": "Define incompressible flow and incompressible fluid. Must the flow of a compressible fluid necessarily be treated as compressible?",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 4,
+      "q": "What is forced flow? How does it differ from natural flow? Is flow caused by winds forced or natural flow?",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 5,
+      "q": "Consider the flow of air over the wings of an aircraft. Is this flow internal or external? How about the flow of gases through a jet engine?",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 6,
+      "q": "What is a steady-flow process?",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 7,
+      "q": "Define stress, normal stress, shear stress, and pressure.",
+      "o": [],
+      "sec": "مقدمة ومفاهيم أساسية"
+    },
+    {
+      "n": 8,
+      "q": "What is the weight, in N, of an object with a mass of 200 kg at a location where g = 9.6 m/s2?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 9,
+      "q": "A 3 kg plastic tank that has a volume of 0.2 m3 is filled with liquid water. Assuming the density of water is 1000 kg/m3; determine the weight of the combined system.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 10,
+      "q": "The deep body temperature of a healthy person is 37 °C. What is it in kelvins?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 11,
+      "q": "The temperature of a system rises by 70 °C during a heating process. Express this rise in temperature in kelvins.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 12,
+      "q": "The flash point of engine oil is 363 °F. What is the absolute flash-point temperature in K and R?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 13,
+      "q": "The temperature of ambient air in a certain location is measured to be -40°C. Express this temperature in Fahrenheit (°F), Kelvin (K), and Rankine (R) units.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 14,
+      "q": "A vacuum gage connected to a chamber reads 35 kPa at a location where the atmospheric pressure is 92 kPa. Determine the absolute pressure in the chamber.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 15,
+      "q": "The pressure in a water line is 1500 kPa. What is the line pressure in (a) lb/ft2 units and (b) lbf/in2 (psi) units?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 16,
+      "q": "If the pressure inside a rubber balloon is 1500 mmHg, what is this pressure in pounds- force per square inch (psi)?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 17,
+      "q": "A gas is contained in a vertical, frictionless piston–cylinder device. The piston has a mass of 3.2 kg and a cross-sectional area of 35 cm2. A compressed spring above the piston exerts a force of 150 N on the piston. If the atmospheric pressure is 95 kPa, determine the pressure inside the cylinder.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 18,
+      "q": "Both a gage and a manometer are attached to a gas tank to measure its pressure. If the reading on the pressure gage is 80 kPa, determine the distance between the two fluid levels of the manometer if the fluid is (a) mercury (ρ = 13600 kg/m3) or (b) water (ρ = 1000 kg/m3). (1-64)",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 19,
+      "q": "A pressure gauge installed in a high pressure boiler reads 18.5 kgf/cm2 gauge and the barometer reads 756 mm.Hg what will be the absolute pressure in the boiler in kgf/cm2 and kPa?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 20,
+      "q": "The height of a mercury manometer column which is used to measure a vacuum 700 mm, and the barometer reads 97 kPa. Determine the pressure.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 21,
+      "q": "A vertical cylinder containing Argon gas is fitted with a piston of 40 kg mass and cross- sectional area of 0.25 m2. The atmospheric pressure outside the cylinder is 95 kPa and the local gravitational acceleration is 9.79 m/s2. What is the Argon pressure inside the cylinder?",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 22,
+      "q": "A hydraulic lift is to be used to lift a 2500 kg weight by putting a weight of 25 kg on a piston with a diameter of 10 cm. Determine the diameter of the piston on which the weight is to be placed.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 23,
+      "q": "A 4-kW resistance heater in a water heater runs for 3 hours to raise the water temperature to the desired level. Determine the amount of electric energy used in both kWh and kJ.",
+      "o": [],
+      "sec": "خواص الموائع"
+    },
+    {
+      "n": 24,
+      "q": "Define mass and volume flow rates. How are they related to each other?",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 25,
+      "q": "Consider a device with one inlet and one outlet. If the volume flow rates at the inlet and at the outlet are the same, is the flow through this device necessarily steady? Why?",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 26,
+      "q": "Air enters a nozzle steadily at 2.21 kg/m³ and 30 m/s and leaves at 0.762 kg/m³ and 180 m/s. If the inlet area of the nozzle is 80 cm², determine (a) the mass flow rate through the nozzle, and (b) the exit area of the nozzle.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 27,
+      "q": "A double-acting hydraulic cylinder has a bore of 80 mm and a piston rod of 45 mm diameter. It is supplied with 25 L/min of oil. Determine (a) the extension speed, (b) the retraction speed, and (c) the flow rate of the oil leaving the cylinder during extension. Give the speeds in m/min.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 28,
+      "q": "Water flows at 40 L/min through a hose of 25 mm inside diameter that ends in a nozzle of 10 mm exit diameter. Determine (a) the mass flow rate, (b) the water velocity in the hose, and (c) the water velocity at the nozzle exit.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 29,
+      "q": "What is mechanical energy? How does it differ from thermal energy? What are the forms of mechanical energy of a fluid stream?",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 30,
+      "q": "Consider a river flowing toward a lake at an average velocity of 3 m/s at a rate of 500 m³/s at a location 90 m above the lake surface. Determine the total mechanical energy of the river water per unit mass and the power generation potential of the entire river at that location.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 31,
+      "q": "Electric power is to be generated by installing a hydraulic turbine–generator at a site 70 m below the free surface of a large water reservoir that can supply water at a rate of 1500 kg/s steadily. If the mechanical power output of the turbine is 800 kW and the electric power generation is 750 kW, determine the turbine efficiency and the combined turbine–generator efficiency of this plant. Neglect losses in the pipes.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 32,
+      "q": "At a certain location, wind is blowing steadily at 12 m/s. Determine the mechanical energy of air per unit mass and the power generation potential of a wind turbine with 50 m-diameter blades at that location. Also determine the actual electric power generation assuming an overall efficiency of 30 percent. Take the air density to be 1.25 kg/m³.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 33,
+      "q": "Water is pumped from a lake to a storage tank 20 m above at a rate of 70 L/s while consuming 20.4 kW of electric power. Disregarding any frictional losses in the pipes and any changes in kinetic energy, determine (a) the overall efficiency of the pump–motor unit and (b) the pressure difference between the inlet and the exit of the pump. Pneumatics",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 34,
+      "q": "A hydraulic pump delivers 50 L/min at a pressure of 140 bar. Its overall efficiency is 0.82. Determine (a) the hydraulic power delivered by the pump, (b) the shaft power required to drive the pump, and (c) the power lost as heat in the pump.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 35,
+      "q": "A pressurized tank of water has a 10 cm-diameter orifice at the bottom, where water discharges to the atmosphere. The water level is 3 m above the outlet. The tank air pressure above the water level is 300 kPa (absolute) while the atmospheric pressure is 100 kPa. Neglecting frictional effects, determine the initial discharge rate of water from the tank.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 36,
+      "q": "The water level in a tank is 20 m above the ground. A hose is connected to the bottom of the tank, and the nozzle at the end of the hose is pointed straight up. The tank cover is airtight, and the air pressure above the water surface is 2 atm gage. The system is at sea level. Determine the maximum height to which the water stream could rise.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 37,
+      "q": "The water level in a tank is 20 m above the ground. A hose is connected to the bottom of the tank, and the nozzle at the end of the hose is pointed straight up. The water stream from the nozzle is observed to rise 25 m above the ground. Explain what may cause the water from the hose to rise above the tank level.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 38,
+      "q": "A hydraulic turbine has 85 m of head available at a flow rate of 0.25 m³/s, and its overall turbine– generator efficiency is 78 percent. Determine the electric power output of this turbine.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 39,
+      "q": "A pump delivers 60 L/min of oil to a hydraulic system. Determine the inside diameter required for (a) the pressure line, if the oil velocity must not exceed 4 m/s, and (b) the return line, if the velocity must not exceed 2 m/s. (c) What is the oil velocity in the pressure line if a tube of 16 mm inside diameter is used instead?",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 40,
+      "q": "Hydraulic oil of kinematic viscosity 46 cSt flows at 40 L/min through a tube of 16 mm inside diameter. (a) Determine the average velocity and the Reynolds number. (b) Is the flow laminar or turbulent? (c) What is the largest flow rate, in L/min, that keeps the flow laminar?",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 41,
+      "q": "A hydraulic line loses pressure between the pump and the actuator. (a) Name three places where pressure is lost. (b) What happens to the lost energy, and what are the two main consequences? (c) State two ways of reducing the loss in a line.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 42,
+      "q": "A directional control valve has a pressure drop of 5 bar at a flow rate of 30 L/min. (a) Estimate the pressure drop at 45 L/min. (b) Determine the power lost as heat in the valve at 45 L/min.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    },
+    {
+      "n": 43,
+      "q": "Oil of density 870 kg/m³ flows through a valve port that behaves as an orifice of 4 mm diameter with a discharge coefficient of 0.62. The pressure drop across the port is 30 bar. Determine the flow rate in L/min.",
+      "o": [],
+      "sec": "معادلات سريان الموائع"
+    }
+  ]
+}
 ];
