@@ -10,6 +10,7 @@ interface Entry {
   name: string;
   category: Category;
   city: string;
+  governorate: string;
   area: string;
   address: string;
   phones: string[];
@@ -124,6 +125,7 @@ function EntryCard({ item }: { item: Entry }) {
 export function DirectoryPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | 'all'>('all');
+  const [governorate, setGovernorate] = useState('all');
   const [city, setCity] = useState('all');
   const [visible, setVisible] = useState(24);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -140,26 +142,38 @@ export function DirectoryPage() {
     return () => observer.disconnect();
   }, []);
 
-  const cities = useMemo(() => {
-    const set = new Set(DATA.items.map((item) => item.city).filter(Boolean));
+  const governorates = useMemo(() => {
+    const set = new Set(DATA.items.map((item) => item.governorate).filter(Boolean));
     return Array.from(set).sort();
   }, []);
+
+  /* المدن بتتبع المحافظة المختارة: اختار المنوفية تلاقى قويسنا وشبين الكوم وباقى مراكزها بس */
+  const cities = useMemo(() => {
+    const set = new Set(
+      DATA.items
+        .filter((item) => governorate === 'all' || item.governorate === governorate)
+        .map((item) => item.city)
+        .filter(Boolean)
+    );
+    return Array.from(set).sort();
+  }, [governorate]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return DATA.items.filter((item) => {
       if (category !== 'all' && item.category !== category) return false;
+      if (governorate !== 'all' && item.governorate !== governorate) return false;
       if (city !== 'all' && item.city !== city) return false;
       if (!q) return true;
       const haystack = `${item.name} ${item.area} ${item.city} ${item.address} ${item.note}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [query, category, city]);
+  }, [query, category, governorate, city]);
 
   // مع دليل كبير (١٠٠+ مورد) بنعرض أول ٢٤ وبعدين «اعرض المزيد»، والقايمة بتبدأ من الأول مع أي فلتر
   useEffect(() => {
     setVisible(24);
-  }, [query, category, city]);
+  }, [query, category, governorate, city]);
 
   return (
     <div className="mx-auto max-w-3xl space-y-3 pb-4 lg:max-w-5xl">
@@ -171,20 +185,39 @@ export function DirectoryPage() {
       </div>
 
       <div className="rounded-2xl border border-hair bg-card p-2.5">
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute inset-y-0 end-2.5 my-auto h-3.5 w-3.5 text-muted-ink" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="دوّر على مورد أو منطقة أو حاجة بتتشرى…"
-              className="w-full rounded-[10px] border border-hair bg-card py-2 pe-8 ps-2.5 text-body text-ink placeholder:text-muted-ink focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/15"
-            />
-          </div>
+        <div className="relative">
+          <Search className="pointer-events-none absolute inset-y-0 end-2.5 my-auto h-3.5 w-3.5 text-muted-ink" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="دوّر على مورد أو منطقة أو حاجة بتتشرى…"
+            className="w-full rounded-[10px] border border-hair bg-card py-2 pe-8 ps-2.5 text-body text-ink placeholder:text-muted-ink focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/15"
+          />
+        </div>
+
+        {/* فلتر على مستويين: المحافظة الأول، وبعدها المدن اللي جواها */}
+        <div className="mt-2 flex items-center gap-2">
+          <select
+            value={governorate}
+            onChange={(e) => {
+              setGovernorate(e.target.value);
+              setCity('all');
+            }}
+            aria-label="المحافظة"
+            className="h-9 min-w-0 flex-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub focus:border-brand/50 focus:outline-none"
+          >
+            <option value="all">كل المحافظات</option>
+            {governorates.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="h-9 shrink-0 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub focus:border-brand/50 focus:outline-none"
+            aria-label="المدينة"
+            className="h-9 min-w-0 flex-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub focus:border-brand/50 focus:outline-none"
           >
             <option value="all">كل المدن</option>
             {cities.map((c) => (
@@ -228,12 +261,13 @@ export function DirectoryPage() {
         <span className="text-micro font-semibold text-muted-ink tnum">
           {countLabel(results.length, { one: 'مورد', two: 'موردين', few: 'موردين', many: 'مورد' })}
         </span>
-        {(query || category !== 'all' || city !== 'all') && (
+        {(query || category !== 'all' || governorate !== 'all' || city !== 'all') && (
           <button
             type="button"
             onClick={() => {
               setQuery('');
               setCategory('all');
+              setGovernorate('all');
               setCity('all');
             }}
             className="inline-flex items-center gap-1 text-micro font-semibold text-muted-ink hover:text-ink cursor-pointer"
