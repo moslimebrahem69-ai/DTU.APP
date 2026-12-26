@@ -723,6 +723,30 @@
     "الاستاذ رائد الناطور ثقافة مالية  - حاسوب توجيهي": {
       "name": "الاستاذ رائد الناطور ثقافة مالية  - حاسوب توجيهي",
       "avatar": "https://yt3.googleusercontent.com/EE_phQVUzc9IpQ9Fwdk68qjpaEsMytw-t3f7GuFJVzEJ80N4Oa-2OSuiy-i8vq6m4RqmDFuC=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "عبدالله العلاوي": {
+      "name": "عبدالله العلاوي",
+      "avatar": "https://yt3.googleusercontent.com/8jvkQDcPL1Al15HWZAhk0L8ypqWyj7wGhyXLo53eCSeREw5O_2_6e8bnMoep0IbTOKBLeoH1SlA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "خضر و بزنس": {
+      "name": "خضر و بزنس",
+      "avatar": "https://yt3.googleusercontent.com/vfZc1WqeWMK9xXFlIhWaMkp8Bbe2P738RLQNRaB_3IsMZK-jmGvV3JDmRFqd5pcYTCiOJRAFEEY=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "خالد الأحمد": {
+      "name": "خالد الأحمد",
+      "avatar": "https://yt3.googleusercontent.com/RkqbjK9YofwBVYixj9eiAU2jrdfhWxBXu7-vdH4s8XLtbTMrdw0v_Aacyv-xRZK-y1B91OIof9o=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "فقه النفس/ مكاني Makany": {
+      "name": "فقه النفس/ مكاني Makany",
+      "avatar": "https://yt3.googleusercontent.com/3Ok6KnApv9Cw2-2mcbGEdWI3CjNxK5FBKNamPsnMaypdg4oBrn9Kf2wbDyUvdqZ7vuhzYMcsFw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Ali Muhammad Ali": {
+      "name": "Ali Muhammad Ali",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kkdSdbOka4IhpY_yuS31a5icElOLsxzAbiHn5z0PGdEok=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Hany Hussain": {
+      "name": "Hany Hussain",
+      "avatar": "https://yt3.googleusercontent.com/p8xw8uVtJSSuwIE5HDJgPgCI7RNYTh4NdxiV-Q2TINhRBO1xUg0kv9Y2NMnYqM5P9UTojd80=s176-c-k-c0x00ffffff-no-rj"
     }
   },
   "courses": [
@@ -3013,6 +3037,214 @@
       "topic": "money",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/3lfnhMmaFsY/maxresdefault.jpg"
+    },
+    {
+      "id": "PL5isa5XjlZ5o8Btxuei752B1_DlN8skCv",
+      "title": "تطوير الذات",
+      "channel": "دروس أونلاين",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PL5isa5XjlZ5o8Btxuei752B1_DlN8skCv",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Fb-b95F92WA/maxresdefault.jpg"
+    },
+    {
+      "id": "PL5isa5XjlZ5qwR97byeWtjXBhsLwIRyBk",
+      "title": "العمل الحر Freelance",
+      "channel": "دروس أونلاين",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PL5isa5XjlZ5qwR97byeWtjXBhsLwIRyBk",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/8ijsxKzgROM/maxresdefault.jpg"
+    },
+    {
+      "id": "PL5isa5XjlZ5oOlXg430Lsdri87TRz8RES",
+      "title": "تعلم كيف تتعلم",
+      "channel": "دروس أونلاين",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PL5isa5XjlZ5oOlXg430Lsdri87TRz8RES",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/7nmKtI7fEmU/maxresdefault.jpg"
+    },
+    {
+      "id": "PL0rZ3C2lT6KKga9exGAzO5SrwqMOoASqs",
+      "title": "صيام الدوبامين",
+      "channel": "عبدالله العلاوي",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PL0rZ3C2lT6KKga9exGAzO5SrwqMOoASqs",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FWD8rCc7T5I/maxresdefault.jpg"
+    },
+    {
+      "id": "PL0rZ3C2lT6KKWAtZCm_6HKBHNR_Ex90Vp",
+      "title": "ألف خطوة - الموسم السادس",
+      "channel": "عبدالله العلاوي",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PL0rZ3C2lT6KKWAtZCm_6HKBHNR_Ex90Vp",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/lOMPmegLUvc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiY-jf8J2Mpm4uG-hvkYP5p4fbpqHiAl7",
+      "title": "ابدأ مشروعك",
+      "channel": "El Zatoona - الزتونة",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLiY-jf8J2Mpm4uG-hvkYP5p4fbpqHiAl7",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FJr0_l9ypLQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLdNerxIg1maGoi5mL-ylQTnRFpWNwL-GG",
+      "title": "المشروع الناشئ startup من الفكرة إلى الخروج",
+      "channel": "خضر و بزنس",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLdNerxIg1maGoi5mL-ylQTnRFpWNwL-GG",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/HTv9WEqOJiQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLdNerxIg1maEsYiPI-QXg0-Z101v63Dkx",
+      "title": "دورة الاستعداد للاستثمار والبحث عن التمويل في الشركات الريادية الناشئة",
+      "channel": "خضر و بزنس",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLdNerxIg1maEsYiPI-QXg0-Z101v63Dkx",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/rXGDtdn-FSI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLrgEAOojpCfJJVvPFSeKCXNxdscV8jgWq",
+      "title": "محاضرة بناء العلامة الشخصية على لينكدإن",
+      "channel": "خالد الأحمد",
+      "dept": "skills",
+      "subject": "السيرة الذاتية والوظائف",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLrgEAOojpCfJJVvPFSeKCXNxdscV8jgWq",
+      "language": "ar",
+      "topic": "career",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Zz7abclqDPU/hqdefault.jpg"
+    },
+    {
+      "id": "PLJHXLR-kRDTQ",
+      "title": "من أين أبدأ | عبدالرحمن ذاكر الهاشمي",
+      "channel": "فقه النفس/ مكاني Makany",
+      "dept": "skills",
+      "subject": "علم النفس",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLJHXLR-kRDTQ",
+      "language": "ar",
+      "topic": "psych",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/knBtvBPjavc/hqdefault.jpg"
+    },
+    {
+      "id": "PLHjfvqkkBVyQ",
+      "title": "توضيح الواضحات | عبدالرحمن ذاكر الهاشمي",
+      "channel": "فقه النفس/ مكاني Makany",
+      "dept": "skills",
+      "subject": "علم النفس",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLHjfvqkkBVyQ",
+      "language": "ar",
+      "topic": "psych",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/ONpII8sWgR8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDN8vU_ZehsXpOIK3F-x4ESUYwPL5KxUm",
+      "title": "أكاديمية بناء",
+      "channel": "Ali Muhammad Ali",
+      "dept": "skills",
+      "subject": "تطوير الذات",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsXpOIK3F-x4ESUYwPL5KxUm",
+      "language": "ar",
+      "topic": "selfdev",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/8pWkd-gqS9g/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDN8vU_ZehsWTQbtkaFemwbfT-igr8cHa",
+      "title": "التعلم الذاتي الفائق",
+      "channel": "Ali Muhammad Ali",
+      "dept": "skills",
+      "subject": "إدارة الوقت والإنتاجية",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsWTQbtkaFemwbfT-igr8cHa",
+      "language": "ar",
+      "topic": "time",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/1qWDWr7d4nI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDN8vU_ZehsXQaTHN-fnxr9kV2aWgejSI",
+      "title": "مـهـارة",
+      "channel": "Ali Muhammad Ali",
+      "dept": "skills",
+      "subject": "مهارات التواصل",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsXQaTHN-fnxr9kV2aWgejSI",
+      "language": "ar",
+      "topic": "comm",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/WSdiUFZKEtc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLXHDjcCjBEYG7Goc7ogKoGgohqzM-_QgD",
+      "title": "سلسلة أنواع الأوفرز التي تحقق مليون دولار",
+      "channel": "Hany Hussain",
+      "dept": "skills",
+      "subject": "التسويق الرقمي",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLXHDjcCjBEYG7Goc7ogKoGgohqzM-_QgD",
+      "language": "ar",
+      "topic": "mkt",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/JSBDBCwsHgQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLXHDjcCjBEYHxlAomHdnvkOVMTJVZasoS",
+      "title": "سلسلة كيف أستثمر مالي من الصفر",
+      "channel": "Hany Hussain",
+      "dept": "skills",
+      "subject": "المهارات المالية الشخصية",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLXHDjcCjBEYHxlAomHdnvkOVMTJVZasoS",
+      "language": "ar",
+      "topic": "money",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/0C8rCGAYO0Y/maxresdefault.jpg"
     }
   ]
 }

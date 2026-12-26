@@ -3609,6 +3609,56 @@
       "videos": 27,
       "url": "https://www.youtube.com/playlist?list=PLStdzQ7kTz1Ifhmxz668PJfywGWuUPnwl",
       "thumbnail": "https://i.ytimg.com/vi/93GYRImmwrA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ",
+      "title": "كيف تنطق الكلمات الانجليزية بشكل صحيح",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ",
+      "thumbnail": "https://i.ytimg.com/vi/LeDrAXdcO1U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWflrvYlg-5k",
+      "title": "كورس React JS بالعربي كامل من الصفر للاحتراف",
+      "channel": "Abdelrahman Gamal",
+      "dept": "it",
+      "subject": "JavaScript",
+      "videos": 56,
+      "url": "https://www.youtube.com/playlist?list=PLWflrvYlg-5k",
+      "thumbnail": "https://i.ytimg.com/vi/RFUt2BIwqcM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq",
+      "title": "PHP Bootcamp 2022",
+      "channel": "Elzero Web School",
+      "dept": "it",
+      "subject": "PHP وقواعد البيانات",
+      "videos": 100,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq",
+      "thumbnail": "https://i.ytimg.com/vi/xcg9qq6SZ0w/maxresdefault.jpg"
+    },
+    {
+      "id": "PL3X--QIIK-OFIRbOHbOXbcfSAvw198lUy",
+      "title": "كورس رقم 3 - مقدمة في البرمجة باستخدام سي بلس بلس",
+      "channel": "Programming Advices",
+      "dept": "it",
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 60,
+      "url": "https://www.youtube.com/playlist?list=PL3X--QIIK-OFIRbOHbOXbcfSAvw198lUy",
+      "thumbnail": "https://i.ytimg.com/vi/DzwcA_sRIss/maxresdefault.jpg"
+    },
+    {
+      "id": "PLPetX780TO6o",
+      "title": "Python For University Students - بايثون لطلاب الجامعات المبتدئين",
+      "channel": "محمد الدسوقى",
+      "dept": "it",
+      "subject": "Python (مادة البرمجة)",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLPetX780TO6o",
+      "thumbnail": "https://i.ytimg.com/vi/TYdFmGJXmrI/maxresdefault.jpg"
     }
   ],
   "skipped": [
