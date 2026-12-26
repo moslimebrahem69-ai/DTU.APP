@@ -1225,6 +1225,44 @@
       "language": "ar",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/gniiNc-gtXc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLq9SlAJOwd6Ww5QnvyDJ0AhTgACnlpAy_",
+      "title": "بودكاست بعد البث",
+      "channel": "Atheer - أثير",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLq9SlAJOwd6Ww5QnvyDJ0AhTgACnlpAy_",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/5tnSiblJ1nE/maxresdefault.jpg",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة"
+    },
+    {
+      "id": "pJ0auP7dbcY",
+      "title": "بودكاست فنجان",
+      "channel": "بودكاست فنجان",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 1,
+      "url": "https://www.youtube.com/watch?v=pJ0auP7dbcY",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/pJ0auP7dbcY/maxresdefault.jpg",
+      "description": "كيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان"
+    },
+    {
+      "id": "hmxRM5I3rZw",
+      "title": "بودكاست آدم",
+      "channel": "بودكاست آدم",
+      "dept": "podcast",
+      "subject": "الصحة النفسية والعلاقات",
+      "videos": 1,
+      "url": "https://www.youtube.com/watch?v=hmxRM5I3rZw",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hmxRM5I3rZw/maxresdefault.jpg",
+      "description": "كيف نتغلّب على خوفنا من النقص | بودكاست آدم"
     }
   ],
   "channels": {
@@ -1407,6 +1445,18 @@
     "أ.د. طارق الحبيب": {
       "name": "أ.د. طارق الحبيب",
       "avatar": "https://yt3.googleusercontent.com/Tam0D-gNGVzFpg0T3kHFa_ILJ3KXredckgFBNYshrVLVEfvQtS66fFfZ_efOufXG7C28DRZy=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Atheer - أثير": {
+      "name": "Atheer - أثير",
+      "avatar": "https://yt3.googleusercontent.com/JnsuteasxbH2ufWwN3Pdl_DsVXHA-dVgf-X2wr2e9kpFW8v4UPTvXGuo-boS2uOGUR-X1Vj1ag=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "بودكاست فنجان": {
+      "name": "بودكاست فنجان",
+      "avatar": "https://yt3.googleusercontent.com/_9wWam_L4MvicW3_o9kWduw12oHMzWiAUYiDmBYiwD1YXXytnNXaQ33IRPZk6GT_Cofw2SlWMA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "بودكاست آدم": {
+      "name": "بودكاست آدم",
+      "avatar": "https://yt3.googleusercontent.com/_9wWam_L4MvicW3_o9kWduw12oHMzWiAUYiDmBYiwD1YXXytnNXaQ33IRPZk6GT_Cofw2SlWMA=s176-c-k-c0x00ffffff-no-rj"
     }
   }
 }

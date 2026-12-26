@@ -4679,6 +4679,42 @@
       "videos": 6,
       "url": "https://www.youtube.com/playlist?list=PLGMzVU8VgsLw",
       "thumbnail": "https://i.ytimg.com/vi/Rl88Pmz_kvY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLzcK7AwShFBnw_bQbGXYMXdnecCGeZO0a",
+      "title": "الفيزياء الكهربية  والمغناطيسية - Electromagnetism",
+      "channel": "Sharafestien - شرفشتــاين (Sharafestien)",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLzcK7AwShFBnw_bQbGXYMXdnecCGeZO0a",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hKTHHSXih-M/maxresdefault.jpg",
+      "dept": "general",
+      "subject": "الفيزياء الهندسية"
+    },
+    {
+      "id": "PLzcK7AwShFBlMduG789NLmwQWcdYX0l-R",
+      "title": "ميكانيكا الكم - عالم الكم",
+      "channel": "Sharafestien - شرفشتــاين (Sharafestien)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLzcK7AwShFBlMduG789NLmwQWcdYX0l-R",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/D0XdH1V1JS8/maxresdefault.jpg",
+      "dept": "general",
+      "subject": "الفيزياء الهندسية"
+    },
+    {
+      "id": "PLzcK7AwShFBkWguT-k8dyRX1w1ZywFGRm",
+      "title": "النظرية النسبية",
+      "channel": "Sharafestien - شرفشتــاين (Sharafestien)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLzcK7AwShFBkWguT-k8dyRX1w1ZywFGRm",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/jZJQpQ8eMEg/hqdefault.jpg",
+      "dept": "general",
+      "subject": "الفيزياء الهندسية"
     }
   ],
   "skipped": [
