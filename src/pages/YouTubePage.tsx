@@ -59,6 +59,18 @@ const CHANNELS = (youtubeFeed as { channels: FeedChannel[] }).channels;
 const COURSE_CHANNELS = courseChannels as Record<string, { name: string; avatar: string }>;
 const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
 const PAGE_SIZE = 24;
+
+/* الكورس العربي: اللغة متسجّلة عربي، أو العنوان/اسم القناة بالحروف العربية.
+   اللي مالوش لغة متسجّلة بيتصنّف من عنوانه، وما بنخترعش له لغة. */
+const ARABIC_SCRIPT = /[\u0600-\u06FF]/;
+
+function isArabicCourse(course: Course) {
+  return (
+    course.language === 'ar' ||
+    ARABIC_SCRIPT.test(course.title) ||
+    ARABIC_SCRIPT.test(course.channel)
+  );
+}
 const nf = new Intl.NumberFormat('ar-EG');
 
 const DEPARTMENTS = [
@@ -187,7 +199,7 @@ export function YouTubePage() {
 
   const courses = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    return COURSES.filter((course) => {
+    const rows = COURSES.filter((course) => {
       const depts = course.departments && course.departments.length ? course.departments : [course.dept];
       const matchesDept = deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
@@ -198,6 +210,11 @@ export function YouTubePage() {
         course.subject.toLowerCase().includes(term) ||
         course.channel.toLowerCase().includes(term)
       );
+    });
+    /* الكورسات المصرية والعربية الأول، وبعدها الباقي، وكل مجموعة مرتّبة بالعنوان. */
+    return rows.sort((a, b) => {
+      const byArabic = Number(isArabicCourse(b)) - Number(isArabicCourse(a));
+      return byArabic || a.title.localeCompare(b.title, 'ar');
     });
   }, [searchTerm, deptFilter, subjectFilter]);
 
