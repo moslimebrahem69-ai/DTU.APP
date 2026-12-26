@@ -25,6 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const COURSES = join(ROOT, 'src/data/youtubeCourses.json');
 const LESSONS_OUT = join(ROOT, 'public/youtube-lessons.json');
 const CHANNELS_OUT = join(ROOT, 'src/data/courseChannels.json');
+const CATALOGUE = join(ROOT, 'src/data/youtubeChannels.ts');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const arg = (name, fallback) => {
@@ -160,9 +161,125 @@ async function cleanExisting() {
   console.log(`cleaned ${changed} lesson titles`);
 }
 
+/* ── صور القنوات في كتالوج «قنوات» ──────────────────────────────────────
+   الكتالوج ملف TypeScript مكتوب بإيد، وكل قناة فيه سطر واحد لكل حقل.
+   بنقرأ الـid والرابط، بنجيب الصورة الحقيقية من صفحة القناة على يوتيوب،
+   وبعدين بنكتب سطر avatar في نفس القناة — من غير ما نلمس أي قناة عندها
+   صورة أصلاً، ومن غير ما نزوّر صورة لقناة يوتيوب نفسها مش لاقية لها واحدة.
+   الصورة بتتكتب بأكبر مقاس مربع (s900) عشان البلاطة 56px تفضل حادة على
+   شاشة التليفون. */
+
+const CATALOGUE_ENTRY = /\{\n\s+id: '([^']*)',([\s\S]*?)\n  \}/g;
+
+/* قنوات يوتيوب نفسها بتحطّ لها صورة حرف بدل صورة حقيقية (قناة فاضية أو
+   placeholder). الحرف ده مش وش حد ولا لوجو، فبنسيبها على أيقونة القسم.
+   لو القناة بقت لها صورة حقيقية بعدين، بنشيل الـid من هنا. */
+const NO_PHOTO = new Set(['jeff-hanson-2014']);
+
+function catalogueEntries(source) {
+  const entries = [];
+  for (const match of source.matchAll(CATALOGUE_ENTRY)) {
+    const [, id, body] = match;
+    const url = /url: '([^']*)'/.exec(body)?.[1] ?? null;
+    const name = /name: '([^']*)'/.exec(body)?.[1] ?? id;
+    entries.push({ id, url, name, hasAvatar: /\n\s+avatar:/.test(body), body, start: match.index, end: match.index + match[0].length });
+  }
+  return entries;
+}
+
+/** أكبر مقاس مربع في يوتيوب بدل الـs176 الافتراضي. */
+function largeAvatar(url) {
+  if (!url) return url;
+  return url.replace(/=s\d+(-[a-z0-9-]+)?$/i, '=s900-c-k-c0x00ffffff-no-rj');
+}
+
+/** صورة القناة من صفحتها: بنقرا ytInitialData وناخد آخر thumbnail في الـavatar.
+    بعض المدخلات في الكتالوج رابط playlist مش قناة، فبناخد صاحب الـplaylist
+    نفسه — هو اللي بيملك القناة اللي البلاطة بتفتحها. */
+async function avatarOfChannelUrl(channelUrl) {
+  const html = await page(channelUrl);
+  if (!html) return null;
+  const data = initialData(html);
+  if (!data) return null;
+  let avatar = null;
+  let title = null;
+  walk(data, (node) => {
+    const meta = node.channelMetadataRenderer;
+    if (meta) {
+      if (!title && meta.title) title = meta.title;
+      if (!avatar && meta.avatar?.thumbnails?.length) {
+        const list = meta.avatar.thumbnails;
+        avatar = list[list.length - 1].url;
+      }
+    }
+    const owner = node.playlistOwnerRenderer ?? node.videoOwnerRenderer;
+    if (!avatar && owner?.thumbnail?.thumbnails?.length) {
+      const list = owner.thumbnail.thumbnails;
+      avatar = list[list.length - 1].url;
+      if (!title) title = owner.title?.runs?.[0]?.text ?? owner.title?.simpleText ?? null;
+    }
+  });
+  /* قناة من غير صورة: يوتيوب مابيرجّعش avatar في الميتاداتا، فبنسيبها
+     على أيقونة القسم زي ما هي بدل ما نحطّ وش غلط. */
+  if (!avatar) return null;
+  return { name: (title || '').trim(), avatar: largeAvatar(avatar.startsWith('//') ? `https:${avatar}` : avatar) };
+}
+
+async function fillCatalogueAvatars() {
+  const source = await readFile(CATALOGUE, 'utf8');
+  const entries = catalogueEntries(source);
+  const missing = entries.filter((entry) => !entry.hasAvatar && entry.url && !NO_PHOTO.has(entry.id));
+  let filled = 0;
+  let none = 0;
+
+  for (const entry of missing) {
+    if (left() < 4000) {
+      console.log(`  budget out · ${filled} filled so far, re-run to continue`);
+      break;
+    }
+    /* محاولتين: يوتيوب ببيرد أحياناً بصفحة فاضية لو الطلبات ورا بعضها،
+       والفاضي مش دليل إن القناة مالهاش صورة. */
+    let info = await avatarOfChannelUrl(entry.url);
+    if (!info) {
+      await sleep(1200);
+      info = await avatarOfChannelUrl(entry.url);
+    }
+    if (!info) {
+      none += 1;
+      console.log(`  no avatar on youtube for ${entry.name}`);
+      await sleep(400);
+      continue;
+    }
+    /* بنكتب على الملف من جديد كل مرة: السكربت بيتوقف في أي لحظة واللي
+       اتكتب بيفضل مكتوب. */
+    const current = await readFile(CATALOGUE, 'utf8');
+    const fresh = catalogueEntries(current).find((item) => item.id === entry.id);
+    if (!fresh || fresh.hasAvatar) continue;
+    const block = current.slice(fresh.start, fresh.end);
+    const patched = block.replace(/(\n\s+)(tags: \[[^\]]*\],)/, `$1$2\n    avatar: '${info.avatar}',`);
+    if (patched === block) {
+      console.log(`  could not place avatar for ${entry.name}`);
+      continue;
+    }
+    await writeFile(CATALOGUE, current.slice(0, fresh.start) + patched + current.slice(fresh.end), 'utf8');
+    filled += 1;
+    console.log(`  avatar ${entry.name} -> ${info.name || entry.name}`);
+    await sleep(220);
+  }
+
+  const after = catalogueEntries(await readFile(CATALOGUE, 'utf8'));
+  console.log(
+    `${after.filter((entry) => entry.hasAvatar).length}/${after.length} channels have a photo · ${filled} filled this run · ${none} have none on youtube`
+  );
+}
+
 async function main() {
   if (process.argv.includes('--clean-only')) {
     await cleanExisting();
+    return;
+  }
+  if (process.argv.includes('--channels-only')) {
+    await fillCatalogueAvatars();
     return;
   }
   const { courses } = JSON.parse(await readFile(COURSES, 'utf8'));
@@ -210,6 +327,8 @@ async function main() {
   console.log(
     `${Object.keys(channels).length}/21 channels · ${Object.keys(lessons).length}/${courses.length} courses · ${total} lessons · ${pending} pending`
   );
+
+  await fillCatalogueAvatars();
 }
 
 main().catch((error) => {

@@ -52,6 +52,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['electronics', 'diy', 'hardware', 'circuits'],
+    avatar: 'https://yt3.googleusercontent.com/XLvDKb0nskFt02mKB8b9BxJak2O9xgutVgY2ijxkwNKPeGjYKIPF7vcI7okv_J1nwJFSvUGbYQ=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Zap'
   },
   {
@@ -62,6 +63,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['plc', 'tia-portal', 'automation', 'siemens'],
+    avatar: 'https://yt3.googleusercontent.com/FjVcHv2o6brpAVidq3-qRTxPbTQ6iYa8D31XOVOnfae2GfKLA3cwoNhdTEFi0f2OjbIlp0AWgw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Cpu'
   },
   {
@@ -72,6 +74,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['arduino', 'robotics', 'mechanisms', '3d-printing'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m859TplH3a8hVkAL6UejP3t_fsbja4BuOV5fIVPTv7Rg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Bot'
   },
   {
@@ -82,6 +85,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['electronics', 'physics', 'circuits'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nnG7-mZVY0oCnbM1yY_pGC_uOA-AoWYlpvDI9kOW5JDFE=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Zap'
   },
   {
@@ -92,6 +96,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['hydraulics', 'valves', 'pumps', 'industrial'],
+    avatar: 'https://yt3.googleusercontent.com/b3zovg0U_uY1MZ1beAUiQwoAdB0yqtNTX7JMY50rIX1S3xc8J0kMgkr6DTibrnA19D53E9KKBFE=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Wrench'
   },
   {
@@ -102,6 +107,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'hvac',
     language: 'en',
     tags: ['hvac', 'refrigeration', 'compressor', 'maintenance'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nogUAkv5tyWhpih1HTtQ440wrVutv6sewDz3XnDurM3A=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Snowflake'
   },
   {
@@ -112,6 +118,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'hvac',
     language: 'en',
     tags: ['chillers', 'hvac', 'thermodynamics', 'pumps'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kfAij6p5pW1Mz69fluoU2bNEWRy4jFoom9BtIcX3e02g=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Snowflake'
   },
   {
@@ -122,6 +129,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'hvac',
     language: 'ar',
     tags: ['hvac', 'chillers', 'compressors', 'refrigeration'],
+    avatar: 'https://yt3.googleusercontent.com/RN22UUPcTD0u289DrzHU_HlJ4GjgxSxQmM5ZziduxQMCJHRx4XQNCZSad6NHeDRZKipwMWBwNmk=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Snowflake'
   },
   {
@@ -132,6 +140,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'hvac',
     language: 'en',
     tags: ['ac', 'refrigerant', 'charging', 'electrical'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mkuhQNFPHkXunBDbKNrooAk9qTkTqO-ivuA63RkWXuNCI=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Snowflake'
   },
   {
@@ -142,6 +151,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['cnc', 'gcode', 'milling', 'lathe', 'cad-cam'],
+    avatar: 'https://yt3.googleusercontent.com/BADbFg-1kp6jlUcdFLzisCITJa4D_cnjP_laHy61Xxe8d6D-nHVcEYfuwMKLq7JpIHkkH7fk9w=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Wrench'
   },
   {
@@ -152,6 +162,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['fusion360', 'cam', 'machining', 'cnc'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lNhrkMpxV10C_DobQXRgZHs-qGPYbQX8_eYwhL11i-4l4=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Wrench'
   },
   {
@@ -162,6 +173,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'ar',
     tags: ['cnc', 'mastercam', 'lathe', '5-axis'],
+    avatar: 'https://yt3.googleusercontent.com/b3nJeb5CspgL4O28K60nP-8tQI_PoRvZdYg1z5ihRr4xmN3cN-gv8qZTFrghleNx1Dcj5T6JoxA=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Wrench'
   },
   {
@@ -172,6 +184,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['diagnostics', 'sensors', 'obd2', 'oscilloscope'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mKhchrMc1zxieUryE0XiRyrghCFT7bpVLd2oFn6kMDWPc=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Car'
   },
   {
@@ -182,6 +195,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'ar',
     tags: ['automotive', 'electrics', 'diagnostics', 'sensors'],
+    avatar: 'https://yt3.googleusercontent.com/Ost6VWcBdvcZe8-ArJn3GQrlDNBQma8P8B-Kmdiqh4JS0Zixjib6Wza5jiEOzMPk7SBElGHb=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Car'
   },
   {
@@ -192,6 +206,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['ev', 'hybrid', 'inverter', 'electric-cars'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nhl7POOZMj7DkQV_4YEjeKwBMAgu1m0_vYRjhFM0xdug=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Zap'
   },
   {
@@ -202,6 +217,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['wiring', 'mechanic', 'troubleshooting'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kKBdmyE-YNxjfQNDbqwLAV5kdJVLj0esBb_nTahEDFJtM=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Car'
   },
   {
@@ -212,6 +228,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'renewable',
     language: 'en',
     tags: ['solar', 'pv', 'inverters', 'renewable'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m996K4qLzOtQgDDdoDx7rR0Yj8SmsQ5KXmH-_xSDglUQ=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Sun'
   },
   {
@@ -222,6 +239,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'renewable',
     language: 'ar',
     tags: ['solar', 'pvsyst', 'design', 'renewable'],
+    avatar: 'https://yt3.googleusercontent.com/g3IevmzYbyTcYYgDWJr_e6QNnEJ5M-3n1WffZhFNABuCGQcUAcyen7EIoCgClmDbBL4_U3yBGw0=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Sun'
   },
   {
@@ -232,6 +250,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'renewable',
     language: 'en',
     tags: ['wind', 'turbine', 'green-energy'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kIf0PlGxS9LwKxppQVov5u0hFtgPeNCW-rOh6gNvvnKpT4SStrhyfLIw9gMGgjS8B-Hw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Sun'
   },
   {
@@ -242,6 +261,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['ccna', 'networking', 'linux', 'python'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_k01-_GpvVZW8w4ULtaQaa55ls8aMf2a5dXhIe56pjMvG0=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Server'
   },
   {
@@ -252,6 +272,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['networking', 'internet', 'routers', 'protocols'],
+    avatar: 'https://yt3.googleusercontent.com/Re9282D08JFS-PT71zfh2jWHTvYVnr5CUNDfm2P7fagzUjlzxZbnBI3dELGZMza5o5SP9LcB=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Server'
   },
   {
@@ -262,6 +283,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['gns3', 'cisco', 'python', 'security'],
+    avatar: 'https://yt3.googleusercontent.com/BHBUxrUCPIYlg0k0m80ik0B72cSvovty6pLH6oQaBW3YsIigZrivjzK9J08BhNff5_xJkS2feQ=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Server'
   },
   {
@@ -272,6 +294,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['calculus', 'linear-algebra', 'visual-math'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nFzZFPLxPZRHcE3SSwzdrbuWqfoWYwLAu0_2iO6blQYAU=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Calculator'
   },
   {
@@ -282,6 +305,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['physics', 'algebra', 'chemistry', 'step-by-step'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lOQikQsmqQS3dG9VBvbJ03Eqqw7NshUvDNorj5UAZL6M0=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Calculator'
   },
   {
@@ -292,6 +316,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['physics', 'experiments', 'science'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mHLaE8gTxfKJQk8IzA0W-eRAhkogyb1B_aU2yzafp3ots=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Calculator'
   },
   {
@@ -302,6 +327,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['programming', 'javascript', 'html', 'css', 'python'],
+    avatar: 'https://yt3.googleusercontent.com/hgXbSgOaBmqVrhsS7w6qFEmwFfNOJ-V8AnURCU3XwvyQ_RKucgYW4VcV1auLeeEDA3rjAYTuzg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -312,6 +338,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['programming', 'free', 'courses', 'full-course'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lGRc-05M2OoE1ejQdxeFhyP7OkJg9h4Y-7CK_5je3QqFI=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -322,6 +349,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['programming', 'education', 'technology'],
+    avatar: 'https://yt3.googleusercontent.com/8NX172NdHCo-a5Sg7fKK_i1TLIt5-7SMFkD84ma08V2eTjD7kvH4fwguPd8EmAoVzgGi7UALLg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -332,6 +360,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['web', 'fullstack', 'tutorials'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mLysKc36lc_FVk2j777olWvLOjgDz6NCNGdiQBnAKRENM=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -342,6 +371,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['web', 'javascript', 'tutorials'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_mk2Ex-8sW03SBlBX7D1EC5skH0kv9rS3rU9IXq2I-q2Zg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -352,6 +382,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['code', 'quick', 'tech'],
+    avatar: 'https://yt3.googleusercontent.com/3fPNbkf_xPyCleq77ZhcxyeorY97NtMHVNUbaAON_RBDH9ydL4hJkjxC8x_4mpuopkB8oI7Ct6Y=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Code'
   },
   {
@@ -362,6 +393,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'ar',
     tags: ['solidworks', 'cad', '3d-modeling', 'exercises'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kIjYg4QhGiAblwiUmQX4xySjuHvADrQ1ZHrCWxuW5Nk6A=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Layers'
   },
   {
@@ -372,6 +404,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['autocad', '2d', 'drawing', 'engineering'],
+    avatar: 'https://yt3.googleusercontent.com/Zf3f8N8G522eqs99niGAUI2rcmNmgy6yc0Y-PzP0bN4TmkK0I5vVCYUtA-bCsTX-SyRQgWCp=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Layers'
   },
   {
@@ -382,6 +415,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['blender', '3d', 'render', 'design'],
+    avatar: 'https://yt3.googleusercontent.com/DSzMBU-1G4ZvdLS6YtnItbZliceGWE2uS8VIo2jYcxEDqPtSmYIFcDk6NXgjn99qXoab06XWnw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Layers'
   },
   {
@@ -392,6 +426,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['study', 'productivity', 'time-management'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m2xx6mCZwsyjARnkwBKJxEv0FqGxGS2NwWNkjWH__Smw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'GraduationCap'
   },
   {
@@ -402,6 +437,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'ar',
     tags: ['study', 'english', 'productivity'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nwE4n9vyXfAvno2VZ8TXieaSUQZJhlKpbp8IzWc0RX_50=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'GraduationCap'
   },
   {
@@ -412,6 +448,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['notion', 'study-habits', 'focus'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nIr5PB90HA3Uoa6w6PNkbMDZVVINovFpKb5hbHd7JwG0nP=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'GraduationCap'
   },
   {
@@ -422,6 +459,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'ar',
     tags: ['english', 'learning', 'speaking'],
+    avatar: 'https://yt3.googleusercontent.com/NyQ3REFO7rvV-BwxEDcnMxElh5Q-QMIH5EGUU84JVxFPW5pesTq4Ee4bPzW2Lyf25BlwXEE3Fw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'GraduationCap'
   },
   {
@@ -432,6 +470,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['mechatronics', 'electronics', 'basics', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/ji1BFk6iJFIA3qUYFh7QnkX4u9JCCWURKa_cfFBVJJj_XreilFU4cgMCBfl7YfTKNvqCaag4nAI=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Cpu'
   },
   {
@@ -442,6 +481,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['robotics', 'ros2', 'slam', 'navigation'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lf4mHAeA-vOOhzHTBBKwAEnbyN5TyRO1CoeAprqPwUBw0=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Bot'
   },
   {
@@ -452,6 +492,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['arduino', 'tinkercad', 'embedded', 'projects'],
+    avatar: 'https://yt3.googleusercontent.com/ivQtSjasQtohAWF6FybwOoDYd-QbsrJ2RBqN3DUfzd_PJMdQNwu3jeJzjxESAJz9aD8dB9OLyg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Cpu'
   },
   {
@@ -462,6 +503,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['mechanics', 'encoders', 'design', 'machines'],
+    avatar: 'https://yt3.googleusercontent.com/L7Bk0CHKTUP_z8L8fIU1rfPGOKZoB3n9PkQZwU_wjdMzkaq4CLkJMo_3Zc-eO52AOUI7eXz3=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Cog'
   },
   {
@@ -472,6 +514,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['embedded', 'esp32', 'steppers', 'robotics'],
+    avatar: 'https://yt3.googleusercontent.com/cXvqBJCcBfih7M3EXtEWORBqJCn1jnGjTd4zpO33OX1dQdp9qbX8P1HukjcMz68nK8Dg8ok0=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Cpu'
   },
   {
@@ -482,6 +525,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/eSb2wpxspo7aJUaBMJAHxBo71Jjl-132RDqn4tiTWPERhAGApU2u5syD9MrXa4CgEM_3bSJ9jw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'realpars-siemens-plc-training-2001',
@@ -491,6 +535,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/eSb2wpxspo7aJUaBMJAHxBo71Jjl-132RDqn4tiTWPERhAGApU2u5syD9MrXa4CgEM_3bSJ9jw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'hegamurl-tia-portal-basics-101-2002',
@@ -500,6 +545,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/ytc/AIdro_kHReMZv5EZ_QCOm09ZLynwMJ1YaFcQT70KwWd6nRWCjJo=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'tim-wilborne-2003',
@@ -509,6 +555,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/BuEv6L226h-t02d2vf-X-RUZyrGjSKq7nTQFwDvW7qqWiXb-l3zYo2KIeThwP0WPo35W3XhUuGA=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'the-engineering-mindset-2004',
@@ -518,6 +565,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kfAij6p5pW1Mz69fluoU2bNEWRy4jFoom9BtIcX3e02g=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'electroboom-2005',
@@ -527,6 +575,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nnG7-mZVY0oCnbM1yY_pGC_uOA-AoWYlpvDI9kOW5JDFE=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'greatscott-2006',
@@ -536,6 +585,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/XLvDKb0nskFt02mKB8b9BxJak2O9xgutVgY2ijxkwNKPeGjYKIPF7vcI7okv_J1nwJFSvUGbYQ=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'eevblog-2007',
@@ -545,6 +595,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/dDmTz8y8QMU8cpO47XqqiPtax-0WUMKRY3ORiKLhdM-d1C8TxuOYC_NUYlI-2j8TTiv7CHYQ=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'ben-eater-2008',
@@ -554,6 +605,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kzQ9Fabth3QHyk1YLRHA62goVPgxJdd68G0CPIs0tU3A=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'neso-academy-2009',
@@ -563,6 +615,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/1iRrlRhV7RMLlyeLSeYaHjtvql01jATABgZtWeX3GyFcJJNNYp3ICYPgdyUOE6U4Y4PLXee594Q=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'neso-academy-digital-electronics-2010',
@@ -572,6 +625,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/1iRrlRhV7RMLlyeLSeYaHjtvql01jATABgZtWeX3GyFcJJNNYp3ICYPgdyUOE6U4Y4PLXee594Q=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'michel-van-biezen-2011',
@@ -581,6 +635,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nm6eyW6D9Zwenkgl4mnmT62xqFkTyaL6yljc_exBGj_As=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'the-efficient-engineer-2012',
@@ -590,6 +645,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kVURGdwSc6h5PfaHvRSUBPheWIqspFLKs_MJywBKtLkpQ=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'engineer4free-2013',
@@ -599,6 +655,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m_CtrlpgYKtnAOKRt3AG7NZh_oIHQqZG9oIgm0W3kNyOs=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'jeff-hanson-2014',
@@ -617,6 +674,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nbbcIKLISqYJEVeeFS5zS9qEHqv1d1BG-Igxw1aO0-kQ=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'paul-mcwhorter-2016',
@@ -626,6 +684,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/TpXM0ZsXs-enEgx8vdm48IDI4M1RGzIKE-XIBIjaU0yXEq1ot31x6Ttbbp1P-f1EQr1diM-MEZw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'paul-mcwhorter-new-arduino-tutor-2017',
@@ -635,6 +694,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/TpXM0ZsXs-enEgx8vdm48IDI4M1RGzIKE-XIBIjaU0yXEq1ot31x6Ttbbp1P-f1EQr1diM-MEZw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'product-design-online-2018',
@@ -644,6 +704,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/IlO8XRNxytRs1jhga1aX7UqXdl_PTgkYE8GM_1XIUJTY7j-mpWO5bOe80gIgUmYvKNzJXRGBgJs=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'product-design-online-learn-fusi-2019',
@@ -653,6 +714,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'general',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/IlO8XRNxytRs1jhga1aX7UqXdl_PTgkYE8GM_1XIUJTY7j-mpWO5bOe80gIgUmYvKNzJXRGBgJs=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'mad-about-designs-fusion-360-beg-2020',
@@ -662,6 +724,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['playlist'],
+    avatar: 'https://yt3.ggpht.com/ytc/AIdro_miREn3xDquKcRn2WucO_oOsZQ1IjBTzSQqFFrlXQUqO4Y=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'cad-cam-tutorials-2021',
@@ -671,6 +734,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kW1uDd0ibVclgqAxmyizKjC-YsTfeTJ2kGOR3N7i2YSXw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'lunchbox-sessions-2022',
@@ -680,6 +744,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m1nKAVJ5tA4koQ8dc_WLdvkwwuM_sowzzXjnM1vBp-v1I=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'freecodecamp-org-2023',
@@ -689,6 +754,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lGRc-05M2OoE1ejQdxeFhyP7OkJg9h4Y-7CK_5je3QqFI=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'programming-with-mosh-2024',
@@ -698,6 +764,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'en',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/HCv0fXFEEcD0HRyF0_qR1K7b7qO3KCzmIoyH1DEJYB94CIUFhIE5i2t2IDIPX97W1-DK4hegww=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'walid-issa-2025',
@@ -707,6 +774,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_lNt5eEZyEehS1C0WMvok5wlO7E2CxGLnHRAxHLnkZtzkE=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'mohamed-yousef-2026',
@@ -716,6 +784,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_kqDJO70w4iJ0Rv54Qf4951BAJnItiMo99YR1JG0D6L9og=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'jeem2-academy-2027',
@@ -725,6 +794,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/bwINF-GHybXGtiULjUXVZLaq1mibCy7JAg5pPapbfj5txLjHpTs6sQ5-ZqYf98yWc7W2wVBHOw=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'eletorial-2028',
@@ -734,6 +804,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_l9FgKbVgFSp6F6i0RZ8YlB3EH3BrUWd7UrAEpbd9DpGhc=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'omartronics-2029',
@@ -743,6 +814,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'manufacturing',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/VaLRYx1AJug9Vl_R1EgLNWmgZiL2Am9gR_Udvx-WzdL5Wx3lpeqH7UQiz-L77hRQkgm4bB8c5ME=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'oring-2030',
@@ -752,6 +824,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/l8V9smhnHie6yaUBmzfoSJpszvZ5mYYF6m7ZWiIX7Ozq7TOG-puMdlt6Ilczx2LcVxdrrt_5p8g=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'lutfi-al-sharif-2031',
@@ -761,6 +834,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_klsISJUZWI5zK_hr0vG6E6UK6-malkKRmyvJbMRoHrEhE=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'elzero-web-school-2032',
@@ -770,6 +844,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/hgXbSgOaBmqVrhsS7w6qFEmwFfNOJ-V8AnURCU3XwvyQ_RKucgYW4VcV1auLeeEDA3rjAYTuzg=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'abdelrahman-gamal-2033',
@@ -779,6 +854,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_l5AYO9yPcxvzu3zybDvEIRc2n39ZqEfvz0eS_II0iPPVo=s900-c-k-c0x00ffffff-no-rj',
   },
   {
     id: 'hesham-asem-2034',
@@ -788,6 +864,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['channel'],
+    avatar: 'https://yt3.googleusercontent.com/n-da_ubw-Ffrk_9EQlcAAlRgUtZ6HHcMf1y58ArWvKJserv35J5sbgnhhUa6i8UjcB-6WTeM2g=s900-c-k-c0x00ffffff-no-rj',
   },
 
   {
@@ -798,6 +875,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['automation', 'plc', 'hmi', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/kMe_beHjy6G2TEK6y-DpLLPpj5xer0cENRcBhwYs_z2_0uSO2LENiLXZcQkDXDGMaP09XR4dHw=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
   {
@@ -808,6 +886,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['automation', 'plc', 'classic control', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/9ta1xsJkU9HCz7G7iJE8_b0JbOId-tlyP0TlisHB-KKydvxWWI1pPvDBVB9LzJ1RZzr0tU6p=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
   {
@@ -818,6 +897,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'autotronics',
     language: 'ar',
     tags: ['automotive', 'mechanics', 'electrical', 'suspension', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_ni1r5xKb7w51Tki6Cvq73SoLCyi7gJBTPrQBVEvRLLynE=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
   {
@@ -828,6 +908,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['plc', 'control', 'electronics', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/iM_DVDNu7-W5NeFQquFQy6we5FfVeKPEIn82Qf1cpPRvWELX2KViuFVE2bXIPqU9-0SC5AeP=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
   {
@@ -838,6 +919,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['plc', 'power', 'control', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/v-0R_cy76TfontG4LwfzUBUY89kV5CgYkFoDPF5UahuId6H7zSJPDXhB7IFremnLimpSwim4=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
   {
@@ -848,6 +930,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'it',
     language: 'ar',
     tags: ['python', 'programming', 'algorithms', 'arabic'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_nYbuEqGSXjzmOSI465CIJYU8wilmDifFYUxNR9zWELClg=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
 
@@ -859,6 +942,7 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     category: 'mechatronics',
     language: 'ar',
     tags: ['plc','automation','stl','scl','arabic'],
+    avatar: 'https://yt3.googleusercontent.com/ytc/AIdro_m8cNiJw1eU0faj2koU-9116kEjOyysMek43VhOnuPT22c=s900-c-k-c0x00ffffff-no-rj',
     iconName: 'Youtube'
   },
 
