@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, BookOpen, CheckCheck, GraduationCap, Megaphone } from 'lucide-react';
+import { Bell, BookOpen, CheckCheck, FolderOpen, GraduationCap, Megaphone } from 'lucide-react';
 import { useNotifications, type AppNotification, type NotificationType } from '../../lib/notificationStore';
+import { openInNewTab } from '../../utils/urlHelper';
 
 const TYPE_META: Record<NotificationType, { label: string; Icon: typeof Bell; cls: string }> = {
   training: { label: 'تدريب', Icon: GraduationCap, cls: 'border-brand-hair bg-brand-tint text-brand' },
   course: { label: 'كورس', Icon: BookOpen, cls: 'border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300' },
   update: { label: 'تحديث', Icon: Megaphone, cls: 'border-amber-500/30 bg-amber-500/12 text-amber-800 dark:text-amber-200' },
+  material: { label: 'ماتريال', Icon: FolderOpen, cls: 'border-sky-500/30 bg-sky-500/12 text-sky-800 dark:text-sky-200' },
 };
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
@@ -41,7 +43,10 @@ export function NotificationBell() {
   const openItem = async (n: AppNotification) => {
     if (!n.read_at) await markRead(n.id);
     setOpen(false);
-    if (n.link) navigate(n.link);
+    if (!n.link) return;
+    /* ماتريال Drive رابط خارجي: بنفتحه في تاب جديد بدل ما الراوتر يحاول. */
+    if (n.link.startsWith('http')) openInNewTab(n.link);
+    else navigate(n.link);
   };
 
   return (

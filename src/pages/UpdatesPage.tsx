@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   Flame,
+  FolderOpen,
   Heart,
   Info,
   Loader2,
@@ -22,9 +23,24 @@ import { supabase } from '../lib/supabase';
 import { showPlatformNotification, subscribeToPushNotifications } from '../lib/notifications';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { KIND_LABELS, fetchActiveTrainings, whenLabel, type Training } from '../lib/trainings';
+import { useDriveMaterials } from '../lib/driveFeed';
+import { markNotificationRead } from '../lib/notificationStore';
+import { openInNewTab } from '../utils/urlHelper';
 import { Stagger } from '../components/Common/Stagger';
 
 type ReactionKey = 'like' | 'heart' | 'fire';
+
+/* تاريخ الملف بأقرب شكل مفيد: النهارده/امبارح بالساعة، وبعد كده بالتاريخ. */
+function materialWhen(iso: string) {
+  const then = new Date(iso);
+  if (Number.isNaN(then.getTime())) return '';
+  const now = new Date();
+  const days = Math.floor((now.getTime() - then.getTime()) / 86400000);
+  if (days <= 0) return `النهارده ${then.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })}`;
+  if (days === 1) return 'امبارح';
+  if (days < 7) return `قبل ${days.toLocaleString('ar-EG')} يوم`;
+  return then.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+}
 
 interface AnnouncementComment {
   id: string;
@@ -98,6 +114,7 @@ function formatRelativeTime(isoDate: string): string {
 export function UpdatesPage() {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
+  const { items: materials } = useDriveMaterials();
 
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [trainings, setTrainings] = useState<Training[]>([]);
@@ -333,6 +350,52 @@ export function UpdatesPage() {
           )}
         </button>
       </header>
+
+      <section>
+        <div className="flex items-baseline justify-between gap-2 px-1">
+          <h2 className="text-micro font-semibold text-muted-ink">ماتريال جديدة</h2>
+          {materials.length > 0 && (
+            <span className="text-micro text-muted-ink">{materials.length.toLocaleString('ar-EG')} ملف</span>
+          )}
+        </div>
+
+        {materials.length === 0 ? (
+          <p className="mt-2 rounded-xl border border-hair bg-card px-3 py-4 text-center text-label leading-relaxed text-muted-ink">
+            مفيش ماتريال جديدة في موادك دلوقتي. أول ما ينزل ملف في فولدر مادة من موادك هيظهر هنا.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {materials.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void markNotificationRead(item.id);
+                    openInNewTab(item.link);
+                  }}
+                  className="flex w-full items-start gap-2.5 rounded-xl border border-hair bg-card p-3 text-start transition-colors active:bg-brand-tint cursor-pointer"
+                >
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-sky-500/30 bg-sky-500/12 text-sky-800 dark:text-sky-200">
+                    <FolderOpen className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full border border-hair bg-canvas px-2 py-0.5 text-[10px] font-semibold text-sub">
+                        {item.materialName}
+                      </span>
+                      <span className="text-[10px] text-muted-ink">{materialWhen(item.firstSeenAt)}</span>
+                    </span>
+                    <span className="mt-1 block text-label font-semibold leading-snug text-ink" dir="auto">
+                      {item.fileName}
+                    </span>
+                    <span className="mt-0.5 block text-micro text-muted-ink">{item.courseName}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section>
         <div className="flex items-baseline justify-between gap-2 px-1">
