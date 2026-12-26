@@ -3,7 +3,7 @@ import { ArrowUpLeft, Github, Linkedin, Facebook, Phone, MessageCircle } from 'l
 import { openSmartLink } from '../utils/urlHelper';
 
 /* الصورة: نسخة المستر الخارجية. الفلاج ده بيتقفل لحد ما يوافق على الريتندر. */
-const PHOTO_READY = false;
+const PHOTO_READY = true;
 
 const PHONE_LOCAL = '01017098353';
 const PHONE_INTL = '201017098353';
@@ -28,7 +28,7 @@ export function AboutPage() {
 
       <div className="relative grid lg:grid-cols-[1fr_40%]">
         {/* الصورة: طويلة، من غير كارت ولا إطار، وبتمس حرف الشاشة */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#e9e3d6] lg:col-start-2 lg:row-start-1 dark:bg-[#171614]">
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#e9e3d6] lg:col-start-2 lg:row-start-1 lg:max-w-[548px] lg:justify-self-end dark:bg-[#171614]">
           {PHOTO_READY ? (
             <img
               src="/moslim-portrait.png"
