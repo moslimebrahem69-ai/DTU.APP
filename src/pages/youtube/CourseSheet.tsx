@@ -98,10 +98,10 @@ export function CourseSheet({ course, channelName, avatar, done, onToggle, onRes
             onDragEnd={(_, info) => {
               if (info.offset.y > 90 || info.velocity.y > 700) onClose();
             }}
-            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-hair bg-card pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:inset-x-auto md:left-1/2 md:w-[560px] md:-translate-x-1/2 md:rounded-2xl md:border ${
+            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-hair bg-card pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:inset-x-auto md:left-1/2 md:-ml-[280px] md:w-[560px] md:rounded-2xl md:border ${
               playingId
-                ? 'top-0 max-h-none pt-[56.25vw] md:bottom-0 md:pt-[315px]'
-                : 'max-h-[88vh] md:bottom-6'
+                ? 'top-0 max-h-none pt-[56.25vw] md:top-6 md:bottom-6 md:pt-[315px]'
+                : 'max-h-[88vh] md:top-auto md:bottom-6'
             }`}
           >
             <div className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-hair md:hidden" aria-hidden="true" />
