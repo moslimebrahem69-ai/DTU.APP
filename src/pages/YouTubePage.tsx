@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
-import { GraduationCap, Play, Video } from 'lucide-react';
+import { GraduationCap, Play, Users, Video } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { youtubeCategories } from '../data/youtubeChannels';
+import { ChannelsList } from './youtube/ChannelsList';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
 import { useTheme } from '../contexts/ThemeContext';
@@ -85,7 +86,7 @@ function viewsLabel(views: number | null) {
 export function YouTubePage() {
   const { animationsEnabled } = useTheme();
   const { profile } = useStudentProfile();
-  const [tab, setTab] = useState<'videos' | 'courses'>('videos');
+  const [tab, setTab] = useState<'videos' | 'courses' | 'channels'>('videos');
   const [searchTerm, setSearchTerm] = useState('');
   // العربي هو الافتراضي: الطالب بيفتح الصفحة يلاقي محتوى بلغته.
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -151,6 +152,7 @@ export function YouTubePage() {
         {[
           { id: 'videos' as const, label: 'فيديوهات', Icon: Video },
           { id: 'courses' as const, label: 'كورسات', Icon: GraduationCap },
+          { id: 'channels' as const, label: 'قنوات', Icon: Users },
         ].map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -370,6 +372,8 @@ export function YouTubePage() {
           )}
         </>
       )}
+
+      {tab === 'channels' && <ChannelsList search={searchTerm} category={categoryFilter} />}
 
       {selectedItem && (
         <UniversalViewerModal
