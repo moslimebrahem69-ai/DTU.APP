@@ -61,7 +61,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute end-0 top-10 z-50 w-[min(92vw,340px)] overflow-hidden rounded-2xl border border-hair bg-card shadow-xl">
+        <div className="fixed inset-x-3 top-16 z-50 overflow-hidden rounded-2xl border border-hair bg-card shadow-xl sm:absolute sm:inset-x-auto sm:end-0 sm:top-10 sm:w-[340px]">
           <div className="flex items-center justify-between gap-2 border-b border-hair px-3 py-2">
             <span className="text-label font-bold text-ink">الإشعارات</span>
             {unread > 0 && (
