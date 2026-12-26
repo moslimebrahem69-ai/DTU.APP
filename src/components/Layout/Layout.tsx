@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
+import { BottomNav } from './BottomNav';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -21,7 +22,7 @@ export function Layout({ children }: LayoutProps) {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-14 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-[calc(4.25rem+env(safe-area-inset-bottom))] sm:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
 
           {/* زر الرجوع للرئيسية - يظهر فقط في الصفحات الفرعية */}
           <AnimatePresence>
@@ -51,6 +52,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
         </div>
       </main>
+
+      {/* الشريط السفلي: ثابت فوق المحتوى، وبمساحة أمان تحت للـ iPhone */}
+      <BottomNav />
 
       {/* The floating tutor button is gone: the tutor is a row on the home screen. */}
     </div>
