@@ -25,7 +25,7 @@ export function Layout({ children }: LayoutProps) {
 
           {/* زر الرجوع للرئيسية - يظهر فقط في الصفحات الفرعية */}
           <AnimatePresence>
-            {!isHomePage && (
+            {!isHomePage && location.pathname !== '/about' && (
               <motion.div
                 initial={{ opacity: 0, x: isRtl ? 8 : -8 }}
                 animate={{ opacity: 1, x: 0 }}
