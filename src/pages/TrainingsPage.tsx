@@ -87,6 +87,12 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <KindBadge kind={item.kind} />
+            {/* مجاني: نفس شكل شارات الكارت، وبيتقري قبل ما الطالب يفتح أي حاجة */}
+            {!muted && item.free && (
+              <span className="inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-micro font-semibold text-emerald-600 dark:text-emerald-400">
+                مجاني
+              </span>
+            )}
             {/* آخر موعد هو أهم حاجة في الإعلان، فبيتقري من أول الكارت */}
             {!muted && deadline && (
               <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-micro font-semibold text-amber-700 dark:text-amber-400">
