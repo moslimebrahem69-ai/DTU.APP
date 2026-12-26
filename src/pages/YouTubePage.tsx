@@ -93,8 +93,12 @@ const DEPARTMENTS = [
 /* صورة الكورس من يوتيوب؛ لو مش موجودة أو فشلت، بنرجع لعلامة القناة
    بدل مربع فاضي. */
 function CourseThumbnail({ course, avatar }: { course: Course; avatar?: string }) {
+  /* محاولة تانية بجودة أقل قبل ما نسيب الصورة: يوتيوب أحياناً بيرفض maxres
+     لبعض الفيديوهات، وhq موجودة دايماً. */
   const [broken, setBroken] = useState(false);
+  const [retry, setRetry] = useState(false);
   const FallbackIcon = subjectIcon(course.subject, course.dept);
+  const src = retry && course.thumbnail ? course.thumbnail.replace(/maxresdefault/, 'hqdefault') : course.thumbnail;
   if (broken || !course.thumbnail) {
     return (
       <span className="relative grid aspect-video place-items-center overflow-hidden rounded-lg border border-hair bg-gradient-to-br from-brand-tint via-card to-canvas">
@@ -113,10 +117,13 @@ function CourseThumbnail({ course, avatar }: { course: Course; avatar?: string }
   return (
     <span className="block aspect-video overflow-hidden rounded-lg border border-hair bg-brand-tint">
       <img
-        src={course.thumbnail}
+        src={src}
         alt=""
         loading="lazy"
-        onError={() => setBroken(true)}
+        onError={() => {
+          if (!retry && course.thumbnail && /maxresdefault/.test(course.thumbnail)) setRetry(true);
+          else setBroken(true);
+        }}
         className="h-full w-full object-cover"
       />
     </span>
