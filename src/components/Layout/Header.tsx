@@ -300,7 +300,10 @@ export function Header() {
       isExternal: false,
     }));
 
-    const collegeCourseResults = globalSearch(rawQuery).map((res, index) => ({
+    const collegeCourseResults = globalSearch(rawQuery, {
+      yearId: profile?.yearId,
+      deptId: profile?.deptId,
+    }).map((res, index) => ({
       id: `college-res-${index}`,
       title: `${res.courseName} - ${res.materialName}`,
       category: `${res.yearName} (${res.deptName}) • ${res.semesterName}`,

@@ -17,16 +17,8 @@ import {
   FileCheck2,
   LucideIcon,
 } from "lucide-react";
-import {
-  collegeData,
-  year1MechatronicsCourses,
-  year1RenewableCourses,
-  year2MechatronicsCourses,
-  year3MechatronicsCourses,
-  Year,
-  Department,
-  Course,
-} from "../../data/collegeData";
+import { collegeData, Year, Department, Course } from "../../data/collegeData";
+import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
 
@@ -40,20 +32,14 @@ const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   waterTreatment: Droplets,
 };
 
+/* من السجل المتحقق بس: فرقة أو قسم مالوش مواد متسجلة بيرجّع فاضي. */
 function getCoursesForYearAndDept(
   yearId: string | null,
   deptId: string | null,
-  semKey: "semester1" | "semester2" | null
+  semKey: SemesterKey | null
 ): Course[] {
   if (!yearId || !deptId || !semKey) return [];
-  if (deptId === "mechatronics") {
-    if (yearId === "year1") return year1MechatronicsCourses[semKey] || [];
-    if (yearId === "year2") return year2MechatronicsCourses[semKey] || [];
-    if (yearId === "year3") return year3MechatronicsCourses[semKey] || [];
-  } else if (deptId === "renewable") {
-    if (yearId === "year1") return year1RenewableCourses[semKey] || [];
-  }
-  return [];
+  return subjectsFor(yearId, deptId, semKey);
 }
 
 export function ExamsPage() {
@@ -305,7 +291,7 @@ export function ExamsPage() {
           )}
         </motion.div>
       )}
-      <ExamBank />
+      <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
     </div>
   );
 }

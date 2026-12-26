@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { globalSearch, SearchResultItem } from '../../data/collegeData';
+import { useStudentProfile } from '../../contexts/StudentProfileContext';
 
 export const GlobalSearch: React.FC = () => {
+  const { profile } = useStudentProfile();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResultItem[]>([]);
   const [selectedMaterial, setSelectedMaterial] = useState<{
@@ -14,7 +16,8 @@ export const GlobalSearch: React.FC = () => {
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     setQuery(val);
-    setResults(globalSearch(val));
+    /* البحث في مواد فرقة الطالب وقسمه بس. */
+    setResults(globalSearch(val, { yearId: profile?.yearId, deptId: profile?.deptId }));
   };
 
   // دالة ذكية لتحويل الروابط إلى روابط قابلة للتضمين داخل iframe

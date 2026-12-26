@@ -13,12 +13,7 @@ import {
   FolderOpen,
   Layers,
 } from 'lucide-react';
-import {
-  year1MechatronicsCourses,
-  year3MechatronicsCourses,
-  year2MechatronicsCourses,
-  year1RenewableCourses,
-} from '../data/collegeData';
+import { subjectSetFor } from '../lib/subjectScope';
 import { Button } from '../components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../contexts/ThemeContext';
@@ -112,19 +107,8 @@ export function CollegeSubjectPage() {
   const { t } = useTranslation();
   const { animationsEnabled } = useTheme();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const getCourseData = (): any => {
-    if (deptId === 'mechatronics') {
-      if (yearId === 'year1') return year1MechatronicsCourses;
-      if (yearId === 'year2') return year2MechatronicsCourses;
-      if (yearId === 'year3') return year3MechatronicsCourses;
-    } else if (deptId === 'renewable') {
-      if (yearId === 'year1') return year1RenewableCourses;
-    }
-    return null;
-  };
-
-  const courses = getCourseData();
+  /* المواد بتيجي من السجل المتحقق: فرقة أو قسم مالوش مجموعة = مفيش مواد. */
+  const courses = subjectSetFor(yearId, deptId)?.semesters ?? null;
 
   if (!courses) {
     return (
@@ -287,7 +271,7 @@ export function CollegeSubjectPage() {
         <TabsContent value="semester1">
           <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-            {courses.semester1.map((course: Record<string, unknown>, index: number) =>
+            {(courses.semester1 as unknown as Record<string, unknown>[]).map((course, index) =>
               renderCourseRow(course, index, 'first')
             )}
           </div>
@@ -296,7 +280,7 @@ export function CollegeSubjectPage() {
         <TabsContent value="semester2">
           <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-            {courses.semester2.map((course: Record<string, unknown>, index: number) =>
+            {(courses.semester2 as unknown as Record<string, unknown>[]).map((course, index) =>
               renderCourseRow(course, index, 'second')
             )}
           </div>

@@ -15,39 +15,20 @@ import {
   ChevronDown,
   ChevronLeft,
 } from 'lucide-react';
-import {
-  collegeData,
-  year1MechatronicsCourses,
-  year1RenewableCourses,
-  year2MechatronicsCourses,
-  year3MechatronicsCourses,
-  type Course,
-} from '../data/collegeData';
+import { collegeData, type Course } from '../data/collegeData';
+import { allSubjectsFor, subjectSetFor } from '../lib/subjectScope';
 import { useTheme } from '../contexts/ThemeContext';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { findDept, findYear } from '../lib/studentProfile';
 import { GlobalSearch } from '../components/Common/GlobalSearch';
 
-/* المواد الموجودة فعلاً في الملفات، مفتاحها فرقة:قسم */
-const COURSE_SETS: Record<string, Record<string, Course[]>> = {
-  'year1:mechatronics': year1MechatronicsCourses,
-  'year1:renewable': year1RenewableCourses,
-  'year2:mechatronics': year2MechatronicsCourses,
-  'year3:mechatronics': year3MechatronicsCourses,
-};
-
-const courseSet = (yearId: string, deptId: string) => COURSE_SETS[`${yearId}:${deptId}`];
+/* المواد بتيجي من سجل واحد (src/lib/subjectScope.ts): مفيش مجموعة لفرقة أو
+   قسم غير متحقق، فاللي مالهوش مواد بيفضل فاضي بدل ما يعرض مواد غيره. */
+const courseSet = (yearId: string, deptId: string) => subjectSetFor(yearId, deptId)?.semesters;
 
 const countCourses = (set?: Record<string, Course[]>) =>
   set ? Object.values(set).reduce((total, list) => total + list.length, 0) : 0;
 
-const subjectsOf = (set?: Record<string, Course[]>) => {
-  if (!set) return [];
-  const seen = new Set<string>();
-  return Object.values(set)
-    .flat()
-    .filter((course) => (seen.has(course.id) ? false : (seen.add(course.id), true)));
-};
 
 const matCount = (n: number) => (n === 1 ? 'مادة' : n === 2 ? 'مادتين' : n <= 10 ? 'مواد' : 'مادة');
 
@@ -87,7 +68,7 @@ export function CollegePage() {
   const myYear = findYear(profile?.yearId ?? null);
   const myDept = findDept(profile?.yearId, profile?.deptId);
   const otherYears = collegeData.filter((year) => year.id !== profile?.yearId);
-  const mySubjects = myYear && myDept ? subjectsOf(courseSet(myYear.id, myDept.id)) : [];
+  const mySubjects = myYear && myDept ? allSubjectsFor(myYear.id, myDept.id) : [];
 
   return (
     <div className="space-y-3 pb-8 pt-1">

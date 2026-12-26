@@ -658,18 +658,26 @@ const normalizeArabic = (text: string): string => {
     .trim();
 };
 
-export const globalSearch = (query: string): SearchResultItem[] => {
+export const globalSearch = (
+  query: string,
+  scope?: { yearId?: string | null; deptId?: string | null }
+): SearchResultItem[] => {
   if (!query || query.trim() === '') return [];
 
   const cleanQuery = normalizeArabic(query);
   const results: SearchResultItem[] = [];
 
   const datasets = [
-    { yearName: 'الفرقة الأولى', deptName: 'ميكاترونكس', data: year1MechatronicsCourses },
-    { yearName: 'الفرقة الأولى', deptName: 'طاقة متجددة', data: year1RenewableCourses },
-    { yearName: 'الفرقة الثانية', deptName: 'ميكاترونكس', data: year2MechatronicsCourses },
-    { yearName: 'الفرقة الثالثة', deptName: 'ميكاترونكس', data: year3MechatronicsCourses }
-  ];
+    { yearId: 'year1', deptId: 'mechatronics', yearName: 'الفرقة الأولى', deptName: 'ميكاترونكس', data: year1MechatronicsCourses },
+    { yearId: 'year1', deptId: 'renewable', yearName: 'الفرقة الأولى', deptName: 'طاقة متجددة', data: year1RenewableCourses },
+    { yearId: 'year2', deptId: 'mechatronics', yearName: 'الفرقة الثانية', deptName: 'ميكاترونكس', data: year2MechatronicsCourses },
+    { yearId: 'year3', deptId: 'mechatronics', yearName: 'الفرقة الثالثة', deptName: 'ميكاترونكس', data: year3MechatronicsCourses }
+  ].filter(
+    /* البحث بيدوّر في مواد فرقة الطالب وقسمه بس. من غير الفلتر ده كان طالب
+       أولى بيلاقي مواد تانية في نتايج بحثه. */
+    (group) =>
+      !scope?.yearId || !scope?.deptId || (group.yearId === scope.yearId && group.deptId === scope.deptId)
+  );
 
   for (const group of datasets) {
     for (const semesterKey of Object.keys(group.data)) {

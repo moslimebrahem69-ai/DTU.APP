@@ -1,13 +1,30 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BookOpenCheck, ExternalLink, FileText } from 'lucide-react';
 import { EXAM_BANK } from '../../data/examBank';
+import { useStudentProfile } from '../../contexts/StudentProfileContext';
+import { findDept, findYear } from '../../lib/studentProfile';
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 
-export function ExamBank() {
+export function ExamBank({ yearId, deptId }: { yearId?: string | null; deptId?: string | null } = {}) {
   const [open, setOpen] = useState<string | null>(null);
   const [visible, setVisible] = useState(10);
   const [picked, setPicked] = useState<Record<string, number>>({});
+  const { profile } = useStudentProfile();
+
+  /* البنك بيتعرض لصاحب فرقته بس: كل مادة في البنك متسجلة من شيتات فرقة وقسم
+     معيّنين، فطالب أولى مايشوفش أسئلة تانية كأنها بتاعته. المواد اللي مالهاش
+     بنك لفرقته ما بتظهرش خالص، مش بتبان رمادية. */
+  const scopeYear = yearId ?? profile?.yearId ?? null;
+  const scopeDept = deptId ?? profile?.deptId ?? null;
+
+  const subjects = useMemo(() => {
+    if (!scopeYear || !scopeDept) return [];
+    return EXAM_BANK.filter((s) => s.yearId === scopeYear && s.deptId === scopeDept);
+  }, [scopeYear, scopeDept]);
+
+  const myYear = findYear(scopeYear);
+  const myDept = findDept(scopeYear, scopeDept);
 
   return (
     <section className="mx-auto mt-4 w-full max-w-[800px]">
@@ -16,10 +33,23 @@ export function ExamBank() {
         <h2 className="text-title font-bold text-ink">بنك الأسئلة من الماتريال</h2>
       </div>
       <p className="mb-2 text-micro leading-relaxed text-muted-ink">
-        أسئلة متسجلة من شيتات المادة نفسها. اللي مش موجود في الملف مش موجود هنا.
+        أسئلة متسجلة من شيتات المادة نفسها، لمواد {myYear?.name ?? 'فرقتك'}
+        {myDept ? ` · ${myDept.name}` : ''} بس. اللي مش موجود في الملف مش موجود هنا.
       </p>
 
-      {EXAM_BANK.map((s) => {
+      {subjects.length === 0 && (
+        <div className="rounded-2xl border border-hair bg-card px-3.5 py-6 text-center">
+          <p className="text-label text-muted-ink">
+            مفيش بنك أسئلة لمواد {myYear?.name ?? 'فرقتك'}
+            {myDept ? ` · ${myDept.name}` : ''} لسه.
+          </p>
+          <p className="mt-1 text-micro leading-relaxed text-muted-ink">
+            بنك الأسئلة بيتجمع من شيتات كل مادة، وبيظهر هنا أول ما أسئلة فرقتك تتسجل.
+          </p>
+        </div>
+      )}
+
+      {subjects.map((s) => {
         const isOpen = open === s.id;
         return (
           <div key={s.id} className="mb-2 overflow-hidden rounded-2xl border border-hair bg-card">

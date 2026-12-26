@@ -1,11 +1,25 @@
 // بنك أسئلة مستخرج من ملفات الماتريال في درايف. كل سؤال متسجل من الملف اللي جه منه.
 export type BankQuestion = { n: number; q: string; o: string[]; sec: string; a?: number };
-export type BankSubject = { id: string; name: string; count: number; source: string; sourceUrl: string; note: string; questions: BankQuestion[] };
+export type BankSubject = {
+  id: string;
+  name: string;
+  /* الفرقة والقسم اللي المادة دي بتاعتهم: البنك ما بيتعرضش لطالب في فرقة
+     تانية، لأن الأسئلة نفسها من شيتات فرقة معينة. */
+  yearId: string;
+  deptId: string;
+  count: number;
+  source: string;
+  sourceUrl: string;
+  note: string;
+  questions: BankQuestion[];
+};
 
 export const EXAM_BANK: BankSubject[] = [
   {
     "id": "plc-mcq",
     "name": "PLC والكلاسيك كنترول",
+    "yearId": "year2",
+    "deptId": "mechatronics",
     "count": 80,
     "source": "اسئلة MCQ ع PLC.pdf",
     "sourceUrl": "https://drive.google.com/file/d/1D4h2FLzqoCHAaeE-GUC1ZRrkn31rXkLY/view",
@@ -897,6 +911,8 @@ export const EXAM_BANK: BankSubject[] = [
 {
   "id": "materials-sheet1",
   "name": "اختيار المواد — شيت عمليات التصنيع",
+  "yearId": "year2",
+  "deptId": "mechatronics",
   "count": 15,
   "source": "شيت (1) اختيار المواد.pdf",
   "sourceUrl": "https://drive.google.com/file/d/1pcJIL82TF-uU6XmJDwHUFwdxd47MgDtJ/view",
@@ -1051,6 +1067,8 @@ export const EXAM_BANK: BankSubject[] = [
 {
   "id": "materials-quiz",
   "name": "اختيار المواد — كويز بالإجابات",
+  "yearId": "year2",
+  "deptId": "mechatronics",
   "count": 10,
   "source": "كويز (بالحل) اختيار المواد.pdf",
   "sourceUrl": "https://drive.google.com/file/d/1svk4u6mw1GHr_7JLJo_HU-BDzgxenLgu/view",
@@ -1166,6 +1184,8 @@ export const EXAM_BANK: BankSubject[] = [
 {
   "id": "hydraulics-sheets",
   "name": "هيدروليك ونيوماتيك — أسئلة الشيتات",
+  "yearId": "year2",
+  "deptId": "mechatronics",
   "count": 43,
   "source": "شيت (1) و(2) و(3) هيدروليك.pdf",
   "sourceUrl": "https://drive.google.com/drive/folders/1n5PXTzqI-ResrQCOFi-UCR-4tsf5vUzg",
@@ -1435,6 +1455,8 @@ export const EXAM_BANK: BankSubject[] = [
 {
   "id": "matlab-sheets",
   "name": "برمجة ماتلاب — أسئلة الشيتات",
+  "yearId": "year2",
+  "deptId": "mechatronics",
   "count": 24,
   "source": "شيت (2) و(3) و(4) ماتلاب.pdf",
   "sourceUrl": "https://drive.google.com/drive/folders/109bUa07gg7Wy421QW2Y4R6EwxDFewAwb",
@@ -1638,6 +1660,8 @@ export const EXAM_BANK: BankSubject[] = [
 {
   "id": "pc-control",
   "name": "أساسيات التحكم بالحاسبات — اختبارات المحاضرات",
+  "yearId": "year2",
+  "deptId": "mechatronics",
   "count": 48,
   "source": "حل اختبار محاضرة (1-10) PC.pdf",
   "sourceUrl": "https://drive.google.com/drive/folders/1-1nMOtW-gl_ydMMeCo0DReKQ086tkKLl",
