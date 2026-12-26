@@ -105,7 +105,11 @@ function AppContent() {
 
   // مزامنة اشتراك الـ Web Push + الاستماع اللحظي للإعلانات الجديدة على مستوى التطبيق
   useEffect(() => {
+    // الاشتراك بيتجدّد لوحده لو الإذن موجود، إلا لو الطالب قفل الإشعارات
+    // بنفسه من الإعدادات (dtu-push-off).
+    const optedOut = localStorage.getItem('dtu-push-off') === '1';
     if (
+      !optedOut &&
       typeof window !== 'undefined' &&
       'Notification' in window &&
       Notification.permission === 'granted'

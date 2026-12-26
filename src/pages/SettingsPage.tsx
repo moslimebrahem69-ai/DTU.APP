@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Check, Moon, Pencil, Sun, Trash2, UserRound } from 'lucide-react';
+import { Bell, BellRing, Check, Moon, Pencil, Sun, Trash2, UserRound } from 'lucide-react';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { ProfileForm } from '../components/Onboarding/ProfileForm';
 import { describeProfile } from '../lib/studentProfile';
+import {
+  pushStatus,
+  showPlatformNotification,
+  subscribeToPushNotifications,
+  unsubscribeFromPushNotifications,
+  type PushStatus,
+} from '../lib/notifications';
+
+const PUSH_OFF_KEY = 'dtu-push-off';
 
 export function SettingsPage() {
   const { profile, save, reset } = useStudentProfile();
@@ -13,6 +22,33 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [push, setPush] = useState<PushStatus>(() => pushStatus());
+  const [pushOff, setPushOff] = useState(() => localStorage.getItem(PUSH_OFF_KEY) === '1');
+  const [pushBusy, setPushBusy] = useState(false);
+
+  const enablePush = async () => {
+    setPushBusy(true);
+    const permission = await subscribeToPushNotifications(profile?.yearId, profile?.deptId);
+    if (permission === 'granted') {
+      localStorage.removeItem(PUSH_OFF_KEY);
+      setPushOff(false);
+      void showPlatformNotification(
+        'إشعارات منصة DTU شغالة ✅',
+        'هيوصلك أي تدريب أو إعلان أو ماتريال جديد على طول.'
+      );
+    }
+    setPush(pushStatus());
+    setPushBusy(false);
+  };
+
+  const disablePush = async () => {
+    setPushBusy(true);
+    await unsubscribeFromPushNotifications();
+    localStorage.setItem(PUSH_OFF_KEY, '1');
+    setPushOff(true);
+    setPush(pushStatus());
+    setPushBusy(false);
+  };
 
   // /settings#edit يفتح الفورم على طول (من كارت البروفايل في القائمة).
   useEffect(() => {
@@ -87,6 +123,61 @@ export function SettingsPage() {
             </div>
           </dl>
         )}
+      </section>
+
+      {/* الإشعارات */}
+      <section className="rounded-2xl border border-hair bg-card">
+        <div className="border-b border-hair px-3.5 py-2.5 text-micro font-semibold text-muted-ink">
+          الإشعارات
+        </div>
+
+        <div className="px-3.5 py-3">
+          <div className="flex items-start gap-2">
+            {push.state === 'granted' && !pushOff ? (
+              <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            ) : (
+              <Bell className="mt-0.5 h-4 w-4 shrink-0 text-muted-ink" />
+            )}
+            <div className="min-w-0">
+              <div className="text-body font-semibold text-ink">
+                {push.state === 'granted' && !pushOff ? 'الإشعارات مفعّلة' : 'إشعارات المنصة'}
+              </div>
+              <p className="mt-0.5 text-micro leading-relaxed text-muted-ink">
+                {push.needsInstall
+                  ? 'عشان توصلك الإشعارات على الآيفون، ضيف المنصة للشاشة الرئيسية الأول: زر المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية»، وبعدها افتحها من الأيقونة وفعّل الإشعارات من هنا.'
+                  : push.unsupportedReason === 'browser'
+                    ? 'المتصفح ده مش بيدعم إشعارات الويب. افتح المنصة من كروم على أندرويد أو سفاري على آيفون (16.4 وأحدث).'
+                    : push.state === 'denied'
+                      ? 'الإشعارات متقفولة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، وبعدها ارجع هنا.'
+                      : push.state === 'granted' && !pushOff
+                        ? 'أي تدريب أو إعلان أو ماتريال جديد هيوصلك إشعار على التليفون، والمنصة مقفولة كمان.'
+                        : 'هنبعتلك أي تدريب أو إعلان أو ماتريال جديد يخص فرقتك وقسمك. مش هتوصلك رسايل دعائية.'}
+              </p>
+            </div>
+          </div>
+
+          {push.state === 'granted' && !pushOff && (
+            <button
+              type="button"
+              onClick={disablePush}
+              disabled={pushBusy}
+              className="mt-2.5 h-9 w-full rounded-xl border border-hair text-label font-medium text-sub transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              {pushBusy ? 'جاري القفل…' : 'اقفل الإشعارات على الجهاز ده'}
+            </button>
+          )}
+
+          {(push.state === 'default' || pushOff) && !push.needsInstall && push.unsupportedReason === null && (
+            <button
+              type="button"
+              onClick={enablePush}
+              disabled={pushBusy}
+              className="mt-2.5 h-10 w-full rounded-xl bg-brand text-label font-semibold text-brand-ink transition-opacity disabled:opacity-60 cursor-pointer"
+            >
+              {pushBusy ? 'جاري التفعيل…' : 'فعّل الإشعارات'}
+            </button>
+          )}
+        </div>
       </section>
 
       {/* المظهر */}

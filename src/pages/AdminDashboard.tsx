@@ -43,6 +43,7 @@ import {
   ShieldCheck,
   CalendarDays,
   Radio,
+  Bell,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Session } from "@supabase/supabase-js";
@@ -123,7 +124,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material";
+type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -230,6 +231,59 @@ export function AdminDashboard() {
   const [filterDept, setFilterDept] = useState("all");
   const [filterSemester, setFilterSemester] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
+
+  // إشعارات الويب: صف في push_outbox = إشعار بيتوزّع على المسجّلين
+  const [notifForm, setNotifForm] = useState({ title: "", body: "", url: "", year: "all", dept: "all" });
+  const [notifBusy, setNotifBusy] = useState(false);
+  const [notifNote, setNotifNote] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [outbox, setOutbox] = useState<
+    Array<{ id: string; title: string; type: string; created_at: string; claimed_at: string | null; sent_at: string | null; result: Record<string, unknown> | null }>
+  >([]);
+
+  const loadOutbox = useCallback(async () => {
+    const { data, error } = await supabase
+      .from("push_outbox")
+      .select("id,title,type,created_at,claimed_at,sent_at,result")
+      .order("created_at", { ascending: false })
+      .limit(8);
+    if (!error && data) setOutbox(data as typeof outbox);
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === "notify") void loadOutbox();
+  }, [activeTab, loadOutbox]);
+
+  const sendNotification = async () => {
+    if (!notifForm.title.trim()) {
+      setNotifNote({ type: "error", text: "اكتب عنوان الإشعار الأول." });
+      return;
+    }
+    setNotifBusy(true);
+    setNotifNote(null);
+    const { error } = await supabase.from("push_outbox").insert([
+      {
+        type: "manual",
+        title: notifForm.title.trim(),
+        body: notifForm.body.trim() || null,
+        url: notifForm.url.trim() || "/",
+        academic_year: notifForm.year === "all" ? null : notifForm.year,
+        department: notifForm.dept === "all" ? null : notifForm.dept,
+      },
+    ]);
+    setNotifBusy(false);
+    if (error) {
+      setNotifNote({
+        type: "error",
+        text: error.message.includes("push_outbox")
+          ? "جدول الإشعارات لسه مش موجود. شغّل docs/sql/push.sql في Supabase الأول."
+          : "مقدرتش أبعت: " + error.message,
+      });
+      return;
+    }
+    setNotifNote({ type: "success", text: "الإشعار اتحط في الطابور وبيتبعت للطلبة دلوقتي." });
+    setNotifForm({ title: "", body: "", url: "", year: "all", dept: "all" });
+    void loadOutbox();
+  };
   const [sortMode, setSortMode] = useState<SortMode>("newest");
 
   const [uploadMode, setUploadMode] = useState<UploadMode>("file");
@@ -1310,7 +1364,7 @@ export function AdminDashboard() {
         </AnimatePresence>
 
         {/* Main Navigation Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-6 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
           <button
             type="button"
             onClick={() => setActiveTab("manage_materials")}
@@ -1370,7 +1424,152 @@ export function AdminDashboard() {
           >
             <PlusCircle className="w-4 h-4 shrink-0" /> رفع ماتريال جديد
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("notify")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "notify"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <Bell className="w-4 h-4 shrink-0" /> إشعار للطلبة
+          </button>
         </div>
+
+        {/* ========================================================= */}
+        {/* TAB: PUSH NOTIFICATIONS */}
+        {/* ========================================================= */}
+        {activeTab === "notify" && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-card rounded-3xl border border-border/50 p-5 sm:p-6 space-y-4"
+          >
+            <div>
+              <h2 className="text-lg font-black flex items-center gap-2">
+                <Bell className="w-5 h-5 text-primary" /> إشعار على تليفونات الطلبة
+              </h2>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                بيوصل للطلبة اللي فعّلوا الإشعارات من الإعدادات. لو حد مقفّلها من المتصفح مش هيوصله حاجة.
+                التدريبات والإعلانات الجديدة بتتبعت لوحدها من غير ما تستخدم الصفحة دي.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="text-[11px] font-bold text-muted-foreground">العنوان</label>
+                <input
+                  type="text"
+                  value={notifForm.title}
+                  onChange={(e) => setNotifForm({ ...notifForm, title: e.target.value })}
+                  placeholder="مثال: ماتريال جديد — ميكانيكا الجوامد"
+                  className="mt-1 w-full bg-accent/20 border border-border/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-muted-foreground">النص</label>
+                <textarea
+                  value={notifForm.body}
+                  onChange={(e) => setNotifForm({ ...notifForm, body: e.target.value })}
+                  rows={2}
+                  placeholder="سطر أو اتنين يوضّحوا الجديد"
+                  className="mt-1 w-full bg-accent/20 border border-border/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-muted-foreground">الرابط اللي يفتح لما يضغط (اختياري)</label>
+                <input
+                  type="text"
+                  value={notifForm.url}
+                  onChange={(e) => setNotifForm({ ...notifForm, url: e.target.value })}
+                  placeholder="/college"
+                  dir="ltr"
+                  className="mt-1 w-full bg-accent/20 border border-border/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] font-bold text-muted-foreground">الفرقة</label>
+                  <select
+                    value={notifForm.year}
+                    onChange={(e) => setNotifForm({ ...notifForm, year: e.target.value })}
+                    className="mt-1 w-full bg-accent/20 border border-border/50 rounded-xl px-3 py-3 text-xs font-bold focus:outline-none"
+                  >
+                    <option value="all">كل الفرق</option>
+                    <option value="year1">الفرقة الأولى</option>
+                    <option value="year2">الفرقة الثانية</option>
+                    <option value="year3">الفرقة الثالثة</option>
+                    <option value="year4">الفرقة الرابعة</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-bold text-muted-foreground">القسم</label>
+                  <select
+                    value={notifForm.dept}
+                    onChange={(e) => setNotifForm({ ...notifForm, dept: e.target.value })}
+                    className="mt-1 w-full bg-accent/20 border border-border/50 rounded-xl px-3 py-3 text-xs font-bold focus:outline-none"
+                  >
+                    <option value="all">كل الأقسام</option>
+                    <option value="mechatronics">ميكاترونكس</option>
+                    <option value="renewable">طاقة متجددة</option>
+                    <option value="it">تكنولوجيا المعلومات</option>
+                    <option value="refrigeration">تبريد وتكييف</option>
+                    <option value="stamping">اسطمبات</option>
+                    <option value="autotronics">أو توترونكس</option>
+                    <option value="waterTreatment">معالجة وتحلية المياه</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={sendNotification}
+                disabled={notifBusy}
+                className="w-full py-3 bg-primary text-primary-foreground rounded-xl text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <Send className="w-4 h-4" /> {notifBusy ? "جاري الإرسال..." : "ابعت الإشعار"}
+              </button>
+
+              {notifNote && (
+                <div
+                  className={`text-xs font-bold rounded-xl px-3 py-2.5 ${
+                    notifNote.type === "success"
+                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                      : "bg-red-500/10 text-red-500"
+                  }`}
+                >
+                  {notifNote.text}
+                </div>
+              )}
+            </div>
+
+            {outbox.length > 0 && (
+              <div className="pt-2 border-t border-border/40 space-y-2">
+                <div className="text-[11px] font-bold text-muted-foreground">آخر الإشعارات</div>
+                {outbox.map((row) => {
+                  const state = row.sent_at ? "اتبعت" : row.claimed_at ? "جاري الإرسال" : "في الطابور";
+                  const sent = row.result && typeof row.result.sent === "number" ? (row.result.sent as number) : null;
+                  const total = row.result && typeof row.result.total === "number" ? (row.result.total as number) : null;
+                  return (
+                    <div key={row.id} className="flex items-center justify-between gap-3 text-xs bg-accent/15 rounded-xl px-3 py-2">
+                      <span className="truncate font-semibold">{row.title}</span>
+                      <span className="shrink-0 text-muted-foreground">
+                        {state}
+                        {sent !== null && total !== null ? ` · ${sent}/${total}` : ""}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </motion.div>
+        )}
 
         {/* ========================================================= */}
         {/* TAB: TRAININGS & EVENTS */}
@@ -1549,6 +1748,25 @@ export function AdminDashboard() {
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifForm({
+                              title: `ماتريال جديد: ${item.title}`,
+                              body: `${item.course_name} · ${YEAR_LABELS[item.academic_year] || item.academic_year}`,
+                              url: item.file_url || "/college",
+                              year: item.academic_year || "all",
+                              dept: item.department || "all",
+                            });
+                            setNotifNote(null);
+                            setActiveTab("notify");
+                          }}
+                          title="نبّه الطلبة عن الماتريال ده"
+                          className="px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        >
+                          <Bell className="w-3.5 h-3.5" /> نبّه
+                        </button>
+
                         <button
                           type="button"
                           onClick={() => setPreviewItem(item)}
