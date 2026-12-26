@@ -893,4 +893,158 @@ export const EXAM_BANK: BankSubject[] = [
       }
     ]
   }
+,
+{
+  "id": "materials-sheet1",
+  "name": "اختيار المواد — شيت عمليات التصنيع",
+  "count": 15,
+  "source": "شيت (1) اختيار المواد.pdf",
+  "sourceUrl": "https://drive.google.com/file/d/1pcJIL82TF-uU6XmJDwHUFwdxd47MgDtJ/view",
+  "note": "١٥ سؤال من شيت عمليات التصنيع في ملف المادة. الملف مفيهوش إجابات، فالصفحة بتعرض السؤال والاختيارات للتدريب. سؤال رقم ١٦ في الملف (مطابقة عمليات الصب بالحالات) سيبته بره لأنه محتاج إجابة مرجعية.",
+  "questions": [
+    {
+      "n": 1,
+      "q": "Technologies that used to transform matter into engineered materials",
+      "o": [
+        "Machining",
+        "forming",
+        "Nanotechnology",
+        "All of the mentioned"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 2,
+      "q": "Which of the following is considered a factor affecting the selection of the manufacturing process?",
+      "o": [
+        "Material type.",
+        "Product shape.",
+        "Product details.",
+        "All of the mentioned"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 3,
+      "q": "Sand casting can be used for very large castings",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 4,
+      "q": "Investment casting can be used for very complex castings.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 5,
+      "q": "Sand casting can be used for thin walls products.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 6,
+      "q": "Pressure die casting gives good reproduction of detail",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 7,
+      "q": "Pressure die casting or investment casting gives the best finish",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 8,
+      "q": "Sand casting can be used for high melting point alloys.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 9,
+      "q": "Manipulative methods include",
+      "o": [
+        "Turning",
+        "Drilling",
+        "forging",
+        "milling"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 10,
+      "q": "The choice of process depends on the geometric form required for the product.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 11,
+      "q": "The cost of all processes increases as the required tolerance is increased.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 12,
+      "q": "Riveted are generally meant to be temporary joints.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 13,
+      "q": "Factors that determine the joining process are",
+      "o": [
+        "Material",
+        "Cost",
+        "component shape",
+        "All of the mentioned"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 14,
+      "q": "Planning and shaping produce the least smooth surfaces.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    },
+    {
+      "n": 15,
+      "q": "The required surface finish and dimensional accuracy have no effect on the choice of process or processes.",
+      "o": [
+        "True",
+        "False"
+      ],
+      "sec": "عمليات التصنيع"
+    }
+  ]
+}
 ];
