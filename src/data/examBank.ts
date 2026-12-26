@@ -1431,4 +1431,207 @@ export const EXAM_BANK: BankSubject[] = [
     }
   ]
 }
+,
+{
+  "id": "matlab-sheets",
+  "name": "برمجة ماتلاب — أسئلة الشيتات",
+  "count": 24,
+  "source": "شيت (2) و(3) و(4) ماتلاب.pdf",
+  "sourceUrl": "https://drive.google.com/drive/folders/109bUa07gg7Wy421QW2Y4R6EwxDFewAwb",
+  "note": "٢٤ مسألة من شيتات ماتلاب (٢ و٣ و٤). شيت (1) سيبته بره لأن مسائله معادلات رياضية والاستخراج النصي بيطلّعها مشوهة، ومش هينفع أعيد كتابتها من غير ما أخمّن. الملفات مفيهاش إجابات.",
+  "questions": [
+    {
+      "n": 1,
+      "q": "If the voltage across a charging capacitor is expressed as v(t) = 10(1 - e^(-0.2t)), use MATLAB to plot the voltage for t = 1:50 seconds with an increment of 1 second.",
+      "o": [],
+      "sec": "شيت (2) ماتلاب",
+      "src": "شيت (2) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
+    },
+    {
+      "n": 2,
+      "q": "Plot the voltage across an electric circuit expressed as v(t) = 5e^(-2t) sin(100t). Use MATLAB to obtain a plot of v(t) for a period of 2 seconds.",
+      "o": [],
+      "sec": "شيت (2) ماتلاب",
+      "src": "شيت (2) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
+    },
+    {
+      "n": 3,
+      "q": "If y = 10(1 - e^(-0.055x)), use MATLAB to plot y versus x for the period 0 to 100.",
+      "o": [],
+      "sec": "شيت (2) ماتلاب",
+      "src": "شيت (2) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
+    },
+    {
+      "n": 4,
+      "q": "Use the MATLAB built-in rand function to define a row vector A of size 1x15, then show how to obtain: the greater element, the smaller element, the elements rearranged in ascending order, the summation of the elements, and the product of the elements.",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 5,
+      "q": "Repeat the previous operations with the MATLAB built-in rand function on a row vector A of size 1x50.",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 6,
+      "q": "Use MATLAB to find the solution of the two linear systems of five equations given in the sheet (the coefficient matrices are in the file).",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 7,
+      "q": "Use MATLAB to calculate: (a) the sum of the series 1, 3, 5, ..., 99; (b) the sum of the series 100, 93, 86, ..., 9, 2; (c) x = 17!/(13! x 14!) + 31!/(19! x 11!).",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 8,
+      "q": "Six resistances are connected in parallel: R1 = 100, R2 = 50, R3 = 150, R4 = 200, R5 = 300, R6 = 250 ohm. Use MATLAB to obtain the equivalent resistance, given 1/Req = 1/R1 + 1/R2 + ...",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 9,
+      "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [2 4 6 8 10], y = [1 2 3 4 5] and z is the 5x5 matrix given in the sheet.",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 10,
+      "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [1 2 3 4], y = [1 2 3 4] and z is the 4x4 matrix given in the sheet.",
+      "o": [],
+      "sec": "شيت (3) ماتلاب",
+      "src": "شيت (3) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
+    },
+    {
+      "n": 11,
+      "q": "Use the MATLAB for-end statement to calculate the area under the curve y = x^2 for x = 0 to x = 5.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 12,
+      "q": "Use the MATLAB for-end statement to calculate the area under the curve y = x^2 + 1 for x = 2 to x = 7.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 13,
+      "q": "Use the MATLAB for-end statement to calculate the summation of the series 1, 3, 5, ..., 99.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 14,
+      "q": "Use the MATLAB for-end statement to calculate the product of the series 1, 3, 5, ..., 99.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 15,
+      "q": "Use MATLAB SIMULINK to create a model that compares two constants. The model output should be 1 if constant1 is greater than constant2.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 16,
+      "q": "Create a MATLAB SIMULINK model to generate a square wave with an amplitude of 10 from a rectified sinusoidal waveform.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 17,
+      "q": "Create a MATLAB SIMULINK model to generate a pulse width modulation signal from a sinusoidal waveform.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 18,
+      "q": "Create a MATLAB SIMULINK model to obtain the integration of a sinusoidal waveform, with the input signal and its integration viewed on the same figure.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 19,
+      "q": "Create a MATLAB SIMULINK model to obtain the differentiation of a sinusoidal waveform, with the input signal and its differentiation viewed on the same figure.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 20,
+      "q": "Create a MATLAB SIMULINK model to build a sinusoidal waveform from the basic SIMULINK blocks.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 21,
+      "q": "Create a MATLAB SIMULINK model to obtain the current through an RL circuit where R = 10 ohm and L = 0.3 H, connected to a DC supply of 100 V.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 22,
+      "q": "Create a MATLAB SIMULINK model to obtain the current through an RLC circuit where R = 10 ohm, L = 0.3 H and C = 100 uF, connected to a DC supply of 100 V.",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 23,
+      "q": "Create a MATLAB SIMULINK model to obtain the current through an RL circuit where R = 10 ohm and L = 0.3 H, connected to a sinusoidal voltage v(t) = 100 sin(314t + 20).",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    },
+    {
+      "n": 24,
+      "q": "Create a MATLAB SIMULINK model to obtain the current through an RLC circuit where R = 10 ohm, L = 0.3 H and C = 100 uF, connected to a sinusoidal voltage v(t) = 100 sin(314t + 20).",
+      "o": [],
+      "sec": "شيت (4) ماتلاب",
+      "src": "شيت (4) ماتلاب",
+      "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
+    }
+  ]
+}
 ];
