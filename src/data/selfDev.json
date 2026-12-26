@@ -187,7 +187,7 @@
       "title": "سُكُون مع كريم",
       "channel": "Kareem Esmail",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 6,
       "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj_J1c6nxxPU-FVmYYqLJbSp",
       "language": "ar",
@@ -199,7 +199,7 @@
       "title": "بهدوء مع كريم اسماعيل",
       "channel": "Kareem Esmail",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 38,
       "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj-KbCAvgK4VyHXfTJQXA7wx",
       "language": "ar",
@@ -211,7 +211,7 @@
       "title": "KE PODCAST",
       "channel": "Kareem Esmail",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 6,
       "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj9uyvneA5I4LWjgxtYcOvId",
       "language": "ar",
@@ -223,7 +223,7 @@
       "title": "Podcast | بودكاست بتعرفوا شو ؟",
       "channel": "Aya Abassi",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 4,
       "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXN2f5DvED9nqQIVAOtxnYb",
       "language": "ar",
@@ -235,7 +235,7 @@
       "title": "بودكاست ليوان مع آية العباسي | من انتاج القدس البوصلة",
       "channel": "Aya Abassi",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 8,
       "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXvYE2xI5yYGYF_VZaLzLrB",
       "language": "ar",
@@ -247,7 +247,7 @@
       "title": "تبسيط الحياة | Minimalism",
       "channel": "Aya Abassi",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 9,
       "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgWQD-fKW-jMc7ea_OGERFW6",
       "language": "ar",
@@ -259,7 +259,7 @@
       "title": "👩🏽‍🌾يوميات آية",
       "channel": "Aya Abassi",
       "dept": "podcast",
-      "subject": "بودكاست وحوارات",
+      "subject": "الحوارات العميقة والثقافة",
       "videos": 25,
       "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXVPeRrxyK5W_a7Rk2P6BZq",
       "language": "ar",
@@ -721,6 +721,414 @@
       "language": "ar",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/7hlXvCqaps0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLEBlCt2prQQQ",
+      "title": "مواسم العبادات",
+      "channel": "وعي",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLEBlCt2prQQQ",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/B9ysqlrrBwY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLCpK4282MCT8Yw6cEFzXciS2zm_aVUa8S",
+      "title": "سلسلة الصحابة",
+      "channel": "وعي",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLCpK4282MCT8Yw6cEFzXciS2zm_aVUa8S",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FAItItkSuVU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLA4-YB8WmU_0",
+      "title": "سلسلة رحلة الخلود",
+      "channel": "فاهم بودكاست",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLA4-YB8WmU_0",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/r02p3K4Fhw0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLYkrZVlXbvtM",
+      "title": "سوالف ماضي 📼 | مصطفى ماضي",
+      "channel": "خطوة | Khatwa",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLYkrZVlXbvtM",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/2wREKqQoLgw/maxresdefault.jpg"
+    },
+    {
+      "id": "PLEgn1wfeLINk",
+      "title": "هيل وزعفران 🥘 | تبارك القزّاز",
+      "channel": "خطوة | Khatwa",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLEgn1wfeLINk",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/IOfm0QFsLd4/maxresdefault.jpg"
+    },
+    {
+      "id": "PL51-LOEpsNuQu42CDL38J9yUCfBni2dEm",
+      "title": "منارات بودكاست",
+      "channel": "منارات - Manarat",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PL51-LOEpsNuQu42CDL38J9yUCfBni2dEm",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/etXCZxe3Od8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLwWK-Uc2YusFFtrERJP7kVm6rvBdwxa8e",
+      "title": "مجالس السيرة النبوية",
+      "channel": "مجالس القرآن والسيرة",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLwWK-Uc2YusFFtrERJP7kVm6rvBdwxa8e",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Sv536Xfxe8U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLwWK-Uc2YusH_9dwKF7rEX0amPHAHJBdn",
+      "title": "المجالس القرآنية",
+      "channel": "مجالس القرآن والسيرة",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLwWK-Uc2YusH_9dwKF7rEX0amPHAHJBdn",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/c6LrHuXvQd4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLPXi7Vao8IylB-u_yL-S2wWztvRxwiA0H",
+      "title": "بودكاست مع الرسول ﷺ",
+      "channel": "مكتبة استديو",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLPXi7Vao8IylB-u_yL-S2wWztvRxwiA0H",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/o_-ZszCyek8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLPXi7Vao8IynChYMWaJIOAlVN4c9MHa-0",
+      "title": "بودكاست رفوف",
+      "channel": "مكتبة استديو",
+      "dept": "podcast",
+      "subject": "الدين والوعي وتزكية النفس",
+      "videos": 48,
+      "url": "https://www.youtube.com/playlist?list=PLPXi7Vao8IynChYMWaJIOAlVN4c9MHa-0",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/twozvAUO6Qg/maxresdefault.jpg"
+    },
+    {
+      "id": "PLHLHbLmnLfaMa9vuKwAZ7qaAcdder0v3M",
+      "title": "بودكاست مهــــارات - Maharat Podcast",
+      "channel": "Maddar مدار",
+      "dept": "podcast",
+      "subject": "تطوير الذات والإنتاجية والدراسة",
+      "videos": 38,
+      "url": "https://www.youtube.com/playlist?list=PLHLHbLmnLfaMa9vuKwAZ7qaAcdder0v3M",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/_Mmkf0H1ZX8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLHWFdqV6LNLyop_1Z2bU1HsQJS-et1iyZ",
+      "title": "Shahin ShowCast | شاهين شوكاست",
+      "channel": "Ahmed Shahin",
+      "dept": "podcast",
+      "subject": "تطوير الذات والإنتاجية والدراسة",
+      "videos": 73,
+      "url": "https://www.youtube.com/playlist?list=PLHWFdqV6LNLyop_1Z2bU1HsQJS-et1iyZ",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/MdRxLHlJdpo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDCy9MmeduyJLAD-Sp01G04uqJQVcCUSr",
+      "title": "المصطبة Podcasts",
+      "channel": "المصطبة - El-Mastaba",
+      "dept": "podcast",
+      "subject": "تطوير الذات والإنتاجية والدراسة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLDCy9MmeduyJLAD-Sp01G04uqJQVcCUSr",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/os-tBARL_K0/hqdefault.jpg"
+    },
+    {
+      "id": "PLZ-7OnnvHRAY",
+      "title": "Mini episodes",
+      "channel": " Mindset with Youssef Sabry",
+      "dept": "podcast",
+      "subject": "تطوير الذات والإنتاجية والدراسة",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLZ-7OnnvHRAY",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/iInTeXPrz1A/maxresdefault.jpg"
+    },
+    {
+      "id": "PL7oUBfFaaMGQn2LE0fuVPjQ7J0LNXGTiR",
+      "title": "حلقات تهمّك وأنت في البيت",
+      "channel": "بودكاست بدون ورق",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PL7oUBfFaaMGQn2LE0fuVPjQ7J0LNXGTiR",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/-i1uF3pa0oI/maxresdefault.jpg"
+    },
+    {
+      "id": "PL7oUBfFaaMGQceA_az_65GSLJrbQg4e0Z",
+      "title": "التربية والأسرة: بناء الإنسان",
+      "channel": "بودكاست بدون ورق",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PL7oUBfFaaMGQceA_az_65GSLJrbQg4e0Z",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/jWpLUwGT0bM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLTinW9fIleAQ",
+      "title": "#بودكاست_أبجورة الموسم الرابع",
+      "channel": "Abajora Podcast",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLTinW9fIleAQ",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Mhs_FqouJrI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBoJ0TxfBKOz6dliwii-Hcq-4W_268AYy",
+      "title": "#بودكاست_أبجورة الموسم الثاني",
+      "channel": "Abajora Podcast",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PLBoJ0TxfBKOz6dliwii-Hcq-4W_268AYy",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/IUxtsHJXzaU/maxresdefault.jpg"
+    },
+    {
+      "id": "PL5nS8TkbDMtL7h6XvntJN4l9kaRBdPG0z",
+      "title": "إهدنا السراط المستقيم 🤲🏼",
+      "channel": "محفوف",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PL5nS8TkbDMtL7h6XvntJN4l9kaRBdPG0z",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/am6jfmu7E_M/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfEGFytmbwQA",
+      "title": "بودكاست جلاس روم – الموسم الأول",
+      "channel": "GLASSROOM جلاس روم",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLfEGFytmbwQA",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FV3uuPJfYkU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBZ4qJRtXH4w",
+      "title": "بودكاست جلاس روم – الموسم الأول",
+      "channel": "GLASSROOM جلاس روم",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLBZ4qJRtXH4w",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FV3uuPJfYkU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLQgUlAXIQkG0",
+      "title": "Animal World",
+      "channel": "El-Podcasters - البودكاسترز",
+      "dept": "podcast",
+      "subject": "الحوارات العميقة والثقافة",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLQgUlAXIQkG0",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/pdOOYX2vk3w/maxresdefault.jpg"
+    },
+    {
+      "id": "PLUZHHc9umGeo",
+      "title": "El Mal El Halal | المال الحلال",
+      "channel": "المال الحلال - El Mal El Halal",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 28,
+      "url": "https://www.youtube.com/playlist?list=PLUZHHc9umGeo",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/K9mLPWMYiD0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGbxGY-fSYsU",
+      "title": "Magdy Shehata | حلقة مجدي شحاتة | الموسم الثالث",
+      "channel": "المال الحلال - El Mal El Halal",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLGbxGY-fSYsU",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/xZbQn2QVbrY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLBKlkWTdXoY4",
+      "title": "CEO Level Podcast - Narrative Summit 2026",
+      "channel": "Almal TV",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLBKlkWTdXoY4",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/MOr6lf4bTWM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLQb8AopeNARE",
+      "title": "CEO Level Season 6",
+      "channel": "Almal TV",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLQb8AopeNARE",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/G_-ENbr2tvM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLe7PcLUegVXNe7Uj0kph8B4d2b83AEpeU",
+      "title": "بودكاست 360 | تحليل سياسي",
+      "channel": "Podcast 360",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLe7PcLUegVXNe7Uj0kph8B4d2b83AEpeU",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/BfpKx8TUjMo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVvvPs7Sj_2f61h5q_C8K0aaQh1YRzaeN",
+      "title": "microsoft",
+      "channel": "‫سوالف بزنس منى المسكري (‪Swalif Business‬‏)‬‎",
+      "dept": "podcast",
+      "subject": "البزنس وريادة الأعمال",
+      "videos": 48,
+      "url": "https://www.youtube.com/playlist?list=PLVvvPs7Sj_2f61h5q_C8K0aaQh1YRzaeN",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/6E3eC2HfQJ0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLbVlbHug33Jk",
+      "title": "مذاكرة وامتحانات",
+      "channel": "همسة تغيير",
+      "dept": "podcast",
+      "subject": "الصحة النفسية والعلاقات",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLbVlbHug33Jk",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/D77CbSsB0ao/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGEyRB4BkUZI",
+      "title": "شرح أوامر Linux",
+      "channel": "كلام في البرمجة",
+      "dept": "podcast",
+      "subject": "التقنية والمهارات المهنية",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLGEyRB4BkUZI",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/wS8UW5vySB8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLJHP18HSdjsZ_AjWLSGARRltDJbBWR9KH",
+      "title": "Symfony 8 - Rest API 2026 بالعربي",
+      "channel": "كلام في البرمجة",
+      "dept": "podcast",
+      "subject": "التقنية والمهارات المهنية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLJHP18HSdjsZ_AjWLSGARRltDJbBWR9KH",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/xTYaoggpjTc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLuYv10juEeNIBfgyAtHJNO0vQbJVbLxN4",
+      "title": "season 4",
+      "channel": "Matab el20 - مطب العشرين",
+      "dept": "podcast",
+      "subject": "التقنية والمهارات المهنية",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLuYv10juEeNIBfgyAtHJNO0vQbJVbLxN4",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/x8UgofzLqv8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLuYv10juEeNIsZzgp3TUB6fc_q8Pti5UP",
+      "title": "الموسم الثالث - season 3",
+      "channel": "Matab el20 - مطب العشرين",
+      "dept": "podcast",
+      "subject": "التقنية والمهارات المهنية",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLuYv10juEeNIsZzgp3TUB6fc_q8Pti5UP",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/G1pKEMDtSQM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLDN8vU_ZehsU8UAW7BjJ3bRZMwMfc87mt",
+      "title": "ملخص كتب الثراء",
+      "channel": "Ali Muhammad Ali",
+      "dept": "podcast",
+      "subject": "التقنية والمهارات المهنية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsU8UAW7BjJ3bRZMwMfc87mt",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/SzhK7Q-pY0U/maxresdefault.jpg"
     }
   ],
   "channels": {
@@ -787,6 +1195,98 @@
     "Alaa Hamed - علاء حامد": {
       "name": "Alaa Hamed - علاء حامد",
       "avatar": "https://yt3.googleusercontent.com/obex1h9M4mc53j_RrQneIgouB814L2jvxusQBJ1wF7i-DQ3Q86JOt3NxDvZJ9YqAxZenlV53=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "وعي": {
+      "name": "وعي",
+      "avatar": "https://yt3.googleusercontent.com/CKqsDzH5ocpGeZ02mhxtIMkcl3nmoDE7DpEc7B1GV9Ep8rmWWUmQGfnsnSjXf0saruVwgp95P_c=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "فاهم بودكاست": {
+      "name": "فاهم بودكاست",
+      "avatar": "https://yt3.googleusercontent.com/UGcuE6niVr5GTJ6W_bqKltzDd2WYI041p5bXufQSionkuquqpE1_w22ZmfMmhFvyjTBe1YKi9A=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "خطوة | Khatwa": {
+      "name": "خطوة | Khatwa",
+      "avatar": "https://yt3.googleusercontent.com/KhbhXA3CMMWaTTRv__P37YdfUKwkOrNEAlUJxXU9JaR3X-t_1FgJRbHnG4SzPbcAUC2nTk_ZXg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "منارات - Manarat": {
+      "name": "منارات - Manarat",
+      "avatar": "https://yt3.googleusercontent.com/UCQaedqoDHhcKaKCJ3vXAzStVNmLbBznUknYe_qhZPIIh0ZU6zjBbYQF5RiYhKApDx3RqZjp=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "مجالس القرآن والسيرة": {
+      "name": "مجالس القرآن والسيرة",
+      "avatar": "https://yt3.googleusercontent.com/TwsslsyUAlzwxp0r1SL92Df90OK-M9glQESvSdndCE7PXkDWSupRHH8LpI5IW3UDaXkJslrxzA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "مكتبة استديو": {
+      "name": "مكتبة استديو",
+      "avatar": "https://yt3.googleusercontent.com/kZSEvFlUMTluYFHoldd_WGF6-PzNkEAD6xffCeN6HtVfUdaV0Cua0ysA6_s_-XI2795KeAfB=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Maddar مدار": {
+      "name": "Maddar مدار",
+      "avatar": "https://yt3.googleusercontent.com/L77Ftb1pWpjqHuk6q0Vt3Zb52lP-4mH4AYbrTC-5MjkUgqm27rtqPF-8FUDvnA9kVJ1osZfylDY=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Ahmed Shahin": {
+      "name": "Ahmed Shahin",
+      "avatar": "https://yt3.googleusercontent.com/kZkWGphKthqqMoTsSifEOlNFVjOHy0_lm_wRT9TTIKWp_8BgqAFnSXE9R18itqUjGIGq9mMGOrc=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "المصطبة - El-Mastaba": {
+      "name": "المصطبة - El-Mastaba",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lx8V6zyoV2zTIasbI5OU3Zv8RONgWgCpAp92xrUJJ2DF8=s176-c-k-c0x00ffffff-no-rj"
+    },
+    " Mindset with Youssef Sabry": {
+      "name": " Mindset with Youssef Sabry",
+      "avatar": "https://yt3.googleusercontent.com/FmZWqop8AZ8j0LMfZw6t70kQd2S_q3TC0ep-U7q0Qt5rYFTqsOn-6zGCmid_sTBC8j0noQjUGg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "بودكاست بدون ورق": {
+      "name": "بودكاست بدون ورق",
+      "avatar": "https://yt3.googleusercontent.com/0-Zfkk-eQom9oa07PUtWemXngKsS9FprWdXMamMJJY5m0PRA0XGkoD0l0MGWV-rzOEjwcaLmYQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Abajora Podcast": {
+      "name": "Abajora Podcast",
+      "avatar": "https://yt3.googleusercontent.com/LCO5Fjv36ANs7comIo7QNZ2AccgPmdEDOL87--qDY4g2-fgvVMA-Udi2QNL1y1w6GWT8YMPB=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "محفوف": {
+      "name": "محفوف",
+      "avatar": "https://yt3.googleusercontent.com/KJQ9kH68j8JKGt3C69qVuiuV6YN-mb7IJUJ8Y2hsvgNPRRtasg2Y_SDhmVWxuUXS3r4hpxp6oQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "GLASSROOM جلاس روم": {
+      "name": "GLASSROOM جلاس روم",
+      "avatar": "https://yt3.googleusercontent.com/-LjA71OfEMw40_db6w4y2gBaiUJ9zJv6FYjWZveVajSzf8BvEuO-OOODAyF5nDPr53pTNb0DsQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "El-Podcasters - البودكاسترز": {
+      "name": "El-Podcasters - البودكاسترز",
+      "avatar": "https://yt3.googleusercontent.com/72If2qXVgcNUkABexgODwcXVZ2wxZJTC-cqm-HvfQfc6qz4845FWBCLiZmIf0CiMWnl9LI8sCw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "المال الحلال - El Mal El Halal": {
+      "name": "المال الحلال - El Mal El Halal",
+      "avatar": "https://yt3.googleusercontent.com/AUz9YLBNidfzAcH-0tCIvtj73pa1puLAsIgKWRIrIWLdYmvjcgl3wJPdvWM9MBL5p1K2Germ02A=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Almal TV": {
+      "name": "Almal TV",
+      "avatar": "https://yt3.googleusercontent.com/-vADTIPZpm4DQIp8wy-OMUkk5ns1-t41mAk4b6MkmaEk7IaccQbDBwOCDjIghZXIlRIWzoEyOg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Podcast 360": {
+      "name": "Podcast 360",
+      "avatar": "https://yt3.googleusercontent.com/5T7yKKnLL2VaDkIypd4pgF9VEiymfk3YXR9BgH2QL4UwK9F8Nr4Z1_c4L-z6he_KudEBuy90eg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "‫سوالف بزنس منى المسكري (‪Swalif Business‬‏)‬‎": {
+      "name": "‫سوالف بزنس منى المسكري (‪Swalif Business‬‏)‬‎",
+      "avatar": "https://yt3.googleusercontent.com/wHY2iecvKMHa__SRx4xEtInT4bdUq9UchG9lurRs2b8-aTitZfzYf9wer6JHN2dprQZBZMvJ6Q=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "همسة تغيير": {
+      "name": "همسة تغيير",
+      "avatar": "https://yt3.googleusercontent.com/Ge-onhFvlVXMBmPsnz0ujM2ci9jpkK9OhTrfKvguHJtA6MQpv_Vhe_h1ktkIcRIfvPLLKnSRIw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "كلام في البرمجة": {
+      "name": "كلام في البرمجة",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nZlaINZtfwcVklZikcBIrEBRwNlmuKs9gI0mH-DhPwHA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Matab el20 - مطب العشرين": {
+      "name": "Matab el20 - مطب العشرين",
+      "avatar": "https://yt3.googleusercontent.com/vqnEfprBtwvsI2S8sXBgjWJ8sjlUB9UPX_8NFViqq_G55ACuCMeFpbAwBgL9URTZhvdYoyPem1k=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Ali Muhammad Ali": {
+      "name": "Ali Muhammad Ali",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kkdSdbOka4IhpY_yuS31a5icElOLsxzAbiHn5z0PGdEok=s176-c-k-c0x00ffffff-no-rj"
     }
   }
 }

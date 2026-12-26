@@ -488,7 +488,7 @@ export function YouTubePage() {
 
             {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده. */}
             <div
-              className={`${section === 'podcast' ? 'hidden' : 'flex'} mt-1.5 snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+              className="flex mt-1.5 snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
             >
               <span className="w-2 shrink-0" aria-hidden />
