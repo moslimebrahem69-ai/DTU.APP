@@ -180,7 +180,7 @@ export function SchedulePage() {
     SCHEDULE_OWNER_YEAR === profile?.yearId && SCHEDULE_OWNER_DEPT === profile?.deptId;
 
   const days = selectedDay === 'ALL' ? DAYS_MAP : DAYS_MAP.filter((d) => d.key === selectedDay);
-  const totalSlots = filteredSchedule.length;
+  const totalSlots = scheduleIsProfileYear ? filteredSchedule.length : 0;
 
   return (
     <div className="mx-auto max-w-3xl space-y-3 pb-4">
@@ -188,7 +188,7 @@ export function SchedulePage() {
         ref={scheduleRef}
         yearLabel={yearLabel}
         deptLabel={deptLabel}
-        scheduleData={SCHEDULE_DATA}
+        scheduleData={scheduleIsProfileYear ? SCHEDULE_DATA : []}
         periods={PERIODS}
       />
 
@@ -198,10 +198,12 @@ export function SchedulePage() {
           <div>
             <h1 className="text-head font-bold text-ink">الجدول</h1>
             <p className="mt-0.5 text-label text-sub">
-              {yearLabel} · {deptLabel} · {countLabel(totalSlots, SLOT_FORMS)}
+              {yearLabel} · {deptLabel}
+              {scheduleIsProfileYear ? ` · ${countLabel(totalSlots, SLOT_FORMS)}` : ''}
             </p>
           </div>
 
+          {scheduleIsProfileYear && (
           <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
@@ -213,17 +215,29 @@ export function SchedulePage() {
               <Download className={`h-3.5 w-3.5 ${isDownloading ? 'animate-pulse' : ''}`} />
             </button>
           </div>
+          )}
         </div>
 
         {/* سطر واحد صادق بدل سويتشر بيدّعي إنه بيغيّر الجدول */}
         <p className="mt-1.5 text-micro leading-relaxed text-muted-ink">
           {scheduleIsProfileYear
             ? 'ده جدول الفرقة العام — المحاضرات والسكاشن كلها مع بعض، مش مقسوم بالسكشن.'
-            : `الجدول المتاح على المنصة دلوقتي هو جدول ${SCHEDULE_OWNER_LABEL} لكل السكاشن، ولسه مفيش جدول مسجّل لفرقتك.`}
+            : `مفيش جدول مسجّل لفرقتك (${yearLabel} · ${deptLabel}) لسه. الجدول المتاح على المنصة هو جدول ${SCHEDULE_OWNER_LABEL}، وبيظهر لطلبة الفرقة دي بس.`}
         </p>
       </div>
 
+      {!scheduleIsProfileYear && (
+        <div className="rounded-2xl border border-hair bg-card px-3.5 py-8 text-center">
+          <p className="text-label font-semibold text-ink">مفيش جدول لفرقتك لسه</p>
+          <p className="mt-1 text-micro leading-relaxed text-muted-ink">
+            جدول المحاضرات والسكاشن بيتسجل فرقة فرقة. أول ما جدول {yearLabel} · {deptLabel} يتسجل هتلاقيه هنا،
+            ومتقدر تنزّله صورة.
+          </p>
+        </div>
+      )}
+
       {/* شريط الأيام: التحكم الأساسي */}
+      {scheduleIsProfileYear && (
       <div className="sticky top-14 z-10 -mx-0.5 bg-background/95 px-0.5 py-1 backdrop-blur">
         <div className="flex items-center gap-1">
           <div
@@ -275,7 +289,9 @@ export function SchedulePage() {
         </div>
       </div>
 
+      )}
       {/* الأيام كخط زمني */}
+      {scheduleIsProfileYear && (
       <div className="space-y-3">
         {days.map((d, index) => {
           const dayItems = filteredSchedule
@@ -311,8 +327,7 @@ export function SchedulePage() {
           );
         })}
       </div>
-
-
+      )}
     </div>
   );
 }
