@@ -57,19 +57,6 @@ const STUDY_TOOLS = [
   { name: 'AutoCAD', note: 'الرسم الهندسي ثنائي الأبعاد' },
 ];
 
-function StatTile({ value, label, Icon }: { value: number | null; label: string; Icon: typeof Layers }) {
-  if (value === null) return null;
-  return (
-    <div className="rounded-2xl border border-hair bg-card px-3 py-2.5">
-      <div className="flex items-center gap-1.5 text-muted-ink">
-        <Icon className="h-3 w-3" />
-        <span className="text-[10px] font-semibold">{label}</span>
-      </div>
-      <p className="mt-1 text-title font-bold tabular-nums text-ink">{value.toLocaleString('ar-EG')}</p>
-    </div>
-  );
-}
-
 export function AboutPage() {
   const { t } = useTranslation();
   const [trainings, setTrainings] = useState<number | null>(null);
@@ -109,7 +96,7 @@ export function AboutPage() {
             </span>
           </div>
 
-          <div className="min-w-0 text-center sm:text-start">
+          <div className="min-w-0 flex-1 text-center sm:text-start">
             <h1 className="text-[28px] font-bold leading-tight text-ink sm:text-[34px]">{t('aboutBuilder')}</h1>
             <p className="mt-1.5 flex items-center justify-center gap-1.5 text-label font-semibold text-brand sm:justify-start">
               <GraduationCap className="h-3.5 w-3.5" />
@@ -121,17 +108,29 @@ export function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
 
-      {/* أرقام حقيقية من الداتا */}
-      <section className="mt-3">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          <StatTile value={COUNTS.platforms} label="منصة تعليمية" Icon={Layers} />
-          <StatTile value={COUNTS.courses} label="كورس على يوتيوب" Icon={PlayCircle} />
-          <StatTile value={COUNTS.channels} label="قناة متحقق منها" Icon={Youtube} />
-          <StatTile value={COUNTS.questions} label="سؤال في بنك الأسئلة" Icon={ListChecks} />
-          <StatTile value={trainings} label="تدريب منشور" Icon={CalendarDays} />
-          <StatTile value={COUNTS.directory} label="مدخل في الدليل" Icon={MapPin} />
+        {/* أرقام حقيقية من الداتا، محسوبة وقت البناء */}
+        <div className="relative grid grid-cols-2 gap-px border-t border-hair bg-hair sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            { v: COUNTS.platforms, l: 'منصة تعليمية', I: Layers },
+            { v: COUNTS.courses, l: 'كورس على يوتيوب', I: PlayCircle },
+            { v: COUNTS.channels, l: 'قناة متحقق منها', I: Youtube },
+            { v: COUNTS.questions, l: 'سؤال في بنك الأسئلة', I: ListChecks },
+            { v: trainings, l: 'تدريب منشور', I: CalendarDays },
+            { v: COUNTS.directory, l: 'مدخل في الدليل', I: MapPin },
+          ]
+            .filter((x) => x.v !== null)
+            .map(({ v, l, I }) => (
+              <div key={l} className="bg-card px-3 py-3 text-center sm:text-start">
+                <div className="flex items-center justify-center gap-1.5 text-muted-ink sm:justify-start">
+                  <I className="h-3 w-3" />
+                  <span className="text-[10px] font-semibold">{l}</span>
+                </div>
+                <p className="mt-1 text-[22px] font-bold leading-none tabular-nums text-ink">
+                  {(v as number).toLocaleString('ar-EG')}
+                </p>
+              </div>
+            ))}
         </div>
       </section>
 
@@ -225,8 +224,8 @@ export function AboutPage() {
         <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {STUDY_TOOLS.map((tool) => (
             <div key={tool.name} className="rounded-xl bg-canvas px-2.5 py-2">
-              <p className="text-label font-semibold text-ink" dir="ltr">
-                {tool.name}
+              <p className="text-label font-semibold text-ink">
+                <span dir="ltr">{tool.name}</span>
               </p>
               <p className="mt-0.5 text-micro leading-relaxed text-muted-ink">{tool.note}</p>
             </div>
