@@ -4419,6 +4419,106 @@
       "videos": 6,
       "url": "https://www.youtube.com/playlist?list=PLBZBJbE_rGRX34xJpiFrEz0jKLx53Ph_Q",
       "thumbnail": "https://i.ytimg.com/vi/mElVGah7Epg/maxresdefault.jpg"
+    },
+    {
+      "id": "PLShXQqBK0QEvd3ariQi0ySU3IPg4wF0YQ",
+      "title": "أساسيات الطاقة الشمسية الكهروضوئية",
+      "channel": "عالم الطاقة المتجددة مع المهندس ضياء",
+      "dept": "renewable",
+      "subject": "الطاقة الشمسية وتصميم المنظومات",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLShXQqBK0QEvd3ariQi0ySU3IPg4wF0YQ",
+      "thumbnail": "https://i.ytimg.com/vi/_-4cuYAm9g8/hqdefault.jpg"
+    },
+    {
+      "id": "PLUw5DqwmwXGo",
+      "title": "دورة في الانفيرترات الشمسية - المستوى الأول",
+      "channel": "عالم الطاقة المتجددة مع المهندس ضياء",
+      "dept": "renewable",
+      "subject": "الطاقة الشمسية وتصميم المنظومات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLUw5DqwmwXGo",
+      "thumbnail": "https://i.ytimg.com/vi/b8QCtrl1u8s/maxresdefault.jpg"
+    },
+    {
+      "id": "PLKni-m2Qe57kcKLdPMUcIQn-WvBpB4VVW",
+      "title": "حسابات انظمة الطاقة الشمسية المعزولة عن الشبكة Off-Grid PV System / Off-Grid PV systems calculations",
+      "channel": "FUTURE SOLAR TECHNOLOGY ",
+      "dept": "renewable",
+      "subject": "الطاقة الشمسية وتصميم المنظومات",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLKni-m2Qe57kcKLdPMUcIQn-WvBpB4VVW",
+      "thumbnail": "https://i.ytimg.com/vi/tvwR2tdIwi4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLdKNndwAKMkw",
+      "title": "سلسلة تعلم الطاقة الشمسية من الصفر حتى الاحتراف",
+      "channel": "الإبداع المتميز للطاقة الشمسية",
+      "dept": "renewable",
+      "subject": "الطاقة الشمسية وتصميم المنظومات",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLdKNndwAKMkw",
+      "thumbnail": "https://i.ytimg.com/vi/3R34s0e4N3Y/maxresdefault.jpg"
+    },
+    {
+      "id": "PL_Uul33qxGzJ5Pzgd4gIOYD7FCP7Lt3IF",
+      "title": "Solar power system",
+      "channel": "Ak Electric DIY",
+      "dept": "renewable",
+      "subject": "الطاقة الشمسية وتصميم المنظومات",
+      "videos": 69,
+      "url": "https://www.youtube.com/playlist?list=PL_Uul33qxGzJ5Pzgd4gIOYD7FCP7Lt3IF",
+      "thumbnail": "https://i.ytimg.com/vi/a4y91Es_IQA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5oKEhE_D3UVbKWwml8o8_Fu",
+      "title": "دورة التصميم الالكتروني المحترف كاملة",
+      "channel": "Walid Issa",
+      "dept": "renewable",
+      "subject": "الكهرباء الأساسية والقوى وإلكترونيات القدرة",
+      "videos": 78,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5oKEhE_D3UVbKWwml8o8_Fu",
+      "thumbnail": "https://i.ytimg.com/vi/it3qZxGRDXg/maxresdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5rr-JuXDuI335sJJ37curM8",
+      "title": "شرح متحكم PID",
+      "channel": "Walid Issa",
+      "dept": "renewable",
+      "subject": "الكهرباء الأساسية والقوى وإلكترونيات القدرة",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5rr-JuXDuI335sJJ37curM8",
+      "thumbnail": "https://i.ytimg.com/vi/C9ql2dwtIdQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAxDCCpR4lyHSgenMH82NSn-TJhFCgTBU",
+      "title": "دورة طاقة الرياح",
+      "channel": "ELEtorial",
+      "dept": "renewable",
+      "subject": "الأنظمة الهيدروليكية والتوربينات وطاقة الرياح والنمذجة",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLAxDCCpR4lyHSgenMH82NSn-TJhFCgTBU",
+      "thumbnail": "https://i.ytimg.com/vi/NP1P_SwFI1w/hqdefault.jpg"
+    },
+    {
+      "id": "PLk4P1oALloq11CR89wfB3MUmlxMJ7jJbW",
+      "title": "WIND ENERGY CALCULATIONS",
+      "channel": "Samuel Orie",
+      "dept": "renewable",
+      "subject": "الأنظمة الهيدروليكية والتوربينات وطاقة الرياح والنمذجة",
+      "videos": 25,
+      "url": "https://www.youtube.com/playlist?list=PLk4P1oALloq11CR89wfB3MUmlxMJ7jJbW",
+      "thumbnail": "https://i.ytimg.com/vi/qx_M0nvDIGU/hqdefault.jpg"
+    },
+    {
+      "id": "PL3A04EVrZuSDQgLcoLWP-oM9jt0P_7lC8",
+      "title": "Wind Turbine | Course by DTU Wind Energy",
+      "channel": "Mauricio Barrón",
+      "dept": "renewable",
+      "subject": "الأنظمة الهيدروليكية والتوربينات وطاقة الرياح والنمذجة",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PL3A04EVrZuSDQgLcoLWP-oM9jt0P_7lC8",
+      "thumbnail": "https://i.ytimg.com/vi/NQwWavH7NHU/maxresdefault.jpg"
     }
   ],
   "skipped": [
