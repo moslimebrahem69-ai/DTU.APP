@@ -1,0 +1,627 @@
+{
+  "title": "منصات العمل الحر والمهام المدفوعة — تقييم لمصر",
+  "generated_at": "2026-12-26",
+  "method": "فُتح موقع كل منصة وصفحات المساعدة/الدفع الرسمية لها مباشرة (وليس من مقالات أو قوائم تجميعية). الحقول التي لم تُذكر في المصدر الرسمي معلّمة «لم أتحقق» بدلًا من تخمينها.",
+  "counts": {
+    "total": 28,
+    "open_to_egypt": 20,
+    "closed_or_not_available": 5,
+    "unverified": 3,
+    "open_ids": [
+      "upwork",
+      "khamsat",
+      "mostaql",
+      "outlier",
+      "freelanceyard",
+      "utest",
+      "crowdgen",
+      "braintrust",
+      "freelancer",
+      "nafezly",
+      "toloka",
+      "peopleperhour",
+      "bugcrowd",
+      "kafiil",
+      "welocalize",
+      "alignerr",
+      "testio",
+      "userlytics",
+      "sproutgigs",
+      "appen"
+    ],
+    "closed_ids": [
+      "scale",
+      "dataannotation",
+      "baaeed",
+      "mellow",
+      "uhrs"
+    ],
+    "unverified_ids": [
+      "remotetask",
+      "bughunter",
+      "clickworker"
+    ]
+  },
+  "headline_ar": "من أصل 28 منصة: 20 مفتوحة وتقبل مصر الآن، و5 إما لا تقبل مصر أو ليست منصة مهام أصلًا، و3 لم أستطع التحقق منها بالكامل.",
+  "notes_ar": [
+    "باي بال هو نقطة الضعف المشتركة: خمس منصات (خمسات، نفذلي، Userlytics، وMostaql كخيار) تدفع عبر باي بال فقط أو أساسًا. تأكد أن حسابك المصري يستقبل ويسحب قبل الاعتماد عليها. لم أستطع التحقق من صفحة باي بال الرسمية لمصر لأنها محجوبة بتحقق أمني.",
+    "أسرع مسارات أول دفعة لمبتدئ من مصر: خمسات ونفذلي وكفيل (سحب بمحفظة محلية أو باي بال)، ثم SproutGigs وTest IO وuTest وUserlytics (مهام صغيرة بلا مؤهلات)، ثم Mindrift وCrowdGen (مهام تقييم AI بلا شروط خبرة للمشاريع العامة).",
+    "منصات تحتاج خبرة أو مؤهلًا ولن تعطي مبتدئًا دفعة قريبًا: Alignerr، Bugcrowd، Braintrust، Upwork (منافسة)، Welocalize (لغة/تقنية).",
+    "Baaeed وMellow وScale AI ليست منصات كسب: الأولى لوحة وظائف، والثانية أداة شركات لدفع المتعاقدين، والثالثة شركة بيانات للشركات (مسارها الفردي هو Outlier).",
+    "DataAnnotation لا تقبل مصر حاليًا (ست دول فقط)، لكن يمكنك إنشاء حساب ليصلك إشعار عند فتحها.",
+    "Clickworker: التسجيل يُفتح ويُغلق حسب الدولة ولا تُنشر قائمة؛ جرّب التسجيل بنفسك لتعرف إن كانت مصر مفتوحة الآن."
+  ],
+  "platforms": [
+    {
+      "id": "upwork",
+      "name": "Upwork",
+      "name_ar": "Upwork (أبورك)",
+      "url": "https://www.upwork.com/",
+      "type": "سوق عمل حر عام",
+      "egypt": "نعم",
+      "egypt_note": "مصر مذكورة بالاسم في قائمة دول «Direct to Wallet» الرسمية لدى أبورك.",
+      "registration": "مفتوح",
+      "work_ar": "سوق عمل حر عام: تنشر عرضك أو تقدم على مشاريع في البرمجة والتصميم والترجمة والكتابة وغيرها.",
+      "pay_ar": "الأجر يحدده العرض أو الساعة التي يتفق عليها العميل، والموقع لا ينشر سعرًا موحدًا.",
+      "payout_ar": "«Direct to Wallet» (محفظة محلية في مصر) أو Payoneer أو PayPal أو تحويل بنكي محلي (0.99 دولار للحوالة حسب صفحة المساعدة).",
+      "beginner_ar": "نعم، لكن بشروط: التسجيل مفتوح ولا يوجد اختبار قبول، لكن المنافسة عالية ويحتاج ملفًا شخصيًا مقنعًا وأول تقييمات قبل أن تبدأ العروض تُقبل.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork",
+        "https://support.upwork.com/hc/en-us/articles/115001615647-How-to-use-direct-to-wallet-to-withdraw-your-earnings"
+      ]
+    },
+    {
+      "id": "khamsat",
+      "name": "Khamsat",
+      "name_ar": "خمسات",
+      "url": "https://khamsat.com/",
+      "type": "سوق خدمات مصغرة عربي",
+      "egypt": "نعم",
+      "egypt_note": "منصة عربية (حسوب) لا تقيد الدولة، والدخول بحساب حسوب.",
+      "registration": "مفتوح",
+      "work_ar": "تبيع خدمة مصغرة جاهزة (تصميم، برمجة، ترجمة، كتابة…) بسعر تبدأ من 5 دولارات.",
+      "pay_ar": "أنت من يحدد سعر الخدمة، والمنصة تأخذ عمولة من البائع فقط.",
+      "payout_ar": "PayPal فقط، بحد أدنى 10 دولارات، بعد 14 يوم تعليق من تسليم الطلب.",
+      "beginner_ar": "نعم، لكن قبل نشر أول خدمة يلزم توثيق الهوية في حسابات حسوب واجتياز اختبار «أساسيات العمل في خمسات» على منصة خبرة (حسب مركز المساعدة الرسمي).",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://khamsat.com/faq",
+        "https://support.khamsat.com/page/started-as-seller",
+        "https://support.khamsat.com/category/sellers"
+      ]
+    },
+    {
+      "id": "mostaql",
+      "name": "Mostaql",
+      "name_ar": "مستقل",
+      "url": "https://mostaql.com/",
+      "type": "سوق مشاريع عربي",
+      "egypt": "نعم",
+      "egypt_note": "منصة عربية (حسوب) مفتوحة للمستقلين من مختلف الدول العربية.",
+      "registration": "مفتوح (بطلب انضمام)",
+      "work_ar": "تقدم عروضًا على مشاريع يطرحها أصحاب الأعمال، بميزانية تبدأ من 25 دولارًا للمشروع.",
+      "pay_ar": "أنت من يحدد سعر العرض لكل مشروع؛ الموقع لا ينشر سعرًا موحدًا.",
+      "payout_ar": "PayPal أو حوالة بنكية (حسوب أضافت الحوالات البنكية كخيار سحب).",
+      "beginner_ar": "ممكن، لكن يلزم إرسال طلب انضمام كمستقل مع بياناتك ونماذج أعمالك والموافقة عليه قبل تقديم العروض.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://mostaql.com/p/faq",
+        "https://support.mostaql.com/page/how-to-get-started-as-freelancer",
+        "https://blog.mostaql.com/bank-transfers-vs-paypal/"
+      ]
+    },
+    {
+      "id": "outlier",
+      "name": "Outlier",
+      "name_ar": "Outlier (تابعة لـ Scale AI)",
+      "url": "https://outlier.ai/",
+      "type": "منصة تدريب نماذج AI",
+      "egypt": "نعم",
+      "egypt_note": "مصر مدرجة بالاسم في قائمة الدول المسموح العمل منها في صفحة «Flexible Working Guidelines» الرسمية.",
+      "registration": "مفتوح",
+      "work_ar": "تقييم إجابات نماذج الذكاء الاصطناعي وترتيبها وتوليد بيانات تدريب حسب تخصصك.",
+      "pay_ar": "أجر متفاوت حسب المشروع والخبرة؛ الموقع يعرض أمثلة على أسعار مشاريع سابقة دون سعر موحد.",
+      "payout_ar": "لم أتحقق من مصدر رسمي: صفحات Outlier التي قرأتها لا تذكر وسيلة الدفع. الصفحة الوحيدة التي وجدتها تربط Outlier بطرق دفع هي صفحة شريك (Airtm) وليست تصريحًا من Outlier، فلا تعتمد عليها قبل أن ترى الخيار في حسابك.",
+      "beginner_ar": "نعم، لكن التسجيل يمر بخطوات: حساب + اختيار مجالات الخبرة + فحص مهارات + تحقق هوية (الموقع يقول 30–90 دقيقة)، ثم قبول في مشروع.",
+      "status": "open",
+      "verified": "partly",
+      "sources": [
+        "https://outlier.ai/legal/flexible-working-guidelines",
+        "https://outlier.ai/faq",
+        "https://outlier.ai/join-expert-network"
+      ]
+    },
+    {
+      "id": "freelanceyard",
+      "name": "Freelance Yard",
+      "name_ar": "Freelance Yard",
+      "url": "https://www.freelanceyard.com/en/home",
+      "type": "سوق مشاريع (مصر/عربي)",
+      "egypt": "نعم",
+      "egypt_note": "صفحة تسجيل المستقل تعرض مصر في قائمة الدول، والمشاريع المنشورة ميزانياتها بالجنيه المصري.",
+      "registration": "مفتوح",
+      "work_ar": "سوق مشاريع وخدمات بميزانيات صغيرة، كثير منها بالجنيه المصري (تصميم، برمجة، إدخال بيانات).",
+      "pay_ar": "الأجر حسب المشروع؛ المبالغ المعروضة على الموقع تبدأ من 5 دولارات وبعضها 100–500 جنيه.",
+      "payout_ar": "لم أتحقق: الموقع لا ينشر صفحة وسائل سحب. الصفحة الوحيدة المرتبطة هي إعلان شراكة من مزوّد دفع (Elevate Pay) وليست تصريحًا من المنصة نفسها.",
+      "beginner_ar": "نعم من ناحية التسجيل (نموذج تسجيل مباشر بدون اختبار قبول)، لكن حجم المشاريع صغير والمنصة حديثة نسبيًا.",
+      "status": "open",
+      "verified": "partly",
+      "sources": [
+        "https://www.freelanceyard.com/en/register/freelancer",
+        "https://www.freelanceyard.com/en/jobs",
+        "https://www.freelanceyard.com/en/about"
+      ]
+    },
+    {
+      "id": "utest",
+      "name": "uTest",
+      "name_ar": "uTest (Applause)",
+      "url": "https://www.utest.com/",
+      "type": "اختبار تطبيقات مدفوع",
+      "egypt": "نعم",
+      "egypt_note": "المنصة عالمية ولا تنشر قيودًا على مصر؛ وسائل الدفع تعتمد على الدولة.",
+      "registration": "مفتوح",
+      "work_ar": "تختبر تطبيقات ومواقع على جهازك وتبلغ عن الأخطاء والمشاكل.",
+      "pay_ar": "الدفع لكل خطأ مقبول أو لكل دورة اختبار؛ الموقع لا ينشر سعرًا موحدًا.",
+      "payout_ar": "Payoneer أو PayPal أو تحويل بنكي مباشر عبر Wise (حسب توفرها في بلدك)، والدفع مرتين شهريًا (15 وآخر الشهر).",
+      "beginner_ar": "نعم: تسجيل ثم إعداد أجهزتك، والدعوات تصل حسب الأجهزة والمهارات؛ لا يشترط سابقة أعمال.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.utest.com/",
+        "https://support.utest.com/csp?id=kb_article_view&sysparm_article=KB0010036"
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "Scale AI",
+      "name_ar": "Scale AI",
+      "url": "https://scale.com/",
+      "type": "شركة بيانات للشركات",
+      "egypt": "لا ينطبق — لا يوجد تسجيل للأفراد",
+      "egypt_note": "Scale AI موقعها للشركات والحكومات؛ لا يوجد مسار تسجيل لفرد يبحث عن مهام مدفوعة.",
+      "registration": "مغلق للأفراد",
+      "work_ar": "تقدّم خدمات بيانات وتقييم نماذج للشركات، وليس مهامًا للأفراد.",
+      "pay_ar": "لا ينطبق على الأفراد.",
+      "payout_ar": "لا ينطبق.",
+      "beginner_ar": "لا: المسار الفردي لنفس الشركة هو Outlier، وهو مدرج في هذه القائمة.",
+      "status": "closed",
+      "verified": "verified",
+      "sources": [
+        "https://scale.com/",
+        "https://outlier.ai/faq"
+      ]
+    },
+    {
+      "id": "remotetask",
+      "name": "Remote Task (Remotasks)",
+      "name_ar": "Remotasks / Remote Task",
+      "url": "https://www.remotasks.com/en",
+      "type": "مهام وسم بيانات",
+      "egypt": "غير مؤكد",
+      "egypt_note": "الصفحة تقول «متاح في +90 دولة» لكنها لا تذكر مصر؛ ولا توجد صفحة دول.",
+      "registration": "غير مؤكد — في طور الانتقال",
+      "work_ar": "مهام وسم صور وتفريغ صوتي وتصنيف بيانات لتدريب الذكاء الاصطناعي.",
+      "pay_ar": "الموقع يقول الدفع أسبوعيًا حسب جودة وعدد المهام، دون سعر محدد.",
+      "payout_ar": "PayPal أو AirTM (حسب الصفحة الرئيسية).",
+      "beginner_ar": "غير واضح: إشعار رسمي على الموقع يقول إن مهام الذكاء الاصطناعي التوليدي تنتقل إلى Outlier وإن الحسابات تُدمج هناك، فالمسار الحقيقي الآن هو Outlier.",
+      "status": "unverified",
+      "verified": "partly",
+      "sources": [
+        "https://www.remotasks.com/en",
+        "https://www.remotasks.com/en/migration"
+      ]
+    },
+    {
+      "id": "crowdgen",
+      "name": "CrowdGen.AI",
+      "name_ar": "CrowdGen (Appen Experts)",
+      "url": "https://crowdgen.com/",
+      "type": "مهام بيانات وتقييم AI",
+      "egypt": "نعم",
+      "egypt_note": "الموقع ينشر مشروعًا مخصصًا لمصر بالاسم («Project Coffee – Egypt» يشترط الإقامة في مصر).",
+      "registration": "مفتوح",
+      "work_ar": "مهام بيانات وتقييم ووسم لمشاريع ذكاء اصطناعي حسب مجالك ولغتك.",
+      "pay_ar": "الأجر حسب المشروع؛ المشروع المصري المنشور يذكر 2 دولار في الساعة كمثال، ومشاريع الخبراء تُعلن أسعارها قبل البدء.",
+      "payout_ar": "عبر شريك الدفع Dots: تحويل بنكي محلي أو PayPal أو Payoneer أو Airtm.",
+      "beginner_ar": "ممكن، لكن المشاريع تحتاج لغة إنجليزية جيدة ومؤهلًا أو اختبارًا لكل مشروع؛ لا يشترط سابقة أعمال.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://crowdgen.com/payments/",
+        "https://crowdgen.com/coffee-en-eg/",
+        "https://crowdgen.com/faq/"
+      ]
+    },
+    {
+      "id": "braintrust",
+      "name": "Braintrust",
+      "name_ar": "Braintrust (Brain Trust)",
+      "url": "https://www.usebraintrust.com/for-talent",
+      "type": "شبكة عمل حر + مهام تدريب AI",
+      "egypt": "نعم",
+      "egypt_note": "مصر مذكورة بالاسم في قائمة الدول التي يدعمها الموقع لتحويل الأموال.",
+      "registration": "مفتوح",
+      "work_ar": "عقود عمل حر ومهام تدريب نماذج AI (تقييم، وسم، مراجعة كود) بحسب تخصصك.",
+      "pay_ar": "صفحة مهام تدريب AI تذكر نطاق 20–200 دولار للساعة، والدفع أسبوعي.",
+      "payout_ar": "Wise وStripe إلى حسابك البنكي (مصر مدعومة)؛ وإن لم تكن دولتك مدعومة تظهر فقط الوظائف التي يدفع فيها العميل مباشرة.",
+      "beginner_ar": "يحتاج خطوات: ملف شخصي + «مقابلة مهارات» بالذكاء الاصطناعي + شهادة، ثم مطابقة مع أدوار؛ ليس مسارًا فوريًا لأول دفعة.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.usebraintrust.com/for-talent",
+        "https://www.usebraintrust.com/ai-training",
+        "https://support.usebraintrust.com/hc/en-us/articles/41239692662807-Where-does-Braintrust-send-payments"
+      ]
+    },
+    {
+      "id": "freelancer",
+      "name": "Freelancer.com",
+      "name_ar": "Freelancer.com",
+      "url": "https://www.freelancer.com/",
+      "type": "سوق عمل حر عام",
+      "egypt": "نعم",
+      "egypt_note": "التسجيل مفتوح عالميًا؛ وسائل السحب تختلف حسب الدولة (الموقع يقول ذلك صريحًا).",
+      "registration": "مفتوح",
+      "work_ar": "سوق مشاريع ومسابقات: تقدم عروضًا أو تشارك في مسابقات تصميم وبرمجة.",
+      "pay_ar": "الأجر حسب العرض أو الجائزة؛ لا سعر موحد.",
+      "payout_ar": "تحويل بنكي (Express) أو Wire (حد أدنى 500 دولار) أو PayPal أو Skrill أو Payoneer (دولار فقط)، والتوفر يعتمد على الدولة.",
+      "beginner_ar": "ممكن عبر المسابقات، لكن المنافسة عالية والرسوم موجودة؛ لا اختبار قبول.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.freelancer.com/",
+        "https://www.freelancer.com/support/payments/withdrawal-methods"
+      ]
+    },
+    {
+      "id": "nafezly",
+      "name": "Nafezly",
+      "name_ar": "نفذلي (Nafezly)",
+      "url": "https://nafezly.com/",
+      "type": "سوق خدمات ومشاريع عربي",
+      "egypt": "نعم",
+      "egypt_note": "منصة عربية لا تقيد الدولة، ووسائل السحب تشمل محفظة مصرية (فودافون كاش).",
+      "registration": "مفتوح",
+      "work_ar": "تبيع خدمات مصغرة تبدأ من 5 دولارات أو تقدم عروضًا على مشاريع تبدأ من 10 دولارات.",
+      "pay_ar": "أنت تحدد سعر خدمتك؛ عمولة المنصة 15% من قيمة الصفقة على المنفذ.",
+      "payout_ar": "PayPal أو فودافون كاش، بحد أدنى 25 دولارًا وبعد 14 يوم تعليق.",
+      "beginner_ar": "نعم: تسجيل مباشر، وإكمال الملف الشخصي وإضافة 3 أعمال على الأقل قبل تقديم العروض.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://nafezly.com/faq",
+        "https://nafezly.com/"
+      ]
+    },
+    {
+      "id": "toloka",
+      "name": "Toloka AI",
+      "name_ar": "Toloka AI (الآن Mindrift)",
+      "url": "https://mindrift.ai/welcome",
+      "type": "مهام تدريب AI",
+      "egypt": "نعم",
+      "egypt_note": "مصر ليست في قائمة الدول المحظورة ولا في قائمة الدول غير المدعومة في صفحة الأهلية الرسمية.",
+      "registration": "مفتوح",
+      "work_ar": "تقييم إجابات الذكاء الاصطناعي وتصنيفها والتحقق من المعلومات، ومشاريع متخصصة بأجر أعلى.",
+      "pay_ar": "مكافأة ثابتة معلنة لكل مهمة قبل البدء؛ لا سعر موحد.",
+      "payout_ar": "Payoneer أو Tipalti (PayPal) حسب طريقة السحب التي تختارها، والدفع مرتين شهريًا.",
+      "beginner_ar": "نعم: مهام «All-access» مفتوحة لكل الأعضاء بلا مؤهلات، ثم مؤهلات تفتح مشاريع أعلى أجرًا.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://mindrift.ai/welcome",
+        "https://mindrift.ai/faq",
+        "https://mindrift.ai/legal/eligibility-and-geographic-restrictions"
+      ]
+    },
+    {
+      "id": "peopleperhour",
+      "name": "PeoplePerHour",
+      "name_ar": "People Per Hour",
+      "url": "https://www.peopleperhour.com/",
+      "type": "سوق عمل حر عام",
+      "egypt": "نعم",
+      "egypt_note": "الموقع يقول إنه مبني للمملكة المتحدة لكنه مفتوح للعالم (مستخدمون في +100 دولة)؛ لا قيد على مصر.",
+      "registration": "مفتوح",
+      "work_ar": "تعرض خدماتك أو تقدم عروضًا على مشاريع، والدفع عبر فاتورة داخل المنصة.",
+      "pay_ar": "أنت تحدد سعرك بالساعة أو بالمشروع.",
+      "payout_ar": "PayPal أو Payoneer أو تحويل بنكي، بعد فترة تسوية قد تصل إلى 14 يوم عمل.",
+      "beginner_ar": "ممكن، لكن المنصة بريطانية أولًا والمنافسة فيها على العملاء البريطانيين أقوى.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.peopleperhour.com/",
+        "https://support.peopleperhour.com/hc/en-us/articles/205218447-Withdrawing-Money",
+        "https://support.peopleperhour.com/hc/en-us/articles/205217797-How-do-I-get-paid"
+      ]
+    },
+    {
+      "id": "bugcrowd",
+      "name": "Bugcrowd",
+      "name_ar": "BugCrowd",
+      "url": "https://www.bugcrowd.com/",
+      "type": "صيد ثغرات (bug bounty)",
+      "egypt": "نعم",
+      "egypt_note": "لا تنشر قيودًا على الدول للباحثين؛ الدفع عبر تحويل بنكي أو PayPal.",
+      "registration": "مفتوح للباحثين",
+      "work_ar": "تبحث عن ثغرات أمنية في برامج شركات وتقدم تقريرًا مقبولًا مقابل مكافأة.",
+      "pay_ar": "مكافأة لكل ثغرة حسب تصنيفها؛ الموقع يذكر متوسط 3000 دولار لمكافأة P1 كإحصائية عامة وليس وعدًا.",
+      "payout_ar": "تحويل بنكي أو PayPal (وبيتكوين لبعض الباحثين)، مع نموذج ضريبي لغير الأمريكيين.",
+      "beginner_ar": "لا تقريبًا: يحتاج مهارات أمن سيبراني حقيقية، والمنافسة على البرامج شديدة؛ ليس مكان أول دفعة لمبتدئ.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.bugcrowd.com/hackers/",
+        "https://docs.bugcrowd.com/researchers/payments/setting-up-payment-methods/"
+      ]
+    },
+    {
+      "id": "bughunter",
+      "name": "Bug Hunter",
+      "name_ar": "Bug Hunter",
+      "url": "—",
+      "type": "غير محدد",
+      "egypt": "غير مؤكد",
+      "egypt_note": "لم أتمكن من تحديد المنصة المقصودة بالاسم.",
+      "registration": "غير مؤكد",
+      "work_ar": "غير محدد: الاسم يطلق على أكثر من جهة (منصات مكافآت أمنية صغيرة ومنصات اختبار)، ولم أجد موقعًا واحدًا مطابقًا.",
+      "pay_ar": "غير مؤكد.",
+      "payout_ar": "غير مؤكد.",
+      "beginner_ar": "غير مؤكد.",
+      "status": "unverified",
+      "verified": "unverified",
+      "sources": [
+        "https://www.bugcrowd.com/",
+        "https://test.io/"
+      ]
+    },
+    {
+      "id": "kafiil",
+      "name": "Kafiil",
+      "name_ar": "كفيل (كاف)",
+      "url": "https://kafiil.com/",
+      "type": "سوق خدمات ومشاريع عربي",
+      "egypt": "نعم",
+      "egypt_note": "منصة عربية، ووسائل السحب المعلنة تشمل محافظ مصرية (فودافون كاش وأورنج كاش واتصالات كاش).",
+      "registration": "مفتوح",
+      "work_ar": "تبيع خدمات مصغرة أو تقدم عروضًا على مشاريع أو تشارك في مسابقات.",
+      "pay_ar": "أنت تحدد سعر خدمتك؛ مستويات البائع تفتح عددًا أكبر من الخدمات والعروض.",
+      "payout_ar": "فودافون كاش أو PayPal أو أورنج كاش أو اتصالات كاش (حسب صفحة الأسئلة الشائعة).",
+      "beginner_ar": "نعم: التسجيل مفتوح، والبائع الجديد يمكنه إضافة 5 خدمات وتقديم 5 عروض، ويسحب أرباحه بعد 8 أيام من التسليم.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://kafiil.com/faq",
+        "https://kafiil.com/"
+      ]
+    },
+    {
+      "id": "clickworker",
+      "name": "Clickworker",
+      "name_ar": "Clickworker",
+      "url": "https://www.clickworker.com/",
+      "type": "مهام صغيرة (microtasks)",
+      "egypt": "غير مؤكد",
+      "egypt_note": "الموقع لا ينشر قائمة دول. مركز المساعدة يقول إن التسجيل يُغلق لدول معينة حسب توفر العمل، ولن يظهر بلدك في التسجيل إن كان مغلقًا. لم أستطع تأكيد مصر بدون بدء تسجيل فعلي.",
+      "registration": "غير مؤكد (يُفتح ويُغلق حسب الدولة)",
+      "work_ar": "مهام صغيرة: كتابة نصوص قصيرة، تصنيف بيانات، تسجيلات صوتية، ومسوحات.",
+      "pay_ar": "أجر لكل مهمة؛ لا سعر موحد على الموقع.",
+      "payout_ar": "PayPal أو Payoneer أو SEPA (أوروبا) أو AirTM أو eWallet أو ACH (أمريكا) — المتاح يظهر في صفحة بيانات الدفع بحسابك.",
+      "beginner_ar": "ممكن، وهو أيضًا الطريق الشائع لدخول UHRS: تحتاج اجتياز اختبار UHRS بنسبة 80% داخل حساب Clickworker.",
+      "status": "unverified",
+      "verified": "partly",
+      "sources": [
+        "https://support-workplace.clickworker.com/support/solutions/articles/80000671469-is-it-possible-to-work-for-clickworker-from-many-countries-all-over-the-world-",
+        "https://support-workplace.clickworker.com/support/solutions/articles/80000671577-what-does-registration-for-your-home-country-is-not-available-at-the-moment-mean-",
+        "https://support-workplace.clickworker.com/support/solutions/articles/80000672350-what-payment-options-do-i-have-"
+      ]
+    },
+    {
+      "id": "dataannotation",
+      "name": "DataAnnotation",
+      "name_ar": "DataAnnotation",
+      "url": "https://www.dataannotation.tech/",
+      "type": "تدريب نماذج AI",
+      "egypt": "لا",
+      "egypt_note": "صفحة التسجيل الرسمية تقول إنهم يقبلون حاليًا من الولايات المتحدة وكندا والمملكة المتحدة وإيرلندا ونيوزيلندا وأستراليا فقط، ويمكن لغيرهم إنشاء حساب لكن بلا عمل حتى يفتحوا دولته.",
+      "registration": "مفتوح للحساب، مغلق للعمل من مصر",
+      "work_ar": "تقييم ووسم بيانات ومحادثات لتدريب نماذج الذكاء الاصطناعي.",
+      "pay_ar": "الموقع يذكر بداية من 20 دولارًا للساعة، ومن 40 دولارًا لمشاريع الخبراء.",
+      "payout_ar": "PayPal (صفحة الأسئلة الشائعة الرسمية تقول إن المدفوعات تُعالَج عبر PayPal).",
+      "beginner_ar": "لا ينفع الآن من مصر: يمكنك إنشاء حساب فقط، والعمل متاح للدول الست المذكورة.",
+      "status": "closed",
+      "verified": "verified",
+      "sources": [
+        "https://app.dataannotation.tech/?worker_src=DA",
+        "https://www.dataannotation.tech/faqs"
+      ]
+    },
+    {
+      "id": "welocalize",
+      "name": "Welocalize",
+      "name_ar": "Welocalize",
+      "url": "https://welocalize-4.careers-page.com/",
+      "type": "ترجمة وتقييم لغوي (عقود حرة)",
+      "egypt": "نعم",
+      "egypt_note": "بوابة الوظائف الرسمية تعرض وظائف freelance عن بعد بعنوان القاهرة، مصر (مثل Arabic Speaking Rust Coding Evaluation Specialist).",
+      "registration": "مفتوح (تقديم على وظائف)",
+      "work_ar": "مشاريع ترجمة وتقييم لغوي وبيانات، تُعلن كمهام محددة المدة.",
+      "pay_ar": "الوظائف المنشورة تذكر سعر الساعة صراحة (مثال: 22.50–37.50 دولارًا للساعة لوظيفة القاهرة).",
+      "payout_ar": "لم أتحقق: صفحات الوظائف لا تذكر وسيلة الدفع.",
+      "beginner_ar": "ممكن لو عندك لغة إنجليزية قوية؛ بعض الوظائف تقبل خبرة ترجمة أو خلفية تقنية، وبعضها يحتاج اختبارًا.",
+      "status": "open",
+      "verified": "partly",
+      "sources": [
+        "https://welocalize-4.careers-page.com/jobs/e125160e-bec6-4be5-8ffc-ada4b2a28e59",
+        "https://www.welocalize.com/"
+      ]
+    },
+    {
+      "id": "alignerr",
+      "name": "Alignerr",
+      "name_ar": "Alignerr (Labelbox)",
+      "url": "https://alignerr.com/",
+      "type": "مهام خبراء لتقييم AI",
+      "egypt": "نعم",
+      "egypt_note": "صفحة الأسئلة الرسمية: «أي شخص في العالم تتناسب خبرته مع دور مفتوح يمكنه التقديم».",
+      "registration": "مفتوح",
+      "work_ar": "تكتب أسئلة من حدود تخصصك وتراجع تفكير النماذج وتصحح إجاباتها.",
+      "pay_ar": "الأجر حسب المشروع ويُعلن قبل البدء؛ صفحة «كيف يعمل» تعرض أمثلة (حتى 80–150 دولارًا للساعة لأدوار متخصصة).",
+      "payout_ar": "Stripe (حسب صفحة خطوات التسجيل: عقد ثم اختيار طريقة الدفع).",
+      "beginner_ar": "لا: يطلب خبرة عميقة (شهادة متقدمة أو ترخيص مهني أو سنوات ممارسة) ومراجعة سيرة وتحقق هوية عبر Persona.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.alignerr.com/faqs",
+        "https://www.alignerr.com/process"
+      ]
+    },
+    {
+      "id": "baaeed",
+      "name": "Baaeed",
+      "name_ar": "بعيد (Baaeed)",
+      "url": "https://baaeed.com/",
+      "type": "لوحة وظائف عن بعد (ليست منصة دفع)",
+      "egypt": "نعم للتصفح والتقديم",
+      "egypt_note": "موقع وظائف عن بعد من حسوب؛ لا يقيّد الدولة.",
+      "registration": "مفتوح للباحثين عن عمل",
+      "work_ar": "ينشر إعلانات وظائف عن بعد بدوام كامل أو جزئي، ويتقدم لها الباحثون.",
+      "pay_ar": "لا يدفع الموقع شيئًا: الراتب يتفق عليه مع صاحب العمل مباشرة.",
+      "payout_ar": "لا يوجد سحب من المنصة؛ الدفع من الشركة المُوظِّفة (والموقع نفسه يقول إنه يتوقف دوره عند إيجاد الموظف).",
+      "beginner_ar": "لا يصلح لأول دفعة سريعة: هو بوابة وظائف لا منصة مهام، ويحتاج سيرة ومقابلات.",
+      "status": "closed",
+      "verified": "verified",
+      "sources": [
+        "https://baaeed.com/p/about",
+        "https://khamsat.com/faq"
+      ]
+    },
+    {
+      "id": "testio",
+      "name": "Test IO",
+      "name_ar": "Test.io (EPAM)",
+      "url": "https://test.io/",
+      "type": "اختبار تطبيقات مدفوع",
+      "egypt": "نعم",
+      "egypt_note": "صفحة الانضمام تقول «اعمل من أي مكان»؛ ووسيلة الدفع تُختار حسب الدولة داخل حسابك.",
+      "registration": "مفتوح",
+      "work_ar": "تختبر تطبيقات على أجهزتك وتبلغ عن الأخطاء، وقد تُدعى لاختبارات كاملة.",
+      "pay_ar": "الدفع لكل خطأ مقبول أو لكل نسخة تكرار؛ لا سعر موحد منشور.",
+      "payout_ar": "تحويل بنكي أو PayPal، بحد أدنى 25 دولارًا للسحب.",
+      "beginner_ar": "نعم: التسجيل على cirro.io ثم إعداد الأجهزة، ويُدفع لك من أول خطأ مقبول.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://test.io/become-a-tester/",
+        "https://intercom.help/cirro-freelancer-community/en/articles/8537913-payout-options"
+      ]
+    },
+    {
+      "id": "userlytics",
+      "name": "Userlytics",
+      "name_ar": "Userlytics",
+      "url": "https://www.userlytics.com/",
+      "type": "اختبار تجربة المستخدم مدفوع",
+      "egypt": "نعم بشرط PayPal",
+      "egypt_note": "الموقع يقول: «إن كانت دولتك تدعم PayPal فلن تواجه مشكلة في المشاركة»، وباي بال هو وسيلة الدفع الوحيدة.",
+      "registration": "مفتوح",
+      "work_ar": "تختبر مواقع وتطبيقات وتتحدث بصوت مسموع أثناء تنفيذ المهام.",
+      "pay_ar": "المكافأة تظهر قبل بدء الاختبار؛ صفحة المتخصصين تذكر 10–50 دولارًا لكل دراسة.",
+      "payout_ar": "PayPal فقط — الموقع ينص أنه لا توجد أي وسيلة دفع أخرى.",
+      "beginner_ar": "نعم: تسجيل بالبريد ثم اختبار تدريبي قصير، ولا يشترط سابقة أعمال.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://www.userlytics.com/testers/",
+        "https://www.userlytics.com/helpcenter/testers/what-countries-are-supported-for-testers/",
+        "https://www.userlytics.com/helpcenter/testers/is-paypal-the-only-payment-option/"
+      ]
+    },
+    {
+      "id": "mellow",
+      "name": "Mellow",
+      "name_ar": "Mellow",
+      "url": "https://mellow.io/",
+      "type": "إدارة ودفع متعاقدين للشركات",
+      "egypt": "لا ينطبق — ليست منصة مهام",
+      "egypt_note": "Mellow منصة تستخدمها الشركات لتعاقد ودفع المتعاقدين في +100 دولة؛ لا يوجد تسجيل لفرد للعمل أو لكسب مهام.",
+      "registration": "مغلق للأفراد",
+      "work_ar": "ليست منصة عمل: هي أداة للشركات لإدارة عقود المتعاقدين ودفعهم.",
+      "pay_ar": "لا ينطبق.",
+      "payout_ar": "لا ينطبق: الدفع يمر عبر الشركة التي تتعاقد معك.",
+      "beginner_ar": "لا: لا يوجد مسار تسجيل فردي لكسب المال.",
+      "status": "closed",
+      "verified": "verified",
+      "sources": [
+        "https://mellow.io/"
+      ]
+    },
+    {
+      "id": "sproutgigs",
+      "name": "SproutGigs",
+      "name_ar": "Sproutgigs",
+      "url": "https://sproutgigs.com/",
+      "type": "مهام صغيرة (micro jobs)",
+      "egypt": "نعم",
+      "egypt_note": "الصفحة تقول المهام متاحة «Worldwide»، ولا تنشر قيودًا على الدول.",
+      "registration": "مفتوح",
+      "work_ar": "مهام قصيرة: مشاهدة فيديو وتقييمه، تجربة تطبيق، استبيان، وسم بيانات، بحث على الويب.",
+      "pay_ar": "الأجر لكل مهمة ويظهر قبل تنفيذها؛ أمثلة معروضة على الموقع: 0.10 إلى 0.40 دولار للمهمة.",
+      "payout_ar": "PayPal أو Payoneer أو USDC أو Litecoin، بحد أدنى 10 دولارات (5 دولارات في المستويين المتقدم والخبير).",
+      "beginner_ar": "نعم: لا مقابلات ولا اختبار قبول، تبدأ من مستوى Starter وتفتح مهام أكثر مع كل مهمة مقبولة.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://sproutgigs.com/freelancer.php",
+        "https://sproutgigs.com/"
+      ]
+    },
+    {
+      "id": "appen",
+      "name": "Appen",
+      "name_ar": "Appen",
+      "url": "https://www.appen.com/",
+      "type": "مهام بيانات وتقييم AI",
+      "egypt": "نعم (عبر CrowdGen)",
+      "egypt_note": "منصة المساهمين في Appen هي CrowdGen، وقد تحول إليها Appen Connect؛ وفيها مشروع منشور لمصر.",
+      "registration": "مفتوح (عبر CrowdGen)",
+      "work_ar": "مهام بيانات وتقييم لغوي ووسم لمشاريع ذكاء اصطناعي.",
+      "pay_ar": "الأجر حسب المشروع ويُعلن قبل البدء.",
+      "payout_ar": "عبر Dots: تحويل بنكي محلي أو PayPal أو Payoneer أو Airtm.",
+      "beginner_ar": "ممكن، لكن كل مشروع له شروط لغة/مؤهل؛ لا يشترط سابقة أعمال.",
+      "status": "open",
+      "verified": "verified",
+      "sources": [
+        "https://crowdgen.com/",
+        "https://crowdgen.com/payments/",
+        "https://www.appen.com/careers"
+      ]
+    },
+    {
+      "id": "uhrs",
+      "name": "UHRS via Raterhub",
+      "name_ar": "UHRS عبر Raterhub",
+      "url": "https://www.raterhub.com/",
+      "type": "مهام تقييم (وصول عبر مزوّد)",
+      "egypt": "غير مؤكد — يعتمد على المزوّد",
+      "egypt_note": "لا يوجد تسجيل مباشر: raterhub.com يعيدك إلى تسجيل دخول Google، وUHRS يُفتح من داخل حساب مزوّد (Clickworker مثلًا) بعد اختبار.",
+      "registration": "مغلق للتسجيل المباشر",
+      "work_ar": "تقييم نتائج البحث وملاءمة الإعلانات وإجابات الذكاء الاصطناعي في مهام قصيرة.",
+      "pay_ar": "الأجر لكل مهمة داخل المنصة، ويختلف بحسب المزوّد والمشروع.",
+      "payout_ar": "لا تدفع UHRS لك مباشرة: تُدفع عبر المزوّد (Clickworker يدفع PayPal/Payoneer، Appen عبر Dots، وغيرهم).",
+      "beginner_ar": "يحتاج خطوتين: حساب عند مزوّد يقبل بلدك، ثم اجتياز اختبار UHRS (80% على الأقل، ولا يُعاد) للحصول على Microsoft ID.",
+      "status": "closed",
+      "verified": "verified",
+      "sources": [
+        "https://www.raterhub.com/",
+        "https://support-workplace.clickworker.com/support/solutions/articles/80000672269-how-do-i-qualify-for-uhrs-",
+        "https://support-workplace.clickworker.com/support/solutions/articles/80000672285-how-do-i-sign-into-uhrs-"
+      ]
+    }
+  ]
+}

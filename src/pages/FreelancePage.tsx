@@ -1,41 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowUpLeft, Banknote, Clock, GraduationCap, Megaphone, UserRound, Wallet } from 'lucide-react';
+import { ArrowUpLeft, Banknote, Clock, GraduationCap, Megaphone, UserRound } from 'lucide-react';
 import { openSmartLink } from '../utils/urlHelper';
-
-type Platform = {
-  name: string;
-  url: string;
-  good: string;
-  payout: string;
-  beginner: string;
-  arabic?: boolean;
-};
-
-const PLATFORMS: Platform[] = [
-  {
-    name: 'خمسات',
-    url: 'https://khamsat.com',
-    good: 'أصغر خدمة بتتباع لوحدها: رسمة CAD، تحويل ملف، مونتاج قصير. السوق عربي والعميل بيكتب عربي.',
-    payout: 'السحب لبنك مصري أو محفظة إلكترونية بعد ما الرصيد يوصل الحد الأدنى، والمنصة بتاخد عمولة على كل عملية بيع.',
-    beginner: 'أسهل باب للبداية: الخدمة بتبدأ بسعر صغير والعملاء بيقيسوا التقييم الأول قبل السعر.',
-    arabic: true,
-  },
-  {
-    name: 'مستقل',
-    url: 'https://mostaql.com',
-    good: 'مشاريع أطول وميزانيات أكبر: تصميم كامل، برمجة PLC لمشروع تخرج، ترجمة ملفات هندسية.',
-    payout: 'سحب على البنك أو Payoneer، والفلوس بتتحجز في الضمان لحد التسليم.',
-    beginner: 'أصعب من خمسات في البداية لأن العميل بيدور على بورتفوليو، بس العائد على المشروع أعلى.',
-    arabic: true,
-  },
-  {
-    name: 'Freelancer',
-    url: 'https://www.freelancer.com',
-    good: 'مسابقات (contests) بتديك فرصة تكسب مشروع كامل من غير ما تتفق مع عميل، مفيدة لأول أعمال.',
-    payout: 'Payoneer أو تحويل بنكي أو محافظ إلكترونية حسب البلد.',
-    beginner: 'مناسب لو عايز تبني بورتفوليو بسرعة، بس خد بالك من عدد العروض على كل مشروع.',
-  },
-];
+import { PlatformList } from './freelance/PlatformList';
 
 const SKILLS = [
   { name: 'الرسم الهندسي و CAD', test: 'ارسم قطعة عندك في البيت بمقاساتها الحقيقية في SolidWorks أو Fusion، ولو طلعت drawing بمساقط وأبعاد صح، عندك مهارة بتتباع.', time: '٤ إلى ٨ أسابيع للوصول لمستوى يتباع' },
@@ -62,41 +28,7 @@ export function FreelancePage() {
         </p>
       </header>
 
-      <section className="mb-4">
-        <div className="mb-2 flex items-center gap-1.5">
-          <Wallet className="h-4 w-4 text-brand" />
-          <h2 className="text-title font-bold text-ink">منصات فريلانس</h2>
-        </div>
-        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
-          {PLATFORMS.map((p) => (
-            <article key={p.name} className="rounded-2xl border border-hair bg-card p-3">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-body font-bold text-ink">{p.name}</h3>
-                {p.arabic && (
-                  <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">عربي</span>
-                )}
-              </div>
-              <p className="mt-1.5 text-body-sm leading-relaxed text-sub">{p.good}</p>
-              <div className="mt-2 flex items-start gap-1.5 text-label text-muted-ink">
-                <Banknote className="mt-0.5 h-3 w-3 shrink-0" />
-                <span>{p.payout}</span>
-              </div>
-              <div className="mt-1 flex items-start gap-1.5 text-label text-muted-ink">
-                <UserRound className="mt-0.5 h-3 w-3 shrink-0" />
-                <span>{p.beginner}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => openSmartLink(p.url, p.name, () => window.open(p.url, '_blank', 'noopener'))}
-                className="tap-44 mt-2.5 flex h-8 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
-              >
-                زيارة
-                <ArrowUpLeft className="h-3 w-3" />
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
+      <PlatformList />
 
       <section className="mb-4">
         <div className="mb-2 flex items-center gap-1.5">
