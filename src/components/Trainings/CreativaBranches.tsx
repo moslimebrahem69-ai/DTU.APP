@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { arDigits } from '../../lib/trainings';
 import {
   ExternalLink,
   Facebook,
@@ -165,7 +166,7 @@ export function CreativaBranches() {
           {near.length > 0 && (
             <section className="space-y-2">
               <h2 className="px-0.5 text-micro font-semibold text-muted-ink">
-                القاهرة الكبرى والدلتا <span className="tnum">({near.length})</span>
+                القاهرة الكبرى والدلتا <span className="tnum">({arDigits(near.length)})</span>
               </h2>
               <Stagger name="creativa-near" className="grid items-start gap-2 lg:grid-cols-2">
                 {near.map((branch, i) => (
@@ -178,7 +179,7 @@ export function CreativaBranches() {
           {rest.length > 0 && (
             <section className="space-y-2 pt-1">
               <h2 className="px-0.5 text-micro font-semibold text-muted-ink">
-                باقي الجمهورية <span className="tnum">({rest.length})</span>
+                باقي الجمهورية <span className="tnum">({arDigits(rest.length)})</span>
               </h2>
               <Stagger name="creativa-rest" className="grid items-start gap-2 lg:grid-cols-2">
                 {rest.map((branch, i) => (

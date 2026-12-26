@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   KIND_LABELS,
+  arDigits,
   deadlineLabel,
   dayNumber,
   fetchActiveTrainings,
@@ -301,7 +302,7 @@ export function TrainingsPage() {
               <div className="flex items-center gap-1.5 px-0.5">
                 <Sparkles className="h-3.5 w-3.5 text-brand" />
                 <span className="text-label font-semibold text-brand">الجاي</span>
-                <span className="tnum text-micro text-muted-ink">({upcoming.length})</span>
+                <span className="tnum text-micro text-muted-ink">({arDigits(upcoming.length)})</span>
               </div>
               {upcoming.map((item, i) => (
                 <motion.div
@@ -319,7 +320,7 @@ export function TrainingsPage() {
           {past.length > 0 && (
             <section className="space-y-2 pt-1">
               <div className="px-0.5 text-label font-semibold text-muted-ink">
-                اللي فات ({past.length})
+                اللي فات ({arDigits(past.length)})
               </div>
               {past.map((item) => (
                 <TrainingCard key={item.id} item={item} muted />
