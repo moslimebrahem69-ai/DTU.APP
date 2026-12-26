@@ -9,6 +9,7 @@
 //
 // مفيش سر مشترك هنا: الدالة بتقدر تبعت بس لو معاها id و secret صف موجود
 // في push_outbox، وده اللي بيمنع أي حد يعمل POST ويبعت إشعارات للناس.
+import crypto from 'node:crypto';
 import webpush from 'web-push';
 
 const SUPABASE_URL = 'https://plludqwzpgzkrdbdpslb.supabase.co';
@@ -21,6 +22,20 @@ const CHUNK = 20;
 const TTL_SECONDS = 60 * 60 * 12;
 
 export const config = { maxDuration: 60 };
+
+/** المفتاح العام اللي المفروض يطلع من المفتاح الخاص. لو الاتنين مش متطابقين،
+ *  كل إرسال بيرجع 403 والسبب مش بيبان في أي لوج. الحساب ده هو الفحص. */
+function derivePublicKey(privateKeyB64) {
+  try {
+    const raw = Buffer.from(privateKeyB64, 'base64url');
+    if (raw.length !== 32) return null;
+    const ecdh = crypto.createECDH('prime256v1');
+    ecdh.setPrivateKey(raw);
+    return ecdh.getPublicKey().toString('base64url');
+  } catch {
+    return null;
+  }
+}
 
 async function rpc(name, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
@@ -41,12 +56,38 @@ export default async function handler(req, res) {
   const privateKey = process.env.VAPID_PRIVATE_KEY;
 
   if (req.method === 'GET') {
-    // فحص سريع بعد النشر: هل المفتاح موجود؟ (مش بيطبع المفتاح نفسه)
-    return res.status(200).json({
+    // فحص سريع بعد النشر: المفتاح موجود؟ بيتقرأ؟ وبيطابق المفتاح العام؟
+    // مش بيطبع أي مفتاح كامل، بس آخره.
+    const derived = privateKey ? derivePublicKey(privateKey) : null;
+    const info = {
       ok: true,
       vapid_private_key: Boolean(privateKey),
       vapid_public_key_tail: VAPID_PUBLIC_KEY.slice(-8),
-    });
+      key_parses: Boolean(derived),
+      key_pairs_with_public_key: derived === VAPID_PUBLIC_KEY,
+      derived_public_key_tail: derived ? derived.slice(-8) : null,
+      private_key_length: privateKey ? privateKey.length : 0,
+      private_key_has_whitespace: privateKey ? privateKey !== privateKey.trim() : false,
+    };
+
+    if (req.query && req.query.diagnose === '1') {
+      try {
+        webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, privateKey || '');
+        info.webpush_accepts_key = true;
+      } catch (err) {
+        info.webpush_accepts_key = false;
+        info.webpush_key_error = String(err.message).slice(0, 200);
+      }
+      try {
+        await rpc('push_claim', { p_id: '00000000-0000-0000-0000-000000000000', p_secret: 'diagnose' });
+        info.rpc_ok = true;
+      } catch (err) {
+        info.rpc_ok = false;
+        info.rpc_error = String(err.message).slice(0, 200);
+      }
+    }
+
+    return res.status(200).json(info);
   }
 
   if (req.method !== 'POST') {
@@ -55,6 +96,19 @@ export default async function handler(req, res) {
 
   if (!privateKey) {
     return res.status(500).json({ ok: false, error: 'VAPID_PRIVATE_KEY_missing' });
+  }
+
+  // بنتحقق من المفتاح قبل ما نمسك صف من الطابور، عشان مفتاح بايظ
+  // ما يسيبهوش معلّق وميت (claimed) من غير نتيجة.
+  try {
+    webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, privateKey);
+  } catch (err) {
+    return res.status(500).json({
+      ok: false,
+      error: 'VAPID_KEY_INVALID',
+      detail: String(err.message).slice(0, 200),
+      hint: 'GET ?diagnose=1 on this URL shows what the key parses to.',
+    });
   }
 
   let payload = req.body;
@@ -92,8 +146,6 @@ export default async function handler(req, res) {
     type: claim.type || 'announcement',
     tag: `dtu-${outboxId}`,
   });
-
-  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, privateKey);
 
   let sent = 0;
   const failed = [];
