@@ -82,7 +82,11 @@ export function LearningPlatformsPage() {
             <div className="flex items-start gap-2.5">
               <SiteLogo url={platform.url} name={platform.name} size={40} />
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-body font-bold text-ink">{platform.name}</h2>
+                {/* العنوان بيتقرا كامل: سطرين بحد أقصى، ومفيش قطع من الأول
+                    زي ما كان بيحصل مع العناوين الإنجليزية في سياق عربي. */}
+                <h2 dir="auto" className="line-clamp-2 break-words text-body font-bold leading-snug text-ink">
+                  {platform.name}
+                </h2>
                 <p className="mt-0.5 truncate text-micro text-muted-ink">{categoryName(platform.category)}</p>
               </div>
               <span

@@ -15,7 +15,7 @@ import {
   FolderKanban,
   Store,
 } from 'lucide-react';
-import { ExamCountdown, readUserExams, daysLeft } from '../components/Home/ExamCountdown';
+import { ExamCountdown, readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
 import { FINALS_PLAN } from '../data/finalsData';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
@@ -120,11 +120,20 @@ export function Home() {
   const { profile } = useStudentProfile();
 
   const [examPanelOpen, setExamPanelOpen] = useState(false);
+  /* بيتزوّد لما الطالب يضيف أو يحذف امتحان، فكارت «أقرب امتحان» بيتحسب تاني
+     على طول بدل ما يستنى reload. */
+  const [examsVersion, setExamsVersion] = useState(0);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) return Notification.permission;
     return 'default';
   });
+
+  useEffect(() => {
+    const refresh = () => setExamsVersion((v) => v + 1);
+    window.addEventListener(EXAMS_CHANGED_EVENT, refresh);
+    return () => window.removeEventListener(EXAMS_CHANGED_EVENT, refresh);
+  }, []);
 
   const nextExam = useMemo(() => {
     const today = new Date();
@@ -147,7 +156,7 @@ export function Home() {
       n: daysLeft(e.date, today),
     }));
     return [...fromPlan, ...fromUser].filter((e) => e.n >= 0).sort((a, b) => a.n - b.n)[0] ?? null;
-  }, [profile?.yearId, profile?.deptId]);
+  }, [profile?.yearId, profile?.deptId, examsVersion]);
 
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 

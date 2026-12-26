@@ -3,6 +3,9 @@ import { Plus, Trash2, X } from 'lucide-react';
 
 export interface ExamEntry { id: string; name: string; date: string; }
 export const EXAM_STORAGE_KEY = 'dtu-exam-countdown-v1';
+/* أي حفظ أو حذف بيبلّغ الصفحة اللي بره عشان كارت «أقرب امتحان» يتحدّث
+   فورًا، بدل ما يفضل يقول «مفيش امتحان مسجّل» لحد ما الصفحة تتعمل reload. */
+export const EXAMS_CHANGED_EVENT = 'dtu-exams-changed';
 
 /** نفس القائمة اللي المستخدم بيضيفها بنفسه — الرئيسية بتقراها من هنا. */
 export function readUserExams(): ExamEntry[] {
@@ -39,7 +42,10 @@ export function ExamCountdown() {
   const [name, setName] = useState('');
   const [date, setDate] = useState('');
 
-  useEffect(() => { localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(exams)); }, [exams]);
+  useEffect(() => {
+    localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(exams));
+    window.dispatchEvent(new CustomEvent(EXAMS_CHANGED_EVENT));
+  }, [exams]);
 
   const upcoming = useMemo(
     () => exams.map((e) => ({ ...e, n: daysLeft(e.date) })).filter((e) => e.n >= 0).sort((a, b) => a.n - b.n),
@@ -73,7 +79,22 @@ export function ExamCountdown() {
         <div className="grid grid-cols-1 gap-1.5">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم المادة" aria-label="اسم المادة" className={field} />
           <div className="flex gap-1.5">
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="تاريخ الامتحان" className={field} />
+            {/* التاريخ بياخد شكل المتصفح (mm/dd/yyyy) في صفحة عربية. بنخفي
+                نص المتصفح ونحطّ تلميح عربي مكانه، والتقويم نفسه بيفضل نفسه. */}
+            <div className="relative min-w-0 flex-1">
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                aria-label="تاريخ الامتحان"
+                className={`${field} ${date ? '' : 'text-transparent'}`}
+              />
+              {!date && (
+                <span className="pointer-events-none absolute inset-y-0 start-2.5 flex items-center text-body-sm text-muted-ink">
+                  يوم/شهر/سنة
+                </span>
+              )}
+            </div>
             <button
               type="button"
               onClick={add}

@@ -182,14 +182,12 @@ export function ExamsPage() {
           {selectedYear?.departments.map((dept: Department) => {
             const IconComponent = DEPARTMENT_ICONS[dept.id] || GraduationCap;
             return (
-              <div
+              <button
                 key={dept.id}
-                onClick={() => {
-                  if (dept.enabled) {
-                    setSelectedDeptId(dept.id);
-                  }
-                }}
-                className={`flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 transition-colors ${
+                type="button"
+                disabled={!dept.enabled}
+                onClick={() => setSelectedDeptId(dept.id)}
+                className={`flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 text-start transition-colors ${
                   dept.enabled
                     ? "hover:border-brand/40 cursor-pointer"
                     : "cursor-not-allowed opacity-55"
@@ -207,7 +205,7 @@ export function ExamsPage() {
                 {dept.enabled && (
                   <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink/60" />
                 )}
-              </div>
+              </button>
             );
           })}
         </motion.div>
@@ -220,31 +218,38 @@ export function ExamsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-2 sm:gap-3"
         >
-          <div
-            onClick={() => setSelectedSemKey("semester1")}
-            className="flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 transition-colors hover:border-brand/40 cursor-pointer"
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
-              <Layers className="h-4 w-4" />
-            </span>
-            <div className="text-right">
-              <h3 className="text-body font-semibold text-ink">الترم الأول</h3>
-              <p className="mt-0.5 text-micro text-muted-ink">اختبارات الترم الأول</p>
-            </div>
-          </div>
-
-          <div
-            onClick={() => setSelectedSemKey("semester2")}
-            className="flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 transition-colors hover:border-brand/40 cursor-pointer"
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
-              <Layers className="h-4 w-4" />
-            </span>
-            <div className="text-right">
-              <h3 className="text-body font-semibold text-ink">الترم الثاني</h3>
-              <p className="mt-0.5 text-micro text-muted-ink">اختبارات الترم الثاني</p>
-            </div>
-          </div>
+          {[
+            { key: "semester1" as const, label: "الترم الأول" },
+            { key: "semester2" as const, label: "الترم الثاني" },
+          ].map((term) => {
+            /* الترم اللي مفيش وراه مواد بيبان مقفول ومكتوب عليه السبب،
+               بدل ما يبقى سطح بيتضغط ومايحصلش حاجة. */
+            const termCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, term.key);
+            const empty = termCourses.length === 0;
+            return (
+              <button
+                key={term.key}
+                type="button"
+                disabled={empty}
+                onClick={() => setSelectedSemKey(term.key)}
+                className={`flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 text-start transition-colors ${
+                  empty ? "cursor-not-allowed opacity-55" : "hover:border-brand/40 cursor-pointer"
+                }`}
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
+                  <Layers className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 text-right">
+                  <h3 className="text-body font-semibold text-ink">{term.label}</h3>
+                  <p className="mt-0.5 text-micro text-muted-ink">
+                    {empty
+                      ? "مفيش اختبارات متسجلة للترم ده"
+                      : `${termCourses.length.toLocaleString("ar-EG")} ${termCourses.length === 1 ? "مادة" : "مواد"}`}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </motion.div>
       )}
 

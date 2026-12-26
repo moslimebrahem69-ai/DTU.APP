@@ -119,8 +119,10 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
             )}
           </div>
 
+          {/* الوصف كامل من غير قص: جواه مواعيد التقديم والشروط، وقصّه كان
+              بيخبّي آخر جملة (وآخر ميعاد معاها) من غير ما حد ياخد باله. */}
           {item.description && (
-            <p className="mt-1.5 line-clamp-3 text-body-sm text-sub">{item.description}</p>
+            <p className="mt-1.5 whitespace-pre-line text-body-sm leading-relaxed text-sub">{item.description}</p>
           )}
 
           {meta.length > 0 && (

@@ -147,16 +147,27 @@ export function CollegePage() {
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {mySubjects.map((course) => (
-              <button
-                key={course.id}
-                type="button"
-                onClick={() => navigate(`/college/${myYear?.id}/${myDept?.id}`)}
-                className="rounded-lg border border-hair bg-canvas px-2 py-1 text-[11px] font-medium text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer"
-              >
-                {course.name}
-              </button>
-            ))}
+            {mySubjects.map((course) => {
+              /* كل شيب بيوّدي لمادته هي جوه صفحة القسم، مش لصفحة القسم زي
+                 ما كانت. والمادة اللي ملهاش ماتريال بتبان مقفولة. */
+              const hasMaterials = (course.materials?.length ?? 0) > 0;
+              return (
+                <button
+                  key={course.id}
+                  type="button"
+                  disabled={!hasMaterials}
+                  title={hasMaterials ? course.name : `${course.name} — مفيش ماتريال لسه`}
+                  onClick={() => navigate(`/college/${myYear?.id}/${myDept?.id}#course-${course.id}`)}
+                  className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                    hasMaterials
+                      ? 'border-hair bg-canvas text-sub hover:border-brand/40 hover:text-ink cursor-pointer'
+                      : 'cursor-not-allowed border-hair bg-canvas/40 text-muted-ink opacity-60'
+                  }`}
+                >
+                  {course.name}
+                </button>
+              );
+            })}
           </div>
         </motion.section>
       )}

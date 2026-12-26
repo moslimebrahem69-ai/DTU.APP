@@ -18,7 +18,10 @@ interface ScheduleItem {
 }
 
 interface PrintableScheduleProps {
-  sectionNumber: number;
+  /* الجدول اللي على المنصة جدول الفرقة العام، مش جدول سكشن، فالصورة
+     بتطلع بنفس العنوان ده. */
+  yearLabel: string;
+  deptLabel: string;
   scheduleData: ScheduleItem[];
   periods: PeriodTime[];
 }
@@ -32,7 +35,7 @@ const DAYS_ARABIC: Record<string, string> = {
 };
 
 export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableScheduleProps>(
-  ({ sectionNumber, scheduleData, periods }, ref) => {
+  ({ yearLabel, deptLabel, scheduleData, periods }, ref) => {
     return (
       /* الغلاف الخارجي (Wrapper): وظيفته الوحيدة يرمي العنصر بره الشاشة من غير ما يبوظ أبعاده */
       <div style={{ position: 'absolute', top: '-10000px', left: '-10000px', width: 0, height: 0, overflow: 'hidden' }}>
@@ -49,9 +52,9 @@ export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableSchedulePro
             <div>
               <h1 className="text-3xl font-black text-gray-900 mb-2 flex items-center gap-2">
                 <GraduationCap className="w-8 h-8 text-blue-600" />
-                الجدول الدراسي - سكشن {sectionNumber}
+                الجدول الدراسي
               </h1>
-              <p className="text-gray-600 font-bold text-lg">الفرقة الثانية - ميكاترونكس | جامعة الدلتا التكنولوجية (DTU)</p>
+              <p className="text-gray-600 font-bold text-lg">{yearLabel} - {deptLabel} | جامعة الدلتا التكنولوجية (DTU)</p>
             </div>
             <div className="text-left bg-blue-50 px-4 py-2 rounded-xl border border-blue-200">
               <p className="text-sm font-bold text-blue-800">العام الجامعي: 2026/2027</p>

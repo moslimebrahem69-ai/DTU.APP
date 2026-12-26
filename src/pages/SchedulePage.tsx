@@ -5,7 +5,6 @@ import { toPng } from 'html-to-image';
 import download from 'downloadjs';
 import {
   CalendarDays,
-  ChevronDown,
   Clock,
   Download,
   FlaskConical,
@@ -17,9 +16,15 @@ import { PrintableSchedule } from '../components/Schedule/PrintableSchedule';
 import { PERIODS, DAYS_MAP, SCHEDULE_DATA, type ScheduleItem } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
+import { findDept, findYear } from '../lib/studentProfile';
 import { arNum, countLabel } from '../lib/projects';
 
 type DayKey = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday';
+
+/* الجدول اللي في src/data/scheduleData.ts هو جدول الفرقة الثانية ميكاترونكس. */
+const SCHEDULE_OWNER_YEAR = 'year2';
+const SCHEDULE_OWNER_DEPT = 'mechatronics';
+const SCHEDULE_OWNER_LABEL = 'الفرقة الثانية · ميكاترونكس';
 
 const SLOT_FORMS = { one: 'محاضرة', two: 'محاضرتين', few: 'محاضرات', many: 'محاضرة' };
 
@@ -123,9 +128,7 @@ function SlotRow({ item, last }: { item: ScheduleItem; last: boolean }) {
 export function SchedulePage() {
   const { animationsEnabled } = useTheme();
   const { profile } = useStudentProfile();
-  const [selectedSection, setSelectedSection] = useState<number>(profile?.section ?? 1);
   const [selectedDay, setSelectedDay] = useState<DayKey | 'ALL'>('ALL');
-  const [pickerOpen, setPickerOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const scheduleRef = useRef<HTMLDivElement>(null);
   const daysRef = useRef<HTMLDivElement>(null);
@@ -147,41 +150,34 @@ export function SchedulePage() {
     return idx >= 1 && idx <= 4 ? (['Monday', 'Tuesday', 'Wednesday', 'Thursday'][idx - 1] as DayKey) : 'Monday';
   };
 
+  /* الجدول اللي عندنا جدول الفرقة العام، ومفيش جدول لكل سكشن. فالصفحة
+     بتعرض الجدول كله، ومفيش سويتشر بيدّعي إنه بيغيّر حاجة. */
   const filteredSchedule = useMemo(
-    () =>
-      SCHEDULE_DATA.filter((item) => {
-        if (selectedDay !== 'ALL' && item.day !== selectedDay) return false;
-        if (selectedSection !== 0 && item.type === 'section' && item.sections) {
-          return item.sections.includes(selectedSection);
-        }
-        return true;
-      }),
-    [selectedSection, selectedDay]
-  );
-
-  const fullScheduleForPrint = useMemo(
-    () =>
-      SCHEDULE_DATA.filter((item) => {
-        if (selectedSection !== 0 && item.type === 'section' && item.sections) {
-          return item.sections.includes(selectedSection);
-        }
-        return true;
-      }),
-    [selectedSection]
+    () => SCHEDULE_DATA.filter((item) => selectedDay === 'ALL' || item.day === selectedDay),
+    [selectedDay]
   );
 
   async function handleDownload() {
-    if (!scheduleRef.current || selectedSection === 0) return;
+    if (!scheduleRef.current) return;
     setIsDownloading(true);
     try {
       const dataUrl = await toPng(scheduleRef.current, { quality: 1, pixelRatio: 2, backgroundColor: '#ffffff' });
-      download(dataUrl, `DTU-Schedule-Section-${selectedSection}.png`);
+      download(dataUrl, 'DTU-Schedule.png');
     } catch {
       /* التنزيل فشل من غير ما نكسر الصفحة */
     } finally {
       setIsDownloading(false);
     }
   }
+
+  const myYear = findYear(profile?.yearId ?? null);
+  const myDept = findDept(profile?.yearId, profile?.deptId);
+  const yearLabel = myYear?.name ?? 'الفرقة';
+  const deptLabel = myDept?.name ?? 'قسمك';
+  /* الجدول اللي في الملفات لفرقة محددة؛ لو مش فرقة الطالب بنقول كده بصراحة
+     بدل ما نكتب اسم فرقته فوق جدول مش بتاعه. */
+  const scheduleIsProfileYear =
+    SCHEDULE_OWNER_YEAR === profile?.yearId && SCHEDULE_OWNER_DEPT === profile?.deptId;
 
   const days = selectedDay === 'ALL' ? DAYS_MAP : DAYS_MAP.filter((d) => d.key === selectedDay);
   const totalSlots = filteredSchedule.length;
@@ -190,8 +186,9 @@ export function SchedulePage() {
     <div className="mx-auto max-w-3xl space-y-3 pb-4">
       <PrintableSchedule
         ref={scheduleRef}
-        sectionNumber={selectedSection}
-        scheduleData={fullScheduleForPrint}
+        yearLabel={yearLabel}
+        deptLabel={deptLabel}
+        scheduleData={SCHEDULE_DATA}
         periods={PERIODS}
       />
 
@@ -201,73 +198,29 @@ export function SchedulePage() {
           <div>
             <h1 className="text-head font-bold text-ink">الجدول</h1>
             <p className="mt-0.5 text-label text-sub">
-              {profile?.yearId === 'year2' && profile?.deptId === 'mechatronics'
-                ? 'الفرقة الثانية · ميكاترونكس'
-                : 'جدول المحاضرات والسكاشن'}{' '}
-              ·{' '}
-              {countLabel(totalSlots, SLOT_FORMS)}
+              {yearLabel} · {deptLabel} · {countLabel(totalSlots, SLOT_FORMS)}
             </p>
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
-            {selectedSection !== 0 && (
-              <button
-                type="button"
-                onClick={handleDownload}
-                disabled={isDownloading}
-                aria-label="تنزيل الجدول صورة"
-                className="grid h-8 w-8 place-items-center rounded-[10px] border border-hair bg-card text-sub transition-colors hover:border-brand/40 hover:text-ink disabled:opacity-50 cursor-pointer"
-              >
-                <Download className={`h-3.5 w-3.5 ${isDownloading ? 'animate-pulse' : ''}`} />
-              </button>
-            )}
             <button
               type="button"
-              onClick={() => setPickerOpen((open) => !open)}
-              className="inline-flex h-8 items-center gap-1 rounded-[10px] border border-hair bg-card px-2 text-label font-semibold text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer"
+              onClick={handleDownload}
+              disabled={isDownloading}
+              aria-label="تنزيل الجدول صورة"
+              className="grid h-8 w-8 place-items-center rounded-[10px] border border-hair bg-card text-sub transition-colors hover:border-brand/40 hover:text-ink disabled:opacity-50 cursor-pointer"
             >
-              سكشن {selectedSection === 0 ? 'الكل' : arNum(selectedSection)}
-              <ChevronDown className={`h-3 w-3 transition-transform ${pickerOpen ? 'rotate-180' : ''}`} />
+              <Download className={`h-3.5 w-3.5 ${isDownloading ? 'animate-pulse' : ''}`} />
             </button>
           </div>
         </div>
 
-        {pickerOpen && (
-          <div className="mt-2 rounded-2xl border border-hair bg-card p-2">
-            <div className="mb-1.5 px-0.5 text-micro font-semibold text-muted-ink">
-              {selectedSection === profile?.section
-                ? 'ده سكشنك من ملفك. غيّره لو بتحضر في مكان تاني.'
-                : 'بتشوف جدول سكشن تاني دلوقتي.'}
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedSection(0)}
-                className={`h-8 rounded-[10px] border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
-                  selectedSection === 0
-                    ? 'border-brand bg-brand text-brand-ink'
-                    : 'border-hair bg-card text-sub hover:border-brand/40'
-                }`}
-              >
-                الكل
-              </button>
-              {Array.from({ length: 13 }, (_, i) => i + 1).map((sec) => (
-                <button
-                  key={sec}
-                  type="button"
-                  onClick={() => setSelectedSection(sec)}
-                  className={`h-8 w-9 rounded-[10px] border text-label font-bold transition-colors cursor-pointer tnum ${
-                    selectedSection === sec
-                      ? 'border-brand bg-brand text-brand-ink'
-                      : 'border-hair bg-card text-sub hover:border-brand/40'
-                  }`}
-                >
-                  {arNum(sec)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* سطر واحد صادق بدل سويتشر بيدّعي إنه بيغيّر الجدول */}
+        <p className="mt-1.5 text-micro leading-relaxed text-muted-ink">
+          {scheduleIsProfileYear
+            ? 'ده جدول الفرقة العام — المحاضرات والسكاشن كلها مع بعض، مش مقسوم بالسكشن.'
+            : `الجدول المتاح على المنصة دلوقتي هو جدول ${SCHEDULE_OWNER_LABEL} لكل السكاشن، ولسه مفيش جدول مسجّل لفرقتك.`}
+        </p>
       </div>
 
       {/* شريط الأيام: التحكم الأساسي */}
@@ -359,11 +312,7 @@ export function SchedulePage() {
         })}
       </div>
 
-      {selectedSection === 0 && (
-        <p className="px-1 text-center text-micro text-muted-ink">
-          بتشوف كل السكاشن. اختار سكشنك عشان الجدول يبقى بتاعك انت، والتنزيل بيشتغل بعدها.
-        </p>
-      )}
+
     </div>
   );
 }

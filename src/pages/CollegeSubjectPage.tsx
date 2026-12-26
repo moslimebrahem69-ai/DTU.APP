@@ -1,4 +1,5 @@
-import { useParams, Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import { openInNewTab } from '../utils/urlHelper';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -93,6 +94,21 @@ function Pill({
 
 export function CollegeSubjectPage() {
   const { yearId, deptId } = useParams();
+  const { hash } = useLocation();
+
+  /* الشيب اللي في صفحة الماتريال بيوصل هنا بـ#course-<id>: بننزل على المادة
+     نفسها ونعلّم عليها لحظة، بدل ما الشيب يفتح الصفحة من أولها. */
+  useEffect(() => {
+    if (!hash.startsWith('#course-')) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('ring-2', 'ring-brand/40', 'rounded-2xl');
+    const timer = window.setTimeout(() => {
+      el.classList.remove('ring-2', 'ring-brand/40', 'rounded-2xl');
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
   const { t } = useTranslation();
   const { animationsEnabled } = useTheme();
 
@@ -138,6 +154,7 @@ export function CollegeSubjectPage() {
 
     return (
       <motion.div
+        id={`course-${(course.id as string) || (course.name as string)}`}
         key={(course.id as string) || (course.name as string)}
         initial={animationsEnabled ? { y: 12, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
