@@ -747,6 +747,10 @@
     "Hany Hussain": {
       "name": "Hany Hussain",
       "avatar": "https://yt3.googleusercontent.com/p8xw8uVtJSSuwIE5HDJgPgCI7RNYTh4NdxiV-Q2TINhRBO1xUg0kv9Y2NMnYqM5P9UTojd80=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Walid Taha": {
+      "name": "Walid Taha",
+      "avatar": "https://yt3.googleusercontent.com/hoU2IJXoXu08X_gpeoMgq_EuvBmqFWXU7fC71axrDN1Fq00xCpA4lH6MoLusP4hOD5DEPWh_=s176-c-k-c0x00ffffff-no-rj"
     }
   },
   "courses": [
@@ -3245,6 +3249,58 @@
       "topic": "money",
       "confidence": "high",
       "thumbnail": "https://i.ytimg.com/vi/0C8rCGAYO0Y/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfJqU5-lpa3C_pPXmMfn1XTitSKp3UD9t",
+      "title": "كورس التسويق الرقمي 101 للمبتدئين | وليد طه",
+      "channel": "Walid Taha",
+      "dept": "skills",
+      "subject": "التسويق الرقمي",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLfJqU5-lpa3C_pPXmMfn1XTitSKp3UD9t",
+      "language": "ar",
+      "topic": "mkt",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/7RACMcT0vLg/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfJqU5-lpa3Au97_UlBYCirnVRJuRCmlV",
+      "title": "كورس SEO للمبتدئين",
+      "channel": "Walid Taha",
+      "dept": "skills",
+      "subject": "التسويق الرقمي",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLfJqU5-lpa3Au97_UlBYCirnVRJuRCmlV",
+      "language": "ar",
+      "topic": "mkt",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/WWlwJi8FULk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfJqU5-lpa3AlPVEBC8HdnKnqvEkBqveI",
+      "title": "باشكاتب | Write It Right كورس كتابة محتوى",
+      "channel": "Walid Taha",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLfJqU5-lpa3AlPVEBC8HdnKnqvEkBqveI",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/FrItZ9ZuBQo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfJqU5-lpa3COFELrXzcst1GmAA-MjwUG",
+      "title": "فريلانسولوجي | وليد طه",
+      "channel": "Walid Taha",
+      "dept": "skills",
+      "subject": "الفريلانس والعمل الحر",
+      "videos": 71,
+      "url": "https://www.youtube.com/playlist?list=PLfJqU5-lpa3COFELrXzcst1GmAA-MjwUG",
+      "language": "ar",
+      "topic": "free",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/KWXw_geXY2A/maxresdefault.jpg"
     }
   ]
 }
