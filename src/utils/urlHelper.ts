@@ -82,13 +82,34 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
       };
     }
 
-    // 4. يوتيوب — فيديو أو قائمة تشغيل
+    /**
+ * إعدادات مشغّل يوتيوب: inline على الموبايل بدل ما النظام يخطف الفيديو،
+ * والكنترولز بتاعة يوتيوب نفسها شغالة، والأصل معرّف عشان اللاعب يشتغل صح.
+ */
+function youtubeEmbedUrl(videoId: string, extra?: Record<string, string>): string {
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://dtu-app.vercel.app';
+  const params = new URLSearchParams({
+    playsinline: '1',
+    controls: '1',
+    fs: '1',
+    rel: '0',
+    modestbranding: '1',
+    origin,
+    ...(extra ?? {}),
+  });
+  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+}
+
+// 4. يوتيوب — فيديو أو قائمة تشغيل
     if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
       const videoId = extractYouTubeId(url);
       if (videoId) {
         return {
           type: 'youtube',
-          embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0`,
+          embedUrl: youtubeEmbedUrl(videoId),
           originalUrl: url,
           isEmbeddable: true,
         };
@@ -97,7 +118,7 @@ export const processUrlForEmbed = (url: string): ProcessedUrl => {
       if (listId) {
         return {
           type: 'youtube',
-          embedUrl: `https://www.youtube.com/embed/videoseries?list=${listId}`,
+          embedUrl: youtubeEmbedUrl('videoseries', { list: listId }),
           originalUrl: url,
           isEmbeddable: true,
         };
