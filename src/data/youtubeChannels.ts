@@ -787,4 +787,65 @@ export const youtubeChannelsData: YouTubeChannel[] = [
     language: 'ar',
     tags: ['channel'],
   },
+
+  {
+    id: '105',
+    name: 'Automation School',
+    description: 'قناة مصرية لكورسات الأتمتة الصناعية بالعربي: كلاسيك كنترول وPLC وشاشات HMI، بترتيب من الصفر.',
+    url: 'https://www.youtube.com/@AutomationSchool2024',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['automation', 'plc', 'hmi', 'arabic'],
+    iconName: 'Youtube'
+  },
+  {
+    id: '106',
+    name: 'Automation Technology',
+    description: 'أتمتة صناعية بالعربي مع المهندس محمد علي: PLC وكلاسيك كنترول بأمثلة عملية.',
+    url: 'https://www.youtube.com/@AutomationTechnology',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['automation', 'plc', 'classic control', 'arabic'],
+    iconName: 'Youtube'
+  },
+  {
+    id: '107',
+    name: 'الميكانيكي - El Mekaneky',
+    description: 'منهج سيارات كامل بالعربي: ميكانيكا وكهرباء سيارات، تعليق وتوجيه، فرامل، فتيس، وحساسات.',
+    url: 'https://www.youtube.com/@ElMekaneky',
+    category: 'autotronics',
+    language: 'ar',
+    tags: ['automotive', 'mechanics', 'electrical', 'suspension', 'arabic'],
+    iconName: 'Youtube'
+  },
+  {
+    id: '108',
+    name: 'Learn Engineering Online',
+    description: 'قناة هندسة بالعربي، فيها كورس PLC كامل من معهد الساليزيان (دون بوسكو) وكورسات تحكم وإلكترونيات.',
+    url: 'https://www.youtube.com/@learnengineeringonline4258',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['plc', 'control', 'electronics', 'arabic'],
+    iconName: 'Youtube'
+  },
+  {
+    id: '109',
+    name: 'Eng Ahmed Nasr',
+    description: 'هندسة كهرباء وقوى وتحكم بالعربي، وكورس PLC من الصفر لبرمجة المتحكمات.',
+    url: 'https://www.youtube.com/@ElectroSensei',
+    category: 'mechatronics',
+    language: 'ar',
+    tags: ['plc', 'power', 'control', 'arabic'],
+    iconName: 'Youtube'
+  },
+  {
+    id: '110',
+    name: 'Codezilla',
+    description: 'قناة برمجة عربية: بايثون من الصفر، مشاريع تطبيقية، وخوارزميات.',
+    url: 'https://www.youtube.com/@Codezilla',
+    category: 'it',
+    language: 'ar',
+    tags: ['python', 'programming', 'algorithms', 'arabic'],
+    iconName: 'Youtube'
+  },
 ];

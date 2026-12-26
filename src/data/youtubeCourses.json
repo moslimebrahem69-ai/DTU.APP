@@ -1,1765 +1,1855 @@
 {
- "generatedAt": "2026-12-25T16:54:31.339Z",
- "source": "scripts/refresh-courses.mjs",
- "courses": [
-  {
-   "id": "PLDoPjvoNmBAz7wegzgoJvVJdr-WwE5Pwt",
-   "title": "Implement Functions With C++",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "C++ (مادة البرمجة)",
-   "videos": 29,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAz7wegzgoJvVJdr-WwE5Pwt"
-  },
-  {
-   "id": "PLDoPjvoNmBAwgefuRqj8OB5ioMT1eC_EZ",
-   "title": "Problems Solving With C++ Level Two",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "C++ (مادة البرمجة)",
-   "videos": 32,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwgefuRqj8OB5ioMT1eC_EZ"
-  },
-  {
-   "id": "PLDoPjvoNmBAzwHGR6LpFIIcXKeXUc4AnN",
-   "title": "CSS Useful Features",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "CSS وتنسيق الواجهات",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzwHGR6LpFIIcXKeXUc4AnN"
-  },
-  {
-   "id": "PLDoPjvoNmBAyX4CCOP--TR36SfD5g7gru",
-   "title": "Problems Solving With C++ Level One",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "C++ (مادة البرمجة)",
-   "videos": 35,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyX4CCOP--TR36SfD5g7gru"
-  },
-  {
-   "id": "PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS",
-   "title": "Fundamentals Of Programming With C++",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "C++ (مادة البرمجة)",
-   "videos": 78,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS"
-  },
-  {
-   "id": "PLDoPjvoNmBAyGaRGzPVZCkYx5L7Mo9Tbh",
-   "title": "HTML And CSS Template 4",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "HTML وبناء صفحات الويب",
-   "videos": 34,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyGaRGzPVZCkYx5L7Mo9Tbh"
-  },
-  {
-   "id": "PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq",
-   "title": "PHP Bootcamp 2022",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "PHP وقواعد البيانات",
-   "videos": 105,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq"
-  },
-  {
-   "id": "PLDoPjvoNmBAyvm7f--dc6XqkpfDcen_vQ",
-   "title": "Bootstrap 5 Design 01 Bondi",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "تصميم واجهات",
-   "videos": 12,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyvm7f--dc6XqkpfDcen_vQ"
-  },
-  {
-   "id": "PLDoPjvoNmBAzlpyFHOaB3b-eubmF0TAV2",
-   "title": "Learn SASS In Arabic 2021",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "تصميم واجهات",
-   "videos": 19,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzlpyFHOaB3b-eubmF0TAV2"
-  },
-  {
-   "id": "PLDoPjvoNmBAxuCSp2_-9LurPqRVwketnc",
-   "title": "HTML And CSS Template 3",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "HTML وبناء صفحات الويب",
-   "videos": 33,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAxuCSp2_-9LurPqRVwketnc"
-  },
-  {
-   "id": "PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv",
-   "title": "Learn JavaScript in Arabic 2021",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "JavaScript",
-   "videos": 188,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"
-  },
-  {
-   "id": "PLDoPjvoNmBAy1l-2A21ng3gxEyocruT0t",
-   "title": "HTML And CSS Template 2",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "HTML وبناء صفحات الويب",
-   "videos": 23,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy1l-2A21ng3gxEyocruT0t"
-  },
-  {
-   "id": "PLDoPjvoNmBAzHSjcR-HnW9tnxyuye8KbF",
-   "title": "HTML And CSS Template 1",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "HTML وبناء صفحات الويب",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzHSjcR-HnW9tnxyuye8KbF"
-  },
-  {
-   "id": "PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe",
-   "title": "Learn CSS In Arabic 2021",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "CSS وتنسيق الواجهات",
-   "videos": 88,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"
-  },
-  {
-   "id": "PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji",
-   "title": "Learn HTML In Arabic 2021",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "HTML وبناء صفحات الويب",
-   "videos": 37,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji"
-  },
-  {
-   "id": "PLDoPjvoNmBAwSrfBPERTnCmWAbcMAwG9O",
-   "title": "JavaScript Unit Testing With Jest",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "JavaScript",
-   "videos": 20,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwSrfBPERTnCmWAbcMAwG9O"
-  },
-  {
-   "id": "PLDoPjvoNmBAzLyvrWPwMw6bbBlTwPxgLF",
-   "title": "Learn JavaScript OOP",
-   "channel": "ElzeroWebSchool",
-   "dept": "it",
-   "subject": "JavaScript",
-   "videos": 26,
-   "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzLyvrWPwMw6bbBlTwPxgLF"
-  },
-  {
-   "id": "PLxEk9RJLlExWTcvB2XDWzHzwYCkz2e4Al",
-   "title": "Jetson Nano With ROS",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 5,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExWTcvB2XDWzHzwYCkz2e4Al"
-  },
-  {
-   "id": "PLxEk9RJLlExUkM14weoFODYY-mLfwKBdV",
-   "title": "ROS1 Robot Modeling Course [ROS بالعربى]",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 5,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExUkM14weoFODYY-mLfwKBdV"
-  },
-  {
-   "id": "PLxEk9RJLlExWxIFZm1jMPG5yw3TO52uPb",
-   "title": "ROS2 Basics Course [ROS بالعربى]",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 18,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExWxIFZm1jMPG5yw3TO52uPb"
-  },
-  {
-   "id": "PLxEk9RJLlExVjgp0bGZL8gMJHexczW7NG",
-   "title": "ROS2 Basics Course [ROS2 بالعربى]",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 18,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExVjgp0bGZL8gMJHexczW7NG"
-  },
-  {
-   "id": "PLxEk9RJLlExUZT1iJJkFNwqHh68XJS1PT",
-   "title": "ROS1 Basics II Robotics Course [ROS بالعربى]",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 10,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExUZT1iJJkFNwqHh68XJS1PT"
-  },
-  {
-   "id": "PLxEk9RJLlExVe3T7rCkpZXGQCW_5Wj5Nd",
-   "title": "ROS1 Basics I Robotics Course [ROS بالعربى]",
-   "channel": "KroNtonRobotics",
-   "dept": "mechatronics",
-   "subject": "Robotics",
-   "videos": 17,
-   "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExVe3T7rCkpZXGQCW_5Wj5Nd"
-  },
-  {
-   "id": "PLNe_xNT0JrOehvit_Ors3xEv5CAKCfxnd",
-   "title": "دورة تعليم برمجة PLC من الصفر إلى الاحتراف",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 10,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOehvit_Ors3xEv5CAKCfxnd"
-  },
-  {
-   "id": "PLNe_xNT0JrOf8JYYak5lqhDxlSCZP35i3",
-   "title": "دورة كلاسيك كنترول شاملة 2024",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 9,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOf8JYYak5lqhDxlSCZP35i3"
-  },
-  {
-   "id": "PLNe_xNT0JrOf4za93zmvr4j0ANhfWT1yx",
-   "title": "كورس كلاسيك كنترول عملي كل حلقة دقيقة",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 9,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOf4za93zmvr4j0ANhfWT1yx"
-  },
-  {
-   "id": "PLNe_xNT0JrOctaOk4BseTswRzAaZBcyd6",
-   "title": "بدائل أجهزة التحكم و الحماية",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 15,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOctaOk4BseTswRzAaZBcyd6"
-  },
-  {
-   "id": "PLNe_xNT0JrOdBYtg8eai6DEzutfdo3r5r",
-   "title": "دوائر التحكم في الآلات الصناعية",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 83,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdBYtg8eai6DEzutfdo3r5r"
-  },
-  {
-   "id": "PLNe_xNT0JrOeWtx-IdCWVSjxYYmoCmltn",
-   "title": "مكونات دوائر التحكم - components",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 37,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOeWtx-IdCWVSjxYYmoCmltn"
-  },
-  {
-   "id": "PLNe_xNT0JrOfH1TZxZhJNhrkg6_3092FR",
-   "title": "كورس كلاسيك كنترول المستوى الثالث 3️⃣ برنامج المعاهد المصرية للتدريب",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOfH1TZxZhJNhrkg6_3092FR"
-  },
-  {
-   "id": "PLNe_xNT0JrOd8TA7D05yul_HOepeqvgFd",
-   "title": "دورة كلاسيك كنترول للمحترفين 4️⃣",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 26,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOd8TA7D05yul_HOepeqvgFd"
-  },
-  {
-   "id": "PLNe_xNT0JrOdfO5sTqm181agE-zLOmndE",
-   "title": "كورس كلاسيك كنترول المستوى الثاني2️⃣",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 33,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdfO5sTqm181agE-zLOmndE"
-  },
-  {
-   "id": "PLNe_xNT0JrOe4Gm-EZAHQzpVBtrSOJhaO",
-   "title": "كورس كلاسيك كنترول المستوى الأول 1️⃣",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 10,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOe4Gm-EZAHQzpVBtrSOJhaO"
-  },
-  {
-   "id": "PLNe_xNT0JrOeu-mNIyL2s13pA_R2958tJ",
-   "title": "فن قراءة مخططات دوائر التحكم الآلي",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 10,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOeu-mNIyL2s13pA_R2958tJ"
-  },
-  {
-   "id": "PLNe_xNT0JrOcos_ExTZKyr6jyZJJ5ZTWz",
-   "title": "كشف أعطال دوائر التحكم وطرق إصلاحها",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 9,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOcos_ExTZKyr6jyZJJ5ZTWz"
-  },
-  {
-   "id": "PLNe_xNT0JrOduDHHlWz0cRwmIWP-wfF4P",
-   "title": "كورس كلاسيك كنترول عملي | للمبتدئين",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 19,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOduDHHlWz0cRwmIWP-wfF4P"
-  },
-  {
-   "id": "PLNe_xNT0JrOdCWDRTunWkVcs3TzLdDJG_",
-   "title": "دوائر التحكم الآلي الأكثر طلبا",
-   "channel": "Mr.Mohamed-Technology",
-   "dept": "mechatronics",
-   "subject": "التحكم الآلي والكلاسيك كنترول",
-   "videos": 58,
-   "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdCWDRTunWkVcs3TzLdDJG_"
-  },
-  {
-   "id": "PLmPJKB6l7vnKVxEpZZ7qSwesGZaY_Zs3V",
-   "title": "كورس تبريد وتكييف",
-   "channel": "MahmoudAhmed-yp2nk",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 52,
-   "url": "https://www.youtube.com/playlist?list=PLmPJKB6l7vnKVxEpZZ7qSwesGZaY_Zs3V"
-  },
-  {
-   "id": "PLc8OZ79lsbwgpFyAIRJrbTsSmknDD2VGn",
-   "title": "#معارف#دبلوم#تبريد وتكييف#مراجعة_ليلة_الامتحان",
-   "channel": "elmohands123",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 62,
-   "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwgpFyAIRJrbTsSmknDD2VGn"
-  },
-  {
-   "id": "PLc8OZ79lsbwhbA1M-7LlIlAX7NZEWpER3",
-   "title": "الجدارات#تخصص تبريد وتكييف#مهارى ومعرفى #ثانوي",
-   "channel": "elmohands123",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 136,
-   "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwhbA1M-7LlIlAX7NZEWpER3"
-  },
-  {
-   "id": "PLc8OZ79lsbwgfhY5TG_XuQxAI6F3QAjuw",
-   "title": "#أنظمة # تكييف الهواء #معهدفنى صناعى تانية#كلية تعليم صناعى",
-   "channel": "elmohands123",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 33,
-   "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwgfhY5TG_XuQxAI6F3QAjuw"
-  },
-  {
-   "id": "PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP",
-   "title": "#أساسيات #تبريد و#تكييف الهواء",
-   "channel": "elmohands123",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 37,
-   "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP"
-  },
-  {
-   "id": "PLc8OZ79lsbwhO44-l_ouRo6sVuUTq5ENu",
-   "title": "مقايسات تبريد وتكييف معهد فنى صناعى",
-   "channel": "elmohands123",
-   "dept": "hvac",
-   "subject": "التبريد والتكييف",
-   "videos": 11,
-   "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwhO44-l_ouRo6sVuUTq5ENu"
-  },
-  {
-   "id": "PLGjDiFXgDkB1IU4Dsp62jku_XyR0jluGy",
-   "title": "الفديوهات الخاصة بي صيانة التكيييف في السيارات",
-   "channel": "AlaaAutoElectric",
-   "dept": "autotronics",
-   "subject": "كهرباء السيارات",
-   "videos": 8,
-   "url": "https://www.youtube.com/playlist?list=PLGjDiFXgDkB1IU4Dsp62jku_XyR0jluGy"
-  },
-  {
-   "id": "PLywQASI2kjdIzWZQVJlNSBiFuJCahPrSF",
-   "title": "1000 تمرين علي برنامج سوليدووركس",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 62,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIzWZQVJlNSBiFuJCahPrSF"
-  },
-  {
-   "id": "PLywQASI2kjdLYcswIXBhnW5ynRQbk7e5J",
-   "title": "شرح سوليدووركس 2026 من البداية للإحتراف",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 57,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLYcswIXBhnW5ynRQbk7e5J"
-  },
-  {
-   "id": "PLywQASI2kjdJNxYFIGYct4xwM9-lAAhoI",
-   "title": "Solidworks Project | Bench Clamp",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJNxYFIGYct4xwM9-lAAhoI"
-  },
-  {
-   "id": "PLywQASI2kjdJcx6Z9JItu39yKdVqb3Yg-",
-   "title": "Solidworks Project | Gear Pump",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 8,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJcx6Z9JItu39yKdVqb3Yg-"
-  },
-  {
-   "id": "PLywQASI2kjdIAa_GLBt_xUnifZMxFUYux",
-   "title": "Learn Siemens Nx Program",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "Siemens NX",
-   "videos": 12,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIAa_GLBt_xUnifZMxFUYux"
-  },
-  {
-   "id": "PLywQASI2kjdI6CFDonHYdxWxx9E9Ytn1-",
-   "title": "Solidworks Shorts Excercises",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 137,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI6CFDonHYdxWxx9E9Ytn1-"
-  },
-  {
-   "id": "PLywQASI2kjdI5Cf0VUTPLZUrJYEjBZyKi",
-   "title": "شرح سوليدووركس 2025 كامل من البداية للإحتراف",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 42,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI5Cf0VUTPLZUrJYEjBZyKi"
-  },
-  {
-   "id": "PLywQASI2kjdL23l-tBMH39usARr418QcF",
-   "title": "100 Autocad Exercise 2024",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "AutoCAD",
-   "videos": 27,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdL23l-tBMH39usARr418QcF"
-  },
-  {
-   "id": "PLywQASI2kjdJIoQl3xXsS_IfE41DXEnlk",
-   "title": "Solidworks Projects - Advanced Parts and Assembly",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJIoQl3xXsS_IfE41DXEnlk"
-  },
-  {
-   "id": "PLywQASI2kjdJccXk2KVruGW8Ka-H1blzB",
-   "title": "شرح عدد 200 تمرين علي سوليدووركس 2024 م هشام احمد",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 200,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJccXk2KVruGW8Ka-H1blzB"
-  },
-  {
-   "id": "PLywQASI2kjdIDsxV834LFNUH2ix31eG0r",
-   "title": "شرح سوليدووركس 2024 من البداية للإحتراف",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIDsxV834LFNUH2ix31eG0r"
-  },
-  {
-   "id": "PLywQASI2kjdLUWgew0dTyjGZVfN0u2e8a",
-   "title": "شرح سوليدووركس 2023 من البداية للإحتراف",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLUWgew0dTyjGZVfN0u2e8a"
-  },
-  {
-   "id": "PLywQASI2kjdJww5Y566yHeqOMq86_re3L",
-   "title": "Solidworks Turorials | Solidworks Advanced",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJww5Y566yHeqOMq86_re3L"
-  },
-  {
-   "id": "PLywQASI2kjdI3B9JxlxcYyS0UelkxFIY-",
-   "title": "شرح سوليدووركس 2022",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 43,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI3B9JxlxcYyS0UelkxFIY-"
-  },
-  {
-   "id": "PLywQASI2kjdJkY7DeUpXQ9FFQxJoDpZ9J",
-   "title": "شرح سوليدووركس والتحضير لإمتحان CSWA",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 15,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJkY7DeUpXQ9FFQxJoDpZ9J"
-  },
-  {
-   "id": "PLywQASI2kjdJvytPcOv-M4f6yv3v6APTD",
-   "title": "Learn Solidworks 2021",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 28,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJvytPcOv-M4f6yv3v6APTD"
-  },
-  {
-   "id": "PLywQASI2kjdJXs_WABpdF_Up-l1ArzZ2g",
-   "title": "Learn Solidworks 2020",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 61,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJXs_WABpdF_Up-l1ArzZ2g"
-  },
-  {
-   "id": "PLywQASI2kjdL3qFlTPkJlVEOixjXnVRRq",
-   "title": "solidworks project || Screw Jack",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdL3qFlTPkJlVEOixjXnVRRq"
-  },
-  {
-   "id": "PLywQASI2kjdJsxXzXBzLjw2NeVoDMyRjz",
-   "title": "Sheet metal on solidworks",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 5,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJsxXzXBzLjw2NeVoDMyRjz"
-  },
-  {
-   "id": "PLywQASI2kjdLi9fy8_BJH8KmWvudlZWUi",
-   "title": "شرح سوليدووركس بالعربي",
-   "channel": "enghesham2011",
-   "dept": "manufacturing",
-   "subject": "3D CAD (SolidWorks)",
-   "videos": 15,
-   "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLi9fy8_BJH8KmWvudlZWUi"
-  },
-  {
-   "id": "PLSE2fm3Okc7PmAbr5kb8qsLPhAZfJ3j7p",
-   "title": "#Mastercam Design",
-   "channel": "cncprosolutions",
-   "dept": "manufacturing",
-   "subject": "CNC Technology",
-   "videos": 35,
-   "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7PmAbr5kb8qsLPhAZfJ3j7p"
-  },
-  {
-   "id": "PLSE2fm3Okc7PFb0smgJbQdozITIfkFZLP",
-   "title": "#Mastercam 2D Milling",
-   "channel": "cncprosolutions",
-   "dept": "manufacturing",
-   "subject": "CNC Technology",
-   "videos": 17,
-   "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7PFb0smgJbQdozITIfkFZLP"
-  },
-  {
-   "id": "PLSE2fm3Okc7OKYJYrNVlMsv77L4Sl-DC_",
-   "title": "#Mastercam 2022_3D HST",
-   "channel": "cncprosolutions",
-   "dept": "manufacturing",
-   "subject": "CNC Technology",
-   "videos": 18,
-   "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7OKYJYrNVlMsv77L4Sl-DC_"
-  },
-  {
-   "id": "PLiLTXaCMz7ZxApEPfQRxdDnCfS3gFANYG",
-   "title": "Solar systems design course (كورس تصميم منظومات الطاقة الشمسية)",
-   "channel": "Mohamed_ibrahim390",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 18,
-   "url": "https://www.youtube.com/playlist?list=PLiLTXaCMz7ZxApEPfQRxdDnCfS3gFANYG"
-  },
-  {
-   "id": "PLNX4Y4G1yMI4nPI81I3D1W_dsc1U5jXDV",
-   "title": "دورة الري بالطاقة الشمسية PV water pumping Course",
-   "channel": "Eng.Abd_Elraheem",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 15,
-   "url": "https://www.youtube.com/playlist?list=PLNX4Y4G1yMI4nPI81I3D1W_dsc1U5jXDV"
-  },
-  {
-   "id": "PLNX4Y4G1yMI4J0M4VNKJ7XVTn6dWaDJx4",
-   "title": "دورة الطاقة الشمسية PV systems course",
-   "channel": "Eng.Abd_Elraheem",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 22,
-   "url": "https://www.youtube.com/playlist?list=PLNX4Y4G1yMI4J0M4VNKJ7XVTn6dWaDJx4"
-  },
-  {
-   "id": "PLtpdYdedpNjrQYJWlOR9l1wMvAZCSg6ZH",
-   "title": "Rooftop PV Installation Safety Essentials - أساسيات السلامة في تركيب أنظمة الطاقة الشمسية على الأسطح",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrQYJWlOR9l1wMvAZCSg6ZH"
-  },
-  {
-   "id": "PLtpdYdedpNjqPJjOj6hmULIG361WBVl0v",
-   "title": "Our Solar Professional Courses - اجزاء من كورسات سابقة",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjqPJjOj6hmULIG361WBVl0v"
-  },
-  {
-   "id": "PLtpdYdedpNjpBs-Uiz9R6n_l28gYPQvtx",
-   "title": "Design of PV Systems Training ( August - 2022 ) - تدريب الطاقة الشمسية للمبتدأين",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjpBs-Uiz9R6n_l28gYPQvtx"
-  },
-  {
-   "id": "PLtpdYdedpNjri6aPAqKjdIHTyU8thbzmc",
-   "title": "تصميم الأنظمة الشمسية بأستخدام برنامج PVSyst - PV System Design Using PVSyst",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 6,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjri6aPAqKjdIHTyU8thbzmc"
-  },
-  {
-   "id": "PLtpdYdedpNjoTnT0Oec9uTzzQxIn0-yGa",
-   "title": "TU Delft Solar Energy Course - أقوي كورس في الطاقة الشمسية",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 55,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjoTnT0Oec9uTzzQxIn0-yGa"
-  },
-  {
-   "id": "PLtpdYdedpNjppHdvIHqNPGWmykFn10SzO",
-   "title": "Testing & Commissioning of Solar Plants",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 8,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjppHdvIHqNPGWmykFn10SzO"
-  },
-  {
-   "id": "PLtpdYdedpNjpjxhyiQXfpZmAHjPI_rV9C",
-   "title": "O & M For PV Plants",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjpjxhyiQXfpZmAHjPI_rV9C"
-  },
-  {
-   "id": "PLtpdYdedpNjrmLeZ1CSIRNIk1svL5J3vo",
-   "title": "Sketchup In Solar System Design 2021 - تصميم الأنظمة الشمسية باستخدام برنامج سكتش اب",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 8,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrmLeZ1CSIRNIk1svL5J3vo"
-  },
-  {
-   "id": "PLtpdYdedpNjrDyOcQVjOwyGshiBHfW9V8",
-   "title": "Ground Mounted Solar PV Power Plant",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrDyOcQVjOwyGshiBHfW9V8"
-  },
-  {
-   "id": "PLtpdYdedpNjoqpopKyPXhSp-ePiCtQ_Bj",
-   "title": "Practical Works in Mega Scale PV plants Workshop",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 5,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjoqpopKyPXhSp-ePiCtQ_Bj"
-  },
-  {
-   "id": "PLtpdYdedpNjqayKeyQGKwpEsGswqj0Sr3",
-   "title": "Zero to Hero Workshop for Juniors - دورة الطاقة الشمسية من البداية للأحتراف للمبتدأين",
-   "channel": "taqaacademy",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjqayKeyQGKwpEsGswqj0Sr3"
-  },
-  {
-   "id": "PLfzq-jq-ZCKZZbYDokZLXeUpaN84qYDtc",
-   "title": "كورس الطاقة الشمسية",
-   "channel": "Hatem_elHawary2",
-   "dept": "renewable",
-   "subject": "تصميم منظومات الطاقة الشمسية",
-   "videos": 15,
-   "url": "https://www.youtube.com/playlist?list=PLfzq-jq-ZCKZZbYDokZLXeUpaN84qYDtc"
-  },
-  {
-   "id": "PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ",
-   "title": "كيف تنطق الكلمات الانجليزية بشكل صحيح",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ"
-  },
-  {
-   "id": "PLp22-4PivYmJSejQkuui_SrYWObQW7pWt",
-   "title": "كورس القواعد شرح انجليزي المستوى 3",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJSejQkuui_SrYWObQW7pWt"
-  },
-  {
-   "id": "PLp22-4PivYmKFJFUO3JHaIAh7_Yq7Ka1_",
-   "title": "سلسلة English Bits دروس تعليم اللغة الانجليزية",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 31,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmKFJFUO3JHaIAh7_Yq7Ka1_"
-  },
-  {
-   "id": "PLp22-4PivYmLrOU3QTrnsogoRZGFmHnGk",
-   "title": "شرح قواعد اللغة الانجليزية كاملة: تعلم قواعد الانجليزي للمبتدئين : المستوى الثاني",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 7,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLrOU3QTrnsogoRZGFmHnGk"
-  },
-  {
-   "id": "PLp22-4PivYmIZtXNNriSBxmSeCK7juwS_",
-   "title": "نشرة اخبار انجليزية مترجمة : كورس الاخبار - المستوى الثاني",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 5,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIZtXNNriSBxmSeCK7juwS_"
-  },
-  {
-   "id": "PLp22-4PivYmIsGY5eUPt67tnd2ZBfQpIw",
-   "title": "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات المستوى الثاني",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 9,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIsGY5eUPt67tnd2ZBfQpIw"
-  },
-  {
-   "id": "PLp22-4PivYmL_FPWuMEJQ7_thNjF7JS0Y",
-   "title": "كورس الكتابة : المستوى الأول : تعلم كتابة موضوع تعبير باللغة الانجليزية",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 12,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmL_FPWuMEJQ7_thNjF7JS0Y"
-  },
-  {
-   "id": "PLp22-4PivYmJl_sWnCTwL1yNFhq0AM7yk",
-   "title": "المحادثات اليومية باللغة الانجليزية : تعلم المحادثة الانجليزية الامريكية المستوى الثاني",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 9,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJl_sWnCTwL1yNFhq0AM7yk"
-  },
-  {
-   "id": "PLp22-4PivYmLBmV2wctgqyyRlIs1MhmNr",
-   "title": "تعلم قواعد اللغة الانجليزية كاملة: شرح قواعد الانجليزي للمبتدئين : المستوى الأول",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 24,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLBmV2wctgqyyRlIs1MhmNr"
-  },
-  {
-   "id": "PLp22-4PivYmIiXGqtQMrfE_tzmqE6r7Tc",
-   "title": "كورس الصوتيات تعلم نطق الحروف الانجليزية بشكل صحيح : المستوى الأول",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 14,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIiXGqtQMrfE_tzmqE6r7Tc"
-  },
-  {
-   "id": "PLp22-4PivYmJV4nIwcfSzQpG0jkqn1jci",
-   "title": "تعلم اللغة الانجليزية من خلال قصة - المستوى الثاني",
-   "channel": "ZAmericanEnglish",
-   "dept": "general",
-   "subject": "انجليزي لكل الأقسام",
-   "videos": 12,
-   "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJV4nIwcfSzQpG0jkqn1jci"
-  },
-  {
-   "id": "PLlVaMQmz5NpCk5IEbnioPHkCB14zRRGtd",
-   "title": "Learn PLC from Zero To Hero Free online course",
-   "channel": "Abdelrahman Hashesh",
-   "dept": "mechatronics",
-   "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
-   "videos": 30,
-   "url": "https://www.youtube.com/playlist?list=PLlVaMQmz5NpCk5IEbnioPHkCB14zRRGtd"
-  }
- ],
- "skipped": [
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAxJbPsxffR57a-4YH0om3uj",
-   "reason": "not a course"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAwPhjRUnmlUlc377dmYtpWg",
-   "reason": "off topic: Hangman Game"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzSymugTQZDuEOG5I64uhyU",
-   "reason": "off topic: Memory Blocks Game"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzI6F4b0MwiQgCjw8lsceMd",
-   "reason": "off topic: Guess The Word Game"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAwqRU1f-AOuFTmZPvHozRne",
-   "reason": "not a course"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAz0dbUTpK6KMc1YPfyYSFuO",
-   "reason": "off topic: Codewars Problems Solving"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAw8NNtJF4Bvhhbnt6MghtSq",
-   "reason": "off topic: فيديوهات قديمة"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzFo3KsrEom92CIu6dHax9V",
-   "reason": "off topic: Back-End Developer Roadmap"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzhFD3niPAa1C1gXG4cs14J",
-   "reason": "off topic: Front-End Developer Roadmap"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAy532K9M_fjiAmrJ0gkCyLJ",
-   "reason": "off topic: Learn Typescript 2022"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAx8xKvAXpb6f0Urj98Xo7zg",
-   "reason": "off topic: ما قبل تعلم البرمجة"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzqag2d8Rnz2gBdrDlOxv4B",
-   "reason": "off topic: نصائح وقصص ونقاشات لتطوير حياتك"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAw6kZRj0-kqahxJ_WOiXu3h",
-   "reason": "off topic: Implement Built-In Functions Yourself"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAxWdsGkG_o3_ULQQw2GtnyS",
-   "reason": "off topic: Deal With Hosting"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAwtnw-VV2bUkD3vgpffrRfU",
-   "reason": "off topic: نصائح سريعة"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAywlSgPmkNn7qiW1eqaKGdw",
-   "reason": "not a course"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzTzG5yim6QwA84499cBTEs",
-   "reason": "off topic: رحلتي مع الحياه"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAxCjHi-HIfNoZrMkfbuvVDY",
-   "reason": "off topic: Problems Solving"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAycCXz5d9WvqlmykUIys5e8",
-   "reason": "off topic: Front-End Tutorials"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAwGClt7wqdUOfqZbq_f2Uek",
-   "reason": "off topic: Intro To Programming"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAzOP7InfOACcQCQ3F1jv7uz",
-   "reason": "off topic: أهم الأحداث في القناة"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAy_mAhY0x8cHf8oSGPKsEKP",
-   "reason": "off topic: Mastering Laravel"
-  },
-  {
-   "handle": "ElzeroWebSchool",
-   "playlistId": "PLDoPjvoNmBAz3BcJ8QUIxbi_DC1jdmqZC",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "Shabakat.Belarabi",
-   "reason": "no playlists on the channel page"
-  },
-  {
-   "handle": "PLCinArabic",
-   "reason": "no playlists on the channel page"
-  },
-  {
-   "handle": "HydraulicsArabic",
-   "playlistId": "PLXpj5TNLOhtH4D_h6MZHnb506o2k3Cf39",
-   "reason": "off topic: BNL DUO CUP S3"
-  },
-  {
-   "handle": "HydraulicsArabic",
-   "playlistId": "PLXpj5TNLOhtHubFibBLXLRQQZ8dpId0KD",
-   "reason": "off topic: سابوي 🔥"
-  },
-  {
-   "handle": "HydraulicsArabic",
-   "playlistId": "PLXpj5TNLOhtFzItrhgxyAusL4hlryfNCi",
-   "reason": "off topic: حملة افطار صائم فري فاير 🔥"
-  },
-  {
-   "handle": "HydraulicsArabic",
-   "playlistId": "PLXpj5TNLOhtGNQVmdjs1D90n4GzZ1btS9",
-   "reason": "off topic: free fire"
-  },
-  {
-   "handle": "HydraulicsArabic",
-   "playlistId": "PLXpj5TNLOhtGQxFlCBEFJltF19v3W1dba",
-   "reason": "off topic: فري فاير"
-  },
-  {
-   "handle": "NeuroMech-d2j",
-   "playlistId": "PLgJJDjBXHdCbNtl97twhWyTDExu5Tm9jr",
-   "reason": "off topic: كورس SolidWorks لطلبة هندسة | التصميم ال"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExUuZiggU5iavz41tGwi8t_G",
-   "reason": "not a course"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExWBpxV9d5h0ivnWUTKW4yL_",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExWJPuVV_5RL9gpHVnLiNMRd",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExVTCs8zYoCsZAjJBFFhKDcA",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExUqT1j45EYDPtRGz73m0QTb",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExULnd9Bd23fiSc3ZbFsTEzD",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExXdg_e5FN0-k0ulCt7stADQ",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExUUQcT5emBEKjrNbd2CaysM",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "KroNtonRobotics",
-   "playlistId": "PLxEk9RJLlExWnBD12yXXnFl-nixyBsiUA",
-   "reason": "off topic: Altium Designer Tricks(Arabic)"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOcH1vnnY8_m_Lp-U455mRZR",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfOMml-JNfAE2rxKbg9gmjF",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOd-hI7ZRoxJz_hsxZRPEZ0B",
-   "reason": "off topic: الموسوعة الذهبية الكبرى"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOc7ywizl__GJEN0WcVLvB14",
-   "reason": "off topic: سلسلة شرح دوائر أفران الخبز والمعجنات"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfrYpiB03vGjF2G3z4EwtHI",
-   "reason": "off topic: استكشاف محتويات القناة وقوائم التشغيل"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOe-e8OgxCC1Kh9Fbdh5xVVX",
-   "reason": "off topic: مخططات مشاريع بأفكار مميزة"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfnmJVliTv9HEk3_ur-BWVp",
-   "reason": "off topic: كورس احتراف كشف وإصلاح أعطال الآلات الصن"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOdZlbBwBuyRGX2Lr1zEQfqv",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOcOlpREXmr8pEyJuiIjsikl",
-   "reason": "off topic: دوائر التكييف المركزي"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOcl7g-Gja22OZDkPqqs5R_5",
-   "reason": "off topic: سلسلة شرح ماكينات اللحام"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOemEq78M31HwvQgj9TD1Udc",
-   "reason": "off topic: مصاعد الأفراد بنظام الريليهات"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOf08NIruYD9MHCzMaUk-sXk",
-   "reason": "off topic: صيانة الأجهزة المنزلية"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOeSakl0pu7AT_8ZLvPbIErs",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOcDC5MJn2bJrG7neQmenQEJ",
-   "reason": "off topic: دوائر الإنارة"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOdSSAoc61l0gC1adUW8vKhs",
-   "reason": "not a course"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfPlORbkqzFbr8rKb6hDw_a",
-   "reason": "off topic: محركات الوجه الواحد Singel phase motors"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfWjrueZOy098W-rRkYxVzq",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOf9wuEJqbC-sR0-cWC1xC5J",
-   "reason": "off topic: شرح Automation Studio 7"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOcCc-xXoy08sWS1GQWpcRDJ",
-   "reason": "off topic: مشاريع تخرج طلبة هندسة و دبلوم فني صناعي"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOfTl_bRFbGhuMu4KsZmpzqG",
-   "reason": "off topic: مضخات و طلمبات المياه"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOeC77YBuzH2KqSYJBuCOmga",
-   "reason": "off topic: مصاعد رفع البضائع"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOe0cF_tVd_-SvFRacq8Ui0H",
-   "reason": "off topic: Simurelay"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOdJpjQgNyVeQ10n1AaJhdLZ",
-   "reason": "off topic: الشرح الاحترافي لبرنامج أوتوميشن استوديو"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOew4VDQDzP8326qblRbWO4f",
-   "reason": "off topic: التبديل بين مصادر التيار | ATS"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOeaL3JNMgsFH3IXDdmUO9RS",
-   "reason": "off topic: دوائر خاصة بالمحترفين"
-  },
-  {
-   "handle": "Mr.Mohamed-Technology",
-   "playlistId": "PLNe_xNT0JrOf6pwQ_e6i6qifcxFzUQheL",
-   "reason": "not a course"
-  },
-  {
-   "handle": "hvacbl3raby",
-   "reason": "no playlists on the channel page"
-  },
-  {
-   "handle": "mediaboxism",
-   "playlistId": "PLwzG_4YF7X1rl0orzoL81UAyg1PPLU8cw",
-   "reason": "off topic: PLC"
-  },
-  {
-   "handle": "mediaboxism",
-   "playlistId": "PLwzG_4YF7X1pHiHmy7VDpdgEyHvwbzVPU",
-   "reason": "off topic: 3D Max"
-  },
-  {
-   "handle": "mediaboxism",
-   "playlistId": "PLwzG_4YF7X1q4xjBGhI-8C8To1bFbPFP6",
-   "reason": "off topic: ميكانيكا سيارات"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhTDBfwtdtiMP0LwvGpvIWL",
-   "reason": "off topic: كورس استنتاج المساقط من المنظورالأيزومتر"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiL8sksmnHje9vW04YM2-Dv",
-   "reason": "off topic: كورس مدفوع استنتاج المساقط من المنظور"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjqdK795UvJ8Q3v-fCnAMko",
-   "reason": "off topic: #الفيزياء العامة#الصف الأول#ثانوى صناعى "
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwgrzj6AFzo4-38Whwh4OP_d",
-   "reason": "off topic: كلية التكنولوجيا الصناعة والطاقة (الرسم "
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjyhfw2p1p7rIHX6CCGWDuK",
-   "reason": "off topic: #الهندسةالكهربائية#الكليات التكنولوجية#م"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjthWjrmWHmHT9Y7ElRpkUY",
-   "reason": "off topic: #اعدادى#هندسة#دمنهور"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiC8WkyjA1TD1wwu1Wia4kX",
-   "reason": "off topic: #الرسم الفنى والهندسى #شعبة شبكات #معهدف"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhLqSJO2PYxmxS2YXDmvCT0",
-   "reason": "off topic: #كورس# الاستيل للمبتدئين#الرسم #مساقط#هن"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwgxlp19IYHbs7g0hwBHUirZ",
-   "reason": "off topic: شعبة مدنى (معهدفنى صناعى )#الرسم #مساقط#"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwioBwLeQC7sAn61WPDGbl2J",
-   "reason": "off topic: #الرسم#فني والهندسى#أولى معهد فنى صناعى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhzPfY6dTCBRGu9YfIZkt8m",
-   "reason": "off topic: #معهدبصريات #رسم فنى#الفرقة الثانية #تجم"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhBbdnGILHPvdY80-EmuvGm",
-   "reason": "off topic: #معهد#فنى# بصريات# (رسم فنى )الفرقة الأو"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhWYe7fK4QGKRcqc-WE-FFN",
-   "reason": "off topic: #كلية#هندسة زراعية#رسم فنى وهندسى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhM1yfuchxjoENyZ1PA7gL6",
-   "reason": "off topic: #معهد#مساحة#رسم فنى #الفرقة الأولى#عمليا"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhQ3ioe1_zZSCa33N_lk81r",
-   "reason": "off topic: #رسم#فنى#جدارات#الصف الأول@ثانوى صناعى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiZzks3WxYJxrVccDjj42fx",
-   "reason": "off topic: #مراجعة#ليلة#الامتحان للرياضيات للصف الث"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjmN_J_tMBazbznMCVbSsLz",
-   "reason": "off topic: #كورس#رسم المنظور من مسقطين معلومين"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwguG0r9f8R9_J0NSI8KIoyx",
-   "reason": "off topic: #كورس# العمليات الهندسية#التماس#الرسم #م"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwgmaDXfc0WV74KPkerGiCEr",
-   "reason": "off topic: #كورس# استنتاج المساقط الثلاثة من المنظو"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhKwF2QdoG29SY4vhvkmMJi",
-   "reason": "off topic: الجامعة التكنولوجية بالعراق"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiH1JEuFXeRGZxZrGpUnSOG",
-   "reason": "off topic: #كورس#رسم#المنظورالهندسى الأيزومترى#كورس"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwhXVpjSxiZ47LUtqHy9iV3E",
-   "reason": "off topic: كورس# استنتاج المسقط الثالث#القطاعات#مسا"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiSBwms543a6uZl-p30OkP1",
-   "reason": "off topic: #كلية#فنون# تطبيقية#الرسم الفنى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiyKbqdnBRo4D7sU8E1v6Se",
-   "reason": "off topic: معهدعالى هندسة#الرسم #مساقط#هندسة#استيل"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwg3qsE-7clzCPPIw7aLqCVo",
-   "reason": "off topic: الفيزياء الفرقة الأولى كلية تكنولوجيا"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwijOUQEqnEh1DaQpaQwoOew",
-   "reason": "off topic: #كورس#الافراد للأجسام الهندسية"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwh1rpXLdrBUDpe89WNRVw5L",
-   "reason": "off topic: منظومات موائع"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiFHDd_5H3goqMZXtJ_i8Yl",
-   "reason": "off topic: أجهزة قياس معهد فنى صناعى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjSobBNWNcHJOHvx4uByd0d",
-   "reason": "off topic: مراجعة ليلة الامتحان-رياضيات ترم ثانى-ثا"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwivFSfTq4yb23fkyungcy30",
-   "reason": "off topic: اساسيات تحكم فنى صناعى أولى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjNQDj-5VFlxJQ8DYLrSr2a",
-   "reason": "off topic: تخطيط وادارة انتاج"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwgdLatRrNq6OFGX3V_1lWgj",
-   "reason": "off topic: كورس أتوكاد للمبتدئين"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjvZRi0V--brVbyTUGJSwR9",
-   "reason": "off topic: مراجعة ليلة الامتحان رياضيات ثانية ثانوى"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwiSkB0hruBd8iBBsR7_GCkp",
-   "reason": "off topic: #مراجعة #ليله_الامتحان # للرياضيات العام"
-  },
-  {
-   "handle": "elmohands123",
-   "playlistId": "PLc8OZ79lsbwjim0JFI6r8ZtXMeSoisrmS",
-   "reason": "off topic: #مراجعة_ليلة_الامتحان #رياضيات #اولي_ثان"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdLg67-S8oArRSCya0lvmX9q",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdLlbl3mlVpiZBh08SN6xl6B",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIbjT4vGfApfKL0ziZNXlB2",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdLBpNxAR3eVMU9h9vRJjU2m",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIHRwuTuk3KB4LtOWt_8fq-",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdI-KKrdg5MNl-x4xnqd6fKi",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIXAZHy_qrbN9CpRD0G42jW",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIXg38gOWxFdL6gdqnVzgqd",
-   "reason": "off topic: CSWA & CSWP Preparation Course Eng: Hesh"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdK9H1wHjyOQOAi2AG4sFDKz",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdK9zVukspIVedVrvsVbrjd1",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdLktVsKHxlOxZAAcfAiuo9A",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIeKALkVRM1g3yBzlHyC0fH",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdK0jINArtHLRgmJ9H4CQCjL",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdLeok40UYoh6qxOH2jH0eXH",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdIsVt6DgxH4SpsfPRalqsoA",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdKHe1JnQ1u-4ZdXHWOSh2kF",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdKd7OufCzUPLhnO1scYiJ9B",
-   "reason": "off topic: Logos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdJbZShDR2WrJe-qm4onIzCY",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdInTBJEK1npV07K1wO_qg2_",
-   "reason": "off topic: مبادئ الرسم الهندسي"
-  },
-  {
-   "handle": "enghesham2011",
-   "playlistId": "PLywQASI2kjdKoMvQ51HzLF_WjlibK4zvX",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "cncprosolutions",
-   "playlistId": "PLSE2fm3Okc7Mr1eTnBGMRnxlH5_23hd0y",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "cncprosolutions",
-   "playlistId": "PLSE2fm3Okc7O4UgaHe4_79MrzogzjG241",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "cncprosolutions",
-   "playlistId": "PLSE2fm3Okc7NxkWysImuYz0IS7mVHQq-U",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "cncprosolutions",
-   "playlistId": "PLSE2fm3Okc7MSBbUsO243alVvZL_ngrR3",
-   "reason": "off topic: M105 : Fabrication Mécanique"
-  },
-  {
-   "handle": "abdalkareemabusal",
-   "reason": "no playlists on the channel page"
-  },
-  {
-   "handle": "Mohamed_ibrahim390",
-   "playlistId": "PLiLTXaCMz7Zxco81F83wzXq6vvOE1usHF",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "Mohamed_ibrahim390",
-   "playlistId": "PLiLTXaCMz7ZwOaV42Xrr8bqa4-AClbE0v",
-   "reason": "off topic: Synchronous machines شرح الفرقة الثالثة "
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI64Z_1_OcLR4htr_Rb3V2tU",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI4Q2hvXylheaA5OioBQ2fx-",
-   "reason": "off topic: المولد التزامني"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI6U9yXVc8KDC59YppdI1bLP",
-   "reason": "off topic: Testing and Experiments on 3𝛟 Alternato"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI4efFiUNsWDVXqmYjciZ7Js",
-   "reason": "off topic: Synchronous Generator"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI4iV9MO5OIfrrPXME0YQpQb",
-   "reason": "off topic: Create your professional linked-in profi"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI4pwUbvYvs-3jWHVVMzfjMc",
-   "reason": "only 3 videos"
-  },
-  {
-   "handle": "Eng.Abd_Elraheem",
-   "playlistId": "PLNX4Y4G1yMI60fkJ99DjzpY6Q1Rn4o2p-",
-   "reason": "only 4 videos"
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjrEfCOwOx54F2qcU9i4zmnf",
-   "reason": "off topic: Microsoft project professional training "
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjpEETdjr02vDOfxMInEEWAB",
-   "reason": "off topic: AutoCad Tips & Tricks"
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjrcIJy0sT22g8RT4zl_Q8dh",
-   "reason": "off topic: كيف تبدأ قناة ناجحة علي اليوتيوب 2021"
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjr77DlFD03CIy9mUxRL3XYC",
-   "reason": "off topic: مراجعة منتجات وعدة - Product & Tools Rev"
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjoIMYO9AWkWGs7if4txOhJb",
-   "reason": "off topic: Electrical Engineering Basics - أساسيات "
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjrqKLyCoyhtRHFOHLXVP0st",
-   "reason": "off topic: Online Learning - التعليم الاونلاين"
-  },
-  {
-   "handle": "taqaacademy",
-   "playlistId": "PLtpdYdedpNjqbcIsjiSly2u8eIWWjdWXm",
-   "reason": "only 0 videos"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKYKbV08HCGJcbPtFLjT4U7j",
-   "reason": "off topic: الترانزستور كمفتاح"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKYMvlVniVAMMItS0yTYhH4g",
-   "reason": "off topic: مشاريع الكترونية سهلة"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKb_IDQvukPdPPlOvyajKR6b",
-   "reason": "off topic: الترانزستور في دوائر المكبرات"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKakFQA5fLXNvnzwsSK5ZIhw",
-   "reason": "off topic: تشريح العناصر الكترونيه"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKa2_4jadiLDqbtgpv88Avi-",
-   "reason": "off topic: قرأن كريم"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKaCrg1zevPDQ-TTXZ82Eviy",
-   "reason": "off topic: الكترونيات ببساطه للمبتدئين"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKaViMOKVXRtHNcfyc3d-V7H",
-   "reason": "off topic: تحكم الي وكنترول"
-  },
-  {
-   "handle": "Hatem_elHawary2",
-   "playlistId": "PLfzq-jq-ZCKboatXEa4lXIcD2QO_EYyya",
-   "reason": "off topic: تعليم كهرباء"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJfGUFUJUR2IQlv8oI735hE",
-   "reason": "off topic: كورس الترجمة الإنجليزية الإحترافية"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmISOyAhaSfLqrwDSpN6GDpG",
-   "reason": "off topic: كورس الترجمة"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmIMWOg3OcJTk8lwDhylklrt",
-   "reason": "not a course"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKcPVkKIQ1fj4TBhFSkQ40C",
-   "reason": "off topic: تعلم اللغة الإنجليزية من خلال روايات امر"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJ6o-60VAGLtgLXXLPvC4SX",
-   "reason": "off topic: Shorts"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmLp7sQVkZ_yHyZHQOXlZvOt",
-   "reason": "off topic: الإنجليزية في قصة كرتونية"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJ7IlZunWsl44EhAP3TC1-p",
-   "reason": "off topic: محاضرات مع الجمهور"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJxp3KmAFNyt2pkrU_5Apln",
-   "reason": "off topic: شرح منهج الثانوية العامة إنجليزي ثالثة ث"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKzTfbSx_nm0oCFSQ9-IpgL",
-   "reason": "off topic: كورس القراءة المستوي الرابع"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKsvZbvnVJo-oF4fJKVyUeV",
-   "reason": "off topic: Slango كورس"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmIPxfMzIpbB766dcSrbdCug",
-   "reason": "off topic: كورس اللهجة"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKpHQio7q6UsspV1lpXwzAp",
-   "reason": "off topic: كورس الإستماع"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmLCwDtfSKlHsrMFEIQbx5V0",
-   "reason": "off topic: ميس ميرفت"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmLS0lJv05C0jDG3B7kO2uo7",
-   "reason": "off topic: كلام أمريكاني"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmL61qStRFTPGdeXkms7i1Lb",
-   "reason": "off topic: حصري للمنتسبين"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJPNgoOumAWL1Hmsq_e6uUj",
-   "reason": "off topic: Phrase it up"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmK1a3vHEw_bL_TclQUwpZsS",
-   "reason": "off topic: Ask Joe"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmIsCOWJ0D8lXBsbKfcyc3So",
-   "reason": "off topic: Bookworm دودة الكتب"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmL2wmHCHXvbbZWcQaTXIBTV",
-   "reason": "off topic: كورس ايلتس الاحترافي IELTS"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmI4lQjVAm8RIa3eZ-si1V7n",
-   "reason": "owned by @Taleek"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJLvttGnYAsaweAC8URscbN",
-   "reason": "off topic: لو سألتك"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKTVrmFxV2EYpzzPaFs0M9F",
-   "reason": "off topic: سلسلة I Know"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmJBselujGLgDbalbFIg8Sxa",
-   "reason": "off topic: أين ذهبت قوائم التشغيل"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmIlFAg2fuo--xVxScz9_6h2",
-   "reason": "off topic: شرح الصوتيات البريطانية والامريكية وتحسي"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmLmnv85IWWhNL4PtzcqC5mS",
-   "reason": "off topic: كورس تقوية مهارة الاستماع وفهم اللهجات -"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmIhpNPNZAeYS5VzV5e7i9O3",
-   "reason": "not a course"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmLkQg-OQOOD1HttC0SCKOQ_",
-   "reason": "off topic: كيف تشاهد الدروس بالترتيب الصحيح لمستواك"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmI4PahZ0eyFjcihT7_VAs79",
-   "reason": "off topic: كورس القراءة - المستوى الاول"
-  },
-  {
-   "handle": "ZAmericanEnglish",
-   "playlistId": "PLp22-4PivYmKw-mErNjoEWnyic9U7k_NM",
-   "reason": "off topic: تعلم من خلال القصص - المستوى الثالث"
-  }
- ]
+  "generatedAt": "2026-12-25T16:54:31.339Z",
+  "source": "scripts/refresh-courses.mjs",
+  "courses": [
+    {
+      "id": "PLDoPjvoNmBAz7wegzgoJvVJdr-WwE5Pwt",
+      "title": "Implement Functions With C++",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 29,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAz7wegzgoJvVJdr-WwE5Pwt"
+    },
+    {
+      "id": "PLDoPjvoNmBAwgefuRqj8OB5ioMT1eC_EZ",
+      "title": "Problems Solving With C++ Level Two",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 32,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwgefuRqj8OB5ioMT1eC_EZ"
+    },
+    {
+      "id": "PLDoPjvoNmBAzwHGR6LpFIIcXKeXUc4AnN",
+      "title": "CSS Useful Features",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "CSS وتنسيق الواجهات",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzwHGR6LpFIIcXKeXUc4AnN"
+    },
+    {
+      "id": "PLDoPjvoNmBAyX4CCOP--TR36SfD5g7gru",
+      "title": "Problems Solving With C++ Level One",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 35,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyX4CCOP--TR36SfD5g7gru"
+    },
+    {
+      "id": "PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS",
+      "title": "Fundamentals Of Programming With C++",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 78,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS"
+    },
+    {
+      "id": "PLDoPjvoNmBAyGaRGzPVZCkYx5L7Mo9Tbh",
+      "title": "HTML And CSS Template 4",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "HTML وبناء صفحات الويب",
+      "videos": 34,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyGaRGzPVZCkYx5L7Mo9Tbh"
+    },
+    {
+      "id": "PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq",
+      "title": "PHP Bootcamp 2022",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "PHP وقواعد البيانات",
+      "videos": 105,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq"
+    },
+    {
+      "id": "PLDoPjvoNmBAyvm7f--dc6XqkpfDcen_vQ",
+      "title": "Bootstrap 5 Design 01 Bondi",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "تصميم واجهات",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyvm7f--dc6XqkpfDcen_vQ"
+    },
+    {
+      "id": "PLDoPjvoNmBAzlpyFHOaB3b-eubmF0TAV2",
+      "title": "Learn SASS In Arabic 2021",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "تصميم واجهات",
+      "videos": 19,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzlpyFHOaB3b-eubmF0TAV2"
+    },
+    {
+      "id": "PLDoPjvoNmBAxuCSp2_-9LurPqRVwketnc",
+      "title": "HTML And CSS Template 3",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "HTML وبناء صفحات الويب",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAxuCSp2_-9LurPqRVwketnc"
+    },
+    {
+      "id": "PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv",
+      "title": "Learn JavaScript in Arabic 2021",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "JavaScript",
+      "videos": 188,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"
+    },
+    {
+      "id": "PLDoPjvoNmBAy1l-2A21ng3gxEyocruT0t",
+      "title": "HTML And CSS Template 2",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "HTML وبناء صفحات الويب",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy1l-2A21ng3gxEyocruT0t"
+    },
+    {
+      "id": "PLDoPjvoNmBAzHSjcR-HnW9tnxyuye8KbF",
+      "title": "HTML And CSS Template 1",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "HTML وبناء صفحات الويب",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzHSjcR-HnW9tnxyuye8KbF"
+    },
+    {
+      "id": "PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe",
+      "title": "Learn CSS In Arabic 2021",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "CSS وتنسيق الواجهات",
+      "videos": 88,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"
+    },
+    {
+      "id": "PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji",
+      "title": "Learn HTML In Arabic 2021",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "HTML وبناء صفحات الويب",
+      "videos": 37,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji"
+    },
+    {
+      "id": "PLDoPjvoNmBAwSrfBPERTnCmWAbcMAwG9O",
+      "title": "JavaScript Unit Testing With Jest",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "JavaScript",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwSrfBPERTnCmWAbcMAwG9O"
+    },
+    {
+      "id": "PLDoPjvoNmBAzLyvrWPwMw6bbBlTwPxgLF",
+      "title": "Learn JavaScript OOP",
+      "channel": "ElzeroWebSchool",
+      "dept": "it",
+      "subject": "JavaScript",
+      "videos": 26,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzLyvrWPwMw6bbBlTwPxgLF"
+    },
+    {
+      "id": "PLxEk9RJLlExWTcvB2XDWzHzwYCkz2e4Al",
+      "title": "Jetson Nano With ROS",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExWTcvB2XDWzHzwYCkz2e4Al"
+    },
+    {
+      "id": "PLxEk9RJLlExUkM14weoFODYY-mLfwKBdV",
+      "title": "ROS1 Robot Modeling Course [ROS بالعربى]",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExUkM14weoFODYY-mLfwKBdV"
+    },
+    {
+      "id": "PLxEk9RJLlExWxIFZm1jMPG5yw3TO52uPb",
+      "title": "ROS2 Basics Course [ROS بالعربى]",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExWxIFZm1jMPG5yw3TO52uPb"
+    },
+    {
+      "id": "PLxEk9RJLlExVjgp0bGZL8gMJHexczW7NG",
+      "title": "ROS2 Basics Course [ROS2 بالعربى]",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExVjgp0bGZL8gMJHexczW7NG"
+    },
+    {
+      "id": "PLxEk9RJLlExUZT1iJJkFNwqHh68XJS1PT",
+      "title": "ROS1 Basics II Robotics Course [ROS بالعربى]",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExUZT1iJJkFNwqHh68XJS1PT"
+    },
+    {
+      "id": "PLxEk9RJLlExVe3T7rCkpZXGQCW_5Wj5Nd",
+      "title": "ROS1 Basics I Robotics Course [ROS بالعربى]",
+      "channel": "KroNtonRobotics",
+      "dept": "mechatronics",
+      "subject": "Robotics",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLxEk9RJLlExVe3T7rCkpZXGQCW_5Wj5Nd"
+    },
+    {
+      "id": "PLNe_xNT0JrOehvit_Ors3xEv5CAKCfxnd",
+      "title": "دورة تعليم برمجة PLC من الصفر إلى الاحتراف",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOehvit_Ors3xEv5CAKCfxnd"
+    },
+    {
+      "id": "PLNe_xNT0JrOf8JYYak5lqhDxlSCZP35i3",
+      "title": "دورة كلاسيك كنترول شاملة 2024",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOf8JYYak5lqhDxlSCZP35i3"
+    },
+    {
+      "id": "PLNe_xNT0JrOf4za93zmvr4j0ANhfWT1yx",
+      "title": "كورس كلاسيك كنترول عملي كل حلقة دقيقة",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOf4za93zmvr4j0ANhfWT1yx"
+    },
+    {
+      "id": "PLNe_xNT0JrOctaOk4BseTswRzAaZBcyd6",
+      "title": "بدائل أجهزة التحكم و الحماية",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOctaOk4BseTswRzAaZBcyd6"
+    },
+    {
+      "id": "PLNe_xNT0JrOdBYtg8eai6DEzutfdo3r5r",
+      "title": "دوائر التحكم في الآلات الصناعية",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 83,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdBYtg8eai6DEzutfdo3r5r"
+    },
+    {
+      "id": "PLNe_xNT0JrOeWtx-IdCWVSjxYYmoCmltn",
+      "title": "مكونات دوائر التحكم - components",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 37,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOeWtx-IdCWVSjxYYmoCmltn"
+    },
+    {
+      "id": "PLNe_xNT0JrOfH1TZxZhJNhrkg6_3092FR",
+      "title": "كورس كلاسيك كنترول المستوى الثالث 3️⃣ برنامج المعاهد المصرية للتدريب",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOfH1TZxZhJNhrkg6_3092FR"
+    },
+    {
+      "id": "PLNe_xNT0JrOd8TA7D05yul_HOepeqvgFd",
+      "title": "دورة كلاسيك كنترول للمحترفين 4️⃣",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 26,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOd8TA7D05yul_HOepeqvgFd"
+    },
+    {
+      "id": "PLNe_xNT0JrOdfO5sTqm181agE-zLOmndE",
+      "title": "كورس كلاسيك كنترول المستوى الثاني2️⃣",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdfO5sTqm181agE-zLOmndE"
+    },
+    {
+      "id": "PLNe_xNT0JrOe4Gm-EZAHQzpVBtrSOJhaO",
+      "title": "كورس كلاسيك كنترول المستوى الأول 1️⃣",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOe4Gm-EZAHQzpVBtrSOJhaO"
+    },
+    {
+      "id": "PLNe_xNT0JrOeu-mNIyL2s13pA_R2958tJ",
+      "title": "فن قراءة مخططات دوائر التحكم الآلي",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOeu-mNIyL2s13pA_R2958tJ"
+    },
+    {
+      "id": "PLNe_xNT0JrOcos_ExTZKyr6jyZJJ5ZTWz",
+      "title": "كشف أعطال دوائر التحكم وطرق إصلاحها",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOcos_ExTZKyr6jyZJJ5ZTWz"
+    },
+    {
+      "id": "PLNe_xNT0JrOduDHHlWz0cRwmIWP-wfF4P",
+      "title": "كورس كلاسيك كنترول عملي | للمبتدئين",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 19,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOduDHHlWz0cRwmIWP-wfF4P"
+    },
+    {
+      "id": "PLNe_xNT0JrOdCWDRTunWkVcs3TzLdDJG_",
+      "title": "دوائر التحكم الآلي الأكثر طلبا",
+      "channel": "Mr.Mohamed-Technology",
+      "dept": "mechatronics",
+      "subject": "التحكم الآلي والكلاسيك كنترول",
+      "videos": 58,
+      "url": "https://www.youtube.com/playlist?list=PLNe_xNT0JrOdCWDRTunWkVcs3TzLdDJG_"
+    },
+    {
+      "id": "PLmPJKB6l7vnKVxEpZZ7qSwesGZaY_Zs3V",
+      "title": "كورس تبريد وتكييف",
+      "channel": "MahmoudAhmed-yp2nk",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 52,
+      "url": "https://www.youtube.com/playlist?list=PLmPJKB6l7vnKVxEpZZ7qSwesGZaY_Zs3V"
+    },
+    {
+      "id": "PLc8OZ79lsbwgpFyAIRJrbTsSmknDD2VGn",
+      "title": "#معارف#دبلوم#تبريد وتكييف#مراجعة_ليلة_الامتحان",
+      "channel": "elmohands123",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 62,
+      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwgpFyAIRJrbTsSmknDD2VGn"
+    },
+    {
+      "id": "PLc8OZ79lsbwhbA1M-7LlIlAX7NZEWpER3",
+      "title": "الجدارات#تخصص تبريد وتكييف#مهارى ومعرفى #ثانوي",
+      "channel": "elmohands123",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 136,
+      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwhbA1M-7LlIlAX7NZEWpER3"
+    },
+    {
+      "id": "PLc8OZ79lsbwgfhY5TG_XuQxAI6F3QAjuw",
+      "title": "#أنظمة # تكييف الهواء #معهدفنى صناعى تانية#كلية تعليم صناعى",
+      "channel": "elmohands123",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwgfhY5TG_XuQxAI6F3QAjuw"
+    },
+    {
+      "id": "PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP",
+      "title": "#أساسيات #تبريد و#تكييف الهواء",
+      "channel": "elmohands123",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 37,
+      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwg1wNwlr9Vkqkt5av0MrNFP"
+    },
+    {
+      "id": "PLc8OZ79lsbwhO44-l_ouRo6sVuUTq5ENu",
+      "title": "مقايسات تبريد وتكييف معهد فنى صناعى",
+      "channel": "elmohands123",
+      "dept": "hvac",
+      "subject": "التبريد والتكييف",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLc8OZ79lsbwhO44-l_ouRo6sVuUTq5ENu"
+    },
+    {
+      "id": "PLGjDiFXgDkB1IU4Dsp62jku_XyR0jluGy",
+      "title": "الفديوهات الخاصة بي صيانة التكيييف في السيارات",
+      "channel": "AlaaAutoElectric",
+      "dept": "autotronics",
+      "subject": "كهرباء السيارات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLGjDiFXgDkB1IU4Dsp62jku_XyR0jluGy"
+    },
+    {
+      "id": "PLywQASI2kjdIzWZQVJlNSBiFuJCahPrSF",
+      "title": "1000 تمرين علي برنامج سوليدووركس",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 62,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIzWZQVJlNSBiFuJCahPrSF"
+    },
+    {
+      "id": "PLywQASI2kjdLYcswIXBhnW5ynRQbk7e5J",
+      "title": "شرح سوليدووركس 2026 من البداية للإحتراف",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 57,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLYcswIXBhnW5ynRQbk7e5J"
+    },
+    {
+      "id": "PLywQASI2kjdJNxYFIGYct4xwM9-lAAhoI",
+      "title": "Solidworks Project | Bench Clamp",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJNxYFIGYct4xwM9-lAAhoI"
+    },
+    {
+      "id": "PLywQASI2kjdJcx6Z9JItu39yKdVqb3Yg-",
+      "title": "Solidworks Project | Gear Pump",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJcx6Z9JItu39yKdVqb3Yg-"
+    },
+    {
+      "id": "PLywQASI2kjdIAa_GLBt_xUnifZMxFUYux",
+      "title": "Learn Siemens Nx Program",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "Siemens NX",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIAa_GLBt_xUnifZMxFUYux"
+    },
+    {
+      "id": "PLywQASI2kjdI6CFDonHYdxWxx9E9Ytn1-",
+      "title": "Solidworks Shorts Excercises",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 137,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI6CFDonHYdxWxx9E9Ytn1-"
+    },
+    {
+      "id": "PLywQASI2kjdI5Cf0VUTPLZUrJYEjBZyKi",
+      "title": "شرح سوليدووركس 2025 كامل من البداية للإحتراف",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 42,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI5Cf0VUTPLZUrJYEjBZyKi"
+    },
+    {
+      "id": "PLywQASI2kjdL23l-tBMH39usARr418QcF",
+      "title": "100 Autocad Exercise 2024",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "AutoCAD",
+      "videos": 27,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdL23l-tBMH39usARr418QcF"
+    },
+    {
+      "id": "PLywQASI2kjdJIoQl3xXsS_IfE41DXEnlk",
+      "title": "Solidworks Projects - Advanced Parts and Assembly",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJIoQl3xXsS_IfE41DXEnlk"
+    },
+    {
+      "id": "PLywQASI2kjdJccXk2KVruGW8Ka-H1blzB",
+      "title": "شرح عدد 200 تمرين علي سوليدووركس 2024 م هشام احمد",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 200,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJccXk2KVruGW8Ka-H1blzB"
+    },
+    {
+      "id": "PLywQASI2kjdIDsxV834LFNUH2ix31eG0r",
+      "title": "شرح سوليدووركس 2024 من البداية للإحتراف",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdIDsxV834LFNUH2ix31eG0r"
+    },
+    {
+      "id": "PLywQASI2kjdLUWgew0dTyjGZVfN0u2e8a",
+      "title": "شرح سوليدووركس 2023 من البداية للإحتراف",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLUWgew0dTyjGZVfN0u2e8a"
+    },
+    {
+      "id": "PLywQASI2kjdJww5Y566yHeqOMq86_re3L",
+      "title": "Solidworks Turorials | Solidworks Advanced",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJww5Y566yHeqOMq86_re3L"
+    },
+    {
+      "id": "PLywQASI2kjdI3B9JxlxcYyS0UelkxFIY-",
+      "title": "شرح سوليدووركس 2022",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 43,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdI3B9JxlxcYyS0UelkxFIY-"
+    },
+    {
+      "id": "PLywQASI2kjdJkY7DeUpXQ9FFQxJoDpZ9J",
+      "title": "شرح سوليدووركس والتحضير لإمتحان CSWA",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJkY7DeUpXQ9FFQxJoDpZ9J"
+    },
+    {
+      "id": "PLywQASI2kjdJvytPcOv-M4f6yv3v6APTD",
+      "title": "Learn Solidworks 2021",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 28,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJvytPcOv-M4f6yv3v6APTD"
+    },
+    {
+      "id": "PLywQASI2kjdJXs_WABpdF_Up-l1ArzZ2g",
+      "title": "Learn Solidworks 2020",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 61,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJXs_WABpdF_Up-l1ArzZ2g"
+    },
+    {
+      "id": "PLywQASI2kjdL3qFlTPkJlVEOixjXnVRRq",
+      "title": "solidworks project || Screw Jack",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdL3qFlTPkJlVEOixjXnVRRq"
+    },
+    {
+      "id": "PLywQASI2kjdJsxXzXBzLjw2NeVoDMyRjz",
+      "title": "Sheet metal on solidworks",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJsxXzXBzLjw2NeVoDMyRjz"
+    },
+    {
+      "id": "PLywQASI2kjdLi9fy8_BJH8KmWvudlZWUi",
+      "title": "شرح سوليدووركس بالعربي",
+      "channel": "enghesham2011",
+      "dept": "manufacturing",
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdLi9fy8_BJH8KmWvudlZWUi"
+    },
+    {
+      "id": "PLSE2fm3Okc7PmAbr5kb8qsLPhAZfJ3j7p",
+      "title": "#Mastercam Design",
+      "channel": "cncprosolutions",
+      "dept": "manufacturing",
+      "subject": "CNC Technology",
+      "videos": 35,
+      "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7PmAbr5kb8qsLPhAZfJ3j7p"
+    },
+    {
+      "id": "PLSE2fm3Okc7PFb0smgJbQdozITIfkFZLP",
+      "title": "#Mastercam 2D Milling",
+      "channel": "cncprosolutions",
+      "dept": "manufacturing",
+      "subject": "CNC Technology",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7PFb0smgJbQdozITIfkFZLP"
+    },
+    {
+      "id": "PLSE2fm3Okc7OKYJYrNVlMsv77L4Sl-DC_",
+      "title": "#Mastercam 2022_3D HST",
+      "channel": "cncprosolutions",
+      "dept": "manufacturing",
+      "subject": "CNC Technology",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLSE2fm3Okc7OKYJYrNVlMsv77L4Sl-DC_"
+    },
+    {
+      "id": "PLiLTXaCMz7ZxApEPfQRxdDnCfS3gFANYG",
+      "title": "Solar systems design course (كورس تصميم منظومات الطاقة الشمسية)",
+      "channel": "Mohamed_ibrahim390",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLiLTXaCMz7ZxApEPfQRxdDnCfS3gFANYG"
+    },
+    {
+      "id": "PLNX4Y4G1yMI4nPI81I3D1W_dsc1U5jXDV",
+      "title": "دورة الري بالطاقة الشمسية PV water pumping Course",
+      "channel": "Eng.Abd_Elraheem",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLNX4Y4G1yMI4nPI81I3D1W_dsc1U5jXDV"
+    },
+    {
+      "id": "PLNX4Y4G1yMI4J0M4VNKJ7XVTn6dWaDJx4",
+      "title": "دورة الطاقة الشمسية PV systems course",
+      "channel": "Eng.Abd_Elraheem",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLNX4Y4G1yMI4J0M4VNKJ7XVTn6dWaDJx4"
+    },
+    {
+      "id": "PLtpdYdedpNjrQYJWlOR9l1wMvAZCSg6ZH",
+      "title": "Rooftop PV Installation Safety Essentials - أساسيات السلامة في تركيب أنظمة الطاقة الشمسية على الأسطح",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrQYJWlOR9l1wMvAZCSg6ZH"
+    },
+    {
+      "id": "PLtpdYdedpNjqPJjOj6hmULIG361WBVl0v",
+      "title": "Our Solar Professional Courses - اجزاء من كورسات سابقة",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjqPJjOj6hmULIG361WBVl0v"
+    },
+    {
+      "id": "PLtpdYdedpNjpBs-Uiz9R6n_l28gYPQvtx",
+      "title": "Design of PV Systems Training ( August - 2022 ) - تدريب الطاقة الشمسية للمبتدأين",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjpBs-Uiz9R6n_l28gYPQvtx"
+    },
+    {
+      "id": "PLtpdYdedpNjri6aPAqKjdIHTyU8thbzmc",
+      "title": "تصميم الأنظمة الشمسية بأستخدام برنامج PVSyst - PV System Design Using PVSyst",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjri6aPAqKjdIHTyU8thbzmc"
+    },
+    {
+      "id": "PLtpdYdedpNjoTnT0Oec9uTzzQxIn0-yGa",
+      "title": "TU Delft Solar Energy Course - أقوي كورس في الطاقة الشمسية",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 55,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjoTnT0Oec9uTzzQxIn0-yGa"
+    },
+    {
+      "id": "PLtpdYdedpNjppHdvIHqNPGWmykFn10SzO",
+      "title": "Testing & Commissioning of Solar Plants",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjppHdvIHqNPGWmykFn10SzO"
+    },
+    {
+      "id": "PLtpdYdedpNjpjxhyiQXfpZmAHjPI_rV9C",
+      "title": "O & M For PV Plants",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjpjxhyiQXfpZmAHjPI_rV9C"
+    },
+    {
+      "id": "PLtpdYdedpNjrmLeZ1CSIRNIk1svL5J3vo",
+      "title": "Sketchup In Solar System Design 2021 - تصميم الأنظمة الشمسية باستخدام برنامج سكتش اب",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrmLeZ1CSIRNIk1svL5J3vo"
+    },
+    {
+      "id": "PLtpdYdedpNjrDyOcQVjOwyGshiBHfW9V8",
+      "title": "Ground Mounted Solar PV Power Plant",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjrDyOcQVjOwyGshiBHfW9V8"
+    },
+    {
+      "id": "PLtpdYdedpNjoqpopKyPXhSp-ePiCtQ_Bj",
+      "title": "Practical Works in Mega Scale PV plants Workshop",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjoqpopKyPXhSp-ePiCtQ_Bj"
+    },
+    {
+      "id": "PLtpdYdedpNjqayKeyQGKwpEsGswqj0Sr3",
+      "title": "Zero to Hero Workshop for Juniors - دورة الطاقة الشمسية من البداية للأحتراف للمبتدأين",
+      "channel": "taqaacademy",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLtpdYdedpNjqayKeyQGKwpEsGswqj0Sr3"
+    },
+    {
+      "id": "PLfzq-jq-ZCKZZbYDokZLXeUpaN84qYDtc",
+      "title": "كورس الطاقة الشمسية",
+      "channel": "Hatem_elHawary2",
+      "dept": "renewable",
+      "subject": "تصميم منظومات الطاقة الشمسية",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLfzq-jq-ZCKZZbYDokZLXeUpaN84qYDtc"
+    },
+    {
+      "id": "PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ",
+      "title": "كيف تنطق الكلمات الانجليزية بشكل صحيح",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLo5pyYSib-I69t2ktZjqcQ"
+    },
+    {
+      "id": "PLp22-4PivYmJSejQkuui_SrYWObQW7pWt",
+      "title": "كورس القواعد شرح انجليزي المستوى 3",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJSejQkuui_SrYWObQW7pWt"
+    },
+    {
+      "id": "PLp22-4PivYmKFJFUO3JHaIAh7_Yq7Ka1_",
+      "title": "سلسلة English Bits دروس تعليم اللغة الانجليزية",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 31,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmKFJFUO3JHaIAh7_Yq7Ka1_"
+    },
+    {
+      "id": "PLp22-4PivYmLrOU3QTrnsogoRZGFmHnGk",
+      "title": "شرح قواعد اللغة الانجليزية كاملة: تعلم قواعد الانجليزي للمبتدئين : المستوى الثاني",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLrOU3QTrnsogoRZGFmHnGk"
+    },
+    {
+      "id": "PLp22-4PivYmIZtXNNriSBxmSeCK7juwS_",
+      "title": "نشرة اخبار انجليزية مترجمة : كورس الاخبار - المستوى الثاني",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIZtXNNriSBxmSeCK7juwS_"
+    },
+    {
+      "id": "PLp22-4PivYmIsGY5eUPt67tnd2ZBfQpIw",
+      "title": "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات المستوى الثاني",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIsGY5eUPt67tnd2ZBfQpIw"
+    },
+    {
+      "id": "PLp22-4PivYmL_FPWuMEJQ7_thNjF7JS0Y",
+      "title": "كورس الكتابة : المستوى الأول : تعلم كتابة موضوع تعبير باللغة الانجليزية",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmL_FPWuMEJQ7_thNjF7JS0Y"
+    },
+    {
+      "id": "PLp22-4PivYmJl_sWnCTwL1yNFhq0AM7yk",
+      "title": "المحادثات اليومية باللغة الانجليزية : تعلم المحادثة الانجليزية الامريكية المستوى الثاني",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJl_sWnCTwL1yNFhq0AM7yk"
+    },
+    {
+      "id": "PLp22-4PivYmLBmV2wctgqyyRlIs1MhmNr",
+      "title": "تعلم قواعد اللغة الانجليزية كاملة: شرح قواعد الانجليزي للمبتدئين : المستوى الأول",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 24,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmLBmV2wctgqyyRlIs1MhmNr"
+    },
+    {
+      "id": "PLp22-4PivYmIiXGqtQMrfE_tzmqE6r7Tc",
+      "title": "كورس الصوتيات تعلم نطق الحروف الانجليزية بشكل صحيح : المستوى الأول",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIiXGqtQMrfE_tzmqE6r7Tc"
+    },
+    {
+      "id": "PLp22-4PivYmJV4nIwcfSzQpG0jkqn1jci",
+      "title": "تعلم اللغة الانجليزية من خلال قصة - المستوى الثاني",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmJV4nIwcfSzQpG0jkqn1jci"
+    },
+    {
+      "id": "PLlVaMQmz5NpCk5IEbnioPHkCB14zRRGtd",
+      "title": "Learn PLC from Zero To Hero Free online course",
+      "channel": "Abdelrahman Hashesh",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 30,
+      "url": "https://www.youtube.com/playlist?list=PLlVaMQmz5NpCk5IEbnioPHkCB14zRRGtd"
+    },
+    {
+      "id": "PL6FPxL5CnQeVJMXEhjdRP9o-RKEIEQC3o",
+      "title": "دورة PLC للمبتدئين كامل | كورس معهد الساليزيان (دون بوسكو)",
+      "channel": "Learn Engineering Online",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 71,
+      "url": "https://www.youtube.com/playlist?list=PL6FPxL5CnQeVJMXEhjdRP9o-RKEIEQC3o"
+    },
+    {
+      "id": "PLu-_gh7ewISwQsCKdGslBdBJ8XEytqyna",
+      "title": "PLC Basic Course - دورة المتحكم المنطقي من الصفر",
+      "channel": "Eng Ahmed Nasr",
+      "dept": "mechatronics",
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 104,
+      "url": "https://www.youtube.com/playlist?list=PLu-_gh7ewISwQsCKdGslBdBJ8XEytqyna"
+    },
+    {
+      "id": "PLOkBNwgrZvXIjl2H5D__2fX0IqORi3rMc",
+      "title": "كورس كهرباء السيارات من البداية بالترتيب (المستوي الاول)",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "كهرباء السيارات",
+      "videos": 30,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXIjl2H5D__2fX0IqORi3rMc"
+    },
+    {
+      "id": "PLOkBNwgrZvXIMxNutd1aiYpCE-fkl7bgg",
+      "title": "كورس ميكانيكا السيارات من البداية بالترتيب (المستوي الاول)",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "ميكانيكا السيارات",
+      "videos": 42,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXIMxNutd1aiYpCE-fkl7bgg"
+    },
+    {
+      "id": "PLOkBNwgrZvXIleL6BIz3ya8XIOAhfRao9",
+      "title": "شرح نظام التعليق (العفشه) في السيارات",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "نظام التعليق والهيكل",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXIleL6BIz3ya8XIOAhfRao9"
+    },
+    {
+      "id": "PLOkBNwgrZvXJaaAaJQiu7rqF8TxqRP06a",
+      "title": "شرح نظام التوجيه / الدريكسيون في السيارات",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "نظام التوجيه",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXJaaAaJQiu7rqF8TxqRP06a"
+    },
+    {
+      "id": "PLOkBNwgrZvXI0mzJT9mrGcVVjzHP9D4l6",
+      "title": "كورس زوايا العجل وديناميكا المركبات",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "ديناميكا المركبات",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXI0mzJT9mrGcVVjzHP9D4l6"
+    },
+    {
+      "id": "PLOkBNwgrZvXLfSEWUmtM9CDvko8CGNAxE",
+      "title": "كورس كهرباء السيارات - المستوي الثاني (الحساسات والمشغلات)",
+      "channel": "El Mekaneky",
+      "dept": "autotronics",
+      "subject": "كهرباء السيارات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLOkBNwgrZvXLfSEWUmtM9CDvko8CGNAxE"
+    },
+    {
+      "id": "PLp22-4PivYmIFAnru_L7fnMhSV5YffLTZ",
+      "title": "كورس شامل لتعلم الانجليزية من الصفر - المستوى الأول",
+      "channel": "ZAmericanEnglish",
+      "dept": "general",
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 25,
+      "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmIFAnru_L7fnMhSV5YffLTZ"
+    },
+    {
+      "id": "PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ",
+      "title": "دورة تعلم بايثون من الصفر كاملة للمبتدئين",
+      "channel": "Codezilla",
+      "dept": "it",
+      "subject": "Python (مادة البرمجة)",
+      "videos": 51,
+      "url": "https://www.youtube.com/playlist?list=PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ"
+    }
+  ],
+  "skipped": [
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAxJbPsxffR57a-4YH0om3uj",
+      "reason": "not a course"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAwPhjRUnmlUlc377dmYtpWg",
+      "reason": "off topic: Hangman Game"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzSymugTQZDuEOG5I64uhyU",
+      "reason": "off topic: Memory Blocks Game"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzI6F4b0MwiQgCjw8lsceMd",
+      "reason": "off topic: Guess The Word Game"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAwqRU1f-AOuFTmZPvHozRne",
+      "reason": "not a course"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAz0dbUTpK6KMc1YPfyYSFuO",
+      "reason": "off topic: Codewars Problems Solving"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAw8NNtJF4Bvhhbnt6MghtSq",
+      "reason": "off topic: فيديوهات قديمة"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzFo3KsrEom92CIu6dHax9V",
+      "reason": "off topic: Back-End Developer Roadmap"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzhFD3niPAa1C1gXG4cs14J",
+      "reason": "off topic: Front-End Developer Roadmap"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAy532K9M_fjiAmrJ0gkCyLJ",
+      "reason": "off topic: Learn Typescript 2022"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAx8xKvAXpb6f0Urj98Xo7zg",
+      "reason": "off topic: ما قبل تعلم البرمجة"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzqag2d8Rnz2gBdrDlOxv4B",
+      "reason": "off topic: نصائح وقصص ونقاشات لتطوير حياتك"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAw6kZRj0-kqahxJ_WOiXu3h",
+      "reason": "off topic: Implement Built-In Functions Yourself"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAxWdsGkG_o3_ULQQw2GtnyS",
+      "reason": "off topic: Deal With Hosting"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAwtnw-VV2bUkD3vgpffrRfU",
+      "reason": "off topic: نصائح سريعة"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAywlSgPmkNn7qiW1eqaKGdw",
+      "reason": "not a course"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzTzG5yim6QwA84499cBTEs",
+      "reason": "off topic: رحلتي مع الحياه"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAxCjHi-HIfNoZrMkfbuvVDY",
+      "reason": "off topic: Problems Solving"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAycCXz5d9WvqlmykUIys5e8",
+      "reason": "off topic: Front-End Tutorials"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAwGClt7wqdUOfqZbq_f2Uek",
+      "reason": "off topic: Intro To Programming"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAzOP7InfOACcQCQ3F1jv7uz",
+      "reason": "off topic: أهم الأحداث في القناة"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAy_mAhY0x8cHf8oSGPKsEKP",
+      "reason": "off topic: Mastering Laravel"
+    },
+    {
+      "handle": "ElzeroWebSchool",
+      "playlistId": "PLDoPjvoNmBAz3BcJ8QUIxbi_DC1jdmqZC",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "Shabakat.Belarabi",
+      "reason": "no playlists on the channel page"
+    },
+    {
+      "handle": "PLCinArabic",
+      "reason": "no playlists on the channel page"
+    },
+    {
+      "handle": "HydraulicsArabic",
+      "playlistId": "PLXpj5TNLOhtH4D_h6MZHnb506o2k3Cf39",
+      "reason": "off topic: BNL DUO CUP S3"
+    },
+    {
+      "handle": "HydraulicsArabic",
+      "playlistId": "PLXpj5TNLOhtHubFibBLXLRQQZ8dpId0KD",
+      "reason": "off topic: سابوي 🔥"
+    },
+    {
+      "handle": "HydraulicsArabic",
+      "playlistId": "PLXpj5TNLOhtFzItrhgxyAusL4hlryfNCi",
+      "reason": "off topic: حملة افطار صائم فري فاير 🔥"
+    },
+    {
+      "handle": "HydraulicsArabic",
+      "playlistId": "PLXpj5TNLOhtGNQVmdjs1D90n4GzZ1btS9",
+      "reason": "off topic: free fire"
+    },
+    {
+      "handle": "HydraulicsArabic",
+      "playlistId": "PLXpj5TNLOhtGQxFlCBEFJltF19v3W1dba",
+      "reason": "off topic: فري فاير"
+    },
+    {
+      "handle": "NeuroMech-d2j",
+      "playlistId": "PLgJJDjBXHdCbNtl97twhWyTDExu5Tm9jr",
+      "reason": "off topic: كورس SolidWorks لطلبة هندسة | التصميم ال"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExUuZiggU5iavz41tGwi8t_G",
+      "reason": "not a course"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExWBpxV9d5h0ivnWUTKW4yL_",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExWJPuVV_5RL9gpHVnLiNMRd",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExVTCs8zYoCsZAjJBFFhKDcA",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExUqT1j45EYDPtRGz73m0QTb",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExULnd9Bd23fiSc3ZbFsTEzD",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExXdg_e5FN0-k0ulCt7stADQ",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExUUQcT5emBEKjrNbd2CaysM",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "KroNtonRobotics",
+      "playlistId": "PLxEk9RJLlExWnBD12yXXnFl-nixyBsiUA",
+      "reason": "off topic: Altium Designer Tricks(Arabic)"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOcH1vnnY8_m_Lp-U455mRZR",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfOMml-JNfAE2rxKbg9gmjF",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOd-hI7ZRoxJz_hsxZRPEZ0B",
+      "reason": "off topic: الموسوعة الذهبية الكبرى"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOc7ywizl__GJEN0WcVLvB14",
+      "reason": "off topic: سلسلة شرح دوائر أفران الخبز والمعجنات"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfrYpiB03vGjF2G3z4EwtHI",
+      "reason": "off topic: استكشاف محتويات القناة وقوائم التشغيل"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOe-e8OgxCC1Kh9Fbdh5xVVX",
+      "reason": "off topic: مخططات مشاريع بأفكار مميزة"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfnmJVliTv9HEk3_ur-BWVp",
+      "reason": "off topic: كورس احتراف كشف وإصلاح أعطال الآلات الصن"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOdZlbBwBuyRGX2Lr1zEQfqv",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOcOlpREXmr8pEyJuiIjsikl",
+      "reason": "off topic: دوائر التكييف المركزي"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOcl7g-Gja22OZDkPqqs5R_5",
+      "reason": "off topic: سلسلة شرح ماكينات اللحام"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOemEq78M31HwvQgj9TD1Udc",
+      "reason": "off topic: مصاعد الأفراد بنظام الريليهات"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOf08NIruYD9MHCzMaUk-sXk",
+      "reason": "off topic: صيانة الأجهزة المنزلية"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOeSakl0pu7AT_8ZLvPbIErs",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOcDC5MJn2bJrG7neQmenQEJ",
+      "reason": "off topic: دوائر الإنارة"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOdSSAoc61l0gC1adUW8vKhs",
+      "reason": "not a course"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfPlORbkqzFbr8rKb6hDw_a",
+      "reason": "off topic: محركات الوجه الواحد Singel phase motors"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfWjrueZOy098W-rRkYxVzq",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOf9wuEJqbC-sR0-cWC1xC5J",
+      "reason": "off topic: شرح Automation Studio 7"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOcCc-xXoy08sWS1GQWpcRDJ",
+      "reason": "off topic: مشاريع تخرج طلبة هندسة و دبلوم فني صناعي"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOfTl_bRFbGhuMu4KsZmpzqG",
+      "reason": "off topic: مضخات و طلمبات المياه"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOeC77YBuzH2KqSYJBuCOmga",
+      "reason": "off topic: مصاعد رفع البضائع"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOe0cF_tVd_-SvFRacq8Ui0H",
+      "reason": "off topic: Simurelay"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOdJpjQgNyVeQ10n1AaJhdLZ",
+      "reason": "off topic: الشرح الاحترافي لبرنامج أوتوميشن استوديو"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOew4VDQDzP8326qblRbWO4f",
+      "reason": "off topic: التبديل بين مصادر التيار | ATS"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOeaL3JNMgsFH3IXDdmUO9RS",
+      "reason": "off topic: دوائر خاصة بالمحترفين"
+    },
+    {
+      "handle": "Mr.Mohamed-Technology",
+      "playlistId": "PLNe_xNT0JrOf6pwQ_e6i6qifcxFzUQheL",
+      "reason": "not a course"
+    },
+    {
+      "handle": "hvacbl3raby",
+      "reason": "no playlists on the channel page"
+    },
+    {
+      "handle": "mediaboxism",
+      "playlistId": "PLwzG_4YF7X1rl0orzoL81UAyg1PPLU8cw",
+      "reason": "off topic: PLC"
+    },
+    {
+      "handle": "mediaboxism",
+      "playlistId": "PLwzG_4YF7X1pHiHmy7VDpdgEyHvwbzVPU",
+      "reason": "off topic: 3D Max"
+    },
+    {
+      "handle": "mediaboxism",
+      "playlistId": "PLwzG_4YF7X1q4xjBGhI-8C8To1bFbPFP6",
+      "reason": "off topic: ميكانيكا سيارات"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhTDBfwtdtiMP0LwvGpvIWL",
+      "reason": "off topic: كورس استنتاج المساقط من المنظورالأيزومتر"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiL8sksmnHje9vW04YM2-Dv",
+      "reason": "off topic: كورس مدفوع استنتاج المساقط من المنظور"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjqdK795UvJ8Q3v-fCnAMko",
+      "reason": "off topic: #الفيزياء العامة#الصف الأول#ثانوى صناعى "
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwgrzj6AFzo4-38Whwh4OP_d",
+      "reason": "off topic: كلية التكنولوجيا الصناعة والطاقة (الرسم "
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjyhfw2p1p7rIHX6CCGWDuK",
+      "reason": "off topic: #الهندسةالكهربائية#الكليات التكنولوجية#م"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjthWjrmWHmHT9Y7ElRpkUY",
+      "reason": "off topic: #اعدادى#هندسة#دمنهور"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiC8WkyjA1TD1wwu1Wia4kX",
+      "reason": "off topic: #الرسم الفنى والهندسى #شعبة شبكات #معهدف"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhLqSJO2PYxmxS2YXDmvCT0",
+      "reason": "off topic: #كورس# الاستيل للمبتدئين#الرسم #مساقط#هن"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwgxlp19IYHbs7g0hwBHUirZ",
+      "reason": "off topic: شعبة مدنى (معهدفنى صناعى )#الرسم #مساقط#"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwioBwLeQC7sAn61WPDGbl2J",
+      "reason": "off topic: #الرسم#فني والهندسى#أولى معهد فنى صناعى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhzPfY6dTCBRGu9YfIZkt8m",
+      "reason": "off topic: #معهدبصريات #رسم فنى#الفرقة الثانية #تجم"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhBbdnGILHPvdY80-EmuvGm",
+      "reason": "off topic: #معهد#فنى# بصريات# (رسم فنى )الفرقة الأو"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhWYe7fK4QGKRcqc-WE-FFN",
+      "reason": "off topic: #كلية#هندسة زراعية#رسم فنى وهندسى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhM1yfuchxjoENyZ1PA7gL6",
+      "reason": "off topic: #معهد#مساحة#رسم فنى #الفرقة الأولى#عمليا"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhQ3ioe1_zZSCa33N_lk81r",
+      "reason": "off topic: #رسم#فنى#جدارات#الصف الأول@ثانوى صناعى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiZzks3WxYJxrVccDjj42fx",
+      "reason": "off topic: #مراجعة#ليلة#الامتحان للرياضيات للصف الث"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjmN_J_tMBazbznMCVbSsLz",
+      "reason": "off topic: #كورس#رسم المنظور من مسقطين معلومين"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwguG0r9f8R9_J0NSI8KIoyx",
+      "reason": "off topic: #كورس# العمليات الهندسية#التماس#الرسم #م"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwgmaDXfc0WV74KPkerGiCEr",
+      "reason": "off topic: #كورس# استنتاج المساقط الثلاثة من المنظو"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhKwF2QdoG29SY4vhvkmMJi",
+      "reason": "off topic: الجامعة التكنولوجية بالعراق"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiH1JEuFXeRGZxZrGpUnSOG",
+      "reason": "off topic: #كورس#رسم#المنظورالهندسى الأيزومترى#كورس"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwhXVpjSxiZ47LUtqHy9iV3E",
+      "reason": "off topic: كورس# استنتاج المسقط الثالث#القطاعات#مسا"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiSBwms543a6uZl-p30OkP1",
+      "reason": "off topic: #كلية#فنون# تطبيقية#الرسم الفنى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiyKbqdnBRo4D7sU8E1v6Se",
+      "reason": "off topic: معهدعالى هندسة#الرسم #مساقط#هندسة#استيل"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwg3qsE-7clzCPPIw7aLqCVo",
+      "reason": "off topic: الفيزياء الفرقة الأولى كلية تكنولوجيا"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwijOUQEqnEh1DaQpaQwoOew",
+      "reason": "off topic: #كورس#الافراد للأجسام الهندسية"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwh1rpXLdrBUDpe89WNRVw5L",
+      "reason": "off topic: منظومات موائع"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiFHDd_5H3goqMZXtJ_i8Yl",
+      "reason": "off topic: أجهزة قياس معهد فنى صناعى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjSobBNWNcHJOHvx4uByd0d",
+      "reason": "off topic: مراجعة ليلة الامتحان-رياضيات ترم ثانى-ثا"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwivFSfTq4yb23fkyungcy30",
+      "reason": "off topic: اساسيات تحكم فنى صناعى أولى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjNQDj-5VFlxJQ8DYLrSr2a",
+      "reason": "off topic: تخطيط وادارة انتاج"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwgdLatRrNq6OFGX3V_1lWgj",
+      "reason": "off topic: كورس أتوكاد للمبتدئين"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjvZRi0V--brVbyTUGJSwR9",
+      "reason": "off topic: مراجعة ليلة الامتحان رياضيات ثانية ثانوى"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwiSkB0hruBd8iBBsR7_GCkp",
+      "reason": "off topic: #مراجعة #ليله_الامتحان # للرياضيات العام"
+    },
+    {
+      "handle": "elmohands123",
+      "playlistId": "PLc8OZ79lsbwjim0JFI6r8ZtXMeSoisrmS",
+      "reason": "off topic: #مراجعة_ليلة_الامتحان #رياضيات #اولي_ثان"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdLg67-S8oArRSCya0lvmX9q",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdLlbl3mlVpiZBh08SN6xl6B",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIbjT4vGfApfKL0ziZNXlB2",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdLBpNxAR3eVMU9h9vRJjU2m",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIHRwuTuk3KB4LtOWt_8fq-",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdI-KKrdg5MNl-x4xnqd6fKi",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIXAZHy_qrbN9CpRD0G42jW",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIXg38gOWxFdL6gdqnVzgqd",
+      "reason": "off topic: CSWA & CSWP Preparation Course Eng: Hesh"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdK9H1wHjyOQOAi2AG4sFDKz",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdK9zVukspIVedVrvsVbrjd1",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdLktVsKHxlOxZAAcfAiuo9A",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIeKALkVRM1g3yBzlHyC0fH",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdK0jINArtHLRgmJ9H4CQCjL",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdLeok40UYoh6qxOH2jH0eXH",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdIsVt6DgxH4SpsfPRalqsoA",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdKHe1JnQ1u-4ZdXHWOSh2kF",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdKd7OufCzUPLhnO1scYiJ9B",
+      "reason": "off topic: Logos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdJbZShDR2WrJe-qm4onIzCY",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdInTBJEK1npV07K1wO_qg2_",
+      "reason": "off topic: مبادئ الرسم الهندسي"
+    },
+    {
+      "handle": "enghesham2011",
+      "playlistId": "PLywQASI2kjdKoMvQ51HzLF_WjlibK4zvX",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "cncprosolutions",
+      "playlistId": "PLSE2fm3Okc7Mr1eTnBGMRnxlH5_23hd0y",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "cncprosolutions",
+      "playlistId": "PLSE2fm3Okc7O4UgaHe4_79MrzogzjG241",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "cncprosolutions",
+      "playlistId": "PLSE2fm3Okc7NxkWysImuYz0IS7mVHQq-U",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "cncprosolutions",
+      "playlistId": "PLSE2fm3Okc7MSBbUsO243alVvZL_ngrR3",
+      "reason": "off topic: M105 : Fabrication Mécanique"
+    },
+    {
+      "handle": "abdalkareemabusal",
+      "reason": "no playlists on the channel page"
+    },
+    {
+      "handle": "Mohamed_ibrahim390",
+      "playlistId": "PLiLTXaCMz7Zxco81F83wzXq6vvOE1usHF",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "Mohamed_ibrahim390",
+      "playlistId": "PLiLTXaCMz7ZwOaV42Xrr8bqa4-AClbE0v",
+      "reason": "off topic: Synchronous machines شرح الفرقة الثالثة "
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI64Z_1_OcLR4htr_Rb3V2tU",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI4Q2hvXylheaA5OioBQ2fx-",
+      "reason": "off topic: المولد التزامني"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI6U9yXVc8KDC59YppdI1bLP",
+      "reason": "off topic: Testing and Experiments on 3𝛟 Alternato"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI4efFiUNsWDVXqmYjciZ7Js",
+      "reason": "off topic: Synchronous Generator"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI4iV9MO5OIfrrPXME0YQpQb",
+      "reason": "off topic: Create your professional linked-in profi"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI4pwUbvYvs-3jWHVVMzfjMc",
+      "reason": "only 3 videos"
+    },
+    {
+      "handle": "Eng.Abd_Elraheem",
+      "playlistId": "PLNX4Y4G1yMI60fkJ99DjzpY6Q1Rn4o2p-",
+      "reason": "only 4 videos"
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjrEfCOwOx54F2qcU9i4zmnf",
+      "reason": "off topic: Microsoft project professional training "
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjpEETdjr02vDOfxMInEEWAB",
+      "reason": "off topic: AutoCad Tips & Tricks"
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjrcIJy0sT22g8RT4zl_Q8dh",
+      "reason": "off topic: كيف تبدأ قناة ناجحة علي اليوتيوب 2021"
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjr77DlFD03CIy9mUxRL3XYC",
+      "reason": "off topic: مراجعة منتجات وعدة - Product & Tools Rev"
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjoIMYO9AWkWGs7if4txOhJb",
+      "reason": "off topic: Electrical Engineering Basics - أساسيات "
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjrqKLyCoyhtRHFOHLXVP0st",
+      "reason": "off topic: Online Learning - التعليم الاونلاين"
+    },
+    {
+      "handle": "taqaacademy",
+      "playlistId": "PLtpdYdedpNjqbcIsjiSly2u8eIWWjdWXm",
+      "reason": "only 0 videos"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKYKbV08HCGJcbPtFLjT4U7j",
+      "reason": "off topic: الترانزستور كمفتاح"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKYMvlVniVAMMItS0yTYhH4g",
+      "reason": "off topic: مشاريع الكترونية سهلة"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKb_IDQvukPdPPlOvyajKR6b",
+      "reason": "off topic: الترانزستور في دوائر المكبرات"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKakFQA5fLXNvnzwsSK5ZIhw",
+      "reason": "off topic: تشريح العناصر الكترونيه"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKa2_4jadiLDqbtgpv88Avi-",
+      "reason": "off topic: قرأن كريم"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKaCrg1zevPDQ-TTXZ82Eviy",
+      "reason": "off topic: الكترونيات ببساطه للمبتدئين"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKaViMOKVXRtHNcfyc3d-V7H",
+      "reason": "off topic: تحكم الي وكنترول"
+    },
+    {
+      "handle": "Hatem_elHawary2",
+      "playlistId": "PLfzq-jq-ZCKboatXEa4lXIcD2QO_EYyya",
+      "reason": "off topic: تعليم كهرباء"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJfGUFUJUR2IQlv8oI735hE",
+      "reason": "off topic: كورس الترجمة الإنجليزية الإحترافية"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmISOyAhaSfLqrwDSpN6GDpG",
+      "reason": "off topic: كورس الترجمة"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmIMWOg3OcJTk8lwDhylklrt",
+      "reason": "not a course"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKcPVkKIQ1fj4TBhFSkQ40C",
+      "reason": "off topic: تعلم اللغة الإنجليزية من خلال روايات امر"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJ6o-60VAGLtgLXXLPvC4SX",
+      "reason": "off topic: Shorts"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmLp7sQVkZ_yHyZHQOXlZvOt",
+      "reason": "off topic: الإنجليزية في قصة كرتونية"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJ7IlZunWsl44EhAP3TC1-p",
+      "reason": "off topic: محاضرات مع الجمهور"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJxp3KmAFNyt2pkrU_5Apln",
+      "reason": "off topic: شرح منهج الثانوية العامة إنجليزي ثالثة ث"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKzTfbSx_nm0oCFSQ9-IpgL",
+      "reason": "off topic: كورس القراءة المستوي الرابع"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKsvZbvnVJo-oF4fJKVyUeV",
+      "reason": "off topic: Slango كورس"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmIPxfMzIpbB766dcSrbdCug",
+      "reason": "off topic: كورس اللهجة"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKpHQio7q6UsspV1lpXwzAp",
+      "reason": "off topic: كورس الإستماع"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmLCwDtfSKlHsrMFEIQbx5V0",
+      "reason": "off topic: ميس ميرفت"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmLS0lJv05C0jDG3B7kO2uo7",
+      "reason": "off topic: كلام أمريكاني"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmL61qStRFTPGdeXkms7i1Lb",
+      "reason": "off topic: حصري للمنتسبين"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJPNgoOumAWL1Hmsq_e6uUj",
+      "reason": "off topic: Phrase it up"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmK1a3vHEw_bL_TclQUwpZsS",
+      "reason": "off topic: Ask Joe"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmIsCOWJ0D8lXBsbKfcyc3So",
+      "reason": "off topic: Bookworm دودة الكتب"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmL2wmHCHXvbbZWcQaTXIBTV",
+      "reason": "off topic: كورس ايلتس الاحترافي IELTS"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmI4lQjVAm8RIa3eZ-si1V7n",
+      "reason": "owned by @Taleek"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJLvttGnYAsaweAC8URscbN",
+      "reason": "off topic: لو سألتك"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKTVrmFxV2EYpzzPaFs0M9F",
+      "reason": "off topic: سلسلة I Know"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmJBselujGLgDbalbFIg8Sxa",
+      "reason": "off topic: أين ذهبت قوائم التشغيل"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmIlFAg2fuo--xVxScz9_6h2",
+      "reason": "off topic: شرح الصوتيات البريطانية والامريكية وتحسي"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmLmnv85IWWhNL4PtzcqC5mS",
+      "reason": "off topic: كورس تقوية مهارة الاستماع وفهم اللهجات -"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmIhpNPNZAeYS5VzV5e7i9O3",
+      "reason": "not a course"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmLkQg-OQOOD1HttC0SCKOQ_",
+      "reason": "off topic: كيف تشاهد الدروس بالترتيب الصحيح لمستواك"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmI4PahZ0eyFjcihT7_VAs79",
+      "reason": "off topic: كورس القراءة - المستوى الاول"
+    },
+    {
+      "handle": "ZAmericanEnglish",
+      "playlistId": "PLp22-4PivYmKw-mErNjoEWnyic9U7k_NM",
+      "reason": "off topic: تعلم من خلال القصص - المستوى الثالث"
+    }
+  ]
 }
