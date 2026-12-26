@@ -81,9 +81,11 @@ function CourseThumbnail({ course, avatar }: { course: Course; avatar?: string }
     return (
       <span className="relative grid aspect-video place-items-center overflow-hidden rounded-lg border border-hair bg-gradient-to-br from-brand-tint via-card to-canvas">
         <FallbackIcon aria-hidden strokeWidth={1.1} style={{ opacity: 0.1 }} className="pointer-events-none absolute -bottom-4 -left-4 h-24 w-24 text-brand" />
-        <span className="relative flex max-w-[86%] flex-col items-center gap-2">
-          <CourseMark avatar={avatar} subject={course.subject} dept={course.dept} />
-          <span className="line-clamp-1 text-center text-[11px] font-semibold text-muted-ink" dir="auto">
+        <span className="relative flex max-w-[86%] flex-col items-center gap-2.5">
+          <span className="block scale-[1.3]">
+            <CourseMark avatar={avatar} subject={course.subject} dept={course.dept} />
+          </span>
+          <span className="line-clamp-1 text-center text-[11px] font-semibold text-sub" dir="auto">
             {course.subject}
           </span>
         </span>
