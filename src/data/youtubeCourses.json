@@ -4519,6 +4519,166 @@
       "videos": 23,
       "url": "https://www.youtube.com/playlist?list=PL3A04EVrZuSDQgLcoLWP-oM9jt0P_7lC8",
       "thumbnail": "https://i.ytimg.com/vi/NQwWavH7NHU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ42ZUInDWC5beD8YOQNuy0yIeZCxJdfU",
+      "title": "POWER ELECTRONICS - DR Magdy",
+      "channel": "AI Plus - محمد الشامي",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLZ42ZUInDWC5beD8YOQNuy0yIeZCxJdfU",
+      "thumbnail": "https://i.ytimg.com/vi/ctpC4Y3Lyl0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ42ZUInDWC7FbiU0mgySLDHkMqAqQ0nz",
+      "title": "complete and practical power electronics course",
+      "channel": "AI Plus - محمد الشامي",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLZ42ZUInDWC7FbiU0mgySLDHkMqAqQ0nz",
+      "thumbnail": "https://i.ytimg.com/vi/TLysbHCvCTw/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ42ZUInDWC4SWomgnvQmMTcoR9ceX2XB",
+      "title": "Control Theory from mathematics to design a practical PID controller || محمد الشامي",
+      "channel": "AI Plus - محمد الشامي",
+      "dept": "mech",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 51,
+      "url": "https://www.youtube.com/playlist?list=PLZ42ZUInDWC4SWomgnvQmMTcoR9ceX2XB",
+      "thumbnail": "https://i.ytimg.com/vi/SlvTZqcWA5o/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ42ZUInDWC5hSe0zNn84jiYI7bpQkXqb",
+      "title": "ALTIUM designer course 2022 -Complete & professional | محمد الشاميl",
+      "channel": "AI Plus - محمد الشامي",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLZ42ZUInDWC5hSe0zNn84jiYI7bpQkXqb",
+      "thumbnail": "https://i.ytimg.com/vi/VgaxcKJuqWA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ42ZUInDWC6W7XrGfmkCRAHFiz2vWvS1",
+      "title": "Embedded Systems -  PIC Microcontroller Projects - 2022",
+      "channel": "AI Plus - محمد الشامي",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLZ42ZUInDWC6W7XrGfmkCRAHFiz2vWvS1",
+      "thumbnail": "https://i.ytimg.com/vi/-Nu6_CSFNso/hqdefault.jpg"
+    },
+    {
+      "id": "PLfgCIULRQavylbkeiIx1i7wwIT0cfdt72",
+      "title": "Embedded Systems Ideas",
+      "channel": "Mohamed Yousef محمد يوسف",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLfgCIULRQavylbkeiIx1i7wwIT0cfdt72",
+      "thumbnail": "https://i.ytimg.com/vi/T1p-pxRU9w4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLfgCIULRQavxq4-mKQ3QCguVyX7u6VodX",
+      "title": "Microcontroller-Based AC Voltage Controller Design",
+      "channel": "Mohamed Yousef محمد يوسف",
+      "dept": "mech",
+      "subject": "الأنظمة المدمجة والإلكترونيات",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLfgCIULRQavxq4-mKQ3QCguVyX7u6VodX",
+      "thumbnail": "https://i.ytimg.com/vi/zsaa195nJDk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y",
+      "title": "Understanding PID Control",
+      "channel": "MATLAB",
+      "dept": "mech",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y",
+      "thumbnail": "https://i.ytimg.com/vi/wkfEZmsQqiA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLn8PRpmsu08pFBqgd_6Bi7msgkWFKL33b",
+      "title": "Control Systems in Practice",
+      "channel": "MATLAB",
+      "dept": "mech",
+      "subject": "التحكم الآلي والروبوتات ومعالجة الإشارات",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLn8PRpmsu08pFBqgd_6Bi7msgkWFKL33b",
+      "thumbnail": "https://i.ytimg.com/vi/ApMz1-MK9IQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLz8rpmZ2yF51sYM02iXgnjKVyDz9f_QBo",
+      "title": "HVAC Learning",
+      "channel": "HVAC SIMPLIFIED",
+      "dept": "hvac",
+      "subject": "أساسيات بالإنجليزي",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLz8rpmZ2yF51sYM02iXgnjKVyDz9f_QBo",
+      "thumbnail": "https://i.ytimg.com/vi/lGqtcQURZiA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLz8rpmZ2yF50xfceO0b6gnK_BidHfskro",
+      "title": "HVAC PUMPS",
+      "channel": "HVAC SIMPLIFIED",
+      "dept": "hvac",
+      "subject": "أساسيات بالإنجليزي",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLz8rpmZ2yF50xfceO0b6gnK_BidHfskro",
+      "thumbnail": "https://i.ytimg.com/vi/qbUOAf4FjAI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLujems1WwnRlXvtnHH8aBwkoNoka6ClLG",
+      "title": "CCNA 200-301 - كورس كامل بالعربي للمهندس أحمد نبيل - أحدث اصدار - By Eng. Ahmed Nabil | Arabic",
+      "channel": "Network Channel",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 19,
+      "url": "https://www.youtube.com/playlist?list=PLujems1WwnRlXvtnHH8aBwkoNoka6ClLG",
+      "thumbnail": "https://i.ytimg.com/vi/bGAcCJCYW1M/maxresdefault.jpg"
+    },
+    {
+      "id": "PLK6G-aiWyyPQ",
+      "title": "CCNP ENARSI - Stage 1 كورس كامل بالعربي للمهندس أحمد نبيل - أحدث اصدار - By Eng. Ahmed Nabil | Arabic",
+      "channel": "Network Channel",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLK6G-aiWyyPQ",
+      "thumbnail": "https://i.ytimg.com/vi/85rlv-BrhZE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLLlr6jKKdyK3JYsGq_jEcNx-EHF4lqXHP",
+      "title": "CCNA 200-301 شرح بالعربي للمهندسة عبير حسني",
+      "channel": "Information Technology",
+      "dept": "it",
+      "subject": "الشبكات و CCNA",
+      "videos": 78,
+      "url": "https://www.youtube.com/playlist?list=PLLlr6jKKdyK3JYsGq_jEcNx-EHF4lqXHP",
+      "thumbnail": "https://i.ytimg.com/vi/VMI1z5h5Jy4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0",
+      "title": "MIT 6.622 Power Electronics, Spring 2023",
+      "channel": "MIT OpenCourseWare",
+      "dept": "renewable",
+      "subject": "الكهرباء الأساسية والقوى وإلكترونيات القدرة",
+      "videos": 38,
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0",
+      "thumbnail": "https://i.ytimg.com/vi/f7oXhDatwtY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGMzVU8VgsLw",
+      "title": "دورات الهيدروليك و المضخات و التوربينات الغازيه",
+      "channel": "Engosoft Global",
+      "dept": "renewable",
+      "subject": "الأنظمة الهيدروليكية والتوربينات وطاقة الرياح والنمذجة",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLGMzVU8VgsLw",
+      "thumbnail": "https://i.ytimg.com/vi/Rl88Pmz_kvY/maxresdefault.jpg"
     }
   ],
   "skipped": [
