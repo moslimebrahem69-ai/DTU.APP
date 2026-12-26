@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Play, X } from 'lucide-react';
+import { Check, ExternalLink, Play, X } from 'lucide-react';
 import { MOTION, EASE_OUT, EASE_IN } from '../../lib/motion';
 import { openInNewTab } from '../../utils/urlHelper';
 import { CourseMark } from './CourseMark';
@@ -27,13 +27,16 @@ type Props = {
   onToggle: (index: number) => void;
   onReset: () => void;
   onClose: () => void;
+  /** الدرس الشغال دلوقتي — بيتعلّم في القايمة، والمشغّل نفسه بره الشيت. */
+  playingId?: string | null;
+  onPlay?: (lesson: Lesson, index: number) => void;
 };
 
 /* ── شيت الكورس ────────────────────────────────────────────────────────────
    لما الطالب يفتح كورس، دروسه بتبقى قائمة بيتعلّم عليها واحد واحد، وفوقها
    هو واصل لفين. نفس أرقام الحركة بتاعت الشيتات التانية، ومفيش أي زينة
    حوالين المحتوى: عناوين على الكانفس، وفواصل hairline بس. */
-export function CourseSheet({ course, channelName, avatar, done, onToggle, onReset, onClose }: Props) {
+export function CourseSheet({ course, channelName, avatar, done, onToggle, onReset, onClose, playingId, onPlay }: Props) {
   const [lessons, setLessons] = useState<Record<string, Lesson[]> | null>(null);
 
   useEffect(() => {
@@ -95,7 +98,11 @@ export function CourseSheet({ course, channelName, avatar, done, onToggle, onRes
             onDragEnd={(_, info) => {
               if (info.offset.y > 90 || info.velocity.y > 700) onClose();
             }}
-            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col rounded-t-2xl border-t border-hair bg-card pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:inset-x-auto md:left-1/2 md:bottom-6 md:w-[560px] md:-translate-x-1/2 md:rounded-2xl md:border"
+            className={`fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border-t border-hair bg-card pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:inset-x-auto md:left-1/2 md:w-[560px] md:-translate-x-1/2 md:rounded-2xl md:border ${
+              playingId
+                ? 'top-0 max-h-none pt-[56.25vw] md:bottom-0 md:pt-[315px]'
+                : 'max-h-[88vh] md:bottom-6'
+            }`}
           >
             <div className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-hair md:hidden" aria-hidden="true" />
 
@@ -146,27 +153,47 @@ export function CourseSheet({ course, channelName, avatar, done, onToggle, onRes
                 <ul>
                   {list.map((lesson, index) => {
                     const isDone = doneSet.has(index);
+                    const isPlaying = playingId === lesson.id;
                     return (
-                      <li key={lesson.id} className="border-b border-hair last:border-b-0">
+                      <li
+                        key={lesson.id}
+                        className={`flex items-start gap-1.5 border-b border-hair last:border-b-0 ${
+                          isPlaying ? 'bg-brand-tint/60' : ''
+                        }`}
+                      >
                         <button
                           type="button"
                           onClick={() => onToggle(index)}
                           aria-pressed={isDone}
-                          className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2.5 text-start transition-colors duration-[120ms] ease-[cubic-bezier(.22,1,.36,1)] hover:bg-canvas cursor-pointer"
+                          aria-label={isDone ? 'شيل علامة الإنجاز' : 'علّم الدرس كمكتمل'}
+                          className="grid h-11 w-9 shrink-0 place-items-center cursor-pointer"
                         >
                           <span
-                            className={`mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[6px] border transition-colors duration-[180ms] ease-[cubic-bezier(.22,1,.36,1)] ${
+                            className={`grid h-[18px] w-[18px] place-items-center rounded-[6px] border transition-colors duration-[180ms] ease-[cubic-bezier(.22,1,.36,1)] ${
                               isDone ? 'border-brand bg-brand text-brand-ink' : 'border-hair bg-card'
                             }`}
                           >
                             {isDone && <Check className="h-3 w-3" strokeWidth={3} />}
                           </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onPlay?.(lesson, index)}
+                          className="flex min-w-0 flex-1 items-start gap-2 py-2.5 pe-2 text-start transition-colors duration-[120ms] ease-[cubic-bezier(.22,1,.36,1)] cursor-pointer"
+                        >
                           <span
                             dir="auto"
-                            className={`min-w-0 flex-1 text-body-sm leading-snug ${isDone ? 'text-muted-ink line-through' : 'text-ink'}`}
+                            className={`min-w-0 flex-1 text-body-sm leading-snug ${
+                              isPlaying ? 'font-semibold text-ink' : isDone ? 'text-muted-ink line-through' : 'text-ink'
+                            }`}
                           >
                             {lesson.title}
                           </span>
+                          <Play
+                            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                              isPlaying ? 'fill-brand text-brand' : 'text-muted-ink'
+                            }`}
+                          />
                         </button>
                       </li>
                     );
@@ -179,10 +206,10 @@ export function CourseSheet({ course, channelName, avatar, done, onToggle, onRes
               <button
                 type="button"
                 onClick={() => openInNewTab(course.url)}
-                className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand text-label font-semibold text-brand-ink transition-transform duration-[120ms] ease-[cubic-bezier(.22,1,.36,1)] active:scale-[0.98] cursor-pointer"
+                className="flex h-10 flex-1 items-center justify-center gap-1 text-micro font-semibold text-sub transition-colors duration-[180ms] ease-[cubic-bezier(.22,1,.36,1)] hover:text-ink cursor-pointer"
               >
-                <Play className="h-4 w-4 fill-brand-ink" />
-                افتح على يوتيوب
+                <ExternalLink className="h-3.5 w-3.5" />
+                افتح الكورس على يوتيوب
               </button>
               {finished > 0 && (
                 <button

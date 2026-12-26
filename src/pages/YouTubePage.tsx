@@ -9,6 +9,7 @@ import { ChannelsList } from './youtube/ChannelsList';
 import { ChannelCard } from './youtube/ChannelCard';
 import { CourseMark } from './youtube/CourseMark';
 import { CourseSheet } from './youtube/CourseSheet';
+import { LessonPlayer } from './youtube/LessonPlayer';
 import { loadLessons, type Lesson } from './youtube/courseLessons';
 import { useCourseProgress, pullProgress } from '../lib/courseProgress';
 import courseChannels from '../data/courseChannels.json';
@@ -102,6 +103,8 @@ export function YouTubePage() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
+  /* الدرس الشغال بيعيش بره الشيت عشان الصوت ما يتقطعش لما يتقفل. */
+  const [playing, setPlaying] = useState<{ course: Course; lesson: Lesson; index: number } | null>(null);
   const [lessons, setLessons] = useState<Record<string, Lesson[]>>({});
   const { progress, toggleLesson, resetCourse } = useCourseProgress();
 
@@ -429,7 +432,19 @@ export function YouTubePage() {
         onToggle={(index) => openCourse && toggleLesson(openCourse.id, index)}
         onReset={() => openCourse && resetCourse(openCourse.id)}
         onClose={() => setOpenCourse(null)}
+        playingId={openCourse && playing && playing.course.id === openCourse.id ? playing.lesson.id : null}
+        onPlay={(lesson, index) => openCourse && setPlaying({ course: openCourse, lesson, index })}
       />
+
+      {playing && (
+        <LessonPlayer
+          videoId={playing.lesson.id}
+          title={playing.lesson.title}
+          mode={openCourse && openCourse.id === playing.course.id ? 'sheet' : 'docked'}
+          onExpand={() => setOpenCourse(playing.course)}
+          onStop={() => setPlaying(null)}
+        />
+      )}
 
       {selectedItem && (
         <UniversalViewerModal
