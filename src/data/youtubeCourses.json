@@ -955,6 +955,69 @@
       "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
       "videos": 18,
       "url": "https://www.youtube.com/playlist?list=PL6HHjcOxnH1iVh8n4zuMmSQKGLrfDZm4X"
+    },
+    {
+      "id": "PLsyhUrCcEpMeRZJuKhTyRozPZTQUtHG00",
+      "title": "MATLAB",
+      "channel": "Manar Radwan",
+      "dept": "mechatronics",
+      "subject": "برمجة ماتلاب",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLsyhUrCcEpMeRZJuKhTyRozPZTQUtHG00"
+    },
+    {
+      "id": "PLsyhUrCcEpMeoH4axvnUztWCpbAXKEkAw",
+      "title": "HMI",
+      "channel": "Manar Radwan",
+      "dept": "mechatronics",
+      "subject": "واجهات التشغيل HMI",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLsyhUrCcEpMeoH4axvnUztWCpbAXKEkAw"
+    },
+    {
+      "id": "PLsyhUrCcEpMf2tp-AdPSNa99fhtztTJTu",
+      "title": "Electrical circuits",
+      "channel": "Manar Radwan",
+      "dept": "mechatronics",
+      "subject": "الدوائر الكهربية",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLsyhUrCcEpMf2tp-AdPSNa99fhtztTJTu"
+    },
+    {
+      "id": "PL5T298kKfhvQ5sgsR1VS2RY8BA7rbCFWz",
+      "title": "SOLIDWORKS Basics",
+      "channel": "Sabry Elgammal",
+      "dept": "manufacturing",
+      "subject": "التصميم ثلاثي الأبعاد SolidWorks",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PL5T298kKfhvQ5sgsR1VS2RY8BA7rbCFWz"
+    },
+    {
+      "id": "PL5T298kKfhvTdKQTwnSrnH5HeXg_j3YeN",
+      "title": "3D CAD",
+      "channel": "Sabry Elgammal",
+      "dept": "manufacturing",
+      "subject": "التصميم ثلاثي الأبعاد SolidWorks",
+      "videos": 24,
+      "url": "https://www.youtube.com/playlist?list=PL5T298kKfhvTdKQTwnSrnH5HeXg_j3YeN"
+    },
+    {
+      "id": "PL5T298kKfhvTV_Jvvk6Rcdn-WN4CbE06r",
+      "title": "Hydraulic & Pneumatic Systems",
+      "channel": "Sabry Elgammal",
+      "dept": "mechatronics",
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PL5T298kKfhvTV_Jvvk6Rcdn-WN4CbE06r"
+    },
+    {
+      "id": "PL5T298kKfhvSas76JR9xxSKgJa47Lmkyh",
+      "title": "MATLAB",
+      "channel": "Sabry Elgammal",
+      "dept": "mechatronics",
+      "subject": "برمجة ماتلاب",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PL5T298kKfhvSas76JR9xxSKgJa47Lmkyh"
     }
   ],
   "skipped": [
