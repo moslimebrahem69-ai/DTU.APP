@@ -6,6 +6,7 @@ import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { youtubeCategories } from '../data/youtubeChannels';
 import { ChannelsList } from './youtube/ChannelsList';
+import { ChannelCard } from './youtube/ChannelCard';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
 import { useTheme } from '../contexts/ThemeContext';
@@ -286,28 +287,22 @@ export function YouTubePage() {
                 className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1"
                 style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
               >
-                {filteredChannels.map((channel) => (
-                  <button
+                {filteredChannels.map((channel, index) => (
+                  <ChannelCard
                     key={channel.channelId}
-                    type="button"
-                    onClick={() => openInNewTab(channel.url)}
-                    className="flex w-28 shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl border border-hair bg-card px-2 py-3 text-center"
-                  >
-                    <img
-                      src={channel.avatar}
-                      alt=""
-                      loading="lazy"
-                      className="h-11 w-11 rounded-full border border-hair object-cover"
-                    />
-                    <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-ink">{channel.name}</span>
-                    <span className="text-[9px] text-muted-ink">{nf.format(channel.videos.length)} فيديو</span>
-                  </button>
+                    className="w-64 shrink-0 snap-start"
+                    avatar={channel.avatar}
+                    name={channel.name}
+                    meta={`${nf.format(channel.videos.length)} فيديو`}
+                    onOpen={() => openInNewTab(channel.url)}
+                    index={index}
+                  />
                 ))}
               </div>
             </section>
           )}
         </>
-      ) : (
+      ) : tab === 'courses' ? (
         <>
           <div className="mb-3">
             <div
@@ -371,7 +366,7 @@ export function YouTubePage() {
             </div>
           )}
         </>
-      )}
+      ) : null}
 
       {tab === 'channels' && <ChannelsList search={searchTerm} category={categoryFilter} />}
 
