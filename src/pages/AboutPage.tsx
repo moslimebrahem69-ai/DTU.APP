@@ -39,10 +39,7 @@ export function AboutPage() {
           <div className="min-w-0 flex-1">
             <div className="text-title font-bold leading-snug text-ink">{t('aboutBuilder')}</div>
             <div className="mt-0.5 text-micro text-muted-ink">طالب ميكاترونكس</div>
-            <p className="mt-2 text-body-sm leading-relaxed text-sub">
-              بنيت المنصة دي بنفسي: الصفحات، والماتريال، وخطط المذاكرة.
-            </p>
-            <p className="mt-1.5 text-micro text-muted-ink sm:hidden">أي غلط أو اقتراح؟ كلمني على طول.</p>
+            <p className="mt-2 text-micro text-muted-ink sm:hidden">أي غلط أو اقتراح؟ كلمني على طول.</p>
           </div>
 
           {/* على الديسكتوب الكارت بيستخدم عرضه زي صفوف الإعدادات: الكلام في الأول والملاحظة في الآخر */}
