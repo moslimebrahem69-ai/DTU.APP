@@ -51,8 +51,8 @@ export function ExamBank() {
                     const key = `${s.id}-${q.n}`;
                     return (
                       <div key={key} className="rounded-xl border border-hair bg-canvas p-2.5">
-                        <p className="text-label font-semibold leading-relaxed text-ink">
-                          {ar(q.n)}. {q.q}
+                        <p dir="ltr" className="text-start text-label font-semibold leading-relaxed text-ink">
+                          {q.n}. {q.q}
                         </p>
                         <div className="mt-1.5 space-y-1">
                           {q.o.map((o, i) => {
@@ -62,11 +62,12 @@ export function ExamBank() {
                                 key={i}
                                 type="button"
                                 onClick={() => setPicked((p) => ({ ...p, [key]: i }))}
-                                className={`tap-44 flex w-full items-start gap-1.5 rounded-lg border px-2 py-1.5 text-start text-micro leading-relaxed cursor-pointer ${
+                                dir="ltr"
+                                className={`tap-44 flex w-full items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-micro leading-relaxed cursor-pointer ${
                                   sel ? 'border-brand bg-brand-tint text-ink' : 'border-hair bg-card text-sub'
                                 }`}
                               >
-                                <span className="font-semibold text-brand">{'ABCD'[i]}</span>
+                                <span className="font-semibold text-brand">{'ABCD'[i]}.</span>
                                 <span>{o}</span>
                               </button>
                             );
