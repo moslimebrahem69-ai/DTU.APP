@@ -28,6 +28,7 @@ import {
   Course,
 } from "../../data/collegeData";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
+import { ExamBank } from "./ExamBank";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -299,6 +300,7 @@ export function ExamsPage() {
           )}
         </motion.div>
       )}
+      <ExamBank />
     </div>
   );
 }

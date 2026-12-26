@@ -1,0 +1,104 @@
+import { useState } from 'react';
+import { BookOpenCheck, ExternalLink, FileText } from 'lucide-react';
+import { EXAM_BANK } from '../../data/examBank';
+
+const ar = (n: number) => n.toLocaleString('ar-EG');
+
+export function ExamBank() {
+  const [open, setOpen] = useState<string | null>(null);
+  const [visible, setVisible] = useState(10);
+  const [picked, setPicked] = useState<Record<string, number>>({});
+
+  return (
+    <section className="mt-4">
+      <div className="mb-2 flex items-center gap-1.5">
+        <BookOpenCheck className="h-4 w-4 text-brand" />
+        <h2 className="text-title font-bold text-ink">بنك الأسئلة من الماتريال</h2>
+      </div>
+      <p className="mb-2 text-micro leading-relaxed text-muted-ink">
+        أسئلة متسجلة من شيتات المادة نفسها. اللي مش موجود في الملف مش موجود هنا.
+      </p>
+
+      {EXAM_BANK.map((s) => {
+        const isOpen = open === s.id;
+        return (
+          <div key={s.id} className="mb-2 overflow-hidden rounded-2xl border border-hair bg-card">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(isOpen ? null : s.id);
+                setVisible(10);
+              }}
+              className="tap-44 flex w-full items-center justify-between gap-2 px-3 py-2.5 text-start cursor-pointer"
+            >
+              <span className="min-w-0">
+                <span className="text-body-sm font-bold text-ink">{s.name}</span>
+                <span className="mt-0.5 flex items-center gap-1 text-micro text-muted-ink">
+                  <FileText className="h-2.5 w-2.5" />
+                  {s.source}
+                </span>
+              </span>
+              <span className="shrink-0 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-micro font-semibold text-brand">
+                {ar(s.count)} سؤال
+              </span>
+            </button>
+
+            {isOpen && (
+              <div className="border-t border-hair p-2.5">
+                <p className="mb-2 rounded-lg bg-canvas px-2 py-1.5 text-micro leading-relaxed text-muted-ink">{s.note}</p>
+                <div className="space-y-2">
+                  {s.questions.slice(0, visible).map((q) => {
+                    const key = `${s.id}-${q.n}`;
+                    return (
+                      <div key={key} className="rounded-xl border border-hair bg-canvas p-2.5">
+                        <p className="text-label font-semibold leading-relaxed text-ink">
+                          {ar(q.n)}. {q.q}
+                        </p>
+                        <div className="mt-1.5 space-y-1">
+                          {q.o.map((o, i) => {
+                            const sel = picked[key] === i;
+                            return (
+                              <button
+                                key={i}
+                                type="button"
+                                onClick={() => setPicked((p) => ({ ...p, [key]: i }))}
+                                className={`tap-44 flex w-full items-start gap-1.5 rounded-lg border px-2 py-1.5 text-start text-micro leading-relaxed cursor-pointer ${
+                                  sel ? 'border-brand bg-brand-tint text-ink' : 'border-hair bg-card text-sub'
+                                }`}
+                              >
+                                <span className="font-semibold text-brand">{'ABCD'[i]}</span>
+                                <span>{o}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {visible < s.count && (
+                  <button
+                    type="button"
+                    onClick={() => setVisible((v) => v + 20)}
+                    className="tap-44 mt-2 w-full rounded-lg border border-hair bg-card py-2 text-micro font-semibold text-sub cursor-pointer"
+                  >
+                    عرض {ar(Math.min(20, s.count - visible))} كمان
+                  </button>
+                )}
+                <a
+                  href={s.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap-44 mt-2 inline-flex items-center gap-1 text-micro font-semibold text-brand"
+                >
+                  <ExternalLink className="h-3 w-3" />
+                  الملف الأصلي
+                </a>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
