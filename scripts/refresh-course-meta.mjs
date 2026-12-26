@@ -44,6 +44,18 @@ const HANDLES = {
   'Sabry Elgammal': 'sabry.elgammal',
 };
 
+/* عناوين يوتيوب بتبدأ بوسم زي [Arabic] أو [4K]. بنشيل الوسم اللي في الأول
+   بس، وبنسيب أي قوس جزء من اسم الدرس زي [حلقة ١]. */
+const TITLE_TAG =
+  /^\s*\[(arabic|english|eng|ar|en|عربي|عربى|بالعربي|4k|2k|8k|1080p|720p|hd|fhd|uhd)\]\s*/i;
+
+function cleanTitle(raw) {
+  let title = raw;
+  while (TITLE_TAG.test(title)) title = title.replace(TITLE_TAG, '');
+  /* الوسم بيسيب مسافة في الأول؛ بنشيلها هي بس ومش بنلمس مسافات العنوان نفسه. */
+  return title.replace(/^\s+/, '');
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function page(url) {
@@ -92,7 +104,7 @@ async function lessonsOf(playlistId) {
     const title = lockup.metadata?.lockupMetadataViewModel?.title?.content;
     if (!title) return;
     seen.add(lockup.contentId);
-    lessons.push({ id: lockup.contentId, title: title.trim() });
+    lessons.push({ id: lockup.contentId, title: cleanTitle(title) });
   });
   return lessons;
 }
@@ -127,7 +139,32 @@ const readJson = async (path, fallback) => {
   }
 };
 
+async function cleanExisting() {
+  const file = await readJson(LESSONS_OUT, { courses: {} });
+  let changed = 0;
+  const courses = file.courses ?? {};
+  for (const list of Object.values(courses)) {
+    for (const lesson of list) {
+      const clean = cleanTitle(lesson.title);
+      if (clean !== lesson.title) {
+        lesson.title = clean;
+        changed += 1;
+      }
+    }
+  }
+  await writeFile(
+    LESSONS_OUT,
+    `${JSON.stringify({ ...file, cleanedAt: new Date().toISOString(), courses })}\n`,
+    'utf8'
+  );
+  console.log(`cleaned ${changed} lesson titles`);
+}
+
 async function main() {
+  if (process.argv.includes('--clean-only')) {
+    await cleanExisting();
+    return;
+  }
   const { courses } = JSON.parse(await readFile(COURSES, 'utf8'));
   const channels = await readJson(CHANNELS_OUT, {});
   const lessonsFile = await readJson(LESSONS_OUT, { courses: {} });
