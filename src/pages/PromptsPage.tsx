@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Sparkles } from 'lucide-react';
+import { AlertCircle, Check, Copy, Sparkles } from 'lucide-react';
+import { copyText } from '../lib/clipboard';
 
 type Field = { key: string; label: string; example: string; area?: boolean };
 
@@ -121,25 +122,18 @@ function assemble(p: Prompt, values: Record<string, string>) {
 
 function PromptCard({ prompt }: { prompt: Prompt }) {
   const [values, setValues] = useState<Record<string, string>>({});
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'ok' | 'fail'>('idle');
+  const copyTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
   const text = useMemo(() => assemble(prompt, values), [prompt, values]);
   const filled = prompt.fields.filter((f) => (values[f.key] || '').trim()).length;
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    const ok = await copyText(text);
+    setCopyState(ok ? 'ok' : 'fail');
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopyState('idle'), ok ? 2000 : 3200);
   };
 
   return (
@@ -182,10 +176,23 @@ function PromptCard({ prompt }: { prompt: Prompt }) {
         <button
           type="button"
           onClick={copy}
-          className="tap-44 flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 text-body-sm font-semibold text-brand-ink cursor-pointer"
+          aria-live="polite"
+          className={`tap-44 flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-body-sm font-semibold transition-colors cursor-pointer ${
+            copyState === 'ok'
+              ? 'bg-emerald-600 text-white'
+              : copyState === 'fail'
+                ? 'bg-amber-500/15 text-amber-700 ring-1 ring-inset ring-amber-500/40 dark:text-amber-300'
+                : 'bg-brand text-brand-ink'
+          }`}
         >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          {copied ? 'اتنسخ' : 'انسخ البرومبت'}
+          {copyState === 'ok' ? (
+            <Check className="h-3.5 w-3.5" />
+          ) : copyState === 'fail' ? (
+            <AlertCircle className="h-3.5 w-3.5" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
+          {copyState === 'ok' ? 'تم النسخ' : copyState === 'fail' ? 'النسخ ماشتغلش، جرّب تاني' : 'انسخ البرومبت'}
         </button>
       </div>
       <p className="mt-1.5 text-micro text-muted-ink">

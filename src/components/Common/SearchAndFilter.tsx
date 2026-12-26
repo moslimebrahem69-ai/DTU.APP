@@ -93,6 +93,8 @@ export function SearchAndFilter({
     onSearchChange('');
   };
 
+  const labelClass = 'mb-1 block text-[10px] font-semibold text-muted-foreground';
+
   const getCategoryIcon = (key: string) => {
     const IconComponent = CATEGORY_ICONS[key] || Folder;
     return <IconComponent className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />;
@@ -164,6 +166,7 @@ export function SearchAndFilter({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {/* فلتر القسم */}
           <div className="col-span-2 sm:col-span-1">
+            <span className={labelClass}>{t('category')}</span>
             <Select value={category} onValueChange={onCategoryChange}>
               <SelectTrigger className="h-9 text-xs sm:text-sm rounded-lg">
                 <SelectValue placeholder={t('category')} />
@@ -193,6 +196,7 @@ export function SearchAndFilter({
           {/* فلتر اللغة */}
           {showLanguageFilter && (
             <div>
+              <span className={labelClass}>{t('languageLabel')}</span>
               <Select value={languageFilter} onValueChange={onLanguageFilterChange}>
                 <SelectTrigger className="h-9 text-xs sm:text-sm rounded-lg">
                   <SelectValue />
@@ -209,6 +213,7 @@ export function SearchAndFilter({
           {/* فلتر المدفوع/المجاني */}
           {showPaidFilter && (
             <div>
+              <span className={labelClass}>{t('priceLabel')}</span>
               <Select value={paidFilter} onValueChange={onPaidFilterChange}>
                 <SelectTrigger className="h-9 text-xs sm:text-sm rounded-lg">
                   <SelectValue />

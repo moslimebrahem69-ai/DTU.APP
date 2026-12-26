@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { copyText } from '../../lib/clipboard';
 import raw from '../../data/vibePrompts.json';
 
 type PromptItem = { id: string; part: string; title: string; use: string; body: string };
@@ -13,28 +14,15 @@ const PART_NOTE: Record<string, string> = {
   E: 'لما المعاينة تبوظ أو تحتاج تختبر وتجهز البيتش.',
 };
 
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-  }
-}
+
 
 function PromptRow({ p }: { p: PromptItem }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    await copyText(p.body);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    const ok = await copyText(p.body);
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 2000);
   };
   return (
     <div className="rounded-xl border border-hair bg-card">
@@ -47,10 +35,12 @@ function PromptRow({ p }: { p: PromptItem }) {
         <button
           type="button"
           onClick={copy}
-          className="tap-44 flex h-8 shrink-0 items-center gap-1 rounded-lg bg-brand px-2 text-micro font-semibold text-brand-ink cursor-pointer"
+          className={`tap-44 flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-micro font-semibold transition-colors cursor-pointer ${
+            copied ? 'bg-emerald-600 text-white' : 'bg-brand text-brand-ink'
+          }`}
         >
           {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-          {copied ? 'اتنسخ' : 'انسخ'}
+          {copied ? 'تم النسخ' : 'انسخ'}
         </button>
       </div>
       {open && (
