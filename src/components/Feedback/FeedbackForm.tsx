@@ -90,7 +90,7 @@ export function FeedbackForm() {
   }
 
   return (
-    <section className="rounded-2xl border border-hair bg-card">
+    <section className="mx-auto w-full max-w-[34rem] rounded-2xl border border-hair bg-card">
       <div className="flex items-start justify-between gap-2 border-b border-hair px-3.5 py-2.5">
         <div className="min-w-0">
           <div className="text-label font-semibold text-ink">قولنا رأيك</div>

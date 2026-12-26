@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Star, Check, MessageSquare, RefreshCw, AlertCircle } from 'lucide-react';
+import { Star, Check, MessageSquare, RefreshCw, AlertCircle, Phone, FileText } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 type Row = {
@@ -126,14 +126,29 @@ export function FeedbackAdmin() {
               {row.message}
             </p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-ink">
-              {row.name && <span dir="auto">من {row.name}</span>}
-              {row.contact && (
-                <span dir="ltr" className="tnum">
-                  {row.contact}
-                </span>
+            <div className="mt-2 space-y-1 text-[11px] text-muted-ink">
+              {row.name && (
+                <div className="font-semibold text-sub" dir="auto">
+                  من {row.name}
+                </div>
               )}
-              {row.page && <span dir="ltr">{row.page}</span>}
+              {row.contact && (
+                <div className="flex items-center gap-1.5">
+                  <Phone className="h-3 w-3 shrink-0" />
+                  <span dir="ltr" className="tnum">
+                    {row.contact}
+                  </span>
+                </div>
+              )}
+              {row.page && (
+                <div className="flex items-center gap-1.5">
+                  <FileText className="h-3 w-3 shrink-0" />
+                  <span>الصفحة</span>
+                  <span dir="ltr" className="tnum">
+                    {row.page}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="mt-2.5 flex justify-end">
