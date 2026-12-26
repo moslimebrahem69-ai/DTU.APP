@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
 import { GraduationCap, Play, Users, Video } from 'lucide-react';
@@ -7,8 +7,11 @@ import { UniversalViewerModal } from '../components/Common/UniversalViewerModal'
 import { youtubeCategories } from '../data/youtubeChannels';
 import { ChannelsList } from './youtube/ChannelsList';
 import { ChannelCard } from './youtube/ChannelCard';
-import { IconCircle } from './youtube/IconCircle';
-import { subjectIcon } from './youtube/subjectIcon';
+import { CourseMark } from './youtube/CourseMark';
+import { CourseSheet } from './youtube/CourseSheet';
+import { loadLessons, type Lesson } from './youtube/courseLessons';
+import { useCourseProgress, pullProgress } from '../lib/courseProgress';
+import courseChannels from '../data/courseChannels.json';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
 import { useTheme } from '../contexts/ThemeContext';
@@ -46,6 +49,7 @@ interface Course {
 }
 
 const CHANNELS = (youtubeFeed as { channels: FeedChannel[] }).channels;
+const COURSE_CHANNELS = courseChannels as Record<string, { name: string; avatar: string }>;
 const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
 const PAGE_SIZE = 24;
 const nf = new Intl.NumberFormat('ar-EG');
@@ -97,6 +101,9 @@ export function YouTubePage() {
   const [deptFilter, setDeptFilter] = useState('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
+  const [openCourse, setOpenCourse] = useState<Course | null>(null);
+  const [lessons, setLessons] = useState<Record<string, Lesson[]>>({});
+  const { progress, toggleLesson, resetCourse } = useCourseProgress();
 
   const filteredChannels = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -140,6 +147,19 @@ export function YouTubePage() {
   }, [searchTerm, deptFilter]);
 
   const shown = videos.slice(0, visible);
+
+  /* الدروس بتيجي من ملف ثابت أول مرة بس، والتقدّم بيتزامن لو فيه جلسة. */
+  useEffect(() => {
+    if (tab !== 'courses') return;
+    let alive = true;
+    void loadLessons().then((all) => {
+      if (alive) setLessons(all);
+    });
+    void pullProgress();
+    return () => {
+      alive = false;
+    };
+  }, [tab]);
 
   return (
     <div className="mx-auto w-full max-w-[1120px] pb-10">
@@ -333,32 +353,50 @@ export function YouTubePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course, index) => (
+            {courses.map((course, index) => {
+              const channelInfo = COURSE_CHANNELS[course.channel];
+              const total = lessons[course.id]?.length ?? 0;
+              const finished = total ? (progress[course.id] ?? []).filter((n) => n < total).length : 0;
+              const percent = total ? Math.round((finished / total) * 100) : 0;
+              return (
               <motion.button
                 key={course.id}
                 type="button"
-                onClick={() => openSmartLink(course.url, course.title, () =>
-                  setSelectedItem({ url: course.url, title: course.title, vertical: false })
-                )}
+                onClick={() => setOpenCourse(course)}
+                aria-label={`دروس كورس ${course.title}`}
                 initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
                 className="flex flex-col gap-2 rounded-xl border border-hair bg-card p-3 text-start"
               >
                 <div className="flex items-start gap-2.5">
-                  <IconCircle Icon={subjectIcon(course.subject, course.dept)} />
+                  <CourseMark avatar={channelInfo?.avatar} subject={course.subject} dept={course.dept} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand" dir="auto">
                         {course.subject}
                       </span>
                       <span className="shrink-0 text-[10px] text-muted-ink">
-                        {nf.format(course.videos)} فيديو
+                        {total > 0 ? `${nf.format(total)} درس` : `${nf.format(course.videos)} فيديو`}
                       </span>
                     </div>
                     <span className="mt-1 line-clamp-2 block text-body font-semibold leading-snug text-ink" dir="auto">
                       {course.title}
                     </span>
+                    {total > 0 && (
+                      <span className="mt-1.5 block">
+                        <span className="block h-1 w-full overflow-hidden rounded-full bg-track">
+                          <span
+                            className="block h-full rounded-full bg-brand transition-[width] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)]"
+                            style={{ width: `${percent}%` }}
+                          />
+                        </span>
+                        <span className="mt-1 flex items-baseline justify-between gap-2 text-[10px] text-muted-ink">
+                          <span>{finished === 0 ? 'لسه ما بدأتش' : `${nf.format(finished)} من ${nf.format(total)} درس`}</span>
+                          {finished > 0 && <span className="tabular-nums font-semibold text-brand">{`${nf.format(percent)}٪`}</span>}
+                        </span>
+                      </span>
+                    )}
                   </div>
                 </div>
                 <span className="flex items-center justify-between gap-2">
@@ -369,7 +407,8 @@ export function YouTubePage() {
                   </span>
                 </span>
               </motion.button>
-            ))}
+              );
+            })}
           </div>
 
           {courses.length === 0 && (
@@ -381,6 +420,16 @@ export function YouTubePage() {
       ) : null}
 
       {tab === 'channels' && <ChannelsList search={searchTerm} category={categoryFilter} />}
+
+      <CourseSheet
+        course={openCourse}
+        channelName={openCourse ? COURSE_CHANNELS[openCourse.channel]?.name ?? openCourse.channel : undefined}
+        avatar={openCourse ? COURSE_CHANNELS[openCourse.channel]?.avatar : undefined}
+        done={openCourse ? progress[openCourse.id] ?? [] : []}
+        onToggle={(index) => openCourse && toggleLesson(openCourse.id, index)}
+        onReset={() => openCourse && resetCourse(openCourse.id)}
+        onClose={() => setOpenCourse(null)}
+      />
 
       {selectedItem && (
         <UniversalViewerModal

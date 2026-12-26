@@ -14,7 +14,7 @@ export default defineConfig({
         importScripts: ['/push-sw.js'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,jpg,jpeg}'],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
-        globIgnores: ['**/icons/icon.png'],
+        globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
