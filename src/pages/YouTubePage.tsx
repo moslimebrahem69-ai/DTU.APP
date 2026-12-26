@@ -139,7 +139,7 @@ export function YouTubePage() {
   const shown = videos.slice(0, visible);
 
   return (
-    <div className="pb-10">
+    <div className="mx-auto w-full max-w-[1120px] pb-10">
       <header className="mb-3">
         <h1 className="text-head font-bold text-ink">يوتيوب</h1>
         <p className="mt-0.5 text-label text-muted-ink">
