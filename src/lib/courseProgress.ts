@@ -92,17 +92,44 @@ function queueSync() {
   }, 1500);
 }
 
-async function currentUserId(): Promise<string | null> {
+let sessionAttempt: Promise<string | null> | null = null;
+
+/**
+ * هوية الطالب على السيرفر.
+ *
+ * مفيش شاشة تسجيل دخول في المنصة: أول ما الطالب يفتح التطبيق بنجيب له جلسة
+ * مجهولة من Supabase، فالسيرفر يعرف صاحب التقدّم من غير ما الطالب يعمل حاجة.
+ * لو النداء فشل (نت قطع أو الخدمة مقفولة) بنرجع null، والعلامة على الجهاز
+ * زي ما هي، ومحاولة تانية بتحصل مع أول علامة جديدة.
+ */
+export async function ensureSession(): Promise<string | null> {
   try {
     const { data } = await supabase.auth.getSession();
-    return data.session?.user.id ?? null;
+    const existing = data.session?.user.id;
+    if (existing) return existing;
   } catch {
-    return null;
+    /* بنكمل على المحاولة الجديدة تحت. */
   }
+  if (!sessionAttempt) {
+    sessionAttempt = supabase.auth
+      .signInAnonymously()
+      .then(({ data, error }) => {
+        if (error || !data.session) {
+          sessionAttempt = null;
+          return null;
+        }
+        return data.session.user.id;
+      })
+      .catch(() => {
+        sessionAttempt = null;
+        return null;
+      });
+  }
+  return sessionAttempt;
 }
 
 async function pushAll() {
-  const userId = await currentUserId();
+  const userId = await ensureSession();
   if (!userId) return;
   const rows = Object.entries(state).map(([course_id, lessons_done]) => ({ user_id: userId, course_id, lessons_done }));
   if (!rows.length) return;
@@ -115,7 +142,7 @@ async function pushAll() {
 
 /** بينزّل اللي على السيرفر، بيضمّه للي على الجهاز، وبعدين بيرفع الناتج. */
 export async function pullProgress() {
-  const userId = await currentUserId();
+  const userId = await ensureSession();
   if (!userId) return;
   try {
     const { data, error } = await supabase.from('course_progress').select('course_id, lessons_done');

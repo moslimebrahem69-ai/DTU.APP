@@ -10,6 +10,7 @@ import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
 import { PageSkeleton } from './components/Common/Skeleton';
 import { supabase } from './lib/supabase';
+import { ensureSession } from './lib/courseProgress';
 import { usePresenceHeartbeat } from './lib/presence';
 import { showPlatformNotification, subscribeToPushNotifications } from './lib/notifications';
 import './lib/i18n';
@@ -101,6 +102,12 @@ function AppContent() {
     
     const animationsEnabled = localStorage.getItem('dtu-animations');
     document.documentElement.setAttribute('data-animations', animationsEnabled || 'true');
+  }, []);
+
+  /* هوية الطالب على السيرفر: جلسة مجهولة من غير شاشة دخول، عشان تقدّم
+     الكورسات يبقى ليه صاحب. لو فشلت، التطبيق بيكمل على الجهاز وخلاص. */
+  useEffect(() => {
+    void ensureSession();
   }, []);
 
   // مزامنة اشتراك الـ Web Push + الاستماع اللحظي للإعلانات الجديدة على مستوى التطبيق
