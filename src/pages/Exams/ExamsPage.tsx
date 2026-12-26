@@ -218,7 +218,7 @@ export function ExamsPage() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-2 gap-2 sm:gap-3"
+          className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-2 sm:gap-3"
         >
           <div
             onClick={() => setSelectedSemKey("semester1")}
