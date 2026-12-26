@@ -199,7 +199,7 @@ export function YouTubePage() {
 
       {tab === 'videos' ? (
         <>
-          <div className="mx-auto w-full max-w-[680px]">
+          <div className="w-full">
           <SearchAndFilter
             searchTerm={searchTerm}
             onSearchChange={(value) => {
@@ -220,7 +220,8 @@ export function YouTubePage() {
             }}
           />
 
-          <div className="mt-3 flex w-full flex-col gap-6">
+          {/* زي يوتيوب: عمود واحد على الموبايل، وبعدين ٢ و٣ و٤ كل ما العرض يزيد. */}
+          <div className="mt-3 grid w-full grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map(({ video, channel }, index) => (
               <motion.button
                 key={`${channel.channelId}-${video.videoId}`}
@@ -253,15 +254,15 @@ export function YouTubePage() {
                   </span>
                 </div>
 
-                <div className="mt-2.5 flex items-start gap-3">
+                <div className="mt-2 flex items-start gap-2.5">
                   <img
                     src={channel.avatar}
                     alt=""
                     loading="lazy"
-                    className="h-9 w-9 shrink-0 rounded-full border border-hair object-cover"
+                    className="h-8 w-8 shrink-0 rounded-full border border-hair object-cover"
                   />
                   <span className="min-w-0">
-                    <span className="line-clamp-2 block text-body font-semibold leading-snug text-ink" dir="auto">{video.title}</span>
+                    <span className="line-clamp-2 block text-body-sm font-semibold leading-snug text-ink" dir="auto">{video.title}</span>
                     <span className="mt-0.5 block truncate text-micro text-sub" dir="auto">{channel.name}</span>
                     <span className="block truncate text-micro text-muted-ink">
                       {viewsLabel(video.views)}
