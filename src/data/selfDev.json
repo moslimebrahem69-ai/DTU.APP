@@ -1,0 +1,792 @@
+{
+  "generatedAt": "2026-12-26",
+  "source": "selfDev section",
+  "courses": [
+    {
+      "id": "PLSkl8NI6e7hM",
+      "title": "ولدت علامة",
+      "channel": "دوباميكافين Dupamicaffeine",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLSkl8NI6e7hM",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/glYpQV5FBtM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ-Sadqu1pLg",
+      "title": "كتاب أغنى رجل في بابل",
+      "channel": "دوباميكافين Dupamicaffeine",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLZ-Sadqu1pLg",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/XzBBRj41DVE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZ_S8SHdrsXA",
+      "title": "سلسلة قطاعات",
+      "channel": "دوباميكافين Dupamicaffeine",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLZ_S8SHdrsXA",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/b9QHCDjbHDQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PLcWuj1a43ZHM",
+      "title": "كتاب فن التفكير بوضوح",
+      "channel": "دوباميكافين Dupamicaffeine",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLcWuj1a43ZHM",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/28xa-ikiZm4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSAshjf_CCrNstsMmC8qZuXq_-1gVwwvH",
+      "title": "الإنتاجية",
+      "channel": "Audioteb-أوديوتاب",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLSAshjf_CCrNstsMmC8qZuXq_-1gVwwvH",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hsNd0ldlcoA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSAshjf_CCrMTvVpWelq52tcoJt7-_Wf5",
+      "title": "العقل و الدماغ",
+      "channel": "Audioteb-أوديوتاب",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLSAshjf_CCrMTvVpWelq52tcoJt7-_Wf5",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/4Kie3h3I8nc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSAshjf_CCrM6wbejXDPm9WKJ4qIWxCxn",
+      "title": "التلاعب النفسي والعاطفي",
+      "channel": "Audioteb-أوديوتاب",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLSAshjf_CCrM6wbejXDPm9WKJ4qIWxCxn",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/zqjB3sQkBzA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGccxFGQ8QFzPHgIhZKcQT1XZCURXoHrs",
+      "title": "تحديات القراءة",
+      "channel": "سامي البطاطي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLGccxFGQ8QFzPHgIhZKcQT1XZCURXoHrs",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/i9CnEbMT2ss/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGccxFGQ8QFwsZ010UYhfAnWftVrYH8ga",
+      "title": "ظلال متنوعة",
+      "channel": "سامي البطاطي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 22,
+      "url": "https://www.youtube.com/playlist?list=PLGccxFGQ8QFwsZ010UYhfAnWftVrYH8ga",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/OYpLmesgB7A/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGccxFGQ8QFwx-MHo_N3qChteo4w6WudS",
+      "title": "ظل قصة",
+      "channel": "سامي البطاطي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLGccxFGQ8QFwx-MHo_N3qChteo4w6WudS",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/9sAQoweyEL4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLGccxFGQ8QFzTEnuqj9p_c9S3Z-zPBNMw",
+      "title": "سبعة ظلال",
+      "channel": "سامي البطاطي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLGccxFGQ8QFzTEnuqj9p_c9S3Z-zPBNMw",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/tVH-uOPaGSc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAyfnRL31yyM",
+      "title": "دقيقة ونص أدب فرنسي",
+      "channel": "دودة كتب | ندى الشبراوي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLAyfnRL31yyM",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/GkamGk-JryA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLsdIYkclbSbCMddMa8xsZIOqBTP7PX-rj",
+      "title": "مقتطفات سريعة جدًا من كتب جميلة جدًا",
+      "channel": "دودة كتب | ندى الشبراوي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 19,
+      "url": "https://www.youtube.com/playlist?list=PLsdIYkclbSbCMddMa8xsZIOqBTP7PX-rj",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/TQDJ9SNpEVg/maxresdefault.jpg"
+    },
+    {
+      "id": "PLsdIYkclbSbB7elK0nIs5wGpV4giJ0645",
+      "title": "كلاسيكيات الأدب",
+      "channel": "دودة كتب | ندى الشبراوي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLsdIYkclbSbB7elK0nIs5wGpV4giJ0645",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/tmn9YYC94T8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLsdIYkclbSbDg6fBg6v-lZjsTWPuR9BrR",
+      "title": "الوقت والتوازن والانتاج وأشياء ملهمة أخرى",
+      "channel": "دودة كتب | ندى الشبراوي",
+      "dept": "selfdev",
+      "subject": "ملخصات كتب",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLsdIYkclbSbDg6fBg6v-lZjsTWPuR9BrR",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/T3zzX_pzWV4/maxresdefault.jpg"
+    },
+    {
+      "id": "PLg2VgXJ7dHj_J1c6nxxPU-FVmYYqLJbSp",
+      "title": "سُكُون مع كريم",
+      "channel": "Kareem Esmail",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj_J1c6nxxPU-FVmYYqLJbSp",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/rzqc2G6IuXY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLg2VgXJ7dHj-KbCAvgK4VyHXfTJQXA7wx",
+      "title": "بهدوء مع كريم اسماعيل",
+      "channel": "Kareem Esmail",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 38,
+      "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj-KbCAvgK4VyHXfTJQXA7wx",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/KiIDDLc-HfE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLg2VgXJ7dHj9uyvneA5I4LWjgxtYcOvId",
+      "title": "KE PODCAST",
+      "channel": "Kareem Esmail",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLg2VgXJ7dHj9uyvneA5I4LWjgxtYcOvId",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hgI0MmYWQqU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiSEEs4hgJgXN2f5DvED9nqQIVAOtxnYb",
+      "title": "Podcast | بودكاست بتعرفوا شو ؟",
+      "channel": "Aya Abassi",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXN2f5DvED9nqQIVAOtxnYb",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/HdNEgtzvEy0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiSEEs4hgJgXvYE2xI5yYGYF_VZaLzLrB",
+      "title": "بودكاست ليوان مع آية العباسي | من انتاج القدس البوصلة",
+      "channel": "Aya Abassi",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXvYE2xI5yYGYF_VZaLzLrB",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/HGG0sfOPF18/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiSEEs4hgJgWQD-fKW-jMc7ea_OGERFW6",
+      "title": "تبسيط الحياة | Minimalism",
+      "channel": "Aya Abassi",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgWQD-fKW-jMc7ea_OGERFW6",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/eHPhPYDGF7U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLiSEEs4hgJgXVPeRrxyK5W_a7Rk2P6BZq",
+      "title": "👩🏽‍🌾يوميات آية",
+      "channel": "Aya Abassi",
+      "dept": "selfdev",
+      "subject": "بودكاست وحوارات",
+      "videos": 25,
+      "url": "https://www.youtube.com/playlist?list=PLiSEEs4hgJgXVPeRrxyK5W_a7Rk2P6BZq",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/s1kea424v_E/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAhq2Pnx-VYIlFpBM0ji4pnrJjs6wHQLg",
+      "title": "Marioma classical",
+      "channel": "Da7ee7 - الدحيح",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLAhq2Pnx-VYIlFpBM0ji4pnrJjs6wHQLg",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/6Q71FZzZ61o/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAhq2Pnx-VYJUvgUO-hMeRUK9rUQpc5kj",
+      "title": "الدحيح-الموسم الخامس",
+      "channel": "Da7ee7 - الدحيح",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 52,
+      "url": "https://www.youtube.com/playlist?list=PLAhq2Pnx-VYJUvgUO-hMeRUK9rUQpc5kj",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/L7fTSxeKwNU/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAhq2Pnx-VYK058guGHs2FyeF2c__uvTB",
+      "title": "أرشيف الدحيح",
+      "channel": "Da7ee7 - الدحيح",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLAhq2Pnx-VYK058guGHs2FyeF2c__uvTB",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Q3tSG8h_O3A/maxresdefault.jpg"
+    },
+    {
+      "id": "PLAhq2Pnx-VYKQkuC-ktcFneELlzaBtAGN",
+      "title": "2023",
+      "channel": "Da7ee7 - الدحيح",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 100,
+      "url": "https://www.youtube.com/playlist?list=PLAhq2Pnx-VYKQkuC-ktcFneELlzaBtAGN",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/LGt0NZUoGbk/maxresdefault.jpg"
+    },
+    {
+      "id": "PL78rYS70jsA_7F2DAed9hL0f4R5RomZ3C",
+      "title": "Arts - فنون",
+      "channel": "Egychology - ايجيكولوجي",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PL78rYS70jsA_7F2DAed9hL0f4R5RomZ3C",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/ao2N2rsipfA/maxresdefault.jpg"
+    },
+    {
+      "id": "PL78rYS70jsA-57d74_8300k4k7_an028o",
+      "title": "Corona Chronicles - كورونيات",
+      "channel": "Egychology - ايجيكولوجي",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PL78rYS70jsA-57d74_8300k4k7_an028o",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/lFhwoX2stTM/maxresdefault.jpg"
+    },
+    {
+      "id": "PL78rYS70jsA_z2LxZkEXg8nVWM02Q28Gt",
+      "title": "Anakeb - عناكب",
+      "channel": "Egychology - ايجيكولوجي",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PL78rYS70jsA_z2LxZkEXg8nVWM02Q28Gt",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/UJPcl0xYZTM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWBXmDFbQd0iuFStmJ9xkW79iCivqo0aC",
+      "title": "حلقات السفر",
+      "channel": "Misaha | مساحة",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLWBXmDFbQd0iuFStmJ9xkW79iCivqo0aC",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/PknbyY-LZ0U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWBXmDFbQd0gzijDoWs5pQCu7_-o239td",
+      "title": "Product Review",
+      "channel": "Misaha | مساحة",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLWBXmDFbQd0gzijDoWs5pQCu7_-o239td",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/eKAJXkfJMqk/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWBXmDFbQd0jdRPPeMCSoCTfue-_8vMhr",
+      "title": "حلقات المنتسبين",
+      "channel": "Misaha | مساحة",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLWBXmDFbQd0jdRPPeMCSoCTfue-_8vMhr",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hT0q7wAfK1o/maxresdefault.jpg"
+    },
+    {
+      "id": "PLWBXmDFbQd0jgcRAm8M7eSxiPGpjX7JTx",
+      "title": "حلقات فلسطين",
+      "channel": "Misaha | مساحة",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLWBXmDFbQd0jgcRAm8M7eSxiPGpjX7JTx",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/sZLxOfCyf8A/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8G4BLDxr2oEYuz3WnU-lrYP_jgPtMRHN",
+      "title": "البث المباشر",
+      "channel": "طحالب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PL8G4BLDxr2oEYuz3WnU-lrYP_jgPtMRHN",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/ojrmJp6KaAw/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8G4BLDxr2oFc2dawCMClfDEqWA5sbKMv",
+      "title": "طحالب - الموسم الثالث",
+      "channel": "طحالب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PL8G4BLDxr2oFc2dawCMClfDEqWA5sbKMv",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/EUt4vyIhGoM/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8G4BLDxr2oGI-RqeIImfVbqJ1XWmtsbf",
+      "title": "طحالب - الموسم الثاني",
+      "channel": "طحالب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PL8G4BLDxr2oGI-RqeIImfVbqJ1XWmtsbf",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Z4DdqJWaRUQ/maxresdefault.jpg"
+    },
+    {
+      "id": "PL8G4BLDxr2oHG1EVc2VdOikzxTshpjCdt",
+      "title": "طحالب - الموسم الأول",
+      "channel": "طحالب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PL8G4BLDxr2oHG1EVc2VdOikzxTshpjCdt",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/pkHoj8AopWY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVAvctGvugB9tfDaqdhHQOel47CbtoqQu",
+      "title": "أفكار كاريكاتير أسلوب",
+      "channel": "OsLoop أسلوب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLVAvctGvugB9tfDaqdhHQOel47CbtoqQu",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hzQwoRr0vRE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVAvctGvugB-1fCVTEeALJ83Q13KcorPB",
+      "title": "أسلوب في رمضان ٢٠١٨ OsLoop Ramadan 2018",
+      "channel": "OsLoop أسلوب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 7,
+      "url": "https://www.youtube.com/playlist?list=PLVAvctGvugB-1fCVTEeALJ83Q13KcorPB",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Hjo3Rg165Jc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVAvctGvugB90gnUnUjag1Pqw1Yl6Q7Oh",
+      "title": "أسلوب في رمضان ٢٠١٨ OsLoop Ramadan 2018",
+      "channel": "OsLoop أسلوب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLVAvctGvugB90gnUnUjag1Pqw1Yl6Q7Oh",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/GyBuHVG9XO0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLVAvctGvugB96WSx41R9gDLSFzSlrB67O",
+      "title": "OsLoop Media Production!",
+      "channel": "OsLoop أسلوب",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 39,
+      "url": "https://www.youtube.com/playlist?list=PLVAvctGvugB96WSx41R9gDLSFzSlrB67O",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/4SPG-EQIuk0/maxresdefault.jpg"
+    },
+    {
+      "id": "PLYE0WOO_97QOaXRYjVzW94KoRILRcaaG0",
+      "title": "سرد!",
+      "channel": "Hamad El Webari",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLYE0WOO_97QOaXRYjVzW94KoRILRcaaG0",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/CpVJC51x-OY/maxresdefault.jpg"
+    },
+    {
+      "id": "PLYE0WOO_97QNOUPy05tHPpxPGt34z-zLA",
+      "title": "سرد ; ( الموسم الثاني )",
+      "channel": "Hamad El Webari",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 5,
+      "url": "https://www.youtube.com/playlist?list=PLYE0WOO_97QNOUPy05tHPpxPGt34z-zLA",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/5UUlv-SQ5SM/maxresdefault.jpg"
+    },
+    {
+      "id": "PLYE0WOO_97QOOLcXSGXYRnzIhVF7-W2Cj",
+      "title": "سرد ; ( الموسم الأول )",
+      "channel": "Hamad El Webari",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 2,
+      "url": "https://www.youtube.com/playlist?list=PLYE0WOO_97QOOLcXSGXYRnzIhVF7-W2Cj",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/CrabQV_RREA/maxresdefault.jpg"
+    },
+    {
+      "id": "PLzLJgJdp6n1Vo_FmDqWRtGIqW11HLEx0R",
+      "title": "Abo Ismail's Classics - كلاسيكيات أبو إسماعيل",
+      "channel": "MahmoudIsmailTV",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PLzLJgJdp6n1Vo_FmDqWRtGIqW11HLEx0R",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/x_XoW6NHSFE/maxresdefault.jpg"
+    },
+    {
+      "id": "PLzLJgJdp6n1WHdh1nrfB_wQNIBxqaSfNp",
+      "title": "MIVB: Season 4",
+      "channel": "MahmoudIsmailTV",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 4,
+      "url": "https://www.youtube.com/playlist?list=PLzLJgJdp6n1WHdh1nrfB_wQNIBxqaSfNp",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/JmYhq7anv3U/maxresdefault.jpg"
+    },
+    {
+      "id": "PLzLJgJdp6n1Xl1l7F2G4sm41LrXm9fQuH",
+      "title": "MIVB: Season 3",
+      "channel": "MahmoudIsmailTV",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLzLJgJdp6n1Xl1l7F2G4sm41LrXm9fQuH",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/YsOvuqpgfro/maxresdefault.jpg"
+    },
+    {
+      "id": "PLzLJgJdp6n1Vud9LV9nQon2jM-CywAKP-",
+      "title": "MIVB: Season 2",
+      "channel": "MahmoudIsmailTV",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLzLJgJdp6n1Vud9LV9nQon2jM-CywAKP-",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/0LDInZzUjaQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLXS_dBY9SxEs",
+      "title": "قضايا جريمة مرعبة مع (محمد الشيباني)",
+      "channel": "أخضر",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 3,
+      "url": "https://www.youtube.com/playlist?list=PLXS_dBY9SxEs",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hIyJhBlgTqc/maxresdefault.jpg"
+    },
+    {
+      "id": "PLSJajO4zl4r8",
+      "title": "البوصلة مع عبد الله العلاوي",
+      "channel": "أخضر",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLSJajO4zl4r8",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/bsL_052Pso8/maxresdefault.jpg"
+    },
+    {
+      "id": "PLI0Dv6JY8Q-LlIy3Kdmssc_FvmlQsKThB",
+      "title": "كورة عالماشي",
+      "channel": "أخضر",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLI0Dv6JY8Q-LlIy3Kdmssc_FvmlQsKThB",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Ts8v3dThK2Q/maxresdefault.jpg"
+    },
+    {
+      "id": "PLI0Dv6JY8Q-IsGDf4YEOGhTWHkxvzXsAz",
+      "title": "جلسة أخضر مع الخبراء",
+      "channel": "أخضر",
+      "dept": "selfdev",
+      "subject": "ثقافة عامة",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLI0Dv6JY8Q-IsGDf4YEOGhTWHkxvzXsAz",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/kgkYyixrfck/maxresdefault.jpg"
+    },
+    {
+      "id": "PLMnrQYtC5_9M",
+      "title": "صفوة الفوائد",
+      "channel": "أحمد السيد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLMnrQYtC5_9M",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/7xRvkC3iO_c/maxresdefault.jpg"
+    },
+    {
+      "id": "PLbTaPRF6tsYY",
+      "title": "سيرة رسول الله ﷺ | أحمد السيد",
+      "channel": "أحمد السيد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 39,
+      "url": "https://www.youtube.com/playlist?list=PLbTaPRF6tsYY",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/lDiBEnRAI2w/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZmiPrHYOIsSbCcEKVOxPFy7GjwN3nGd4",
+      "title": "شرح السنة النبوية",
+      "channel": "أحمد السيد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PLZmiPrHYOIsSbCcEKVOxPFy7GjwN3nGd4",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/hMF0IQV58UI/maxresdefault.jpg"
+    },
+    {
+      "id": "PLZmiPrHYOIsTP__tClTlv-GaqedWEepaD",
+      "title": "الشام وبيت المقدس في آخر الزمان | أحمد السيد",
+      "channel": "أحمد السيد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLZmiPrHYOIsTP__tClTlv-GaqedWEepaD",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/Ll8wlhWsEXo/maxresdefault.jpg"
+    },
+    {
+      "id": "PLaouzxk7H-rY",
+      "title": "دورة ضبط مصنع",
+      "channel": "Alaa Hamed - علاء حامد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLaouzxk7H-rY",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/IkvN1Idcqxs/maxresdefault.jpg"
+    },
+    {
+      "id": "PLRG850GgVGNY",
+      "title": "مدرسة القصص",
+      "channel": "Alaa Hamed - علاء حامد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLRG850GgVGNY",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/unb87esIHXs/maxresdefault.jpg"
+    },
+    {
+      "id": "PL1i_D1Vw3d5Ph7IdYEUCsVTfBk4PGEQAF",
+      "title": "أشهر الكبائر",
+      "channel": "Alaa Hamed - علاء حامد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PL1i_D1Vw3d5Ph7IdYEUCsVTfBk4PGEQAF",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/mOnv6qiOX8s/maxresdefault.jpg"
+    },
+    {
+      "id": "PL1i_D1Vw3d5OT17r7XZcqgPcccmwG0_4Z",
+      "title": "دورة سوبر مسلم ( شرح كتاب خريطة التزكية 🌷 )",
+      "channel": "Alaa Hamed - علاء حامد",
+      "dept": "selfdev",
+      "subject": "محتوى ديني",
+      "videos": 8,
+      "url": "https://www.youtube.com/playlist?list=PL1i_D1Vw3d5OT17r7XZcqgPcccmwG0_4Z",
+      "language": "ar",
+      "confidence": "high",
+      "thumbnail": "https://i.ytimg.com/vi/7hlXvCqaps0/maxresdefault.jpg"
+    }
+  ],
+  "channels": {
+    "دوباميكافين Dupamicaffeine": {
+      "name": "دوباميكافين Dupamicaffeine",
+      "avatar": "https://yt3.googleusercontent.com/mIkmvrpmY8W6RmHL83viMI5bnc02OFQ6Ik1VOI64BejkmHyVBtSaACC4lqB3Tl_9xQl0Vwmsug=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Audioteb-أوديوتاب": {
+      "name": "Audioteb-أوديوتاب",
+      "avatar": "https://yt3.googleusercontent.com/azSw-K45u0mxHxQ52jBPUj40ltzhQoVprrwK-Jprffy-ReqVno5C8YqCmdVRjRmivxopfXpX0g=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "سامي البطاطي": {
+      "name": "سامي البطاطي",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mtOInl9qdqycWazlEwbu-wObDFqB9h2fyBwWPAexgJnls=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "دودة كتب | ندى الشبراوي": {
+      "name": "دودة كتب | ندى الشبراوي",
+      "avatar": "https://yt3.googleusercontent.com/TFoiCmALJIIfo---i79NJqGOcn57ZrQQrumvCQnFdTPEKSnkt2jz9i1tvZWmQsMfuzdvHKGe=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Kareem Esmail": {
+      "name": "Kareem Esmail",
+      "avatar": "https://yt3.googleusercontent.com/CBw-eSX8Lxfef555ehoXH0UCi4q8X7H3s6yrobj8OwZv0V0Z5uXtbNq3DV40KNxjYWgGL9qizA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Aya Abassi": {
+      "name": "Aya Abassi",
+      "avatar": "https://yt3.googleusercontent.com/SddyJ_0leUl7vvhbpVOTDhdC6BgEC4S1yHv_E1u8ZGwbQhzD7nidNhdIK-EZoMMrweiWH03iig=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Da7ee7 - الدحيح": {
+      "name": "Da7ee7 - الدحيح",
+      "avatar": "https://yt3.googleusercontent.com/SDLFB659XZjI9SeVFhJDS1Gj7mAZsg1_8-xLR5rTdW_ud41zkS3taOXTs7N5qGkPSgG1nSop=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Egychology - ايجيكولوجي": {
+      "name": "Egychology - ايجيكولوجي",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mLIhaZZfJiv_qn-drL6l8ABzA2UXE9ivkBuZSbsJhPdGQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Misaha | مساحة": {
+      "name": "Misaha | مساحة",
+      "avatar": "https://yt3.googleusercontent.com/NsWgLC_5RoDBmZtiE-BhXGo8SpHjIOkA3kTm0N1KB-cl9BaTlsv3SxHipmO3mWxfGBJOhk73MQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "طحالب": {
+      "name": "طحالب",
+      "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lH4fJXxD7AGJmgv3gnUE0Rp8tv_0DMM-v7KHrw0-wAVA=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "OsLoop أسلوب": {
+      "name": "OsLoop أسلوب",
+      "avatar": "https://yt3.googleusercontent.com/jvCIhfBwNZBE-0zVkjrqa3e1cJAnc7kBdiw8OntaT_b2gFfG7T9Lt4Me4iFBh0qqMZ8IudC4=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Hamad El Webari": {
+      "name": "Hamad El Webari",
+      "avatar": "https://yt3.googleusercontent.com/wne5mF1WMplp1rRHWR3pT95BiJ5yWNdauMx4zELOwxLWRU0AztE8KPTtwtppPEcM4vlKj80f=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "MahmoudIsmailTV": {
+      "name": "MahmoudIsmailTV",
+      "avatar": "https://yt3.googleusercontent.com/RX3JloJVQI-P-T3an8bKjWoUFtuVKTu88a24MV29DKPnHfH6vi_wL6PO7tJ5eYtvoQZVVZqN2Q=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "أخضر": {
+      "name": "أخضر",
+      "avatar": "https://yt3.googleusercontent.com/ktZEy3GXSf_PchDjoln6ggo0jI5WX1RS6uoiDttq8jindUO9H9DtVvgWwdKHaZ1NPJ60pfDbmg=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "أحمد السيد": {
+      "name": "أحمد السيد",
+      "avatar": "https://yt3.googleusercontent.com/Giqc-VBrGPeDh1zxfZZiiLOgX84VK7BwAeiMxrU3mwXkTuNEsUrB9nUbPDXzYZtlyRjfewPEAEE=s176-c-k-c0x00ffffff-no-rj"
+    },
+    "Alaa Hamed - علاء حامد": {
+      "name": "Alaa Hamed - علاء حامد",
+      "avatar": "https://yt3.googleusercontent.com/obex1h9M4mc53j_RrQneIgouB814L2jvxusQBJ1wF7i-DQ3Q86JOt3NxDvZJ9YqAxZenlV53=s176-c-k-c0x00ffffff-no-rj"
+    }
+  }
+}

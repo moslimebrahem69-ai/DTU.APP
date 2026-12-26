@@ -17,6 +17,7 @@ import courseChannels from '../data/courseChannels.json';
 import youtubeFeed from '../data/youtubeVideos.json';
 import youtubeCatalogue from '../data/youtubeCourses.json';
 import softSkills from '../data/softSkills.json';
+import selfDev from '../data/selfDev.json';
 import { useTheme } from '../contexts/ThemeContext';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { openInNewTab, openSmartLink } from '../utils/urlHelper';
@@ -64,6 +65,9 @@ const COURSE_CHANNELS = courseChannels as Record<string, { name: string; avatar:
 const COURSES = (youtubeCatalogue as { courses: Course[] }).courses;
 const SKILLS = (softSkills as { courses: Course[] }).courses;
 const SKILL_CHANNELS = (softSkills as { channels: Record<string, { name: string; avatar: string }> }).channels;
+/* تطوير ذات: ملخصات كتب وبودكاست وثقافة، قسم لوحده جانب الهندسة والمهارات */
+const SELFDEV = (selfDev as { courses: Course[] }).courses;
+const SELFDEV_CHANNELS = (selfDev as { channels: Record<string, { name: string; avatar: string }> }).channels;
 const PAGE_SIZE = 24;
 
 /* الكورس العربي: اللغة متسجّلة عربي، أو العنوان/اسم القناة بالحروف العربية.
@@ -160,7 +164,7 @@ export function YouTubePage() {
   const { profile } = useStudentProfile();
   const [tab, setTab] = useState<'videos' | 'courses' | 'channels'>('videos');
   /* قسمين جانب بعض في تاب الكورسات: الهندسة، والمهارات. */
-  const [section, setSection] = useState<'engineering' | 'skills'>('engineering');
+  const [section, setSection] = useState<'engineering' | 'skills' | 'selfdev'>('engineering');
   const [searchTerm, setSearchTerm] = useState('');
   // العربي هو الافتراضي: الطالب بيفتح الصفحة يلاقي محتوى بلغته.
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -208,16 +212,16 @@ export function YouTubePage() {
   }, [filteredChannels, searchTerm]);
 
   const courseSubjects = useMemo(() => {
-    const source = section === 'skills' ? SKILLS : COURSES;
+    const source = section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : COURSES;
     const list = [...new Set(source.map((course) => course.subject))].sort((a, b) => a.localeCompare(b, 'ar'));
     return ['all', ...list];
   }, [section]);
 
   const courses = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    const rows = (section === 'skills' ? SKILLS : COURSES).filter((course) => {
+    const rows = (section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : COURSES).filter((course) => {
       const depts = course.departments && course.departments.length ? course.departments : [course.dept];
-      const matchesDept = section === 'skills' || deptFilter === 'all' || depts.includes(deptFilter);
+      const matchesDept = section !== 'engineering' || deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
       if (subjectFilter !== 'all' && course.subject !== subjectFilter) return false;
       if (!term) return true;
@@ -233,6 +237,9 @@ export function YouTubePage() {
         const byCheck = Number(a.confidence === 'check') - Number(b.confidence === 'check');
         return byCheck || a.title.localeCompare(b.title, 'ar');
       });
+    }
+    if (section === 'selfdev') {
+      return rows.sort((a, b) => a.subject.localeCompare(b.subject, 'ar') || a.title.localeCompare(b.title, 'ar'));
     }
     /* الكورسات المصرية والعربية الأول، وبعدها الباقي، وكل مجموعة مرتّبة بالعنوان. */
     return rows.sort((a, b) => {
@@ -428,7 +435,7 @@ export function YouTubePage() {
       ) : tab === 'courses' ? (
         <>
           <div className="mb-3 flex gap-1 rounded-full border border-hair bg-card p-1">
-            {([['engineering', 'الهندسة'], ['skills', 'مهارات']] as const).map(([id, name]) => (
+            {([['engineering', 'الهندسة'], ['skills', 'مهارات'], ['selfdev', 'تطوير ذات']] as const).map(([id, name]) => (
               <button
                 key={id}
                 type="button"
@@ -446,9 +453,9 @@ export function YouTubePage() {
             ))}
           </div>
 
-          <div className={`mb-3 ${section === 'skills' ? 'hidden' : ''}`}>
+          <div className="mb-3">
             <div
-              className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1"
+              className={`${section === 'engineering' ? 'flex' : 'hidden'} snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1`}
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
             >
               <span className="w-2 shrink-0" aria-hidden />
@@ -498,7 +505,7 @@ export function YouTubePage() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shownCourses.map((course, index) => {
-              const channelInfo = COURSE_CHANNELS[course.channel] ?? SKILL_CHANNELS[course.channel];
+              const channelInfo = COURSE_CHANNELS[course.channel] ?? SKILL_CHANNELS[course.channel] ?? SELFDEV_CHANNELS[course.channel];
               const total = lessons[course.id]?.length ?? 0;
               const finished = total ? (progress[course.id] ?? []).filter((n) => n < total).length : 0;
               const percent = total ? Math.round((finished / total) * 100) : 0;
@@ -580,8 +587,8 @@ export function YouTubePage() {
 
       <CourseSheet
         course={openCourse}
-        channelName={openCourse ? COURSE_CHANNELS[openCourse.channel]?.name ?? openCourse.channel : undefined}
-        avatar={openCourse ? COURSE_CHANNELS[openCourse.channel]?.avatar : undefined}
+        channelName={openCourse ? (COURSE_CHANNELS[openCourse.channel]?.name ?? SKILL_CHANNELS[openCourse.channel]?.name ?? SELFDEV_CHANNELS[openCourse.channel]?.name ?? openCourse.channel) : undefined}
+        avatar={openCourse ? (COURSE_CHANNELS[openCourse.channel]?.avatar ?? SKILL_CHANNELS[openCourse.channel]?.avatar ?? SELFDEV_CHANNELS[openCourse.channel]?.avatar) : undefined}
         done={openCourse ? progress[openCourse.id] ?? [] : []}
         onToggle={(index) => openCourse && toggleLesson(openCourse.id, index)}
         onReset={() => openCourse && resetCourse(openCourse.id)}
