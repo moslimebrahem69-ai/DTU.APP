@@ -1367,4 +1367,37 @@ export const learningPlatformsData: LearningPlatform[] = [
     language: 'en',
     tags: ['شهادة مجانية', 'مهارات', 'بيزنس', 'ريادة أعمال'],
   },
+  {
+    id: 'cognitive-class',
+    name: 'IBM Cognitive Class',
+    description:
+      'كورسات IBM في الذكاء الاصطناعي وتحليل البيانات وعلوم الحاسب، مجانية بالكامل، والشهادات (Badges) بتطلع من المنصة نفسها من غير رسوم — صفحة الأسئلة الشائعة بتاعتهم بتقول إن التعلّم والشهادات مجانية.',
+    url: 'https://cognitiveclass.ai/',
+    category: 'it_programming',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'IBM', 'ذكاء اصطناعي', 'بيانات'],
+  },
+  {
+    id: 'simplilearn-skillup',
+    name: 'Simplilearn SkillUp',
+    description:
+      'مكتبة كورسات مجانية بشهادات إتمام مجانية في الذكاء الاصطناعي والبرمجة والبيزنس — الصفحة بتقولها حرفياً: free certificate courses.',
+    url: 'https://www.simplilearn.com/skillup-free-online-courses',
+    category: 'general_international',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'كورسات', 'تقنية'],
+  },
+  {
+    id: 'great-learning-academy',
+    name: 'Great Learning Academy',
+    description:
+      'أكاديمية مجانية من Great Learning: كورسات في الذكاء الاصطناعي وعلم البيانات والتقنية، وشهادة إتمام مجانية بعد كل كورس — عنوان صفحتهم نفسها «Free Online Courses & Certificates».',
+    url: 'https://www.mygreatlearning.com/academy',
+    category: 'general_international',
+    paid: false,
+    language: 'en',
+    tags: ['شهادة مجانية', 'ذكاء اصطناعي', 'بيانات'],
+  },
 ];
