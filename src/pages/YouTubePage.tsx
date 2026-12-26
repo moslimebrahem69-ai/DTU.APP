@@ -8,6 +8,7 @@ import { youtubeCategories } from '../data/youtubeChannels';
 import { ChannelsList } from './youtube/ChannelsList';
 import { ChannelCard } from './youtube/ChannelCard';
 import { CourseMark } from './youtube/CourseMark';
+import { subjectIcon } from './youtube/subjectIcon';
 import { CourseSheet } from './youtube/CourseSheet';
 import { LessonPlayer } from './youtube/LessonPlayer';
 import { loadLessons, type Lesson } from './youtube/courseLessons';
@@ -47,6 +48,11 @@ interface Course {
   subject: string;
   videos: number;
   url: string;
+  /** كورس واحد ممكن يخدم أكتر من قسم؛ dept بيفضل أول قسم للتوافق. */
+  departments?: string[];
+  thumbnail?: string;
+  language?: string;
+  description?: string;
 }
 
 const CHANNELS = (youtubeFeed as { channels: FeedChannel[] }).channels;
@@ -65,6 +71,37 @@ const DEPARTMENTS = [
   { id: 'it', name: 'تكنولوجيا المعلومات' },
   { id: 'general', name: 'لكل الأقسام' },
 ];
+
+/* صورة الكورس من يوتيوب؛ لو مش موجودة أو فشلت، بنرجع لعلامة القناة
+   بدل مربع فاضي. */
+function CourseThumbnail({ course, avatar }: { course: Course; avatar?: string }) {
+  const [broken, setBroken] = useState(false);
+  const FallbackIcon = subjectIcon(course.subject, course.dept);
+  if (broken || !course.thumbnail) {
+    return (
+      <span className="relative grid aspect-video place-items-center overflow-hidden rounded-lg border border-hair bg-gradient-to-br from-brand-tint via-card to-canvas">
+        <FallbackIcon aria-hidden strokeWidth={1.1} style={{ opacity: 0.1 }} className="pointer-events-none absolute -bottom-4 -left-4 h-24 w-24 text-brand" />
+        <span className="relative flex max-w-[86%] flex-col items-center gap-2">
+          <CourseMark avatar={avatar} subject={course.subject} dept={course.dept} />
+          <span className="line-clamp-1 text-center text-[11px] font-semibold text-muted-ink" dir="auto">
+            {course.subject}
+          </span>
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span className="block aspect-video overflow-hidden rounded-lg border border-hair bg-brand-tint">
+      <img
+        src={course.thumbnail}
+        alt=""
+        loading="lazy"
+        onError={() => setBroken(true)}
+        className="h-full w-full object-cover"
+      />
+    </span>
+  );
+}
 
 function arabicCount(count: number, one: string, two: string, few: string, many: string) {
   if (count === 1) return one;
@@ -101,6 +138,8 @@ export function YouTubePage() {
   const [languageFilter, setLanguageFilter] = useState('ar');
   const [deptFilter, setDeptFilter] = useState('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [visibleCourses, setVisibleCourses] = useState(PAGE_SIZE);
+  const [subjectFilter, setSubjectFilter] = useState('all');
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   /* الدرس الشغال بيعيش بره الشيت عشان الصوت ما يتقطعش لما يتقفل. */
@@ -139,15 +178,28 @@ export function YouTubePage() {
     });
   }, [filteredChannels, searchTerm]);
 
+  const courseSubjects = useMemo(() => {
+    const list = [...new Set(COURSES.map((course) => course.subject))].sort((a, b) => a.localeCompare(b, 'ar'));
+    return ['all', ...list];
+  }, []);
+
   const courses = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
     return COURSES.filter((course) => {
-      const matchesDept = deptFilter === 'all' || course.dept === deptFilter;
+      const depts = course.departments && course.departments.length ? course.departments : [course.dept];
+      const matchesDept = deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
+      if (subjectFilter !== 'all' && course.subject !== subjectFilter) return false;
       if (!term) return true;
-      return course.title.toLowerCase().includes(term) || course.subject.toLowerCase().includes(term);
+      return (
+        course.title.toLowerCase().includes(term) ||
+        course.subject.toLowerCase().includes(term) ||
+        course.channel.toLowerCase().includes(term)
+      );
     });
-  }, [searchTerm, deptFilter]);
+  }, [searchTerm, deptFilter, subjectFilter]);
+
+  const shownCourses = courses.slice(0, visibleCourses);
 
   const shown = videos.slice(0, visible);
 
@@ -343,7 +395,10 @@ export function YouTubePage() {
               <button
                 key={dept.id}
                 type="button"
-                onClick={() => setDeptFilter(dept.id)}
+                onClick={() => {
+                  setDeptFilter(dept.id);
+                  setVisibleCourses(PAGE_SIZE);
+                }}
                 className={`shrink-0 snap-start rounded-full border px-3 py-1.5 text-micro font-semibold ${
                   deptFilter === dept.id ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'
                 }`}
@@ -354,10 +409,34 @@ export function YouTubePage() {
             ))}
               <span className="w-2 shrink-0" aria-hidden />
             </div>
+
+            {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده. */}
+            <div
+              className="mt-1.5 flex snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
+            >
+              <span className="w-2 shrink-0" aria-hidden />
+              {courseSubjects.map((subject) => (
+                <button
+                  key={subject}
+                  type="button"
+                  onClick={() => {
+                    setSubjectFilter(subject);
+                    setVisibleCourses(PAGE_SIZE);
+                  }}
+                  className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                    subjectFilter === subject ? 'border-ink bg-ink text-background' : 'border-hair bg-card text-muted-ink'
+                  }`}
+                >
+                  {subject === 'all' ? 'كل المواد' : subject}
+                </button>
+              ))}
+              <span className="w-2 shrink-0" aria-hidden />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course, index) => {
+            {shownCourses.map((course, index) => {
               const channelInfo = COURSE_CHANNELS[course.channel];
               const total = lessons[course.id]?.length ?? 0;
               const finished = total ? (progress[course.id] ?? []).filter((n) => n < total).length : 0;
@@ -373,6 +452,7 @@ export function YouTubePage() {
                 transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
                 className="flex flex-col gap-2 rounded-xl border border-hair bg-card p-3 text-start"
               >
+                <CourseThumbnail course={course} avatar={channelInfo?.avatar} />
                 <div className="flex items-start gap-2.5">
                   <CourseMark avatar={channelInfo?.avatar} subject={course.subject} dept={course.dept} />
                   <div className="min-w-0 flex-1">
@@ -417,7 +497,19 @@ export function YouTubePage() {
 
           {courses.length === 0 && (
             <div className="py-12 text-center">
-              <p className="text-label text-muted-ink">مفيش كورسات في القسم ده لسه.</p>
+              <p className="text-label text-muted-ink">مفيش كورسات مطابقة للفلاتر دي.</p>
+            </div>
+          )}
+
+          {visibleCourses < courses.length && (
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCourses((count) => count + PAGE_SIZE)}
+                className="rounded-full border border-hair bg-card px-4 py-2 text-label font-semibold text-ink"
+              >
+                شوف المزيد ({nf.format(courses.length - visibleCourses)})
+              </button>
             </div>
           )}
         </>

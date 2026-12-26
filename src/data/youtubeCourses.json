@@ -1018,6 +1018,2480 @@
       "subject": "برمجة ماتلاب",
       "videos": 10,
       "url": "https://www.youtube.com/playlist?list=PL5T298kKfhvSas76JR9xxSKgJa47Lmkyh"
+    },
+    {
+      "id": "PL19E79A0638C8D449",
+      "title": "Calculus",
+      "channel": "Khan Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 199,
+      "url": "https://www.youtube.com/playlist?list=PL19E79A0638C8D449",
+      "language": "en",
+      "description": "كورس تفاضل وتكامل كامل من خان أكاديمي، يشرح النهايات والاشتقاق والتكامل خطوة بخطوة.",
+      "thumbnail": "https://i.ytimg.com/vi/EKvHQc3QEow/hqdefault.jpg"
+    },
+    {
+      "id": "PLFD0EB975BA0CC1E0",
+      "title": "Linear Algebra",
+      "channel": "Khan Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 144,
+      "url": "https://www.youtube.com/playlist?list=PLFD0EB975BA0CC1E0",
+      "language": "en",
+      "description": "جبر خطي كامل: متجهات ومصفوفات وتحويلات خطية، مناسب لمادة رياضة أولى هندسة."
+    },
+    {
+      "id": "PLE7DDD91010BC51F8",
+      "title": "MIT 18.06 Linear Algebra, Spring 2005",
+      "channel": "MIT OpenCourseWare",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 36,
+      "url": "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8",
+      "language": "en",
+      "description": "محاضرات MIT الرسمية في الجبر الخطي مع جيلبرت سترانج، مرجع قوي للمادة.",
+      "thumbnail": "https://i.ytimg.com/vi/ZK3O402wf1c/hqdefault.jpg"
+    },
+    {
+      "id": "PLROOIV7hGpZhcAsQCpElk7N7zR-NLACQk",
+      "title": "Differential Equations: Complete Set of Course Videos",
+      "channel": "Mathispower4u",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 269,
+      "url": "https://www.youtube.com/playlist?list=PLROOIV7hGpZhcAsQCpElk7N7zR-NLACQk",
+      "language": "en",
+      "description": "شرح كامل للمعادلات التفاضلية العادية بترتيب الدروس مع أمثلة محلولة لكل نوع.",
+      "thumbnail": "https://i.ytimg.com/vi/wDWP11ZYxCA/hqdefault.jpg"
+    },
+    {
+      "id": "PLShth7hrtLHPz41qo1XlGZRNl9pcVVTfj",
+      "title": "Calculus 1 (Full Course) || Math 1A || UC Berkeley",
+      "channel": "Luvreet Sangha",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 159,
+      "url": "https://www.youtube.com/playlist?list=PLShth7hrtLHPz41qo1XlGZRNl9pcVVTfj",
+      "language": "en",
+      "description": "محاضرات كالكولاس 1 بمستوى جامعة بيركلي، تغطي المنهج محاضرة بمحاضرة.",
+      "thumbnail": "https://i.ytimg.com/vi/F2Q1iiD2iic/hqdefault.jpg"
+    },
+    {
+      "id": "PLzT9aqhNOKIgtylYibftN-jlZ5iBPwGqn",
+      "title": "شرح رياضيات - هندسة القاهرة - الترم الاول",
+      "channel": "Eng Mostafa Marzouk",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 46,
+      "url": "https://www.youtube.com/playlist?list=PLzT9aqhNOKIgtylYibftN-jlZ5iBPwGqn",
+      "language": "ar",
+      "description": "شرح رياضيات أولى هندسة القاهرة بالعربي، الترم الأول، بنفس ترتيب المحاضرات.",
+      "thumbnail": "https://i.ytimg.com/vi/ave3LbL9CoA/hqdefault.jpg"
+    },
+    {
+      "id": "PLPW5Qx0M5NSpxJbOi1p8tV8UFPQ4IuPVU",
+      "title": "Math 1 Calculus 1 (FOE) اعدادي هندسة",
+      "channel": "Eng Fathy Abdelaziz",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PLPW5Qx0M5NSpxJbOi1p8tV8UFPQ4IuPVU",
+      "language": "ar",
+      "description": "Math 1 كالكولاس لإعدادي هندسة بالعربي، شرح مرتب لطالب الفرقة الأولى.",
+      "thumbnail": "https://i.ytimg.com/vi/PYrt-HqQeO8/hqdefault.jpg"
+    },
+    {
+      "id": "PLpUCc-avXGW0y7BUmSC4AJEUsDUIoMsZm",
+      "title": "Math(101) MUST 2024-2025 (منهج ماث101 إعدادي هندسة ماست 2024-2025)",
+      "channel": "د. محمد عابدين ( لشرح الرياضيات )",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الرياضيات الهندسية",
+      "videos": 26,
+      "url": "https://www.youtube.com/playlist?list=PLpUCc-avXGW0y7BUmSC4AJEUsDUIoMsZm",
+      "language": "ar",
+      "description": "منهج ماث 101 لإعدادي هندسة بالعربي مع حل مسائل وامتحانات.",
+      "thumbnail": "https://i.ytimg.com/vi/wkb0MA7LSBg/hqdefault.jpg"
+    },
+    {
+      "id": "PLX2gX-ftPVXVCw9WxxEA4yD14k8yskTSj",
+      "title": "PHYSICS - MECHANICS",
+      "channel": "Michel van Biezen",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 172,
+      "url": "https://www.youtube.com/playlist?list=PLX2gX-ftPVXVCw9WxxEA4yD14k8yskTSj",
+      "language": "en",
+      "description": "فيزياء الميكانيكا بأمثلة قصيرة ومسائل محلولة، ممتازة للفهم السريع قبل الامتحان.",
+      "thumbnail": "https://i.ytimg.com/vi/FkO6vyMqo8E/hqdefault.jpg"
+    },
+    {
+      "id": "PLNG45NruZ7aoPGZR3EAZiezTwpplpBaF9",
+      "title": "OpenStax University Physics Vol 1",
+      "channel": "Prof C Herbert Physics",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 96,
+      "url": "https://www.youtube.com/playlist?list=PLNG45NruZ7aoPGZR3EAZiezTwpplpBaF9",
+      "language": "en",
+      "description": "محاضرات مطابقة لكتاب OpenStax في الفيزياء الجامعية: ميكانيكا وحرارة.",
+      "thumbnail": "https://i.ytimg.com/vi/Rl_-LSNgnfk/hqdefault.jpg"
+    },
+    {
+      "id": "PLMlqayk59IvqlQXhrUTgro6-63fQ9Gh6w",
+      "title": "General Physics 2023-2024",
+      "channel": "Chad's Prep",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 84,
+      "url": "https://www.youtube.com/playlist?list=PLMlqayk59IvqlQXhrUTgro6-63fQ9Gh6w",
+      "language": "en",
+      "description": "فيزياء عامة بمستوى جامعي مع مسائل وحلول تغطي الميكانيكا والكهرباء.",
+      "thumbnail": "https://i.ytimg.com/vi/iZCFOyHlnmQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLFE3074A4CB751B2B",
+      "title": "Fundamentals of Physics with Ramamurti Shankar",
+      "channel": "YaleCourses",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 24,
+      "url": "https://www.youtube.com/playlist?list=PLFE3074A4CB751B2B",
+      "language": "en",
+      "description": "محاضرات ييل الرسمية في أساسيات الفيزياء مع البروفيسور رامامورتي شانكار.",
+      "thumbnail": "https://i.ytimg.com/vi/abF2zesdlVk/hqdefault.jpg"
+    },
+    {
+      "id": "PLka1IWY71Cp_bHMpZtjF6UOvTJrouEbq2",
+      "title": "Physics I",
+      "channel": "Yasser El-Batawy ياسر البطاوى",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 54,
+      "url": "https://www.youtube.com/playlist?list=PLka1IWY71Cp_bHMpZtjF6UOvTJrouEbq2",
+      "language": "ar",
+      "description": "فيزياء 1 بالعربي: وحدات وأبعاد وميكانيكا، شرح دكتور جامعي بترتيب المنهج.",
+      "thumbnail": "https://i.ytimg.com/vi/-q18cgk9_Bs/hqdefault.jpg"
+    },
+    {
+      "id": "PL08ef9eJxtJZgdDPyPGDuv9kqDCQZgKpf",
+      "title": "فيزياء عامة - 101 فيز",
+      "channel": "المقررات المفتوحة - Open Courses",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "الفيزياء الهندسية",
+      "videos": 37,
+      "url": "https://www.youtube.com/playlist?list=PL08ef9eJxtJZgdDPyPGDuv9kqDCQZgKpf",
+      "language": "ar",
+      "description": "فيزياء عامة 101 بالعربي من المقررات المفتوحة، محاضرات مرتبة تغطي المنهج.",
+      "thumbnail": "https://i.ytimg.com/vi/gI95xrATzz4/hqdefault.jpg"
+    },
+    {
+      "id": "PLSRx5jmWD9u1IG5-k2w-el5tXF2eqW3sK",
+      "title": "شرح دوائر كهربائية 1 بالعربي كامل | Electric Circuits 1 | Alexander & Sadiku",
+      "channel": "si-manual",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 350,
+      "url": "https://www.youtube.com/playlist?list=PLSRx5jmWD9u1IG5-k2w-el5tXF2eqW3sK",
+      "language": "ar",
+      "description": "شرح دوائر كهربائية 1 بالعربي كامل: أوم وكيرشوف والمركبات الجيبية.",
+      "thumbnail": "https://i.ytimg.com/vi/BxkWtIyPYsY/hqdefault.jpg"
+    },
+    {
+      "id": "PLSRx5jmWD9u223bg7zqNAE35jhRWPjfo7",
+      "title": "شرح دوائر كهربائية 2 بالعربي كامل | Electric Circuits 2 | Alexander & Sadiku",
+      "channel": "si-manual",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 328,
+      "url": "https://www.youtube.com/playlist?list=PLSRx5jmWD9u223bg7zqNAE35jhRWPjfo7",
+      "language": "ar",
+      "description": "تكملة دوائر كهربائية 2: الحالة المستقرة، الاستجابة الترددية، والقدرة.",
+      "thumbnail": "https://i.ytimg.com/vi/shkzbCjymGo/hqdefault.jpg"
+    },
+    {
+      "id": "PLtO2df0ZfbQ30LsiwoPHg3iu1NHI6awE-",
+      "title": "Electric Circuits 1 ||شرح الدوائر الكهربائية 1",
+      "channel": "المهندس فراس أبو جاموس",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 98,
+      "url": "https://www.youtube.com/playlist?list=PLtO2df0ZfbQ30LsiwoPHg3iu1NHI6awE-",
+      "language": "ar",
+      "description": "شرح الدوائر الكهربائية 1 بالعربي على كتاب ساديكو، مناسب لأولى هندسة.",
+      "thumbnail": "https://i.ytimg.com/vi/el_GknhB6X0/hqdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKi_7yJ0_FCfzTBXpQU-Qd3K",
+      "title": "Electrical Engineering Basics",
+      "channel": "The Engineering Mindset",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 44,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKi_7yJ0_FCfzTBXpQU-Qd3K",
+      "language": "en",
+      "description": "أساسيات الكهرباء: جهد وتيار ومقاومة وقدرة بشرح مرئي مبسط.",
+      "thumbnail": "https://i.ytimg.com/vi/mc979OhitAg/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ-7Y6jcPfJGwnFmbbKpLVcY",
+      "title": "Electrical Engineering Basics",
+      "channel": "RealPars",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ-7Y6jcPfJGwnFmbbKpLVcY",
+      "language": "en",
+      "description": "أساسيات الهندسة الكهربائية للمهندس الصناعي: دوائر ومكونات وقياس.",
+      "thumbnail": "https://i.ytimg.com/vi/wmNKJJ-As4U/hqdefault.jpg"
+    },
+    {
+      "id": "PLy_Do0xhXrjP_lfSTnDX1xuuHlxMScybW",
+      "title": "Electrical Circuits",
+      "channel": "Novid",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "الدوائر الكهربية",
+      "videos": 193,
+      "url": "https://www.youtube.com/playlist?list=PLy_Do0xhXrjP_lfSTnDX1xuuHlxMScybW",
+      "language": "en",
+      "description": "سلسلة تحليل الدوائر الكهربية بمسائل متدرجة، مفيدة للتدريب قبل الامتحان.",
+      "thumbnail": "https://i.ytimg.com/vi/14z-4HNgldg/hqdefault.jpg"
+    },
+    {
+      "id": "PLwjK_iyK4LLBVM18VZ7JKW-q88FAtnr8_",
+      "title": "Analog Electronics",
+      "channel": "ALL ABOUT ELECTRONICS",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 359,
+      "url": "https://www.youtube.com/playlist?list=PLwjK_iyK4LLBVM18VZ7JKW-q88FAtnr8_",
+      "language": "en",
+      "description": "إلكترونيات تناظرية كاملة: دايودات وترانزستورات ومكبرات عملياتية بشرح مرتب.",
+      "thumbnail": "https://i.ytimg.com/vi/EdUAecpYVWQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLBlnK6fEyqRiw-GZRqfnlVIBz9dxrqHJS",
+      "title": "Analog Electronics",
+      "channel": "Neso Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 158,
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiw-GZRqfnlVIBz9dxrqHJS",
+      "language": "en",
+      "description": "دروس إلكترونيات تناظرية بأسلوب أكاديمي منظم مع أمثلة على كل دائرة.",
+      "thumbnail": "https://i.ytimg.com/vi/7jaa1rlW7Ak/hqdefault.jpg"
+    },
+    {
+      "id": "PLwjK_iyK4LLBC_so3odA64E2MLgIRKafl",
+      "title": "Digital Electronics",
+      "channel": "ALL ABOUT ELECTRONICS",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 230,
+      "url": "https://www.youtube.com/playlist?list=PLwjK_iyK4LLBC_so3odA64E2MLgIRKafl",
+      "language": "en",
+      "description": "إلكترونيات رقمية من البوابات المنطقية للعدادات والسجلات، أساس مهم للميكاترونكس.",
+      "thumbnail": "https://i.ytimg.com/vi/DBTna2ydmC0/hqdefault.jpg"
+    },
+    {
+      "id": "PLgwJf8NK-2e5G05PTgyTTSVyzTOKRfmTn",
+      "title": "Electronic Devices - EDC",
+      "channel": "Engineering Funda",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 115,
+      "url": "https://www.youtube.com/playlist?list=PLgwJf8NK-2e5G05PTgyTTSVyzTOKRfmTn",
+      "language": "en",
+      "description": "شرح أجهزة إلكترونية EDC بالتفصيل: دايود وBJT وMOSFET ومكبرات.",
+      "thumbnail": "https://i.ytimg.com/vi/OBiMpLoW8G8/hqdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5qVh1p8iPi7HspX7N9hbvbc",
+      "title": "دبلومة الالكترونيات العملية",
+      "channel": "Walid Issa",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 216,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5qVh1p8iPi7HspX7N9hbvbc",
+      "language": "ar",
+      "description": "دبلومة إلكترونيات عملية بالعربي، من العناصر الأساسية للدوائر والتطبيق العملي.",
+      "thumbnail": "https://i.ytimg.com/vi/U_hw2RzNTI0/hqdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5obq6IbRbIiql8oHaTUp3T_",
+      "title": "دورة الالكترونيات الرقمية",
+      "channel": "Walid Issa",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 37,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5obq6IbRbIiql8oHaTUp3T_",
+      "language": "ar",
+      "description": "دورة الإلكترونيات الرقمية بالعربي: أنظمة العد والبوابات والتصميم المنطقي.",
+      "thumbnail": "https://i.ytimg.com/vi/YysQEuKQ5Hc/hqdefault.jpg"
+    },
+    {
+      "id": "PLg0mWjaZtnHJcsHtUYNUpsyEbeAskujRO",
+      "title": "دورة اﻻلكترونيات المبسطة",
+      "channel": "رأفت الهيتي raafat alheety",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 139,
+      "url": "https://www.youtube.com/playlist?list=PLg0mWjaZtnHJcsHtUYNUpsyEbeAskujRO",
+      "language": "ar",
+      "description": "دورة إلكترونيات مبسطة بالعربي تبدأ من الصفر وتشرح عمل العناصر عملياً.",
+      "thumbnail": "https://i.ytimg.com/vi/S1hl4NEo9v0/hqdefault.jpg"
+    },
+    {
+      "id": "PL4g1oAdmuCfqfHUJNXpGNAWtDH5RZI7NC",
+      "title": "PCB Design and Circuit Layout Drawing Tutorial for Beginners | Step-by-Step Guide",
+      "channel": "RootSaid - Robotics, Electronics & Technology",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PL4g1oAdmuCfqfHUJNXpGNAWtDH5RZI7NC",
+      "language": "en",
+      "description": "تصميم لوحات الدوائر المطبوعة PCB من البداية: الرسم والتوصيل والتصنيع.",
+      "thumbnail": "https://i.ytimg.com/vi/UmBjZKJJGOc/hqdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5pBm96kQTkqAyMXn9F4Q0i9",
+      "title": "دورة تصميم اللوحات المطبوعة (PCB)",
+      "channel": "Walid Issa",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الإلكترونيات",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5pBm96kQTkqAyMXn9F4Q0i9",
+      "language": "ar",
+      "description": "دورة تصميم اللوحات المطبوعة PCB بالعربي خطوة بخطوة.",
+      "thumbnail": "https://i.ytimg.com/vi/sGQjny_7BnI/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ_gpUL7yBti7xmPPX9Sy_HC",
+      "title": "PLC Programming | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 94,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ_gpUL7yBti7xmPPX9Sy_HC",
+      "language": "en",
+      "description": "كورس PLC من RealPars بلغة صناعية واضحة: منطق السلم والمدخلات والمخرجات.",
+      "thumbnail": "https://i.ytimg.com/vi/SRSlEo3jT48/hqdefault.jpg"
+    },
+    {
+      "id": "PLtGimRyb0S0ivKG6RsDWTtPSyOZ_iqS3b",
+      "title": "TIA Portal: Full Playlist",
+      "channel": "Hegamurl",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 136,
+      "url": "https://www.youtube.com/playlist?list=PLtGimRyb0S0ivKG6RsDWTtPSyOZ_iqS3b",
+      "language": "en",
+      "description": "سلسلة TIA Portal كاملة: الهاردوير والبرمجة والمحاكاة والشبكات.",
+      "thumbnail": "https://i.ytimg.com/vi/xE25v2Y2_t4/hqdefault.jpg"
+    },
+    {
+      "id": "PL62FigrKPb91ieF2sedIvkd24TxImGef8",
+      "title": "كورس PLC المستوى الثاني",
+      "channel": "تقنيات-الهيتي",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 77,
+      "url": "https://www.youtube.com/playlist?list=PL62FigrKPb91ieF2sedIvkd24TxImGef8",
+      "language": "ar",
+      "description": "كورس PLC المستوى الثاني بالعربي: تعليمات متقدمة وتطبيقات على سيمنس.",
+      "thumbnail": "https://i.ytimg.com/vi/1bzGeriOxpI/hqdefault.jpg"
+    },
+    {
+      "id": "PL62FigrKPb90TChylolOVEzVY7wb_5EM7",
+      "title": "المستوى الثالث: Siemens Tia Portal / s7-1200",
+      "channel": "تقنيات-الهيتي",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 93,
+      "url": "https://www.youtube.com/playlist?list=PL62FigrKPb90TChylolOVEzVY7wb_5EM7",
+      "language": "ar",
+      "description": "المستوى الثالث: TIA Portal وS7-1200 بالعربي، برمجة وشبكات صناعية.",
+      "thumbnail": "https://i.ytimg.com/vi/0RKwxTVWEmY/hqdefault.jpg"
+    },
+    {
+      "id": "PLdixiFpuAX4RZklAVo4Q92ylhiWiZv4Lj",
+      "title": "اول دورة باللغة العربية في Allen Bradely PLCS Rslogix, Studio5000",
+      "channel": "Only Logic",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 146,
+      "url": "https://www.youtube.com/playlist?list=PLdixiFpuAX4RZklAVo4Q92ylhiWiZv4Lj",
+      "language": "ar",
+      "description": "دورة عربية في Allen Bradley وRSLogix وStudio 5000، نادرة ومفيدة للصناعة.",
+      "thumbnail": "https://i.ytimg.com/vi/Y6rh51348Z4/hqdefault.jpg"
+    },
+    {
+      "id": "PLkg7q-9eHBKzoBKwnbga2ilxCOEH5uLg4",
+      "title": "WinCC V7/V8: step-by-step tutorials for Siemens WinCC V7 (SCADA System)",
+      "channel": "SCADA World",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 74,
+      "url": "https://www.youtube.com/playlist?list=PLkg7q-9eHBKzoBKwnbga2ilxCOEH5uLg4",
+      "language": "en",
+      "description": "شرح WinCC خطوة بخطوة لبناء شاشات SCADA مع سيمنس.",
+      "thumbnail": "https://i.ytimg.com/vi/xzLHeloUXis/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ9HkOuJG6jz_uAQEapoAoCd",
+      "title": "HMI Design | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "واجهات التشغيل HMI",
+      "videos": 15,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ9HkOuJG6jz_uAQEapoAoCd",
+      "language": "en",
+      "description": "تصميم واجهات HMI عملياً: شاشات وتنبيهات وربطها بالـ PLC.",
+      "thumbnail": "https://i.ytimg.com/vi/E8ia3_q26XM/hqdefault.jpg"
+    },
+    {
+      "id": "PLDJvwEGpPRLZzgOEj-RmY41Ju-ER9tWID",
+      "title": "PLC Training Series Step by Step",
+      "channel": "IT and Automation Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "التحكم المنطقي المبرمج (PLC) من الصفر",
+      "videos": 156,
+      "url": "https://www.youtube.com/playlist?list=PLDJvwEGpPRLZzgOEj-RmY41Ju-ER9tWID",
+      "language": "en",
+      "description": "سلسلة تدريب PLC متدرجة خطوة بخطوة من الصفر للاحتراف.",
+      "thumbnail": "https://i.ytimg.com/vi/d6sSKfCx1A0/hqdefault.jpg"
+    },
+    {
+      "id": "PL3yGo4Ma6iq3JfK-n3O4VQMcSF22JR4oA",
+      "title": "كورس نيوماتيك - تطبيقات الهواء المضغوط - pneumatic circuit applications in industrial automation",
+      "channel": "Heavy Raafat",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 39,
+      "url": "https://www.youtube.com/playlist?list=PL3yGo4Ma6iq3JfK-n3O4VQMcSF22JR4oA",
+      "language": "ar",
+      "description": "كورس نيوماتيك بالعربي: تطبيقات الهواء المضغوط ورسم الدوائر الهوائية.",
+      "thumbnail": "https://i.ytimg.com/vi/qbVMNgi5yjk/hqdefault.jpg"
+    },
+    {
+      "id": "PL3yGo4Ma6iq1qIlhpPKU9HjX5PhRNueD_",
+      "title": "كورس هيدروليك كامل",
+      "channel": "Heavy Raafat",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 69,
+      "url": "https://www.youtube.com/playlist?list=PL3yGo4Ma6iq1qIlhpPKU9HjX5PhRNueD_",
+      "language": "ar",
+      "description": "كورس هيدروليك كامل بالعربي: المضخات والصمامات والدوائر الهيدروليكية.",
+      "thumbnail": "https://i.ytimg.com/vi/rM5jjCQV1cc/hqdefault.jpg"
+    },
+    {
+      "id": "PLkeJZGLsWOzhWTyh5Gvllat9Kd64sywOP",
+      "title": "دورات هيدروليك ونيوماتيك",
+      "channel": "WELHYD",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 102,
+      "url": "https://www.youtube.com/playlist?list=PLkeJZGLsWOzhWTyh5Gvllat9Kd64sywOP",
+      "language": "ar",
+      "description": "دورات هيدروليك ونيوماتيك بالعربي بمستويات متعددة، من الأساسيات للصيانة.",
+      "thumbnail": "https://i.ytimg.com/vi/BqT8sHlj-D4/hqdefault.jpg"
+    },
+    {
+      "id": "PLDqnj5U67zWV2kT4PY9QV37WAQ915jhTA",
+      "title": "كورس هيدروليك كامل |Hydraulic course",
+      "channel": "Mechanical Courses",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLDqnj5U67zWV2kT4PY9QV37WAQ915jhTA",
+      "language": "ar",
+      "description": "كورس هيدروليك كامل بالعربي يشرح المكونات والدوائر مع تطبيقات.",
+      "thumbnail": "https://i.ytimg.com/vi/_-IfT10frqE/hqdefault.jpg"
+    },
+    {
+      "id": "PLdnqjKaksr8ruhw85YYSSO6EWLhVVmSKm",
+      "title": "Hydraulics and Electrical Control of Hydraulic Systems",
+      "channel": "Jim Pytel",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 46,
+      "url": "https://www.youtube.com/playlist?list=PLdnqjKaksr8ruhw85YYSSO6EWLhVVmSKm",
+      "language": "en",
+      "description": "هيدروليك وتحكم كهربائي في الأنظمة الهيدروليكية، من أفضل المراجع الإنجليزية.",
+      "thumbnail": "https://i.ytimg.com/vi/S_4anj7GpRo/hqdefault.jpg"
+    },
+    {
+      "id": "PLdnqjKaksr8qM_nxfOnZhELfIlr6auQZG",
+      "title": "Pneumatics",
+      "channel": "Jim Pytel",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLdnqjKaksr8qM_nxfOnZhELfIlr6auQZG",
+      "language": "en",
+      "description": "أساسيات النيوماتيك والدوائر الهوائية بشرح واضح وتمارين.",
+      "thumbnail": "https://i.ytimg.com/vi/zHto_QiORz0/hqdefault.jpg"
+    },
+    {
+      "id": "PLOhMgjguwnkvSgv51bq-I0MVie7nj5y0-",
+      "title": "Pneumatic Fundamentals Training Videos",
+      "channel": "IMI Industrial Automation",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 67,
+      "url": "https://www.youtube.com/playlist?list=PLOhMgjguwnkvSgv51bq-I0MVie7nj5y0-",
+      "language": "en",
+      "description": "فيديوهات تدريب أساسيات النيوماتيك من IMI منظمة على شكل كورس.",
+      "thumbnail": "https://i.ytimg.com/vi/9uPtNkWjtQE/hqdefault.jpg"
+    },
+    {
+      "id": "PLW4Rtyezg8yl-DJa2vbMES9XsLNhYl82e",
+      "title": "A course on Hydraulic Circuits and Pneumatic circuits — From Basics to Advanced",
+      "channel": "Chinmay Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "هيدروليك ونيوماتيك",
+      "videos": 66,
+      "url": "https://www.youtube.com/playlist?list=PLW4Rtyezg8yl-DJa2vbMES9XsLNhYl82e",
+      "language": "en",
+      "description": "كورس في الدوائر الهيدروليكية والنيوماتيكية مع تصميم الدوائر ومحاكاتها.",
+      "thumbnail": "https://i.ytimg.com/vi/rSG7llg3z7Y/hqdefault.jpg"
+    },
+    {
+      "id": "PL1d2sETKbORxOHLbb-07h-YJZbQHhLeOy",
+      "title": "Matlab Simulink Course",
+      "channel": "Safey El-Deen Abdo",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "برمجة ماتلاب",
+      "videos": 181,
+      "url": "https://www.youtube.com/playlist?list=PL1d2sETKbORxOHLbb-07h-YJZbQHhLeOy",
+      "language": "ar",
+      "description": "كورس ماتلاب وسيميولينك شامل من الأساسيات لنمذجة الأنظمة.",
+      "thumbnail": "https://i.ytimg.com/vi/pFICO_syIIs/hqdefault.jpg"
+    },
+    {
+      "id": "PLUSE6w0Kh7fIrxHTKClW-6OguN1zJnWJ8",
+      "title": "كورس ماتلاب سيميولينك بالعربي || MATLAB simulink course",
+      "channel": "Dr. Abdelrahman Farghly",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "برمجة ماتلاب",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLUSE6w0Kh7fIrxHTKClW-6OguN1zJnWJ8",
+      "language": "ar",
+      "description": "ماتلاب وسيميولينك بالعربي بشرح مبسط يناسب طالب هندسة مبتدئ.",
+      "thumbnail": "https://i.ytimg.com/vi/JOETLpRnM_s/hqdefault.jpg"
+    },
+    {
+      "id": "PLcgIaTuuWp3kWI8d1C1wZDl0SfQDxm-CK",
+      "title": "MATLAB and SIMULINK",
+      "channel": "R K THENUA",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "برمجة ماتلاب",
+      "videos": 124,
+      "url": "https://www.youtube.com/playlist?list=PLcgIaTuuWp3kWI8d1C1wZDl0SfQDxm-CK",
+      "language": "en",
+      "description": "سلسلة MATLAB وSimulink بمستوى جامعي مع تطبيقات هندسية.",
+      "thumbnail": "https://i.ytimg.com/vi/5A9sEaEt3Z4/hqdefault.jpg"
+    },
+    {
+      "id": "PLho7ncbqgQbviwKeoJybXPnFY5t590dRJ",
+      "title": "MATLAB Tutorial",
+      "channel": "Learning Vibes",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "برمجة ماتلاب",
+      "videos": 106,
+      "url": "https://www.youtube.com/playlist?list=PLho7ncbqgQbviwKeoJybXPnFY5t590dRJ",
+      "language": "en",
+      "description": "دروس ماتلاب متدرجة من الأساسيات للرسم البياني والنمذجة.",
+      "thumbnail": "https://i.ytimg.com/vi/1XiIZczRyAQ/hqdefault.jpg"
+    },
+    {
+      "id": "PL9zVomW1kubplM37VBQ9FhLCj9RLxeFUX",
+      "title": "كورس رسم هندسي كامل (Engineering drawing)من الصفر الي الاحتراف",
+      "channel": "هندساوي - Handasawy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الرسم الهندسي",
+      "videos": 453,
+      "url": "https://www.youtube.com/playlist?list=PL9zVomW1kubplM37VBQ9FhLCj9RLxeFUX",
+      "language": "ar",
+      "description": "كورس رسم هندسي كامل بالعربي من الصفر للاحتراف، أهم مادة في أولى هندسة.",
+      "thumbnail": "https://i.ytimg.com/vi/lUtpxH2jH9c/hqdefault.jpg"
+    },
+    {
+      "id": "PLNL0hQ3P-fZacQLXhyCvRpLJdptgCICmA",
+      "title": "سلسلة شرح الرسم الهندسي من البداية للاحتراف",
+      "channel": "اشرف منصور",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الرسم الهندسي",
+      "videos": 177,
+      "url": "https://www.youtube.com/playlist?list=PLNL0hQ3P-fZacQLXhyCvRpLJdptgCICmA",
+      "language": "ar",
+      "description": "سلسلة شرح الرسم الهندسي بالعربي خطوة بخطوة مع تمارين المساقط.",
+      "thumbnail": "https://i.ytimg.com/vi/uJLE_BI3BSk/hqdefault.jpg"
+    },
+    {
+      "id": "PL9zVomW1kubowCFIlLH5-cdjE8mHOPJMY",
+      "title": "كورس الاتوكاد Autocad",
+      "channel": "هندساوي - Handasawy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "AutoCAD",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PL9zVomW1kubowCFIlLH5-cdjE8mHOPJMY",
+      "language": "ar",
+      "description": "كورس أوتوكاد بالعربي للأوامر الأساسية والرسم التنفيذي.",
+      "thumbnail": "https://i.ytimg.com/vi/0CVSRE4zJys/hqdefault.jpg"
+    },
+    {
+      "id": "PL970B66C256FA05E1",
+      "title": "AutoCAD Tutorials Full",
+      "channel": "CAD CAM Tutorials",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "AutoCAD",
+      "videos": 221,
+      "url": "https://www.youtube.com/playlist?list=PL970B66C256FA05E1",
+      "language": "en",
+      "description": "دروس أوتوكاد كاملة من البداية: رسم وتعديل وأبعاد وطباعة.",
+      "thumbnail": "https://i.ytimg.com/vi/uy2GvFwVJU4/hqdefault.jpg"
+    },
+    {
+      "id": "PLDN15nk5uLiD3MEUiqsYPnZOHcVu7um6_",
+      "title": "ENGINEERING DRAWING | ENGINEERING GRAPHICS | ITI DRAWING | BY TIKLE'S ACADEMY",
+      "channel": "TIKLE'S ACADEMY",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الرسم الهندسي",
+      "videos": 874,
+      "url": "https://www.youtube.com/playlist?list=PLDN15nk5uLiD3MEUiqsYPnZOHcVu7um6_",
+      "language": "en",
+      "description": "سلسلة الرسم الهندسي والمساقط بشرح تفصيلي مع حل مسائل.",
+      "thumbnail": "https://i.ytimg.com/vi/gp3oKSEnEFM/hqdefault.jpg"
+    },
+    {
+      "id": "PLywQASI2kjdJGurWNkyJ7il82_LB781dS",
+      "title": "Learn Solidworks Arabic || Solidworks Exercises",
+      "channel": "Hesham Ahmed",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 234,
+      "url": "https://www.youtube.com/playlist?list=PLywQASI2kjdJGurWNkyJ7il82_LB781dS",
+      "language": "ar",
+      "description": "تمارين سوليدووركس بالعربي لبناء الأجزاء والتجميعات عملياً.",
+      "thumbnail": "https://i.ytimg.com/vi/fzCHbA5xvik/hqdefault.jpg"
+    },
+    {
+      "id": "PLrOFa8sDv6jcp8E3ayUFZ4iNI8uuPjXHe",
+      "title": "SolidWorks Tutorial for Beginners",
+      "channel": "CAD CAM Tutorials",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 48,
+      "url": "https://www.youtube.com/playlist?list=PLrOFa8sDv6jcp8E3ayUFZ4iNI8uuPjXHe",
+      "language": "en",
+      "description": "سوليدووركس للمبتدئين: رسم الأجزاء والتجميع والإخراج.",
+      "thumbnail": "https://i.ytimg.com/vi/Ulttc_2p4DY/hqdefault.jpg"
+    },
+    {
+      "id": "PLzMIhOgu1Y5dcycGHHoZ1iwkjt13VG4jb",
+      "title": "SOLIDWORKS TUTORIALS - Free Step-By-Step for Students",
+      "channel": "Too Tall Toby",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "3D CAD (SolidWorks)",
+      "videos": 58,
+      "url": "https://www.youtube.com/playlist?list=PLzMIhOgu1Y5dcycGHHoZ1iwkjt13VG4jb",
+      "language": "en",
+      "description": "تمارين سوليدووركس قصيرة بمستويات صعوبة متدرجة، ممتازة للتدريب اليومي.",
+      "thumbnail": "https://i.ytimg.com/vi/eGixjF_VGoY/hqdefault.jpg"
+    },
+    {
+      "id": "PLxzIM06jyJCaUjp2pZsCcOyxaAIuLzqL-",
+      "title": "G-Code tutorials",
+      "channel": "Practical Machinist",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "CNC Technology",
+      "videos": 82,
+      "url": "https://www.youtube.com/playlist?list=PLxzIM06jyJCaUjp2pZsCcOyxaAIuLzqL-",
+      "language": "en",
+      "description": "دروس G-Code لفهم برمجة ماكينات CNC من مجلة Practical Machinist.",
+      "thumbnail": "https://i.ytimg.com/vi/JIXl0XeiE5E/hqdefault.jpg"
+    },
+    {
+      "id": "PL35sMcDwCf0iXK_K4H_m_V-8HbmI8MS55",
+      "title": "BASIC CNC PROGRAMMING FOR MILLING",
+      "channel": "Tom Stikkelman",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "CNC Technology",
+      "videos": 28,
+      "url": "https://www.youtube.com/playlist?list=PL35sMcDwCf0iXK_K4H_m_V-8HbmI8MS55",
+      "language": "en",
+      "description": "برمجة CNC للتفريز من الأساسيات: إحداثيات وأوامر G وM.",
+      "thumbnail": "https://i.ytimg.com/vi/-k9LVctI-94/hqdefault.jpg"
+    },
+    {
+      "id": "PL35sMcDwCf0iL-pMqxzclnKoLpCGShkI7",
+      "title": "CNC LATHE PROGRAMMING",
+      "channel": "Tom Stikkelman",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "CNC Technology",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PL35sMcDwCf0iL-pMqxzclnKoLpCGShkI7",
+      "language": "en",
+      "description": "برمجة CNC للمخرطة مع دورات ثابتة وأمثلة عملية.",
+      "thumbnail": "https://i.ytimg.com/vi/o9vXeH8lCjQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLz1GU4PnhLyZZPh3E7f1y0NPwf2U8GeCe",
+      "title": "FANUC CONTROL CNC BASICS & FUNDAMENTALS",
+      "channel": "Vijay Singh: CNC Trainer",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "CNC Technology",
+      "videos": 100,
+      "url": "https://www.youtube.com/playlist?list=PLz1GU4PnhLyZZPh3E7f1y0NPwf2U8GeCe",
+      "language": "en",
+      "description": "أساسيات CNC على تحكم FANUC مع شرح عملي للبرمجة والتشغيل.",
+      "thumbnail": "https://i.ytimg.com/vi/t_FpMsb3vXs/hqdefault.jpg"
+    },
+    {
+      "id": "PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx",
+      "title": "Modern Robotics, All Videos",
+      "channel": "Northwestern Robotics",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 97,
+      "url": "https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx",
+      "language": "en",
+      "description": "كورس Modern Robotics الكامل من نورث وسترن: حركية وديناميكا وتحكم.",
+      "thumbnail": "https://i.ytimg.com/vi/jVu-Hijns70/hqdefault.jpg"
+    },
+    {
+      "id": "PLggLP4f-rq038O-uUOUEuDlK2Wov-aLOl",
+      "title": "Embedded Computing and Mechatronics, All Videos",
+      "channel": "Northwestern Robotics",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 56,
+      "url": "https://www.youtube.com/playlist?list=PLggLP4f-rq038O-uUOUEuDlK2Wov-aLOl",
+      "language": "en",
+      "description": "الحوسبة المدمجة والميكاترونكس: متحكمات PIC32 وتطبيقات الروبوت.",
+      "thumbnail": "https://i.ytimg.com/vi/dNUD46sAQSU/hqdefault.jpg"
+    },
+    {
+      "id": "PLO89phzZmnHgTtr2uncyQN5hNMopUQa3e",
+      "title": "ROS2 Jazzy Jalisco Tutorials",
+      "channel": "Aleksandar Haber PhD",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 80,
+      "url": "https://www.youtube.com/playlist?list=PLO89phzZmnHgTtr2uncyQN5hNMopUQa3e",
+      "language": "en",
+      "description": "سلسلة ROS2 Jazzy لبناء وتشغيل أنظمة روبوت كاملة بالمحاكاة.",
+      "thumbnail": "https://i.ytimg.com/vi/0ngw95ao414/hqdefault.jpg"
+    },
+    {
+      "id": "PL4g1oAdmuCfqmYvURLzVFkMMUI7839biN",
+      "title": "الروبوتات للمبتدئين | أفضل دروس الروبوتات للمبتدئين",
+      "channel": "RootSaid - Robotics, Electronics & Technology",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 86,
+      "url": "https://www.youtube.com/playlist?list=PL4g1oAdmuCfqmYvURLzVFkMMUI7839biN",
+      "language": "ar",
+      "description": "دروس روبوتات للمبتدئين بالعربي: أردوينو وحساسات ومشاريع.",
+      "thumbnail": "https://i.ytimg.com/vi/pwwVOpXrazs/hqdefault.jpg"
+    },
+    {
+      "id": "PLyqSpQzTE6M_XM9cvjLLO_Azt1FkgPhpH",
+      "title": "Introduction to Robotics | IIT Madras",
+      "channel": "NPTEL-NOC IITM",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 43,
+      "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M_XM9cvjLLO_Azt1FkgPhpH",
+      "language": "en",
+      "description": "مقدمة في الروبوتات من IIT مدراس: حركية المفاصل والتحكم.",
+      "thumbnail": "https://i.ytimg.com/vi/P_PP76flZfw/hqdefault.jpg"
+    },
+    {
+      "id": "PLXDsvE7qtfNdt9oYEhJ_LMXDUGu6bH-L6",
+      "title": "Industrial Robotics and Automation Course",
+      "channel": "Arun Dayal Udai",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Robotics",
+      "videos": 53,
+      "url": "https://www.youtube.com/playlist?list=PLXDsvE7qtfNdt9oYEhJ_LMXDUGu6bH-L6",
+      "language": "en",
+      "description": "روبوتات صناعية وأتمتة: برمجة وتطبيقات في خطوط الإنتاج.",
+      "thumbnail": "https://i.ytimg.com/vi/McqDT1DMlh8/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ9fq9jcwARIFCmrpXE2rZuj",
+      "title": "Instrumentation",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 84,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ9fq9jcwARIFCmrpXE2rZuj",
+      "language": "en",
+      "description": "أجهزة القياس والتحكم: ضغط وحرارة ومستوى وتدفق مع مبادئ المعايرة.",
+      "thumbnail": "https://i.ytimg.com/vi/j4EOTerfyTY/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ9sGwe6X-36LoqMVWehTRi_",
+      "title": "Industrial Sensors | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ9sGwe6X-36LoqMVWehTRi_",
+      "language": "en",
+      "description": "الحساسات الصناعية وأنواعها وطريقة توصيلها بالـ PLC.",
+      "thumbnail": "https://i.ytimg.com/vi/_6fD0tFMtV0/hqdefault.jpg"
+    },
+    {
+      "id": "PLGYNH2i578MAr-X6BhOlm1n-kJmDqZjhL",
+      "title": "قسم/الحساسات sensors",
+      "channel": "هايل الايوبي",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 106,
+      "url": "https://www.youtube.com/playlist?list=PLGYNH2i578MAr-X6BhOlm1n-kJmDqZjhL",
+      "language": "ar",
+      "description": "قسم الحساسات بالعربي: أنواع الحساسات وطريقة عملها وتطبيقاتها.",
+      "thumbnail": "https://i.ytimg.com/vi/xmtvStGGtHk/hqdefault.jpg"
+    },
+    {
+      "id": "PLUQpHm_JtukJvSy1VciVGFcn3pO5wToWN",
+      "title": "Sensors and Applications",
+      "channel": "IIT Madras - BS in Electronic Systems",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 103,
+      "url": "https://www.youtube.com/playlist?list=PLUQpHm_JtukJvSy1VciVGFcn3pO5wToWN",
+      "language": "en",
+      "description": "كورس الحساسات وتطبيقاتها: مبادئ القياس وأنواع الحساسات والدوائر.",
+      "thumbnail": "https://i.ytimg.com/vi/SCwpE16qZ60/hqdefault.jpg"
+    },
+    {
+      "id": "PLL7liBDYa4YbQoajdkw7IWK_nH44yM88R",
+      "title": "EC302 - Electronic Measurement & Instrumentation",
+      "channel": "RGPV Official",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 129,
+      "url": "https://www.youtube.com/playlist?list=PLL7liBDYa4YbQoajdkw7IWK_nH44yM88R",
+      "language": "en",
+      "description": "قياس إلكتروني وأجهزة قياس: جسور القياس والأوسيلوسكوب ودقة القياس.",
+      "thumbnail": "https://i.ytimg.com/vi/ILi0gwWKpBI/hqdefault.jpg"
+    },
+    {
+      "id": "PLgMDNELGJ1CbufZjqWa8uoSlQWKqVwPN7",
+      "title": "Sensors and Actuators",
+      "channel": "NPTEL - Indian Institute of Science, Bengaluru",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الحساسات والمقاييس",
+      "videos": 68,
+      "url": "https://www.youtube.com/playlist?list=PLgMDNELGJ1CbufZjqWa8uoSlQWKqVwPN7",
+      "language": "en",
+      "description": "حساسات ومشغلات: فيزياء التحسس والتصنيع ودوائر الواجهة.",
+      "thumbnail": "https://i.ytimg.com/vi/nE1C4ghfvac/hqdefault.jpg"
+    },
+    {
+      "id": "PLGs0VKk2DiYyn0wN335MXpbi3PRJTMmex",
+      "title": "All New Arduino R4 WiFi LESSONS for Absolute Beginners",
+      "channel": "Paul McWhorter",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأنظمة المدمجة",
+      "videos": 100,
+      "url": "https://www.youtube.com/playlist?list=PLGs0VKk2DiYyn0wN335MXpbi3PRJTMmex",
+      "language": "en",
+      "description": "دروس أردوينو R4 من الصفر مع كود سطر بسطر ومشاريع.",
+      "thumbnail": "https://i.ytimg.com/vi/S66Iwhk2V7A/hqdefault.jpg"
+    },
+    {
+      "id": "PLVfOnriB1RjWT_fBzzqsrNaZRPnDgboNI",
+      "title": "STM32 Getting Started Tutorial",
+      "channel": "STM32World",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأنظمة المدمجة",
+      "videos": 125,
+      "url": "https://www.youtube.com/playlist?list=PLVfOnriB1RjWT_fBzzqsrNaZRPnDgboNI",
+      "language": "en",
+      "description": "البداية مع STM32: الإعداد وGPIO والمؤقتات والمقاطعات.",
+      "thumbnail": "https://i.ytimg.com/vi/EZqwBuRpdns/hqdefault.jpg"
+    },
+    {
+      "id": "PLgwJf8NK-2e55CdbY_WnY6pejPHoojCkJ",
+      "title": "AVR Microcontroller",
+      "channel": "Engineering Funda",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأنظمة المدمجة",
+      "videos": 91,
+      "url": "https://www.youtube.com/playlist?list=PLgwJf8NK-2e55CdbY_WnY6pejPHoojCkJ",
+      "language": "en",
+      "description": "متحكمات AVR بالتفصيل: الذاكرة والمنافذ والمقاطعات بلغة C.",
+      "thumbnail": "https://i.ytimg.com/vi/ExpV0wdnODo/hqdefault.jpg"
+    },
+    {
+      "id": "PLPFp2zIiTnxXjxS-tC0u6m5zuSSJ1NLFw",
+      "title": "سلسلة تعلم برمجة الأنظمة المدمجة والمتحكم الدقيق STM32 المعتمد على نواة ARM Cortex-M4",
+      "channel": "Ahmed Eldeeb",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأنظمة المدمجة",
+      "videos": 91,
+      "url": "https://www.youtube.com/playlist?list=PLPFp2zIiTnxXjxS-tC0u6m5zuSSJ1NLFw",
+      "language": "ar",
+      "description": "سلسلة أنظمة مدمجة وSTM32 بالعربي بشرح عملي من الصفر.",
+      "thumbnail": "https://i.ytimg.com/vi/scjT2yVA5tg/hqdefault.jpg"
+    },
+    {
+      "id": "PLww54WQ2wa5qRtjI3P34hnVtre8Ri9twl",
+      "title": "سلسلة Embedded Systems",
+      "channel": "Walid Issa",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأنظمة المدمجة",
+      "videos": 26,
+      "url": "https://www.youtube.com/playlist?list=PLww54WQ2wa5qRtjI3P34hnVtre8Ri9twl",
+      "language": "en",
+      "description": "حلقات قصيرة في الأنظمة المدمجة تشرح المفاهيم الأساسية بسرعة.",
+      "thumbnail": "https://i.ytimg.com/vi/NnnoIQWDzW4/hqdefault.jpg"
+    },
+    {
+      "id": "PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+      "title": "C Programming",
+      "channel": "Neso Academy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "C (مادة البرمجة)",
+      "videos": 169,
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+      "language": "en",
+      "description": "لغة C من الأساسيات: متغيرات ومؤشرات وهياكل وملفات.",
+      "thumbnail": "https://i.ytimg.com/vi/rLf3jnHxSmU/hqdefault.jpg"
+    },
+    {
+      "id": "PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L",
+      "title": "The C++ Programming Language",
+      "channel": "Mike Shah",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "C++ (مادة البرمجة)",
+      "videos": 257,
+      "url": "https://www.youtube.com/playlist?list=PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L",
+      "language": "en",
+      "description": "كورس C++ بمستوى جامعي يغطي اللغة القياسية والبرمجة الكائنية.",
+      "thumbnail": "https://i.ytimg.com/vi/LGOgNqkRMs0/hqdefault.jpg"
+    },
+    {
+      "id": "PLdo5W4Nhv31a8UcMN9-35ghv8qyFWD9_S",
+      "title": "Programming in C",
+      "channel": "Jenny's Lectures CS IT",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "C (مادة البرمجة)",
+      "videos": 150,
+      "url": "https://www.youtube.com/playlist?list=PLdo5W4Nhv31a8UcMN9-35ghv8qyFWD9_S",
+      "language": "en",
+      "description": "برمجة C بأسلوب محاضرات جامعية مع أمثلة وتمارين كثيرة.",
+      "thumbnail": "https://i.ytimg.com/vi/EjavYOFoJJ0/hqdefault.jpg"
+    },
+    {
+      "id": "PLGs0VKk2DiYzguDvh5xk2XoX9V1VKP5Hv",
+      "title": "Learn Python for Beginners",
+      "channel": "Paul McWhorter",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Python (مادة البرمجة)",
+      "videos": 110,
+      "url": "https://www.youtube.com/playlist?list=PLGs0VKk2DiYzguDvh5xk2XoX9V1VKP5Hv",
+      "language": "en",
+      "description": "بايثون للمبتدئين خطوة بخطوة مع مشاريع عملية.",
+      "thumbnail": "https://i.ytimg.com/vi/XCKWZAtKTnU/hqdefault.jpg"
+    },
+    {
+      "id": "PLRtfJqT1hc31ZP4tr3ijypE_0T-4PE_kZ",
+      "title": "تعلم لغة C من الصفر | c programming course",
+      "channel": "aymen hadouara",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "C (مادة البرمجة)",
+      "videos": 48,
+      "url": "https://www.youtube.com/playlist?list=PLRtfJqT1hc31ZP4tr3ijypE_0T-4PE_kZ",
+      "language": "ar",
+      "description": "تعلم لغة C من الصفر بالعربي مع تطبيق عملي لكل مفهوم.",
+      "thumbnail": "https://i.ytimg.com/vi/8lGYaQXeviM/hqdefault.jpg"
+    },
+    {
+      "id": "PLwX7DWU7qhoYnyKy5t_zke1w23Dy14M3I",
+      "title": "C Programming Language Tutorial - دورة تعلم لغة السي البرمجية (C)",
+      "channel": "عبد الله علوش Abdullah Aloush",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "C (مادة البرمجة)",
+      "videos": 81,
+      "url": "https://www.youtube.com/playlist?list=PLwX7DWU7qhoYnyKy5t_zke1w23Dy14M3I",
+      "language": "ar",
+      "description": "دورة لغة C بالعربي للمبتدئين، من المتغيرات للدوال والمؤشرات.",
+      "thumbnail": "https://i.ytimg.com/vi/9P9dlbV7enA/hqdefault.jpg"
+    },
+    {
+      "id": "PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs",
+      "title": "Mastering Python - تعلم بايثون",
+      "channel": "Elzero Web School",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "Python (مادة البرمجة)",
+      "videos": 152,
+      "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs",
+      "language": "ar",
+      "description": "كورس بايثون كامل بالعربي من الزيرو، من أشهر كورسات البرمجة للمبتدئين.",
+      "thumbnail": "https://i.ytimg.com/vi/mvZHDpCHphk/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ9SEN8jXvhycxAeFcmkjTNs",
+      "title": "Industrial Automation",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأتمتة الصناعية",
+      "videos": 172,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ9SEN8jXvhycxAeFcmkjTNs",
+      "language": "en",
+      "description": "أتمتة صناعية من الصفر: أجهزة التحكم والشبكات وتخطيط الأنظمة.",
+      "thumbnail": "https://i.ytimg.com/vi/rJvThzbMmHE/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ-Y5OYFbI6a5EJoYlDpDWNe",
+      "title": "Maintenance Automation | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأتمتة الصناعية",
+      "videos": 28,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ-Y5OYFbI6a5EJoYlDpDWNe",
+      "language": "en",
+      "description": "صيانة الأتمتة: الأعطال الشائعة وطرق التشخيص والصيانة الوقائية.",
+      "thumbnail": "https://i.ytimg.com/vi/0p8pAZMXIzo/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ_cntw7wm8NeCDdVcuex3Z1",
+      "title": "Industrial Networking | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأتمتة الصناعية",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ_cntw7wm8NeCDdVcuex3Z1",
+      "language": "en",
+      "description": "شبكات صناعية: Profibus وProfinet وEthernet داخل المصنع.",
+      "thumbnail": "https://i.ytimg.com/vi/ofvYvwBkGyY/hqdefault.jpg"
+    },
+    {
+      "id": "PLln3BHg93SQ_Qnb-Mf8c48zRGhgg_iiEQ",
+      "title": "Industrial IoT | RealPars",
+      "channel": "RealPars",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأتمتة الصناعية",
+      "videos": 19,
+      "url": "https://www.youtube.com/playlist?list=PLln3BHg93SQ_Qnb-Mf8c48zRGhgg_iiEQ",
+      "language": "en",
+      "description": "إنترنت الأشياء الصناعي: جمع بيانات المعدات وربطها بالأنظمة.",
+      "thumbnail": "https://i.ytimg.com/vi/w5_4kncWf4Q/hqdefault.jpg"
+    },
+    {
+      "id": "PLE8F9BF5CB1201D23",
+      "title": "Electrical - Industrial Automation and Control",
+      "channel": "nptelhrd",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الأتمتة الصناعية",
+      "videos": 40,
+      "url": "https://www.youtube.com/playlist?list=PLE8F9BF5CB1201D23",
+      "language": "en",
+      "description": "محاضرات جامعية في الأتمتة الصناعية والتحكم من NPTEL."
+    },
+    {
+      "id": "PLRqDfxcafc23LXGoItpkYMKtUdHaQwSDC",
+      "title": "Online Statics Course",
+      "channel": "Jeff Hanson",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "ميكانيكا هندسية (استاتيكا)",
+      "videos": 94,
+      "url": "https://www.youtube.com/playlist?list=PLRqDfxcafc23LXGoItpkYMKtUdHaQwSDC",
+      "language": "en",
+      "description": "استاتيكا كاملة: اتزان الأجسام والقوى والعزوم مع مسائل محلولة.",
+      "thumbnail": "https://i.ytimg.com/vi/Y1K6ds9Ds7Q/hqdefault.jpg"
+    },
+    {
+      "id": "PLRqDfxcafc21wlI3E56IkDmRJ-33apMjv",
+      "title": "Online Mechanics of Materials (Solids) Course",
+      "channel": "Jeff Hanson",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "مقاومة المواد",
+      "videos": 84,
+      "url": "https://www.youtube.com/playlist?list=PLRqDfxcafc21wlI3E56IkDmRJ-33apMjv",
+      "language": "en",
+      "description": "مقاومة المواد: إجهادات وانفعالات وانحناء وعزم مع تطبيقات.",
+      "thumbnail": "https://i.ytimg.com/vi/RkS8DjzvEvM/hqdefault.jpg"
+    },
+    {
+      "id": "PLOBajja3EcWKh2FzR0KiGQCKkpjN9FpLV",
+      "title": "Thermodynamics",
+      "channel": "Engineering Deciphered",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الديناميكا الحرارية",
+      "videos": 116,
+      "url": "https://www.youtube.com/playlist?list=PLOBajja3EcWKh2FzR0KiGQCKkpjN9FpLV",
+      "language": "en",
+      "description": "ديناميكا حرارية هندسية: القوانين الأولى والثانية والدورات.",
+      "thumbnail": "https://i.ytimg.com/vi/k14pcXCaCVU/hqdefault.jpg"
+    },
+    {
+      "id": "PLbMVogVj5nJRL8ZVcaoXG_Bbw2G3NX5N9",
+      "title": "Engineering Thermodynamics",
+      "channel": "nptelhrd",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "الديناميكا الحرارية",
+      "videos": 70,
+      "url": "https://www.youtube.com/playlist?list=PLbMVogVj5nJRL8ZVcaoXG_Bbw2G3NX5N9",
+      "language": "en",
+      "description": "محاضرات ديناميكا حرارية جامعية من NPTEL بمنهج كامل.",
+      "thumbnail": "https://i.ytimg.com/vi/z2eUCNHkxEA/hqdefault.jpg"
+    },
+    {
+      "id": "PL9zVomW1kubrsgbVwgkiHPxyZ7uDda5Y_",
+      "title": "استاتيكا - Statics - ميكانيكا هندسيه (Engineering mechanics)",
+      "channel": "هندساوي - Handasawy",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics"
+      ],
+      "subject": "ميكانيكا هندسية (استاتيكا)",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PL9zVomW1kubrsgbVwgkiHPxyZ7uDda5Y_",
+      "language": "ar",
+      "description": "استاتيكا بالعربي: شرح مبسط للقوى والاتزان مع أمثلة.",
+      "thumbnail": "https://i.ytimg.com/vi/1zC222BziUw/hqdefault.jpg"
+    },
+    {
+      "id": "PLW-bPXP2Mbg-Ui2OgxUUeOfogTCbbevJC",
+      "title": "Technical English (free)",
+      "channel": "Interspeech",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 119,
+      "url": "https://www.youtube.com/playlist?list=PLW-bPXP2Mbg-Ui2OgxUUeOfogTCbbevJC",
+      "language": "en",
+      "description": "إنجليزي تقني مجاني للمهندسين: مصطلحات وشروحات فنية.",
+      "thumbnail": "https://i.ytimg.com/vi/2Qz9rsmkEIU/hqdefault.jpg"
+    },
+    {
+      "id": "PLW-bPXP2Mbg82uBkU5XPCiZW6r7O7nkr7",
+      "title": "Technical English, English for Engineers.",
+      "channel": "Interspeech",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 108,
+      "url": "https://www.youtube.com/playlist?list=PLW-bPXP2Mbg82uBkU5XPCiZW6r7O7nkr7",
+      "language": "en",
+      "description": "إنجليزي للهندسة بمستويات متدرجة، مفيد للتقارير ومقابلات العمل.",
+      "thumbnail": "https://i.ytimg.com/vi/dqS-atGfsH4/hqdefault.jpg"
+    },
+    {
+      "id": "PLcetZ6gSk969oGvAI0e4_PgVnlGbm64bp",
+      "title": "English at Work",
+      "channel": "BBC Learning English",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 67,
+      "url": "https://www.youtube.com/playlist?list=PLcetZ6gSk969oGvAI0e4_PgVnlGbm64bp",
+      "language": "en",
+      "description": "إنجليزي بيئة العمل من BBC: محادثات ومواقف يومية.",
+      "thumbnail": "https://i.ytimg.com/vi/Aj-EnsvU5Q0/hqdefault.jpg"
+    },
+    {
+      "id": "PLzf4HHlsQFwIQUeZq_ykEVB6qZrTRnJZn",
+      "title": "Technical English for Engineers",
+      "channel": "Humanities and Social Sciences",
+      "dept": "mechatronics",
+      "departments": [
+        "mechatronics",
+        "hvac",
+        "autotronics"
+      ],
+      "subject": "انجليزي لكل الأقسام",
+      "videos": 38,
+      "url": "https://www.youtube.com/playlist?list=PLzf4HHlsQFwIQUeZq_ykEVB6qZrTRnJZn",
+      "language": "en",
+      "description": "إنجليزي تقني بأسلوب أكاديمي: كتابة تقنية وعرض ومصطلحات.",
+      "thumbnail": "https://i.ytimg.com/vi/xVFMmyROOo4/hqdefault.jpg"
+    },
+    {
+      "id": "PLZkcaRqI8fgGjFo4lQ7vSAOXebrGiqlRP",
+      "title": "التكييف المركزي/ تعلم التكييف/التطبيق العملي للتكييف من الموقع/طريقة التاسيس للتكييف / طرق تركيب الدكت ومجاري الهواء/شرح ترموستات جميع المكيفات /تبريد",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 647,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgGjFo4lQ7vSAOXebrGiqlRP",
+      "language": "ar",
+      "description": "مرجع عملي ضخم في التكييف المركزي: تصميم وتركيب وتشغيل من الموقع."
+    },
+    {
+      "id": "PLZkcaRqI8fgHY5pAkF608r68F3G733g4z",
+      "title": "كورس التكييف الاقوى و الاشمل مشروع سبلت دكت كونسيلد في الامارات تصميم دكت وحدات تكييف هاب حصر الكميات دراسة مخططات التكييف بالتفصيل مشروع عملي تطبيقي",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 160,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgHY5pAkF608r68F3G733g4z",
+      "language": "ar",
+      "description": "كورس مشروع سبلت ودكت كونسيلد خطوة بخطوة من التصميم للتنفيذ."
+    },
+    {
+      "id": "PLZkcaRqI8fgG8Am75nvr31kWIiF-75lAK",
+      "title": "الهاب HAP FROM CARRIER شرح تفصيلي مميز من تعلم تأثير مكونات البناء على حمل التكييف \\حساب الاحمال الحرارية \\ الحمل الحراري المحسوس و الكامن \\حجم المكيف",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 13,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgG8Am75nvr31kWIiF-75lAK",
+      "language": "ar",
+      "description": "شرح برنامج HAP من Carrier لحساب الأحمال الحرارية.",
+      "thumbnail": "https://i.ytimg.com/vi/g-MsuxyYijs/hqdefault.jpg"
+    },
+    {
+      "id": "PLZkcaRqI8fgHL76b278XAaMqvCEqSwEkx",
+      "title": "تصميم دكت تكييف الهواء و جرلات ومخارج الهواء فيلا سكنية في الامارات شرح تفصيلي يتناول جميع التفاصيل التي تهم مهندس التكييف",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgHL76b278XAaMqvCEqSwEkx",
+      "language": "ar",
+      "description": "تصميم دكت التكييف والجرلات ومخارج الهواء لفيلا سكنية.",
+      "thumbnail": "https://i.ytimg.com/vi/VLCXRITIlDc/hqdefault.jpg"
+    },
+    {
+      "id": "PLZkcaRqI8fgH0dJlzZ7TFLV23cO-qiJTb",
+      "title": "نظام VRF/VRV تعليمات التركيب مكيفات دايكن",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 36,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgH0dJlzZ7TFLV23cO-qiJTb",
+      "language": "ar",
+      "description": "تركيب أنظمة VRF/VRV من دايكن: تعليمات وتطبيق عملي.",
+      "thumbnail": "https://i.ytimg.com/vi/QvkUMLXhyGA/hqdefault.jpg"
+    },
+    {
+      "id": "PLZkcaRqI8fgEd1zQVsDZFgRF8-ZZpvopH",
+      "title": "كورس التكييف العملي شرح تنفيذ الاعمال تأسيس توريد و عزل دكت الهواء وتركيب الدكت ووحدات التكييف مكيفات كاريير المكسيكي معلومات تنفيذية هامة",
+      "channel": "HVAC ZOOM",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 14,
+      "url": "https://www.youtube.com/playlist?list=PLZkcaRqI8fgEd1zQVsDZFgRF8-ZZpvopH",
+      "language": "ar",
+      "description": "كورس تنفيذ أعمال التكييف: تأسيس وتوريد وعزل.",
+      "thumbnail": "https://i.ytimg.com/vi/hSfea2ZRAUQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLWqV9peQWXM9b5_39wWekJl9HfJvt8GOx",
+      "title": "صيانه التكييف",
+      "channel": "mido sharp صيانه التكييف",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 248,
+      "url": "https://www.youtube.com/playlist?list=PLWqV9peQWXM9b5_39wWekJl9HfJvt8GOx",
+      "language": "ar",
+      "description": "صيانة التكييف بالعربي: أعطال شائعة وإصلاح عملي على أجهزة حقيقية.",
+      "thumbnail": "https://i.ytimg.com/vi/Z-V3iwOgt0Q/hqdefault.jpg"
+    },
+    {
+      "id": "PLDSu1F_KYu6JZy1i2ww6rFLw5F4kSsZXc",
+      "title": "HVAC ❄️",
+      "channel": "Learning MEP",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 106,
+      "url": "https://www.youtube.com/playlist?list=PLDSu1F_KYu6JZy1i2ww6rFLw5F4kSsZXc",
+      "language": "ar",
+      "description": "كورس HVAC بالعربي يشرح الأنظمة والمكونات بالأمثلة العملية.",
+      "thumbnail": "https://i.ytimg.com/vi/WhnT1pIagOQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLDSu1F_KYu6JHUWYGqJxEje_649ZDV5KI",
+      "title": "VRF system ❄️",
+      "channel": "Learning MEP",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 148,
+      "url": "https://www.youtube.com/playlist?list=PLDSu1F_KYu6JHUWYGqJxEje_649ZDV5KI",
+      "language": "ar",
+      "description": "نظام VRF بالتفصيل: مكوناته وتركيبه وحساباته.",
+      "thumbnail": "https://i.ytimg.com/vi/WhnT1pIagOQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLDSu1F_KYu6IS1VEfi4d7ETTGD91nBv8C",
+      "title": "HVAC Maintenance 🔧",
+      "channel": "Learning MEP",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 23,
+      "url": "https://www.youtube.com/playlist?list=PLDSu1F_KYu6IS1VEfi4d7ETTGD91nBv8C",
+      "language": "ar",
+      "description": "صيانة أنظمة التكييف: أعمال دورية وتشخيص أعطال.",
+      "thumbnail": "https://i.ytimg.com/vi/-e4Njug-UqA/hqdefault.jpg"
+    },
+    {
+      "id": "PLxnHR5_D2ojx-DUdo5kuidu1_GBBpmAvT",
+      "title": "HVAC Technician Training Videos",
+      "channel": "AC Service Tech LLC",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 478,
+      "url": "https://www.youtube.com/playlist?list=PLxnHR5_D2ojx-DUdo5kuidu1_GBBpmAvT",
+      "language": "en",
+      "description": "مكتبة تدريب فنيي التكييف: تشخيص وإصلاح عملي بأسلوب فني محترف.",
+      "thumbnail": "https://i.ytimg.com/vi/a39Dj26Iq_o/hqdefault.jpg"
+    },
+    {
+      "id": "PLxnHR5_D2ojxubu9_ej-klywMskjAsuTX",
+      "title": "HVAC 101 Fundamentals",
+      "channel": "AC Service Tech LLC",
+      "dept": "hvac",
+      "departments": [
+        "hvac",
+        "mechatronics"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 413,
+      "url": "https://www.youtube.com/playlist?list=PLxnHR5_D2ojxubu9_ej-klywMskjAsuTX",
+      "language": "en",
+      "description": "أساسيات HVAC 101: دورة التبريد والمكونات والقياسات.",
+      "thumbnail": "https://i.ytimg.com/vi/FKyGuHKUNpo/hqdefault.jpg"
+    },
+    {
+      "id": "PLxnHR5_D2ojwVZS20PhYHsTDG2I-lsVEY",
+      "title": "HVAC Wiring Diagrams & Schematics",
+      "channel": "AC Service Tech LLC",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 27,
+      "url": "https://www.youtube.com/playlist?list=PLxnHR5_D2ojwVZS20PhYHsTDG2I-lsVEY",
+      "language": "en",
+      "description": "قراءة مخططات توصيل التكييف خطوة بخطوة.",
+      "thumbnail": "https://i.ytimg.com/vi/h24-n9kyw0w/hqdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKiPw_mH0slE9i6ta4oziUa1",
+      "title": "Chiller training",
+      "channel": "The Engineering Mindset",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 27,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKiPw_mH0slE9i6ta4oziUa1",
+      "language": "en",
+      "description": "تدريب على الشيلرات: دورة التبريد والتشغيل والأعطال.",
+      "thumbnail": "https://i.ytimg.com/vi/0rzQhSXVq60/hqdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKjXqjyhwbhxxBw3MB50t6cp",
+      "title": "HVAC training",
+      "channel": "The Engineering Mindset",
+      "dept": "hvac",
+      "departments": [
+        "hvac",
+        "mechatronics"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKjXqjyhwbhxxBw3MB50t6cp",
+      "language": "en",
+      "description": "أساسيات HVAC بشرح مرئي مبسط للأنظمة والمكونات.",
+      "thumbnail": "https://i.ytimg.com/vi/1cvFlBLo4u0/hqdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKjG8PAguA7WzyrgoGpi2SNC",
+      "title": "Refrigerants and HVAC",
+      "channel": "The Engineering Mindset",
+      "dept": "hvac",
+      "departments": [
+        "hvac",
+        "mechatronics"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 6,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKjG8PAguA7WzyrgoGpi2SNC",
+      "language": "en",
+      "description": "المبردات وأنواعها وخصائصها وتأثيرها على أداء الدورة.",
+      "thumbnail": "https://i.ytimg.com/vi/1OqgLcU2buQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLc7QlzR-srBgknwzlXjoESxNbzHQJ-TIq",
+      "title": "Learn HVAC HVACR Heating Ventalation Air Conditioning Refrigeration",
+      "channel": "Love2HVAC with Ty Branaman",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 200,
+      "url": "https://www.youtube.com/playlist?list=PLc7QlzR-srBgknwzlXjoESxNbzHQJ-TIq",
+      "language": "en",
+      "description": "كورس HVAC شامل للتسخين والتهوية والتكييف والتبريد.",
+      "thumbnail": "https://i.ytimg.com/vi/33nZXsOp2z8/hqdefault.jpg"
+    },
+    {
+      "id": "PLH6R3tp4lm-lmQXZeejZMG7unCCgAwk-4",
+      "title": "Mastering CO2 (R744) Transcritical Refrigeration: The Ultimate Training Guide For CO2 Refrigeration",
+      "channel": "Refrigeration Mentor",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 102,
+      "url": "https://www.youtube.com/playlist?list=PLH6R3tp4lm-lmQXZeejZMG7unCCgAwk-4",
+      "language": "en",
+      "description": "تبريد CO2 فوق الحرج: تصميم وتشغيل أنظمة R744.",
+      "thumbnail": "https://i.ytimg.com/vi/KH1ti4GI-Jk/hqdefault.jpg"
+    },
+    {
+      "id": "PLPVT2OT4uTMo9HPwmyjFgoAdfH5urYN9M",
+      "title": "hvac chiller maintenance training | chiller troubleshooting | chiller plant working animation | chiller all parts details | york chiller",
+      "channel": "Farman HVAC School",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 136,
+      "url": "https://www.youtube.com/playlist?list=PLPVT2OT4uTMo9HPwmyjFgoAdfH5urYN9M",
+      "language": "en",
+      "description": "صيانة الشيلرات وتشخيص أعطالها عملياً.",
+      "thumbnail": "https://i.ytimg.com/vi/geVpZ1yeE4U/hqdefault.jpg"
+    },
+    {
+      "id": "PLjmMtP2_3aVskC4vVQJBx40CfqHtWNiM5",
+      "title": "Compressor Diagnosis and Troubleshooting",
+      "channel": "HVAC School",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 18,
+      "url": "https://www.youtube.com/playlist?list=PLjmMtP2_3aVskC4vVQJBx40CfqHtWNiM5",
+      "language": "en",
+      "description": "تشخيص أعطال الضواغط واختبارها.",
+      "thumbnail": "https://i.ytimg.com/vi/vClBnw3m9hQ/hqdefault.jpg"
+    },
+    {
+      "id": "PLDxbvXqgNlWo",
+      "title": "Troubleshooting & Diagnostics",
+      "channel": "HVAC School",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 12,
+      "url": "https://www.youtube.com/playlist?list=PLDxbvXqgNlWo",
+      "language": "en",
+      "description": "تشخيص أعطال أنظمة التكييف بخطوات عملية.",
+      "thumbnail": "https://i.ytimg.com/vi/yQPoc8UYC0s/hqdefault.jpg"
+    },
+    {
+      "id": "PLVjetZt5xgenmO76adHwb2ctyeBIFKUus",
+      "title": "🔧 HVAC Tips for Technicians | Real-World Training from the Job Site",
+      "channel": "Taddy Digest",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 961,
+      "url": "https://www.youtube.com/playlist?list=PLVjetZt5xgenmO76adHwb2ctyeBIFKUus",
+      "language": "en",
+      "description": "نصائح وتدريب ميداني لفنيي التكييف من واقع الشغل.",
+      "thumbnail": "https://i.ytimg.com/vi/puwTkrYmQ7g/hqdefault.jpg"
+    },
+    {
+      "id": "PLc93XLwvZujbVLnYSPPS1wYFJwMKG6CQz",
+      "title": "HVAC",
+      "channel": "Zebra Learnings",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 91,
+      "url": "https://www.youtube.com/playlist?list=PLc93XLwvZujbVLnYSPPS1wYFJwMKG6CQz",
+      "language": "en",
+      "description": "كورس HVAC يغطي الأنظمة والتشغيل والصيانة.",
+      "thumbnail": "https://i.ytimg.com/vi/ASHRVx3tkDY/hqdefault.jpg"
+    },
+    {
+      "id": "PLj1JMZc1yAdpaiUBMabhBybuM6KDWgzRY",
+      "title": "تعلم كهرباء السيارات",
+      "channel": "شاهد وتعلم البديع",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 304,
+      "url": "https://www.youtube.com/playlist?list=PLj1JMZc1yAdpaiUBMabhBybuM6KDWgzRY",
+      "language": "ar",
+      "description": "تعلم كهرباء السيارات بالعربي من الأساسيات للدوائر والشحن.",
+      "thumbnail": "https://i.ytimg.com/vi/eRj4mYQZiQE/hqdefault.jpg"
+    },
+    {
+      "id": "PL3yGo4Ma6iq1ZpNipZi3eb4WwuyvKAhBh",
+      "title": "كورس هندسة السيارات",
+      "channel": "Heavy Raafat",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 93,
+      "url": "https://www.youtube.com/playlist?list=PL3yGo4Ma6iq1ZpNipZi3eb4WwuyvKAhBh",
+      "language": "ar",
+      "description": "كورس هندسة السيارات بالعربي: أنظمة السيارة ومكوناتها.",
+      "thumbnail": "https://i.ytimg.com/vi/mZRXhrkL7hw/hqdefault.jpg"
+    },
+    {
+      "id": "PL_Q9wOIFaRy2v9XqXtgN4oMGwyqFxt4wW",
+      "title": "مبرمجة السيارة",
+      "channel": "Mahdy Hussein",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 103,
+      "url": "https://www.youtube.com/playlist?list=PL_Q9wOIFaRy2v9XqXtgN4oMGwyqFxt4wW",
+      "language": "ar",
+      "description": "مبرمجة السيارة: شرح وحدة التحكم والبرمجة بالعربي.",
+      "thumbnail": "https://i.ytimg.com/vi/E0tMLWDDzTc/hqdefault.jpg"
+    },
+    {
+      "id": "PL8cQyyYhPiyEBaCMiy1w3eHA-DF_Pnmbf",
+      "title": "اصلاح سيارات",
+      "channel": "esam ibrahim",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 419,
+      "url": "https://www.youtube.com/playlist?list=PL8cQyyYhPiyEBaCMiy1w3eHA-DF_Pnmbf",
+      "language": "ar",
+      "description": "إصلاح السيارات: مكتبة فيديوهات عملية في الأعطال والإصلاح.",
+      "thumbnail": "https://i.ytimg.com/vi/AHbDk1AEvWM/hqdefault.jpg"
+    },
+    {
+      "id": "PLKAnyDS7tQ7Dm-0KdefC8R_9jgaBPprdb",
+      "title": "تكييف",
+      "channel": "yahia mahmoud",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تكييف السيارات",
+      "videos": 230,
+      "url": "https://www.youtube.com/playlist?list=PLKAnyDS7tQ7Dm-0KdefC8R_9jgaBPprdb",
+      "language": "ar",
+      "description": "تكييف السيارة: دائرة التبريد والشحن والإصلاح.",
+      "thumbnail": "https://i.ytimg.com/vi/nBlqKiWtgNs/hqdefault.jpg"
+    },
+    {
+      "id": "PL3yGo4Ma6iq25faCqqjs7v1iKjBIGrG1u",
+      "title": "المعدات الثقيلة و السيارات",
+      "channel": "Heavy Raafat",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 53,
+      "url": "https://www.youtube.com/playlist?list=PL3yGo4Ma6iq25faCqqjs7v1iKjBIGrG1u",
+      "language": "ar",
+      "description": "المعدات الثقيلة والسيارات: أنظمة ونقل حركة وصيانة.",
+      "thumbnail": "https://i.ytimg.com/vi/qxrYIWCAnl4/hqdefault.jpg"
+    },
+    {
+      "id": "PLAFYVCyenqco2yr65mNu24aiYT84-YBQy",
+      "title": "A/C and Cooling System Diagnosis and Repair",
+      "channel": "ScannerDanner",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تكييف السيارات",
+      "videos": 45,
+      "url": "https://www.youtube.com/playlist?list=PLAFYVCyenqco2yr65mNu24aiYT84-YBQy",
+      "language": "en",
+      "description": "تشخيص وإصلاح تكييف السيارة بمنهج فني عملي.",
+      "thumbnail": "https://i.ytimg.com/vi/xBuAQuWezMY/hqdefault.jpg"
+    },
+    {
+      "id": "PLAFYVCyenqcpZM-kQg5MUX0OvrIPSirz5",
+      "title": "Starting, Charging and Battery system problems",
+      "channel": "ScannerDanner",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 54,
+      "url": "https://www.youtube.com/playlist?list=PLAFYVCyenqcpZM-kQg5MUX0OvrIPSirz5",
+      "language": "en",
+      "description": "أعطال بدء التشغيل والشحن والبطارية خطوة بخطوة.",
+      "thumbnail": "https://i.ytimg.com/vi/oo1SRIFIkhs/hqdefault.jpg"
+    },
+    {
+      "id": "PLAFYVCyenqcoYm94zK0-EP0ICsGWj_ICs",
+      "title": "(Chapters 17, 18 and 19) Fuel Injector Testing",
+      "channel": "ScannerDanner",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 78,
+      "url": "https://www.youtube.com/playlist?list=PLAFYVCyenqcoYm94zK0-EP0ICsGWj_ICs",
+      "language": "en",
+      "description": "اختبار البخاخات وتحليل أسباب الأعطال.",
+      "thumbnail": "https://i.ytimg.com/vi/Rqtfrx-HeD0/hqdefault.jpg"
+    },
+    {
+      "id": "PLAFYVCyenqcoRt2bJPI4vcee2w_1Y3fkm",
+      "title": "Ford EEC-IV Systems Diagnosis and Repair",
+      "channel": "ScannerDanner",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 33,
+      "url": "https://www.youtube.com/playlist?list=PLAFYVCyenqcoRt2bJPI4vcee2w_1Y3fkm",
+      "language": "en",
+      "description": "تشخيص أنظمة Ford EEC-IV وإصلاحها.",
+      "thumbnail": "https://i.ytimg.com/vi/Zbqwt0cbBeY/hqdefault.jpg"
+    },
+    {
+      "id": "PLn83upqfJQssJ_N5aykW9QsZ6JLZarl9l",
+      "title": "Live Training",
+      "channel": "Snap-on Diagnostics",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 164,
+      "url": "https://www.youtube.com/playlist?list=PLn83upqfJQssJ_N5aykW9QsZ6JLZarl9l",
+      "language": "en",
+      "description": "جلسات تدريب من Snap-on على أجهزة الفحص والتشخيص.",
+      "thumbnail": "https://i.ytimg.com/vi/SBdNDxPakOA/hqdefault.jpg"
+    },
+    {
+      "id": "PLIn3FrDiB1lyNeEnGHxH_aTp7wAfkjb-p",
+      "title": "ASE L3 Exam Help - Light Duty Hybrid/Electric Vehicles",
+      "channel": "WeberAuto",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 85,
+      "url": "https://www.youtube.com/playlist?list=PLIn3FrDiB1lyNeEnGHxH_aTp7wAfkjb-p",
+      "language": "en",
+      "description": "السيارات الهجينة والكهربائية: بطاريات ومحركات وأنظمة.",
+      "thumbnail": "https://i.ytimg.com/vi/KrzT9n_IrW8/hqdefault.jpg"
+    },
+    {
+      "id": "PLtORLhHrZ-xQXupQhF_LM6_vwhfEK8Xxg",
+      "title": "Automotive Technician Course: ASE A1 Engine Repair",
+      "channel": "CollegeAutomotiveClasses",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 94,
+      "url": "https://www.youtube.com/playlist?list=PLtORLhHrZ-xQXupQhF_LM6_vwhfEK8Xxg",
+      "language": "en",
+      "description": "صيانة محرك السيارة حسب معيار ASE A1.",
+      "thumbnail": "https://i.ytimg.com/vi/Uu89IL4raDU/hqdefault.jpg"
+    },
+    {
+      "id": "PLtORLhHrZ-xR5wG8_0fYtk9rjmKdf-59j",
+      "title": "Automotive Technician Course: ASE A2 Automatic Transmission",
+      "channel": "CollegeAutomotiveClasses",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "نقل الحركة (الفيتيس)",
+      "videos": 53,
+      "url": "https://www.youtube.com/playlist?list=PLtORLhHrZ-xR5wG8_0fYtk9rjmKdf-59j",
+      "language": "en",
+      "description": "ناقل الحركة الأوتوماتيكي حسب معيار ASE A2.",
+      "thumbnail": "https://i.ytimg.com/vi/H-FcPvHmEFM/hqdefault.jpg"
+    },
+    {
+      "id": "PLyqSpQzTE6M9G2SNxKfsVEjcM9MlJau4F",
+      "title": "Fundamentals of Automotive Systems | IIT Madras",
+      "channel": "NPTEL-NOC IITM",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 74,
+      "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M9G2SNxKfsVEjcM9MlJau4F",
+      "language": "en",
+      "description": "أنظمة السيارات الأساسية من IIT مدراس بمستوى جامعي.",
+      "thumbnail": "https://i.ytimg.com/vi/H_RgFXjg-5s/hqdefault.jpg"
+    },
+    {
+      "id": "PLyqSpQzTE6M9spod-UH7Q69wQ3uRm5thr",
+      "title": "Fundamentals of Electric Vehicles: Technology & Economics",
+      "channel": "NPTEL-NOC IITM",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 77,
+      "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M9spod-UH7Q69wQ3uRm5thr",
+      "language": "en",
+      "description": "أساسيات السيارات الكهربائية: التقنية والاقتصاد.",
+      "thumbnail": "https://i.ytimg.com/vi/UgtjRob5qMg/hqdefault.jpg"
+    },
+    {
+      "id": "PLp6ek2hDcoNCROoQbG05xNfiBEY7492Vn",
+      "title": "EV - Vehicle Dynamics and Electric Motor Drives",
+      "channel": "NPTEL IIT Delhi",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 46,
+      "url": "https://www.youtube.com/playlist?list=PLp6ek2hDcoNCROoQbG05xNfiBEY7492Vn",
+      "language": "en",
+      "description": "ديناميكا المركبة الكهربائية ومحركات الدفع.",
+      "thumbnail": "https://i.ytimg.com/vi/L2HbpEMfryM/hqdefault.jpg"
+    },
+    {
+      "id": "PLn8PRpmsu08pYXwR-qihN6abrK3Io97NN",
+      "title": "Battery Management Systems",
+      "channel": "MATLAB",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 9,
+      "url": "https://www.youtube.com/playlist?list=PLn8PRpmsu08pYXwR-qihN6abrK3Io97NN",
+      "language": "en",
+      "description": "إدارة بطاريات السيارات الكهربائية باستخدام MATLAB.",
+      "thumbnail": "https://i.ytimg.com/vi/VcceRI7HObc/hqdefault.jpg"
+    },
+    {
+      "id": "PLCZB2YO2rTxIH8kAXX7fCYKZp1F_DJZEB",
+      "title": "Automatic Transmissions",
+      "channel": "siu automotive",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "نقل الحركة (الفيتيس)",
+      "videos": 62,
+      "url": "https://www.youtube.com/playlist?list=PLCZB2YO2rTxIH8kAXX7fCYKZp1F_DJZEB",
+      "language": "en",
+      "description": "ناقل الحركة الأوتوماتيكي: مكوناته وطريقة عمله.",
+      "thumbnail": "https://i.ytimg.com/vi/4I6J9Hhq-Ws/hqdefault.jpg"
+    },
+    {
+      "id": "PLGRuZTyR5zXL1cETpzJKWWOadzWB-taFA",
+      "title": "Automotive: MAF Sensor",
+      "channel": "Justin Bradley",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "حساسات السيارات",
+      "videos": 114,
+      "url": "https://www.youtube.com/playlist?list=PLGRuZTyR5zXL1cETpzJKWWOadzWB-taFA",
+      "language": "en",
+      "description": "حساس تدفق الهواء MAF: عمله وفحصه وإصلاحه.",
+      "thumbnail": "https://i.ytimg.com/vi/4M_XOTRMRmU/hqdefault.jpg"
+    },
+    {
+      "id": "PLWv9VM947MKiRM6XNyXWFNj4Petwas06q",
+      "title": "Automotive Engineering",
+      "channel": "The Engineering Mindset",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics",
+        "mechatronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 11,
+      "url": "https://www.youtube.com/playlist?list=PLWv9VM947MKiRM6XNyXWFNj4Petwas06q",
+      "language": "en",
+      "description": "هندسة السيارات بشرح مبسط للأنظمة الأساسية.",
+      "thumbnail": "https://i.ytimg.com/vi/VN4_asSBEKY/hqdefault.jpg"
+    },
+    {
+      "id": "PLYNxifSwVxLaC4binojGtLfrJIUfQv5rP",
+      "title": "كورس تبريد وتكييف",
+      "channel": "أحمد خفاجي رؤية أخري",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 76,
+      "url": "https://www.youtube.com/playlist?list=PLYNxifSwVxLaC4binojGtLfrJIUfQv5rP",
+      "language": "ar",
+      "description": "كورس تبريد وتكييف بالعربي يشرح الدورة والمكونات والصيانة من الأساسيات.",
+      "thumbnail": "https://i.ytimg.com/vi/fdLkXA_RVVU/hqdefault.jpg"
+    },
+    {
+      "id": "PLSk65P3GJH-_XnvTWvmlrWerfKV50C0Xm",
+      "title": "اصلاح وصيانه المكيفات",
+      "channel": "حاتم ابو حسن",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 328,
+      "url": "https://www.youtube.com/playlist?list=PLSk65P3GJH-_XnvTWvmlrWerfKV50C0Xm",
+      "language": "ar",
+      "description": "إصلاح وصيانة المكيفات بالعربي: أعطال وحلول عملية على أجهزة حقيقية.",
+      "thumbnail": "https://i.ytimg.com/vi/om8apqWIwm0/hqdefault.jpg"
+    },
+    {
+      "id": "PLTUjouO_A8LwN0ANgTKOTwCb7hHIGPKON",
+      "title": "دروس في التبريد والتكييف",
+      "channel": "ورشة صيانة التبريد والتكييف",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 66,
+      "url": "https://www.youtube.com/playlist?list=PLTUjouO_A8LwN0ANgTKOTwCb7hHIGPKON",
+      "language": "ar",
+      "description": "دروس في التبريد والتكييف من ورشة صيانة، شرح عملي من الشغل الميداني.",
+      "thumbnail": "https://i.ytimg.com/vi/6KqQ3M4uUFk/hqdefault.jpg"
+    },
+    {
+      "id": "PLHZQ1sxJZ4CU0kG7dbZEvVHxzKprN_XqQ",
+      "title": "شرح جميع اعطال التكييف / جميع اعطال المكيفات",
+      "channel": "صيانه التكييف ( محمد سعيد)",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 95,
+      "url": "https://www.youtube.com/playlist?list=PLHZQ1sxJZ4CU0kG7dbZEvVHxzKprN_XqQ",
+      "language": "ar",
+      "description": "شرح جميع أعطال التكييف وتشخيصها خطوة بخطوة بالعربي.",
+      "thumbnail": "https://i.ytimg.com/vi/3bCXfJvtEy4/hqdefault.jpg"
+    },
+    {
+      "id": "PLU53Q_tTJhunTa8EC9vHaKPJqEea3CCeY",
+      "title": "أتعلم صيانة التكييف المركزي والاسبليت والشباك",
+      "channel": "Senior Mechanical Engineer HVAC-MEP -Facility",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 39,
+      "url": "https://www.youtube.com/playlist?list=PLU53Q_tTJhunTa8EC9vHaKPJqEea3CCeY",
+      "language": "ar",
+      "description": "تعلم صيانة التكييف المركزي والاسبليت والشباك بالعربي.",
+      "thumbnail": "https://i.ytimg.com/vi/J-IoLl7w2V0/hqdefault.jpg"
+    },
+    {
+      "id": "PLVOBzFiHfLkbZpke3rMH-lovGRctT0Ybo",
+      "title": "دورة كنترول التكييف المركزي",
+      "channel": "عالم التكييف المركزي والشيلرات samir salah",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 31,
+      "url": "https://www.youtube.com/playlist?list=PLVOBzFiHfLkbZpke3rMH-lovGRctT0Ybo",
+      "language": "ar",
+      "description": "دورة كنترول التكييف المركزي: لوحات التحكم والحساسات والحمايات.",
+      "thumbnail": "https://i.ytimg.com/vi/yclV3sS8Tbs/hqdefault.jpg"
+    },
+    {
+      "id": "PLjSPRM4fS5Zv7EC6MYXtKS_znioHk-mdj",
+      "title": "صيانة التكييف الإسبلايت",
+      "channel": "عمار سرور",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 54,
+      "url": "https://www.youtube.com/playlist?list=PLjSPRM4fS5Zv7EC6MYXtKS_znioHk-mdj",
+      "language": "ar",
+      "description": "صيانة التكييف الإسبليت بالعربي: أعطال شائعة وإصلاحها.",
+      "thumbnail": "https://i.ytimg.com/vi/aLtYhDXqKk0/hqdefault.jpg"
+    },
+    {
+      "id": "PL8irGjOFRGhuR7JocBpi8P_I7JCLSL0Yi",
+      "title": "كورس تبريد وتكييف عملي",
+      "channel": "Mo'men Beshary",
+      "dept": "hvac",
+      "departments": [
+        "hvac"
+      ],
+      "subject": "التبريد والتكييف",
+      "videos": 30,
+      "url": "https://www.youtube.com/playlist?list=PL8irGjOFRGhuR7JocBpi8P_I7JCLSL0Yi",
+      "language": "ar",
+      "description": "كورس تبريد وتكييف عملي بالعربي خطوة بخطوة للمبتدئين.",
+      "thumbnail": "https://i.ytimg.com/vi/7M1lOjKWwN0/hqdefault.jpg"
+    },
+    {
+      "id": "PL_lI0tkHlr-sjlckKy-FE2_QIZpRjumCM",
+      "title": "تعلم كهرباء السيارات من الصفر الي الاحتراف",
+      "channel": "المهندس حسن اصلاح وصيانة السيارات",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 48,
+      "url": "https://www.youtube.com/playlist?list=PL_lI0tkHlr-sjlckKy-FE2_QIZpRjumCM",
+      "language": "ar",
+      "description": "تعلم كهرباء السيارات من الصفر للاحتراف بالعربي: دوائر وشحن وأعطال.",
+      "thumbnail": "https://i.ytimg.com/vi/Fs46NB8XupM/hqdefault.jpg"
+    },
+    {
+      "id": "PLUFfUjYY9BhAeBLnwk1cQBIIn70sHkAgH",
+      "title": "تشخيص اعطال السيارات",
+      "channel": "AM ZO",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 58,
+      "url": "https://www.youtube.com/playlist?list=PLUFfUjYY9BhAeBLnwk1cQBIIn70sHkAgH",
+      "language": "ar",
+      "description": "تشخيص أعطال السيارات بالعربي بأسلوب عملي على أجهزة حقيقية.",
+      "thumbnail": "https://i.ytimg.com/vi/WywyWbFrkjs/hqdefault.jpg"
+    },
+    {
+      "id": "PLuM6YHtH1yNjWiIYH4yMPRiAQeBUHi_fm",
+      "title": "سلسلة شرح أكواد أعطال السيارة، من P0001 الى P0400",
+      "channel": "ابو جهاد لصيانة السيارات",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 122,
+      "url": "https://www.youtube.com/playlist?list=PLuM6YHtH1yNjWiIYH4yMPRiAQeBUHi_fm",
+      "language": "ar",
+      "description": "سلسلة أكواد أعطال السيارة DTC من P0001 إلى P0400 بشرح كل كود.",
+      "thumbnail": "https://i.ytimg.com/vi/3h9FKz9mEt4/hqdefault.jpg"
+    },
+    {
+      "id": "PLVdrA5GQ2Stte52ym62vYjbh9t6NPg0oc",
+      "title": "اساسيات كهرباء السيارات",
+      "channel": "الورشة الفنية لكهرباء السيارات",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 27,
+      "url": "https://www.youtube.com/playlist?list=PLVdrA5GQ2Stte52ym62vYjbh9t6NPg0oc",
+      "language": "ar",
+      "description": "أساسيات كهرباء السيارات بالعربي: بطارية وشحن ودوائر كهربائية.",
+      "thumbnail": "https://i.ytimg.com/vi/Bqz-tczs4Us/hqdefault.jpg"
+    },
+    {
+      "id": "PLL_RdW_qQMO1MAY3bRwaB1no0wJsPjlWo",
+      "title": "كورس استخدام اجهزة تشخيص الاعطال",
+      "channel": "Taha Saif  ( طه سيف )",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "تشخيص الأعطال وأجهزة الفحص",
+      "videos": 17,
+      "url": "https://www.youtube.com/playlist?list=PLL_RdW_qQMO1MAY3bRwaB1no0wJsPjlWo",
+      "language": "ar",
+      "description": "كورس استخدام أجهزة تشخيص الأعطال بالعربي خطوة بخطوة.",
+      "thumbnail": "https://i.ytimg.com/vi/0xxCVG9EyCY/hqdefault.jpg"
+    },
+    {
+      "id": "PLtA0NrvLt8aeoFkiLbWknhq9ht47fsrBq",
+      "title": "تعليم صيانة سيارات الهايبرد",
+      "channel": "Yousef Alharbi",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 29,
+      "url": "https://www.youtube.com/playlist?list=PLtA0NrvLt8aeoFkiLbWknhq9ht47fsrBq",
+      "language": "ar",
+      "description": "صيانة سيارات الهايبرد بالعربي: بطاريات وأنظمة كهربائية.",
+      "thumbnail": "https://i.ytimg.com/vi/XakC8l08PkI/hqdefault.jpg"
+    },
+    {
+      "id": "PLMtQXpCnjn7EpsuwR9JWuav_PaJ55PU_D",
+      "title": "تعلم برمجة سيارات",
+      "channel": "Soltan Mhisen",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "كهرباء السيارات",
+      "videos": 32,
+      "url": "https://www.youtube.com/playlist?list=PLMtQXpCnjn7EpsuwR9JWuav_PaJ55PU_D",
+      "language": "ar",
+      "description": "تعلم برمجة السيارات بالعربي: مفاتيح وريموتات ووحدات تحكم.",
+      "thumbnail": "https://i.ytimg.com/vi/IvUxgXN_zqg/hqdefault.jpg"
+    },
+    {
+      "id": "PLk8xVhY8bjB9d__OQ_jFkCHxxfy86VoW-",
+      "title": "تعليم ميكانيكا السيارات للمبتدئين",
+      "channel": "چون صموئيل - JOHN SAMUEL",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 72,
+      "url": "https://www.youtube.com/playlist?list=PLk8xVhY8bjB9d__OQ_jFkCHxxfy86VoW-",
+      "language": "ar",
+      "description": "تعليم ميكانيكا السيارات للمبتدئين بالعربي: محرك ونقل حركة.",
+      "thumbnail": "https://i.ytimg.com/vi/41esTA9H9iY/hqdefault.jpg"
+    },
+    {
+      "id": "PLkh89RTGU746j5dYeoyts08mqGLVQnC7R",
+      "title": "دورة ميكانيكا و كهرباء السيارات",
+      "channel": "Engosoft Global",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 20,
+      "url": "https://www.youtube.com/playlist?list=PLkh89RTGU746j5dYeoyts08mqGLVQnC7R",
+      "language": "ar",
+      "description": "دورة ميكانيكا وكهرباء السيارات بالعربي من Engosoft.",
+      "thumbnail": "https://i.ytimg.com/vi/5XTPZttCLF4/hqdefault.jpg"
+    },
+    {
+      "id": "PLdvi_tNgbNCC-w0hbVJQ89dgU2fpvYhyF",
+      "title": "دورة السيارات الكهربائية للمبتدئين - تعلّم كيف تعمل السيارات الكهربائية خطوة بخطوة | تعلم كل ما تحتاجه لتصبح خبيرًا في المركبات الكهربائية",
+      "channel": "عالم الكهرباء",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "السيارات الكهربائية",
+      "videos": 10,
+      "url": "https://www.youtube.com/playlist?list=PLdvi_tNgbNCC-w0hbVJQ89dgU2fpvYhyF",
+      "language": "ar",
+      "description": "دورة السيارات الكهربائية للمبتدئين بالعربي: كيف تعمل ومكوناتها.",
+      "thumbnail": "https://i.ytimg.com/vi/kfqIxfQkQE8/hqdefault.jpg"
+    },
+    {
+      "id": "PLO9UZYo4AP9WOeCIxttboPma-RP4hhzId",
+      "title": "كورس ميكانيكا السيارات من الألف للياء",
+      "channel": "Elgendy Autotronics Center",
+      "dept": "autotronics",
+      "departments": [
+        "autotronics"
+      ],
+      "subject": "ميكانيكا السيارات",
+      "videos": 16,
+      "url": "https://www.youtube.com/playlist?list=PLO9UZYo4AP9WOeCIxttboPma-RP4hhzId",
+      "language": "ar",
+      "description": "كورس ميكانيكا السيارات من الألف للياء بالعربي.",
+      "thumbnail": "https://i.ytimg.com/vi/XNt1MlXO1Gk/hqdefault.jpg"
     }
   ],
   "skipped": [
