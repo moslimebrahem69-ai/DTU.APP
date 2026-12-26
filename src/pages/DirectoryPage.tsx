@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpLeft, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
+import { ArrowUpLeft, Globe, MapPin, MessageCircle, Phone, Search, Store, X } from 'lucide-react';
 import raw from '../data/directory.json';
 import { countLabel, longDate } from '../lib/projects';
 import { Stagger } from '../components/Common/Stagger';
@@ -52,22 +52,41 @@ function EntryCard({ item }: { item: Entry }) {
   const phone = item.phones[0];
   // العنوان الكامل هو اللي بيتقرأ في التليفون، فسطر المكان مبيقولش نفس الحاجة مرتين
   const address = item.address?.trim() ?? '';
-  const areaInAddress = !!item.area && !!address && address.includes(item.area);
-  const cityInAddress = !!item.city && !!address && address.includes(item.city);
-  const place = [
-    areaInAddress ? '' : item.area,
-    cityInAddress ? '' : item.city,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-  const showAddress = !!address && address !== item.area;
+  const area = item.area?.trim() ?? '';
+  const city = item.city?.trim() ?? '';
+  const governorate = item.governorate?.trim() ?? '';
+  const online = city.includes('أونلاين');
+  /* فيه شارع ولا لأ؟ بنشيل المدينة والمحافظة من العنوان؛ لو مفيش حاجة باقية
+     يبقى العنوان ده اسم المكان بس. ساعتها بنقول المدينة لوحدها، ومش بنحط
+     سطر عنوان ناقص شكله عنوان اتقطع. */
+  const remainder = address
+    .replace(city, ' ')
+    .replace(governorate, ' ')
+    .replace(/[،,\-–—]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const hasStreet = remainder.length > 0;
+  const areaInAddress = !!area && !!address && address.includes(area);
+  const cityInAddress = !!city && !!address && address.includes(city);
+  const place = hasStreet
+    ? [areaInAddress || area === city ? '' : area, cityInAddress ? '' : city].filter(Boolean).join(' · ')
+    : city;
+  const showAddress = hasStreet && !!address && address !== area;
+  /* زرار الخريطة: لو فيه شارع بنستخدم لينك المورد زي ما هو، ولو مفيش شارع
+     فبنبحث بالاسم والمدينة بدل ما نشاور على نقطة إحنا مش عارفينها. */
+  /* الخدمة الأونلاين ملهاش مكان نروحه، فبنعرض علامة كرة أرضية بدل الدبوس
+     ومفيش زرار خريطة أصلًا. */
+  const PlaceIcon = online ? Globe : MapPin;
+  const mapHref = hasStreet && item.map
+    ? item.map
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(online ? item.name : `${item.name} ${city}`)}`;
   return (
     <div className="rounded-2xl border border-hair bg-card p-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="text-title font-bold leading-snug text-ink">{item.name}</h3>
           <div className="mt-0.5 flex items-start gap-1 text-label text-sub">
-            <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-muted-ink" />
+            <PlaceIcon className="mt-0.5 h-3 w-3 shrink-0 text-muted-ink" />
             <span className="min-w-0 break-words">
               {place && <span className="block">{place}</span>}
               {showAddress && (
@@ -115,6 +134,18 @@ function EntryCard({ item }: { item: Entry }) {
           >
             <ArrowUpLeft className="h-3 w-3" />
             الموقع
+          </a>
+        )}
+        {!online && (
+          <a
+            href={mapHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`افتح مكان ${item.name} على الخريطة`}
+            title="الخريطة"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-hair text-muted-ink hover:border-brand/40 hover:text-ink"
+          >
+            <MapPin className="h-3.5 w-3.5" />
           </a>
         )}
       </div>
