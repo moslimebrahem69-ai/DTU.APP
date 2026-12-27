@@ -541,7 +541,7 @@ export function Hinkish() {
           className={`block w-auto select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
           style={{
             height: SPRITE_H,
-            pointerEvents: 'auto',
+            pointerEvents: visible ? 'auto' : 'none',
             touchAction: 'none',
             transform: facing === 1 ? 'scaleX(1)' : 'scaleX(-1)',
             filter: dragging ? 'drop-shadow(0 6px 10px rgba(0,0,0,0.18))' : undefined,
