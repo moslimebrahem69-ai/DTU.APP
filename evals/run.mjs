@@ -11,6 +11,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const BASE = (process.env.EVAL_BASE || 'https://dtu-app.vercel.app').replace(/\/+$/, '');
 const LIMIT = Number(process.env.EVAL_LIMIT || 0);
+const OFFSET = Number(process.env.EVAL_OFFSET || 0);
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY || 4);
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -136,7 +137,7 @@ function pct(x) {
 }
 
 const all = JSON.parse(await readFile(new URL('./questions.json', import.meta.url), 'utf8'));
-const items = LIMIT ? all.slice(0, LIMIT) : all;
+const items = LIMIT ? all.slice(OFFSET, OFFSET + LIMIT) : all.slice(OFFSET);
 
 console.log(`Running ${items.length} questions against ${BASE} …`);
 const started = Date.now();
@@ -208,5 +209,6 @@ if (misses.length) {
   }
 }
 
-await writeFile(new URL('./last-run.json', import.meta.url), JSON.stringify({ summary, results }, null, 1), 'utf8');
-console.log(`\nالتفاصيل في evals/last-run.json — الزمن ${(summary.duration_ms / 1000).toFixed(1)}s`);
+const out = OFFSET || LIMIT ? `./last-run-${OFFSET}-${items.length}.json` : './last-run.json';
+await writeFile(new URL(out, import.meta.url), JSON.stringify({ summary, results }, null, 1), 'utf8');
+console.log(`\nالتفاصيل في evals/${out.replace('./','')} — الزمن ${(summary.duration_ms / 1000).toFixed(1)}s`);

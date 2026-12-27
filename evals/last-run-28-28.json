@@ -1,0 +1,719 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:06:16.816Z",
+  "questions": 28,
+  "answered": 27,
+  "failed": 1,
+  "accuracy": 0.75,
+  "groundedness": 0.761883541295306,
+  "source_attribution": 0.7142857142857143,
+  "retrieval_relevance": 0.85,
+  "hallucination_rate": 0.42857142857142855,
+  "context_retention": null,
+  "clarity": 0.9642857142857143,
+  "correct_abstention": null,
+  "false_refusal": 0.07142857142857142,
+  "by_type": {
+   "dialect": {
+    "n": 2,
+    "accuracy": 0.5
+   },
+   "typo": {
+    "n": 10,
+    "accuracy": 0.9
+   },
+   "ambiguous": {
+    "n": 8,
+    "accuracy": 0.625
+   },
+   "two-sources": {
+    "n": 8,
+    "accuracy": 0.75
+   }
+  },
+  "duration_ms": 68617
+ },
+ "results": [
+  {
+   "id": "di029",
+   "type": "dialect",
+   "q": "مصاريف السويدي في السنة كام جنيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private",
+    "uni-fees",
+    "uni-not-published",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة السويدي التكنولوجية (SUTech) للسنة الدراسية 2026/2027 بتتراوح حسب البرنامج المختار كالتالي:\n\n- **154 ألف جنيه** في السنة لبرامج: Computer Science، AI & Data Science، Network & Cyber Security، Electrical & Electronic، وIT.\n- **160 ألف جنيه** في السنة لبرامج: Energy Engineering وGame Development.\n- **140 ألف جنيه** في السنة لبرنامج: Smart Water Management.\n- **132 ألف جنيه** في السنة لب",
+   "ms": 1277,
+   "error": null
+  },
+  {
+   "id": "di030",
+   "type": "dialect",
+   "q": "لو جبت مجموع قليل أعمل ايه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "تنسيق"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "uni-nctu",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "لو مجموعك قليل، متقلقش قدامك كذا فرصة واختيار كويس:\n\n- **التنسيق التكميلي:** بيفتح في فترات معينة بعد المراحل الأساسية، وبيقدم فرص للالتحاق بالكليات اللي لسه فيها أماكن شاغرة (زي الجامعات التكنولوجية اللي بتقبل مجموع نسب أقل حسب كل مسار).\n- **الجامعات التكنولوجية:** فيها مسارات مختلفة (ثانوية عامة علمي وأدبي، ودبلومات فنية) وبتقبل مجاميع بتبدأ من الحدود الدنيا الخاصة بالتنسيق التكميلي لكل جامعة.\n-",
+   "ms": 2031,
+   "error": null
+  },
+  {
+   "id": "ty031",
+   "type": "typo",
+   "q": "مصاريف جامعه الدلتى التكنولوجيه كام",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "uni-not-published"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة الدلتا التكنولوجية الحكومية للعام الدراسي 2026/2027 هي:\n- **15,000 جنيه** في السنة للفرقة الأولى والثانية.\n- **20,000 جنيه** في السنة للفرقة الثالثة والرابعة.\n\nالمصدر: لائحة المصاريف 2026/2027",
+   "ms": 768,
+   "error": null
+  },
+  {
+   "id": "ty032",
+   "type": "typo",
+   "q": "برامج جامعة بنى سويف التكنولوجيه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu",
+    "uni-legal",
+    "uni-tansik-numbers",
+    "uni-law72"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج الكلية المصرية الكورية لتكنولوجيا الصناعة والطاقة بجامعة بني سويف التكنولوجية هي:\n\n- ميكاترونكس\n- أوتوترونكس\n- تسويق خدمات مالية وتأمينية\n- تكنولوجيا المعلومات\n- تبريد وتكييف\n- طاقة متجددة\n- تحكم في العمليات الصناعية\n- سكة حديد\n- أطراف صناعية وأجهزة تقويمية\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 777,
+   "error": null
+  },
+  {
+   "id": "ty033",
+   "type": "typo",
+   "q": "الحد الادنا لتنسيق جامعة طيبه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "87"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-taiba",
+    "uni-tansik-numbers",
+    "tansik-geography",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "الحد الأدنى للقبول في التنسيق التكميلي لجامعة طيبة التكنولوجية حسب المسارات المختلفة جاء كالتالي:\n- الثانوية الصناعية (تطبيقية): ٨٧٪\n- علمي علوم: ٥٨.٩٢٪\n- علمي رياضة: ٥٥.٩٤٪\n- دبلوم فني صناعي: ٨٥.٧١٪\n- دبلوم زراعي: ٨٦٪\n- دبلوم فندقة: ٨٥.٨٣٪\n- أدبي: ٥٠٪\n- دبلوم تجاري: ٨٥.٧٢٪\n\nخد بالك إن الأرقام دي خاصة بتنسيق العام الدراسي 2026/2027 وممكن تتغير من سنة للثانية.\n\nالمصدر: منصة التنسيق التكميلي 2026/20",
+   "ms": 884,
+   "error": null
+  },
+  {
+   "id": "ty034",
+   "type": "typo",
+   "q": "جمعية ساكسونى مصرا المصارىف",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "66",
+    "71.5"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private-saxony",
+    "uni-fees"
+   ],
+   "answerNumbers": 9,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة ساكسوني مصر (SEU) بتختلف حسب البرنامج الدراسي في السنة (لائحة 2026/2027):\n\n- **تكنولوجيا التمريض (Nursing):** 66,000 جنيه في السنة.\n- **إدارة الفنادق (Hotel Management):** 70,000 جنيه في السنة.\n- **اللوجستيات (Logistics) وميكاترونكس السيارات (Automotive Mechatronics):** 71,500 جنيه في السنة لكل برنامج.\n- **إدارة الرياضة (Sports Management):** 77,000 جنيه في السنة.\n- **الصحة العامة (Pu",
+   "ms": 1015,
+   "error": null
+  },
+  {
+   "id": "ty035",
+   "type": "typo",
+   "q": "الكليه المصريه الكوريه ببنى سويف",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "الكلية المصرية الكورية لتكنولوجيا الصناعة والطاقة تابعة لجامعة بني سويف التكنولوجية.\n\n**أهم المعلومات عنها:**\n- **المقر:** بني سويف (شرق)، الحي الأول، شارع النرجس أمام جامعة النهضة.\n- **البرامج المتاحة:** ميكاترونكس، أوتوترونكس، تسويق خدمات مالية وتأمينية، تكنولوجيا المعلومات، تبريد وتكييف، طاقة متجددة، تحكم في العمليات الصناعية، سكة حديد، وأطراف صناعية وأجهزة تقويمية.\n- **طبيعة الدراسة:** تعتمد ع",
+   "ms": 1010,
+   "error": null
+  },
+  {
+   "id": "ty036",
+   "type": "typo",
+   "q": "نضام الدراسه 2+2",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "دبلوم",
+    "بكالوريوس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بيك يا بطل! نظام الـ **2+2** في الجامعات التكنولوجية الحكومية ماشي بالشكل ده:\n\n* **أول سنتين:** بتدرسهم وبتتخرج بـ «الدبلوم المهني في التكنولوجيا»، وتقدر تكتفي بيهم وتنزلع سوق العمل.\n* **السنة الثالثة والرابعة:** بتكملهم عشان تاخد «البكالوريوس المهني في التكنولوجيا»، بشرط إنك تنجح في أول سنتين وتجيب تقدير **«جيد»** على الأقل عشان تقدر تنتقل للمرحلة دي.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 915,
+   "error": null
+  },
+  {
+   "id": "ty037",
+   "type": "typo",
+   "q": "جامعه برج العرب التكنلوجيه برامجها",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "غزل",
+    "رعاية صحية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-borg",
+    "uni-tansik-numbers",
+    "work-market-note"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة برج العرب التكنولوجية (حسب المتاح في كلية الصناعة والطاقة وكلية العلوم الصحية التطبيقية) هي:\n\n- **كلية الصناعة والطاقة:** معلومات، تصنيع غذائي، زراعة متكاملة، سكك حديد ونقل حديث، غزل ونسيج.\n- **كلية العلوم الصحية التطبيقية:** إنتاج دوائي، تركيبات أسنان، معلوماتية صحية، رعاية صحية.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 742,
+   "error": null
+  },
+  {
+   "id": "ty038",
+   "type": "typo",
+   "q": "مصروفات جامعه السويدى للتكنولوجيا",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private",
+    "uni-private-sewedy-admission",
+    "uni-fees"
+   ],
+   "answerNumbers": 15,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصروفات جامعة السويدي التكنولوجية (SUTech) للعام الدراسي 2026/2027 بتختلف حسب البرنامج، ودي التفاصيل:\n\n- **154 ألف جنيه في السنة:** لبرامج (Computer Science، AI & Data Science، Network & Cyber Security، Electrical & Electronic، IT).\n- **160 ألف جنيه في السنة:** لبرامج (Energy Engineering، Game Development).\n- **140 ألف جنيه في السنة:** لبرنامج (Smart Water Management).\n- **132 ألف جنيه في السنة:**",
+   "ms": 1105,
+   "error": null
+  },
+  {
+   "id": "ty039",
+   "type": "typo",
+   "q": "التنسيق التكميلى للجامعات التكنولوجيه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تكميلي",
+    "تنسيق"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "tansik-how",
+    "uni-system",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 44,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أرقام التنسيق التكميلي للجامعات التكنولوجية (حسب منصة التنسيق التكميلي):\n\n- **جامعة الدلتا:** تطبيقية ٩٠.٥٧٪ · علمي رياضة ٦٠.٦٣٪\n- **القاهرة الجديدة:** تطبيقية ٩٢.٨٦٪ · علمي علوم ٦٢.٨١٪ · علمي رياضة ٦٢.٨١٪\n- **بني سويف:** علمي رياضة ٥٩.٣٨٪ · مدارس Co-op ٧٦.٨٣٪\n- **برج العرب:** تطبيقية ٩١.٥٧٪ · علمي علوم ٦٠.٧٨٪ · علمي رياضة ٦١.٠٩٪ · دبلوم زراعي ٥٢.٩١٪\n- **شرق بورسعيد:** تطبيقية ٨٩.٨٦٪ · علمي علوم ٦",
+   "ms": 1581,
+   "error": null
+  },
+  {
+   "id": "ty040",
+   "type": "typo",
+   "q": "كليات جامعه اسيوط الجديده التكنلوجيه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "أجهزة كهربائية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-assiut-new",
+    "uni-tansik-numbers",
+    "app-drive-feed",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة أسيوط الجديدة التكنولوجية فيها كليتين رئيسيتين، وهما:\n\n1. **كلية الصناعة والطاقة**: وبتضم برامج زي: معلومات، تصنيع غذائي، أجهزة كهربائية وإلكترونية، شبكات نقل وتوزيع الكهرباء.\n2. **كلية العلوم الصحية التطبيقية**: وبتضم برامج زي: تركيبات أسنان، إنتاج دوائي، معلوماتية صحية.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 748,
+   "error": null
+  },
+  {
+   "id": "am041",
+   "type": "ambiguous",
+   "q": "المصاريف كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "uni-not-published"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تقصد مصاريف أنهي جامعة أو فرع؟ (زي الجامعات التكنولوجية الحكومية، ولا جامعة السويدي، ولا ساكسوني؟)",
+   "ms": 539,
+   "error": null
+  },
+  {
+   "id": "am042",
+   "type": "ambiguous",
+   "q": "الحد الأدنى كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "tansik-geography",
+    "tansik-transfer",
+    "tansik-how"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "سؤالك محتاج توضيح أكتر شوية: قصدك الحد الأدنى لكلية إيه أو في أي جامعة للسنة دي (2026/2027)؟",
+   "ms": 993,
+   "error": null
+  },
+  {
+   "id": "am043",
+   "type": "ambiguous",
+   "q": "البرامج إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "علشان أجيب لك الإجابة المظبوطة، قصدك البرامج المتاحة في **جامعة الدلتا التكنولوجية** (كلية تكنولوجيا الصناعة والطاقة)، ولا جامعة تانية؟",
+   "ms": 722,
+   "error": null
+  },
+  {
+   "id": "am044",
+   "type": "ambiguous",
+   "q": "مصاريف الفرقة التالتة كام؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": false,
+   "text": "",
+   "ms": 60001,
+   "error": "AbortError: This operation was aborted"
+  },
+  {
+   "id": "am045",
+   "type": "ambiguous",
+   "q": "الجامعة فيها سكن؟",
+   "correct": false,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تراجع المنصة الرسمية لجامعة الدلتا التكنولوجية (https://dtu.deltateach.com) أو صفحة الكلية على فيسبوك أو شئون الطلاب عشان تعرف تفاصيل السكن الجامعي.",
+   "ms": 668,
+   "error": null
+  },
+  {
+   "id": "am046",
+   "type": "ambiguous",
+   "q": "التقديم امتى؟",
+   "correct": true,
+   "refused": true,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "مواعيد التقديم المحددة للعام الحالي مش عندي موثقة، لأن التقديم للجامعات التكنولوجية الحكومية (زي جامعة الدلتا) بيتم رسمياً عن طريق **موقع التنسيق الإلكتروني** التابع لوزارة التعليم العالي بعد ظهور نتائج الثانوية العامة والدبلومات.\n\nتقدر تتابع المواعيد والإعلانات الرسمية من:\n- صفحة الكلية على فيسبوك: https://www.facebook.com/DTU.MC/\n- المنصة الرسمية: https://dtu.deltateach.com\n\nهل تقصد التقديم لجام",
+   "ms": 51266,
+   "error": null
+  },
+  {
+   "id": "am047",
+   "type": "ambiguous",
+   "q": "الشهادة معتمدة؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-private-sewedy-admission",
+    "uni-not-published",
+    "uni-engineer-title"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "سؤالك ناقص شوية تفاصيل عشان أقدر أديك الإجابة المظبوطة؛ قصدك الشهادة في أنهي جامعة أو برنامج؟ \n\nلو تقصد **جامعة السويدي التكنولوجية (SUTech)**، فالشهادة هناك بتمنح «B.Tech» ومعترف بيها من الحكومة المصرية، ومعاها شهادة recognition من الشريك الدولي حسب التخصص (زي Metropolia لبرنامج Game Development) [المصدر: موقع جامعة السويدي التكنولوجية].\n\nوضّح لي قصدك على أُني جامعة أو تخصص عشان أفيدك أكتر!",
+   "ms": 974,
+   "error": null
+  },
+  {
+   "id": "am048",
+   "type": "ambiguous",
+   "q": "الدراسة كام سنة؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-system",
+    "uni-law72",
+    "uni-fees",
+    "uni-private-saxony"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "الدراسة في الجامعات التكنولوجية أربع سنوات، ومقسومة لنظام (2+2):\n- أول سنتين: بتاخد «الدبلوم المهني في التكنولوجيا» وتقدر تخرج لسوق العمل.\n- السنة الثالثة والرابعة: بتاخد «البكالوريوس المهني في التكنولوجيا»، بشرط النجاح في مرحلة الدبلوم وحصولك على تقدير «جيد» على الأقل للانتقال.\n\nالمصدر: دليل القبول الرسمي 2026 — tansik.digital.gov.eg",
+   "ms": 866,
+   "error": null
+  },
+  {
+   "id": "tw049",
+   "type": "two-sources",
+   "q": "مصاريف السويدي كام وبرامجه إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154",
+    "Computer Science"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private",
+    "uni-fees",
+    "uni-private-sewedy-admission",
+    "uni-not-published"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة السويدي التكنولوجية (SUTech) للعام الدراسي 2026/2027 بتتراوح حسب البرنامج:\n- **154 ألف جنيه** في السنة لبرامج: Computer Science، AI & Data Science، Network & Cyber Security، Electrical & Electronic، IT.\n- **160 ألف جنيه** لبرامج: Energy Engineering وGame Development.\n- **140 ألف جنيه** لبرنامج: Smart Water Management.\n- **132 ألف جنيه** لبرنامجي: Animation وProduct Design.\n*(بيضاف على",
+   "ms": 981,
+   "error": null
+  },
+  {
+   "id": "tw050",
+   "type": "two-sources",
+   "q": "قارن مصاريف السويدي وساكسوني",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154",
+    "66"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-sewedy-admission",
+    "uni-not-published"
+   ],
+   "answerNumbers": 17,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "مقارنة مصاريف جامعة السويدي التكنولوجية (SUTech) وجامعة ساكسوني مصر (SEU) للعام الدراسي 2026/2027:\n\n**1. جامعة السويدي التكنولوجية (SUTech - خاصة):**\n* **المصاريف الساسية:** بتتراوح بين **132 ألف إلى 160 ألف جنيه** في السنة حسب البرنامج (مثلاً: 154 ألف لعلوم الكمبيوتر والذكاء الاصطناعي والأمن السيبراني، و160 ألف لهندسة الطاقة وتطوير الألعاب، و132 ألف للأنيميشن والتصميم).\n* **رسوم إضافية:** \n  * 17",
+   "ms": 1412,
+   "error": null
+  },
+  {
+   "id": "tw051",
+   "type": "two-sources",
+   "q": "الحد الأدنى في طيبة ومصاريفها كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "87",
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "uni-taiba",
+    "tansik-geography",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 12,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "بالنسبة لجامعة طيبة التكنولوجية (حكومية):\n\n- **الحد الأدنى للقبول (التنسيق التكميلي):** \n  - تطبيقية: ٨٧٪\n  - علمي علوم: ٥٨.٩٢٪\n  - علمي رياضة: ٥٥.٩٤٪\n  - فني صناعي: ٨٥.٧١٪\n  - زراعي: ٨٦٪\n  - فندقية: ٨٥.٨٣٪\n  - أدبي: ٥٠٪\n  - تجاري: ٨٥.٧٢٪\n  *(المصدر: منصة التنسيق التكميلي 2026/2027)*\n\n- **المصاريف:** \n  - ١٥,٠٠٠ جنيه في السنة للفرقة الأولى والثانية.\n  - ٢٠,٠٠٠ جنيه في السنة للفرقة الثالثة والرابعة",
+   "ms": 940,
+   "error": null
+  },
+  {
+   "id": "tw052",
+   "type": "two-sources",
+   "q": "يعني إيه تكنولوجية والفرق بينها وبين هندسة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تكنولوجية"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 5,
+   "ungrounded": 5,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بيك يا بطل! سؤال ممتاز ومهم جداً.\n\nالفرق باختصار بين **الجامعات التكنولوجية** وكليات **هندسة** في نقطتين رئيسيتين:\n\n1. **طبيعة الدراسة:**\n   - **هندسة:** بتركيز أكبر على النظريات، التصميم، والجانب الرياضي والبحثي (العلمي).\n   - **تكنولوجية:** دراسة تطبيقية عملية بشكل كبير (حوالي 60% عملي وتدريب و40% نظري)، وبتأهل الخريج عشان يتعامل مع الماكينات والتكنولوجيا الحديثة في السوق مباشرة.\n\n2. **الد",
+   "ms": 1335,
+   "error": null
+  },
+  {
+   "id": "tw053",
+   "type": "two-sources",
+   "q": "إزاي أقدم وإيه المطلوب مني؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "علشان أقدر أقولك إزاي تقدم وإيه المطلوب منك بالضبط، محتاج توضح لي: **بتقدم لجامعة إيه وتخصص إيه؟** (مثلاً ثانوية عامة، دبلوم فني، أو بتقدم لجامعة الدلتا التكنولوجية). \n\nاستنى ردك عشان أديك الإجابة المظبوطة!",
+   "ms": 854,
+   "error": null
+  },
+  {
+   "id": "tw054",
+   "type": "two-sources",
+   "q": "الشهادة اللي باخدها ولقب المهندس؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "بكالوريوس",
+    "مهندس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-engineer-title",
+    "uni-private-sewedy-admission",
+    "work-market-note"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "التخرج من الجامعة التكنولوجية بيمنحك «البكالوريوس المهني في التكنولوجيا». \n\nأما بالنسبة للقب «مهندس» وقيد النقابة، دي مسألة تنظيمية منفصلة بتتحدد حسب التخصص واللائحة؛ فالدرجة العلمية حاجة، ولقب المهنة حاجة، وقيد النقابة حاجة تالتة خالص، وتقدر تراجع جامعتك أو النقابة المختصة عشان تتأكد من الإجراءات الخاصة بيك.\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 813,
+   "error": null
+  },
+  {
+   "id": "tw055",
+   "type": "two-sources",
+   "q": "مصاريف الحكومية والخاصة كام؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "uni-not-published"
+   ],
+   "answerNumbers": 11,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف الجامعات التكنولوجية للعام الدراسي 2026/2027 كالتالي:\n\n* **الجامعات التكنولوجية الحكومية:** موحدة بقيمة **١٥٠٠٠ جنيه** في السنة للفرقة الأولى والثانية، و**٢٠٠٠٠ جنيه** في السنة للفرقة الثالثة والرابعة [1].\n* **الجامعات الخاصة التكنولوجية:**\n  * **جامعة السويدي التكنولوجية (SUTech):** بتتراوح من **١٣٢ ألف إلى ١٦٠ ألف جنيه** في السنة حسب البرنامج (ومصاريف كل برنامج محددة على موقعهم)، وفوقها ر",
+   "ms": 1076,
+   "error": null
+  },
+  {
+   "id": "tw056",
+   "type": "two-sources",
+   "q": "الدراسات العليا بعد البكالوريوس المهني؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ماجستير",
+    "دكتوراه"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-postgrad",
+    "uni-system",
+    "uni-engineer-title",
+    "uni-law72"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "المسار المهني للدراسات العليا في الجامعات التكنولوجية بيبدأ بـ **«الماجستير المهني في التكنولوجيا»** وبعده **«الدكتوراه المهنية في التكنولوجيا»**. \n\nبس تفعيل البرامج دي بيكون تدريجي جامعة بجامعة حسب جاهزيتها واعتماد لائحتها؛ فالأفضل تراجع وحدة الدراسات العليا في جامعتك عشان تعرف البرامج المتاحة حالياً.\n\nالمصدر: دليل القبول الرسمي 2026 / تنبيه المستخدم",
+   "ms": 669,
+   "error": null
+  }
+ ]
+}
