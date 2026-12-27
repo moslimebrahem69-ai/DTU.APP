@@ -33,6 +33,8 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 30;
 const hits = new Map();
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 function throttled(ip) {
   const now = Date.now();
   const entry = hits.get(ip);
@@ -123,6 +125,7 @@ async function callGroq({ apiKey, instruction, history, message }) {
   let sawRateLimit = false;
 
   for (const model of GROQ_TEXT_MODELS) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
     try {
@@ -145,9 +148,13 @@ async function callGroq({ apiKey, instruction, history, message }) {
       if (!res.ok) {
         const msg = data?.error?.message || `HTTP ${res.status}`;
         if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
-        if (res.status === 429) {
-          sawRateLimit = true;
-          lastError = `${model}: ${msg}`;
+        if (res.status === 429 || res.status >= 500) {
+          sawRateLimit = res.status === 429;
+          lastError = `${model}: HTTP ${res.status} ${msg}`;
+          if (attempt < 2) {
+            await sleep(1200 * (attempt + 1) * 2);
+            continue;
+          }
           continue;
         }
         /* موديل مش موجود أو مقفول: نجرب اللي بعده */
@@ -162,8 +169,13 @@ async function callGroq({ apiKey, instruction, history, message }) {
       return { text, model, provider: 'groq' };
     } catch (err) {
       lastError = `${model}: ${err?.name === 'AbortError' ? 'timeout' : String(err)}`;
+      if (attempt < 2) {
+        await sleep(1200 * (attempt + 1) * 2);
+        continue;
+      }
     } finally {
       clearTimeout(timer);
+    }
     }
   }
 
@@ -175,6 +187,7 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
   let sawRateLimit = false;
   let sawMissingModel = false;
   for (const visionModel of GROQ_VISION_MODELS) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45000);
   try {
@@ -208,9 +221,13 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
     if (!res.ok) {
       const msg = data?.error?.message || `HTTP ${res.status}`;
       if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
-      if (res.status === 429) {
-        sawRateLimit = true;
-        lastError = `${visionModel}: ${msg}`;
+      if (res.status === 429 || res.status >= 500) {
+        sawRateLimit = res.status === 429;
+        lastError = `${visionModel}: HTTP ${res.status} ${msg}`;
+        if (attempt < 2) {
+          await sleep(1500 * (attempt + 1) * 2);
+          continue;
+        }
         continue;
       }
       lastError = `${visionModel}: ${msg}`;
@@ -224,8 +241,13 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
     return { text, model: visionModel, provider: 'groq' };
   } catch (err) {
     lastError = `${visionModel}: ${err?.name === 'AbortError' ? 'timeout' : String(err)}`;
+    if (attempt < 2) {
+      await sleep(1500 * (attempt + 1) * 2);
+      continue;
+    }
   } finally {
     clearTimeout(timer);
+  }
   }
   }
   return {
@@ -393,7 +415,13 @@ export default async function handler(req, res) {
       const code = vision.error === 'no_vision' ? 'no_vision' : vision.error === 'rate_limited' ? 'rate_limited' : 'file';
       return res
         .status(vision.error === 'rate_limited' ? 429 : 502)
-        .json({ ok: false, code, message: FAILURE_TEXT[code] || FAILURE_TEXT.file });
+        .json({
+          ok: false,
+          code,
+          message: FAILURE_TEXT[code] || FAILURE_TEXT.file,
+          /* التشخيص: تفاصيل الفشل لما يكون الطلب debug */
+          ...(body.debug === true ? { detail: String(vision.detail || '') } : {}),
+        });
     }
 
     const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history: [], message: composed });

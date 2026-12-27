@@ -3,9 +3,10 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-/* أطول ضلع للصفحة بعد الرسم. نفس فكرة تصغير الصور، عشان الطلب يفضل
-   تحت سقف 4.5MB على Hobby حتى مع ٣ صفحات. */
-const MAX_EDGE = 1400;
+/* أطول ضلع للصفحة بعد الرسم. صفحة فيها نص 1400px كفاية، وصفحة سكانر
+   (مفيش طبقة نص) بتحتاج بكسل أكتر عشان تبان. */
+const TEXT_EDGE = 1400;
+const SCAN_EDGE = 2200;
 
 export interface RenderedPages {
   pages: string[];
@@ -26,7 +27,18 @@ export async function renderPdfPages(data: ArrayBuffer, startPage = 1, count = 3
     for (let number = first; number < first + count && number <= total; number += 1) {
       const page = await doc.getPage(number);
       const base = page.getViewport({ scale: 1 });
-      const scale = Math.min(2, MAX_EDGE / Math.max(base.width, base.height));
+
+      /* صفحة من غير أي نص = سكانر، فبنرسمها أكبر */
+      let scanned = false;
+      try {
+        const content = await page.getTextContent();
+        scanned = content.items.length === 0;
+      } catch {
+        scanned = true;
+      }
+
+      const edge = scanned ? SCAN_EDGE : TEXT_EDGE;
+      const scale = Math.min(3, edge / Math.max(base.width, base.height));
       const viewport = page.getViewport({ scale });
 
       const canvas = document.createElement('canvas');
@@ -38,7 +50,7 @@ export async function renderPdfPages(data: ArrayBuffer, startPage = 1, count = 3
       context.fillRect(0, 0, canvas.width, canvas.height);
 
       await page.render({ canvasContext: context, viewport }).promise;
-      pages.push(canvas.toDataURL('image/jpeg', 0.8));
+      pages.push(canvas.toDataURL('image/jpeg', scanned ? 0.85 : 0.8));
       page.cleanup();
     }
 

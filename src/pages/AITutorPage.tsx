@@ -192,7 +192,7 @@ export function AITutorPage() {
           else images.push(await imageToDataUrl(raw));
         } else if (kind === 'pdf') {
           /* الـPDF بيتقرا صور صفحات، فالعربي والسكانر بيشتغلوا */
-          const room = Math.min(MAX_PAGES_PER_REQUEST - images.length, 3);
+          const room = Math.min(MAX_PAGES_PER_REQUEST - images.length, MAX_PAGES_PER_REQUEST);
           if (room <= 0) {
             problems.push('الصور وصلت الحد، ابعت الـPDF لوحده');
             continue;

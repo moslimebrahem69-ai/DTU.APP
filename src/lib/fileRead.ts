@@ -50,7 +50,7 @@ export async function imageToDataUrl(file: File): Promise<string> {
 
 /* الـPDF بيتقرا صور صفحات، مش نص: العربي في الـPDF بيطلع مقلوب أو مش واضح
    لما يتستخرج نص، والسكانر ما بيديش نص أصلًا. */
-export const MAX_PAGES_PER_REQUEST = 3;
+export const MAX_PAGES_PER_REQUEST = 2;
 
 export async function pdfToPageImages(file: File, startPage = 1, count = MAX_PAGES_PER_REQUEST) {
   const data = await file.arrayBuffer();
