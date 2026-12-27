@@ -4,7 +4,7 @@
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
 import { systemInstruction } from './_knowledge.js';
-import { retrievalBlock, detectUniversity } from './_retrieval.js';
+import { retrievalBlock, retrievalBlockMulti, detectUniversity, hasEntity, isGeneralScope, questionParts, classify } from './_retrieval.js';
 import { logGap, coverageState } from './_gaps.js';
 
 const MAX_MESSAGE_CHARS = 4000;
@@ -202,8 +202,38 @@ export default async function handler(req, res) {
         .join(' ')
     : '';
   const universityHint = detectUniversity(message) || detectUniversity(historyText) || null;
-  const retrieval = retrievalBlock(message, { university: universityHint });
+  const parts = questionParts(message);
+  const retrieval = parts.length >= 2
+    ? retrievalBlockMulti(parts, { university: universityHint })
+    : retrievalBlock(message, { university: universityHint });
   const retrieved = retrieval.block;
+
+  // سؤال عام من غير جامعة ولا برنامج ولا فرقة، والإجابة بتختلف حسب الجامعة:
+  // بنسأل سؤال توضيحي واحد بدل ما نجاوب على واحدة بالتخمين.
+  const distinctUnis = new Set((retrieval.chunks || []).filter((c) => c.uni).map((c) => c.uni));
+  const cls = classify(message);
+  const needsClarify =
+    !universityHint &&
+    !hasEntity(message) &&
+    !isGeneralScope(message) &&
+    (distinctUnis.size >= 2 || ['money', 'admissions', 'university-info'].includes(cls.main));
+
+  if (needsClarify) {
+    const clarifyText =
+      'تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.';
+    return res.status(200).json({
+      ok: true,
+      text: clarifyText,
+      model: 'clarify',
+      provider: 'rule',
+      debug: {
+        university: null,
+        state: 'clarify',
+        retrieved: (retrieval.matched || []).map((c) => ({ id: c.id, score: c.score })),
+        chunkNumbers: [],
+      },
+    });
+  }
   const instruction = systemInstruction({
     mode: typeof body.mode === 'string' ? body.mode : 'chat',
     subject: typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام',
@@ -225,6 +255,11 @@ export default async function handler(req, res) {
       ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
       : GEMINI_MODELS;
     result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+    // إعادة محاولة واحدة قبل ما نعتبر الرد فاضي: الطالب ما يستقبلش فقاعة فاضية.
+    if (result.error && result.error !== 'bad_key' && result.error !== 'blocked') {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+    }
   }
 
   // Gemini failed (rate limited, down, bad key) and a Groq key exists: use Groq.

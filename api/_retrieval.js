@@ -163,3 +163,61 @@ export function retrievalBlock(question, opts = {}) {
     state: 'covered',
   };
 }
+
+// كلمات بتدل على برنامج أو فرقة، فالسؤال يبقى محدد ومش محتاج توضيح.
+const PROGRAMME_HINTS = [
+  'ميكاترونكس', 'اوتوترونكس', 'تبريد', 'تكييف', 'طاقه متجدده', 'طاقه جديده', 'اطرااف', 'اطراف',
+  'اسطمبات', 'غزل', 'نسيج', 'ملابس', 'تصنيع غذائي', 'فندقيه', 'سياحيه', 'سكه حديد', 'اليه صناعيه',
+  'تحكم', 'ذكاء اصطناعي', 'علوم بيانات', 'امن سيبراني', 'كهرباء', 'ميكانيكا', 'تمريض', 'صحة عامه',
+  'لوجستيات', 'اوتوموتيف', 'اتصالات', 'بترول', 'زراعه', 'انتاج دوائي', 'تركيبات اسنان', 'معلوماتيه',
+  'فرقه', 'السنه الاولي', 'السنه التانيه', 'السنه التالته', 'السنه الرابعه', 'اولي', 'تانيه', 'تالته', 'رابعه',
+];
+
+/** هل السؤال بيحدد جامعة أو برنامج أو فرقة؟ */
+export function hasEntity(text) {
+  if (detectUniversity(text)) return true;
+  const n = ` ${normalize(text)} `;
+  return PROGRAMME_HINTS.some((hint) => n.includes(normalize(hint)));
+}
+
+/** السؤال بيقول «الحكومية» أو «الخاصة» أو «كل الجامعات»؟ ساعتها ما ينفعش نسأله عن جامعة. */
+export function isGeneralScope(text) {
+  const n = normalize(text);
+  return /(حكومي|خاص|اهلي|كل الجامعات|الجامعات التكنولوجيه|جميع الجامعات)/.test(n);
+}
+
+/** تقسيم السؤال اللي فيه أكتر من مطلب لجزئين. */
+export function questionParts(message) {
+  const parts = String(message)
+    .split(/\s+و(?=[\u0600-\u06FF])|\s+أو\s+|،|\?|؟/)
+    .map((part) => part.trim())
+    .filter((part) => part.split(/\s+/).length >= 2);
+  if (parts.length < 2) return [];
+  const asksTwo = parts.some((part) => /(كام|ايه|إيه|ليه|فين|امتى|هل|ازاي|إزاي)/.test(normalize(part)));
+  return asksTwo ? parts : [];
+}
+
+/** استرجاع لسؤال فيه أكتر من جزء: كل جزء بياخد مقتطفاته، والنتيجة مدموجة. */
+export function retrievalBlockMulti(parts, opts = {}) {
+  const seen = new Set();
+  const chunks = [];
+  const matched = [];
+  for (const part of parts) {
+    const result = retrieve(part, { ...opts, maxChunks: 3 });
+    for (const chunk of result.chunks) {
+      if (seen.has(chunk.id)) continue;
+      seen.add(chunk.id);
+      chunks.push(chunk);
+    }
+    for (const item of result.matched || []) {
+      if (!matched.some((m) => m.id === item.id)) matched.push(item);
+    }
+  }
+  if (!chunks.length) return { block: '', chunks: [], matched: [], university: opts.university || null, state: 'no_retrieval' };
+  const body = chunks
+    .map((c, i) => `[${i + 1}] ${c.title} — ${c.domain} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
+    .join('\n\n');
+  const required = parts.map((p, i) => `${i + 1}) ${p}`).join('\n');
+  const block = `السؤال فيه أكتر من مطلب. لازم تجاوب على كل مطلب، ولو مطلب مش عندك قول صريح إنه مش عندك موثق:\n${required}\n\nمقتطفات موثقة:\n\n${body}`;
+  return { block, chunks, matched, university: opts.university || null, state: 'covered' };
+}
