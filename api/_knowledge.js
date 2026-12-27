@@ -46,7 +46,7 @@ const MODE_GUIDANCE = {
   mechatronics: 'اربط الميكانيكا بالكهرباء بالتحكم بالبرمجة بالحساسات بالمشغلات (Actuators) لما يكون مناسب.',
 };
 
-export function systemInstruction({ mode = 'chat', subject = 'عام', calculation, lang = 'ar' } = {}) {
+export function systemInstruction({ mode = 'chat', subject = 'عام', calculation, lang = 'ar', retrieved = '' } = {}) {
   const language = lang === 'en'
     ? 'Reply in English because the app is set to English, unless the student writes in Arabic - then answer in Arabic.'
     : 'اتكلم بالمصري افتراضيًا، ولو الطالب كتب بالإنجليزي رد عليه إنجليزي.';
@@ -72,6 +72,8 @@ ${APP_FACTS}
 ${UNIVERSITY_FACTS}
 
 ${UNIVERSITIES_FACTS}
+
+${retrieved || ''}
 
 ${calculation ? `فيه حساب اتحقق منه برمجيًا، انقله زي ما هو واشرحه:\n${calculation.steps.join('\n')}\n${calculation.result}` : ''}`;
 }

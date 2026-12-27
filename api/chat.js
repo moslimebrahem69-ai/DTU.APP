@@ -4,6 +4,7 @@
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
 import { systemInstruction } from './_knowledge.js';
+import { retrievalBlock } from './_retrieval.js';
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 10;
@@ -190,11 +191,13 @@ export default async function handler(req, res) {
   }
 
   const history = cleanHistory(body.history);
+  const retrieved = retrievalBlock(message).block;
   const instruction = systemInstruction({
     mode: typeof body.mode === 'string' ? body.mode : 'chat',
     subject: typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام',
     lang: body.lang === 'en' ? 'en' : 'ar',
     calculation: body.calculation && typeof body.calculation === 'object' ? body.calculation : undefined,
+    retrieved,
   });
 
   const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();

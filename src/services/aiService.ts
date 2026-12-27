@@ -1,4 +1,5 @@
 import { UNIVERSITIES_FACTS } from '../../api/_universities.js';
+import { retrievalBlock } from '../../api/_retrieval.js';
 
 export type AiMode = 'chat' | 'explain' | 'solve' | 'quiz' | 'flashcards' | 'summarize' | 'mechatronics';
 export type EngineeringSubject = 'عام' | 'PLC' | 'Computer Control' | 'MATLAB' | 'Materials Selection' | 'Pneumatics & Hydraulics' | 'PCB' | 'Electromechanical Maintenance' | 'Mechatronics Systems' | 'Capstone Design' | 'Entrepreneurship' | 'Manufacturing Technology';
@@ -32,7 +33,7 @@ const MODE_GUIDANCE: Record<AiMode, string> = {
   mechatronics: 'Connect mechanical, electrical, control, programming, sensors, and actuators where relevant.',
 };
 
-function instructions(mode: AiMode, subject: EngineeringSubject, calculation?: EngineeringCalculation): string {
+function instructions(mode: AiMode, subject: EngineeringSubject, calculation?: EngineeringCalculation, retrieved = ''): string {
   return `أنت حنكش 🤖، مساعد مذاكرة مصري لطلاب الفرقة التانية ميكاترونكس في DTU. اتكلم بالمصري فقط، وبأسلوب بسيط وعملي ومباشر بدون إطالة. المادة المختارة: ${subject}.
 
 تساعد في: PLC، Computer Control، MATLAB، Materials Selection، Pneumatics & Hydraulics، PCB، Electromechanical Maintenance، Mechatronics Systems، Capstone Design، Entrepreneurship، Manufacturing Technology. اربط عند اللزوم: Sensor → PLC/Controller → Control Logic → Actuator → حركة ميكانيكية.
@@ -42,6 +43,8 @@ function instructions(mode: AiMode, subject: EngineeringSubject, calculation?: E
 ${MODE_GUIDANCE[mode]}
 
 ${UNIVERSITIES_FACTS}
+
+${retrieved}
 
 ${calculation ? `الحساب ده متحقق منه برمجيًا؛ انقله زي ما هو واشرحه بالمصري:\n${calculation.steps.join('\n')}\n${calculation.result}` : 'في أي حساب، اطلب القيم والوحدات الناقصة بدل ما تفترضها.'}`;
 }
@@ -112,7 +115,7 @@ async function askServer(payload: Record<string, unknown>): Promise<{ ok: boolea
 
 async function askGroqDirect(userPrompt: string, history: ChatMessage[], mode: AiMode, subject: EngineeringSubject, calculation?: EngineeringCalculation) {
  const messages = [
-  { role: 'system', content: instructions(mode, subject, calculation) },
+  { role: 'system', content: instructions(mode, subject, calculation, retrievalBlock(userPrompt).block) },
   ...history.slice(-6),
   { role: 'user', content: userPrompt.trim() },
  ];
