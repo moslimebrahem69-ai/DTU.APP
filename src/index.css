@@ -935,10 +935,9 @@ body, html {
 }
 
 /* ── هالة حنكش: إن ده المساعد الذكي، من غير ضجة ───────────────────────────
-   حلقة رفيعة من لون البراند + غسلة لون خفيفة في الأركان + شعاع بيمر مرة
-   كل سبع ثواني. مفيش أي حاجة بتتحرك في الـlayout: كل الطبقات pseudo-element
-   بحدود inset 0، فالكارت مش بيتغيّر مقاسه ولا مكانه. النص فوق الطبقات
-   بـz-index عشان التباين ما يقلّش لحظة الشعاع. */
+   حلقة رفيعة من لون البراند + غسلة لون خفيفة في الأركان، من غير أي حركة.
+   الطبقة pseudo-element بحدود inset 0، فالكارت مش بيتغيّر مقاسه ولا مكانه،
+   والنص فوقها بـz-index عشان التباين. */
 .hanaksh-glow {
   position: relative;
   isolation: isolate;
@@ -963,37 +962,6 @@ body, html {
   z-index: 0;
 }
 
-.hanaksh-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    112deg,
-    transparent 38%,
-    rgba(67, 56, 202, 0.14) 47%,
-    rgba(255, 255, 255, 0.34) 51%,
-    rgba(67, 56, 202, 0.10) 56%,
-    transparent 65%
-  );
-  background-size: 240% 100%;
-  background-position: 190% 0;
-  animation: hanaksh-shimmer 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes hanaksh-shimmer {
-  0%,
-  62% {
-    background-position: 190% 0;
-  }
-  94%,
-  100% {
-    background-position: -90% 0;
-  }
-}
-
 [data-theme="dark"] .hanaksh-glow::before,
 .dark .hanaksh-glow::before {
   border-color: rgba(139, 135, 245, 0.26);
@@ -1001,26 +969,4 @@ body, html {
     radial-gradient(120% 90% at 100% 0%, rgba(139, 135, 245, 0.14), transparent 62%),
     radial-gradient(110% 80% at 0% 100%, rgba(139, 135, 245, 0.08), transparent 66%);
   box-shadow: 0 0 0 4px rgba(139, 135, 245, 0.05), 0 14px 30px -18px rgba(139, 135, 245, 0.55);
-}
-
-[data-theme="dark"] .hanaksh-glow::after,
-.dark .hanaksh-glow::after {
-  background: linear-gradient(
-    112deg,
-    transparent 38%,
-    rgba(139, 135, 245, 0.16) 47%,
-    rgba(255, 255, 255, 0.12) 51%,
-    rgba(139, 135, 245, 0.12) 56%,
-    transparent 65%
-  );
-  background-size: 240% 100%;
-}
-
-/* اللي طالب تقليل الحركة: نفس الهالة بدون أي حركة. */
-@media (prefers-reduced-motion: reduce) {
-  .hanaksh-glow::after {
-    animation: none;
-    background-position: 50% 0;
-    opacity: 0.5;
-  }
 }
