@@ -4,6 +4,10 @@ import { usePresenceState } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
 import { AnalyticsAdmin } from "../components/Admin/AnalyticsAdmin";
+import { MaterialRow } from "../components/Admin/MaterialRow";
+import { CATEGORY_LABELS, DEPT_LABELS, SEMESTER_LABELS, YEAR_LABELS } from "../lib/adminLabels";
+
+const nf = new Intl.NumberFormat("ar-EG");
 import {
   Lock,
   LogOut,
@@ -20,6 +24,7 @@ import {
   Cpu,
   CloudUpload,
   Trash2,
+  Loader2,
   Edit3,
   Search,
   Filter,
@@ -1224,7 +1229,7 @@ export function AdminDashboard() {
               <div className="hidden sm:block w-px self-stretch bg-border/50" />
 
               <div className="min-w-0 text-right border-s border-border/50 ps-4 sm:border-0 sm:ps-0">
-                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium whitespace-nowrap">أعلى رقم النهاردة</p>
+                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium whitespace-nowrap">أعلى تواجد النهاردة</p>
                 <p className="text-2xl sm:text-3xl font-black tabular-nums leading-tight text-primary">
                   {presence.status === "ok" ? presence.stats.peak : presence.status === "loading" ? "…" : "—"}
                 </p>
@@ -1306,7 +1311,7 @@ export function AdminDashboard() {
                   </div>
                   <div className="overflow-hidden">
                     <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
-                      أكثر ماتريال تحميلاً ومشاهدة
+                      أكتر ماتريال اتفتحت
                     </p>
                     <p className="text-xs sm:text-sm font-black truncate">
                       {analytics.topMaterial.title}
@@ -1314,7 +1319,7 @@ export function AdminDashboard() {
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-black shrink-0">
-                  {analytics.topMaterial.unique_views_count || 0} طالب ({analytics.topMaterial.views_count} فتح)
+                  {analytics.topMaterial.unique_views_count || 0} طالب · {analytics.topMaterial.views_count} فتح
                 </span>
               </div>
             )}
@@ -1327,7 +1332,7 @@ export function AdminDashboard() {
                   </div>
                   <div className="overflow-hidden">
                     <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                      أكثر اختبار تفاعلاً من الطلاب
+                      أكتر اختبار اتحل
                     </p>
                     <p className="text-xs sm:text-sm font-black truncate">
                       {analytics.topExam.title}
@@ -1720,110 +1725,39 @@ export function AdminDashboard() {
                 </button>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y divide-hair overflow-hidden rounded-2xl border border-hair bg-card">
                 {filteredMaterials.map((item) => {
                   const kind = detectMediaKind(item.file_url, item.category);
+                  const opens = item.views_count || 0;
+                  const students = item.unique_views_count || 0;
+                  const meta = [
+                    item.course_name,
+                    YEAR_LABELS[item.academic_year] || item.academic_year,
+                    DEPT_LABELS[item.department] || item.department,
+                    SEMESTER_LABELS[item.semester] || item.semester,
+                  ].filter(Boolean);
+
                   return (
-                    <div
+                    <MaterialRow
                       key={item.id}
-                      className="p-4 rounded-2xl bg-accent/15 border border-border/50 hover:border-primary/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
-                    >
-                      <div className="flex items-start sm:items-center gap-3.5 overflow-hidden">
-                        <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                            kind === "video"
-                              ? "bg-rose-500/10 text-rose-500"
-                              : kind === "image"
-                              ? "bg-emerald-500/10 text-emerald-500"
-                              : "bg-primary/10 text-primary"
-                          }`}
-                        >
-                          {kind === "video" ? (
-                            <Video className="w-5 h-5" />
-                          ) : kind === "image" ? (
-                            <ImageIcon className="w-5 h-5" />
-                          ) : (
-                            <FileText className="w-5 h-5" />
-                          )}
-                        </div>
-
-                        <div className="overflow-hidden space-y-1">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-bold text-sm sm:text-base truncate">
-                              {item.title}
-                            </h3>
-                            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
-                              {CATEGORY_LABELS[item.category] || item.category}
-                            </span>
-                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1">
-                              👤 {item.unique_views_count || 0} طالب
-                            </span>
-                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 inline-flex items-center gap-1">
-                              <Eye className="w-3 h-3" /> {item.views_count || 0} فتح
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
-                            <span className="font-bold text-foreground/80">
-                              {item.course_name}
-                            </span>
-                            <span>•</span>
-                            <span>{YEAR_LABELS[item.academic_year] || item.academic_year}</span>
-                            <span>•</span>
-                            <span>{DEPT_LABELS[item.department] || item.department}</span>
-                            <span>•</span>
-                            <span>{SEMESTER_LABELS[item.semester] || item.semester}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNotifForm({
-                              title: `ماتريال جديد: ${item.title}`,
-                              body: `${item.course_name} · ${YEAR_LABELS[item.academic_year] || item.academic_year}`,
-                              url: item.file_url || "/college",
-                              year: item.academic_year || "all",
-                              dept: item.department || "all",
-                            });
-                            setNotifNote(null);
-                            setActiveTab("notify");
-                          }}
-                          title="نبّه الطلبة عن الماتريال ده"
-                          className="px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <Bell className="w-3.5 h-3.5" /> نبّه
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setPreviewItem(item)}
-                          className="px-3 py-2 rounded-xl bg-accent hover:bg-accent/80 text-foreground text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <Eye className="w-3.5 h-3.5" /> معاينة
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setEditingItem(item)}
-                          className="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" /> تعديل
-                        </button>
-
-                        <button
-                          type="button"
-                          disabled={deletingId === item.id}
-                          onClick={() => handleDeleteMaterial(item)}
-                          className="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          {deletingId === item.id ? "جاري الحذف..." : "حذف"}
-                        </button>
-                      </div>
-                    </div>
+                      item={item}
+                      kind={kind}
+                      deleting={deletingId === item.id}
+                      onNotify={() => {
+                        setNotifForm({
+                          title: `ماتريال جديد: ${item.title}`,
+                          body: `${item.course_name} · ${YEAR_LABELS[item.academic_year] || item.academic_year}`,
+                          url: item.file_url || "/college",
+                          year: item.academic_year || "all",
+                          dept: item.department || "all",
+                        });
+                        setNotifNote(null);
+                        setActiveTab("notify");
+                      }}
+                      onPreview={() => setPreviewItem(item)}
+                      onEdit={() => setEditingItem(item)}
+                      onDelete={() => handleDeleteMaterial(item)}
+                    />
                   );
                 })}
               </div>

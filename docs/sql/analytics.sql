@@ -116,14 +116,25 @@ begin
   series_raw as (
     select date_trunc(v_unit, ts)::date                                as bucket,
            count(*) filter (where kind = 'view')                        as views,
-           count(distinct visitor_id) filter (where kind = 'view')      as visitors
+           count(distinct visitor_id) filter (where kind = 'view')      as visitors,
+           count(distinct session_id) filter (where kind = 'view')      as sessions
     from win
     group by 1
     order by 1 desc
     limit 400
   ),
+  -- كل فترة: كام زائر شاف صفحة واحدة بس فيها (مؤشر «مش لاقي حاجة»)
+  single_bucket as (
+    select bucket, count(*) as single from (
+      select date_trunc(v_unit, ts)::date as bucket, visitor_id
+      from win where kind = 'view'
+      group by 1, 2 having count(distinct path) = 1
+    ) x group by bucket
+  ),
   series as (
-    select * from series_raw order by bucket asc
+    select r.bucket, r.views, r.visitors, r.sessions, coalesce(s.single, 0) as single
+    from series_raw r left join single_bucket s on s.bucket = r.bucket
+    order by r.bucket asc
   ),
   pages as (
     select path,
