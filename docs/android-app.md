@@ -6,16 +6,16 @@ without reinstalling**. A new APK is only needed when the icon, the name, the
 package id or a permission changes.
 
 - package: `app.dtu.hanaksh`
-- version: 1.0 (versionCode 1)
-- minSdk 23, targetSdk 33
+- version: 1.1 (versionCode 2)
+- minSdk 24, targetSdk 34
 - signing certificate SHA-256:
-  `DC:AB:1C:8C:51:EA:42:19:A1:53:65:BF:3A:47:D7:57:89:FB:0C:D8:FD:D3:90:60:FE:9D:1C:D5:6F:05:42:78`
+  `C3:E7:D2:54:25:40:3C:7C:7E:F6:B0:74:C6:82:78:E5:E7:4F:5D:E8:74:DD:28:53:68:04:F3:6B:27:82:22:86`
 
 ## Where the pieces live
 
 | piece | where |
 | --- | --- |
-| signing keystore | `dtu-release.keystore`, kept outside this repo |
+| signing keystore | `dtu-release-v2.keystore`, kept outside this repo |
 | keystore password | the vault, item «DTU Android keystore» |
 | asset links | `public/.well-known/assetlinks.json` in this repo |
 | the built APK | `dtu-1.0.apk`, delivered by hand |
@@ -54,7 +54,7 @@ cp base.apk unaligned.apk
 (cd dex && zip -q -X ../unaligned.apk classes.dex)
 "$BT/zipalign" -f -p 4 unaligned.apk aligned.apk
 
-"$BT/apksigner" sign --ks dtu-release.keystore --ks-key-alias dtu \
+"$BT/apksigner" sign --ks dtu-release-v2.keystore --ks-key-alias dtu \
   --ks-pass pass:"$KEYSTORE_PASSWORD" --key-pass pass:"$KEYSTORE_PASSWORD" \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out dtu-1.1.apk aligned.apk
@@ -89,3 +89,19 @@ hide: it is full screen by construction. The cost is that it keeps its own
 storage, separate from Chrome's, so the student profile is entered once inside
 the app. `assetlinks.json` is still published with this app's package and
 certificate, so a TWA build can be swapped in later without touching the domain.
+
+## Build notes, learned the hard way
+
+The first build, 1.0, was rejected by the installer on a realme C21Y
+(RMX3269, Android 11) with the generic «فشل التثبيت». The artifact checked
+clean on every point that matters: `aapt2 dump badging` parsed it,
+`aapt2 dump xmltree` showed the launcher activity with `android:exported`,
+`dexdump` read the dex header, `zipalign -c -p 4` reported it aligned,
+`apksigner verify` passed v1, v2 and v3, and `resources.arsc` was stored
+uncompressed and 4-byte aligned, which Android 11 requires.
+
+So the second build removes everything unusual rather than guessing: an
+adaptive icon at every density, `minSdk 24`, `targetSdk 34`, and v2 plus v3
+signatures. A third, deliberately plain build is kept beside it for a device
+that still refuses: `minSdk 21`, `targetSdk 30`, v1 and v2 and v3, plain PNG
+icons and no adaptive icon, nothing in the manifest beyond the minimum.
