@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>منصة DTU | مركز التعلم الشامل</title>
 
-    <!-- One font family, four weights, one request. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" />
-    </noscript>
+    <!-- الخطوط محليّة: بتتحمّل من نفس الموقع، ومفيش طلب لـGoogle، فمفيش
+         لحظة بتظهر فيها النصوص بخط النظام (اللي بيخلي ألف «ال» تبان زي مؤشر كتابة). -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plex/plex-arabic-400.woff2" crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plex/plex-arabic-600.woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
 
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/icons/icon-192.png" />

@@ -166,6 +166,16 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* مؤشر الكتابة مكانه الحقول بس. أي نص عادي في التطبيق (تبويب، عنوان،
+   زرار) ماينفعش يبان فيه شرطة زي مؤشر كتابة، حتى لو المتصفح رسم حاجة
+   من عنده. */
+:root {
+  caret-color: transparent;
+}
+input, textarea, [contenteditable="true"], [contenteditable=""] {
+  caret-color: auto;
+}
+
 body {
   font-feature-settings: "rlig" 1, "calt" 1;
   font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
