@@ -173,6 +173,7 @@ async function callGroq({ apiKey, instruction, history, message }) {
 async function callGroqVision({ apiKey, instruction, history, message, images }) {
   let lastError = 'upstream';
   let sawRateLimit = false;
+  let sawMissingModel = false;
   for (const visionModel of GROQ_VISION_MODELS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45000);
@@ -227,7 +228,10 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
     clearTimeout(timer);
   }
   }
-  return { error: sawRateLimit ? 'rate_limited' : 'no_vision', detail: lastError };
+  return {
+    error: sawRateLimit ? 'rate_limited' : sawMissingModel ? 'no_vision' : 'upstream',
+    detail: lastError,
+  };
 }
 
 const FAILURE_TEXT = {
