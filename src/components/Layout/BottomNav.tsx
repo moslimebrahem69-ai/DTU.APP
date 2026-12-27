@@ -55,7 +55,7 @@ export function BottomNav() {
     <>
       <nav
         aria-label="التنقل السريع"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-hair bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-hair bg-canvas pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <ul className="mx-auto flex max-w-md">
           {ITEMS.map(({ to, label, Icon, match }) => {

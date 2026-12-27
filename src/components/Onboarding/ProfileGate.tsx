@@ -7,7 +7,7 @@ export function ProfileGate() {
   const { save } = useStudentProfile();
 
   return (
-    <div className="min-h-screen bg-canvas px-4 py-8">
+    <div className="min-h-screen bg-canvas px-4 py-8" style={{ minHeight: '100dvh' }}>
       <div className="mx-auto w-full max-w-md">
         <div className="mb-5 flex items-center gap-2.5">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand text-brand-ink">

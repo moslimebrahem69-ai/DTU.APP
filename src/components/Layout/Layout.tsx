@@ -24,7 +24,7 @@ export function Layout({ children }: LayoutProps) {
   const isRtl = i18n.language === 'ar' || document.documentElement.dir === 'rtl';
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-canvas" style={{ minHeight: '100dvh' }}>
       <Header />
       <main className="pt-14 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-10">

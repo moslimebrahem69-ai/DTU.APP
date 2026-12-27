@@ -158,7 +158,9 @@
 html {
   /* خلفية الصفحة نفسها على مستوى html كمان، عشان أي شريط تحت الصفحة
      (منطقة الأمان في iPhone أو شريط النظام) يطلع بلون الصفحة مش لون تاني. */
-  background-color: hsl(var(--background));
+  /* لون الصفحة نفسه هو --canvas، نفس قيمة theme-color في المانيفست،
+     فمفيش أي شريط بلون تاني تحت الشاشة على أندرويد. */
+  background-color: var(--canvas);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -168,7 +170,7 @@ body {
   font-feature-settings: "rlig" 1, "calt" 1;
   font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   text-rendering: optimizeLegibility;
-  background-color: hsl(var(--background));
+  background-color: var(--canvas);
   color: hsl(var(--foreground));
   /* تمت إزالة user-select: none من هنا تماماً لتعود طبيعية تماماً */
 }
