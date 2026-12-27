@@ -20,7 +20,6 @@ import { useTheme } from '../contexts/ThemeContext';
 import { DynamicMaterials } from './DynamicMaterials';
 import { DriveFolderFiles } from '../components/College/DriveFolderFiles';
 import { SavedSpace } from '../components/Materials/SavedSpace';
-import { BulkDownloadCard } from '../components/Materials/BulkDownloadCard';
 
 type MaterialRow = { name: string; url: string; type: string };
 
@@ -262,11 +261,6 @@ export function CollegeSubjectPage() {
             {deptName} · {yearTitle} · كل الملفات والامتحانات لكل مادة في مكان واحد
           </p>
           <SavedSpace />
-          <BulkDownloadCard
-            yearId={yearId || 'year1'}
-            deptId={deptId || 'mechatronics'}
-            label={`${deptName} · ${yearTitle}`}
-          />
         </div>
       </motion.div>
 
