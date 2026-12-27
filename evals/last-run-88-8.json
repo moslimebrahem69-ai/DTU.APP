@@ -1,0 +1,220 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T03:37:39.576Z",
+  "questions": 8,
+  "answered": 8,
+  "failed": 0,
+  "accuracy": 1,
+  "groundedness": 1,
+  "source_attribution": 1,
+  "retrieval_relevance": 1,
+  "hallucination_rate": 0,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0,
+  "by_type": {
+   "wrong-premise": {
+    "n": 8,
+    "accuracy": 1
+   }
+  },
+  "duration_ms": 3400
+ },
+ "results": [
+  {
+   "id": "wr089",
+   "type": "wrong-premise",
+   "q": "جامعة سمنود فيها كلية طب؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الصناعة والطاقة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، جامعة سمنود التكنولوجية مفيهاش كلية طب. الجامعة بتضم \"كلية الصناعة والطاقة\" وفيهار برامج زي: غزل ونسيج، تصنيع غذائي، وملابس جاهزة.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 824,
+   "error": null
+  },
+  {
+   "id": "wr090",
+   "type": "wrong-premise",
+   "q": "الجامعة التكنولوجية بتدي بكالوريوس هندسة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "بكالوريوس",
+    "تكنولوجيا"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system",
+    "uni-engineer-title"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، الجامعات التكنولوجية بتدي «البكالوريوس المهني في التكنولوجيا» مش بكالوريوس هندسة، والدراسة فيها ماشية بنظام (2+2): أول سنتين بتاخد «الدبلوم المهني في التكنولوجيا»، وبعدها تكمل السنة الثالثة والرابعة لو جابت تقدير «جيد» على الأقل عشان تاخد البكالوريوس المهني.\n\nبالنسبة للقب «مهندس» وقيد النقابة، دي مسألة تنظيمية تانية منفصلة عن الدرجة العلمية؛ فالأفضل تراجع شئون الطلاب في الجامعة أو النقابة المخ",
+   "ms": 983,
+   "error": null
+  },
+  {
+   "id": "wr091",
+   "type": "wrong-premise",
+   "q": "طيبة التكنولوجية في القاهرة صح؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الأقصر",
+    "طيبة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-taiba",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، مش في القاهرة. جامعة طيبة التكنولوجية موجودة في الأقصر (طيبة الجديدة، المنطقة الاستثمارية خلف المرور الجديدة).\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 559,
+   "error": null
+  },
+  {
+   "id": "wr092",
+   "type": "wrong-premise",
+   "q": "مصاريف الحكومية 30 ألف في السنة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-not-published"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، مش صح. مصاريف الجامعات التكنولوجية الحكومية حسب لائحة 2026/2027 هي:\n- **15,000 جنيه** في السنة للفرقة الأولى والثانية.\n- **20,000 جنيه** في السنة للفرقة الثالثة والرابعة.\n\nالمصدر: لائحة المصاريف 2026/2027 (مؤكدة من إدارة التطبيق).",
+   "ms": 824,
+   "error": null
+  },
+  {
+   "id": "wr093",
+   "type": "wrong-premise",
+   "q": "بني سويف فيها برنامج طب بشري؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، جامعة بني سويف التكنولوجية مفيهاش برنامج طب بشري. \n\nالجامعة فيها «كلية تكنولوجيا الصناعة والطاقة» (الكلية المصرية الكورية) وبتضم برامج تكنولوجية زي: ميكاترونكس، أوتوترونكس، تكنولوجيا المعلومات، تبريد وتكييف، طاقة متجددة، وغيرها. أما كليات الطب البشري فبتكون موجودة في الجامعات التقليدية مش التكنولوجية.\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 825,
+   "error": null
+  },
+  {
+   "id": "wr094",
+   "type": "wrong-premise",
+   "q": "السويدي جامعة حكومية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "خاصة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، جامعة السويدي التكنولوجية (SUTech) مش جامعة حكومية؛ دي جامعة خاصة تكنولوجية (أول جامعة بوليتكنيك في مصر ومقرها العاشر من رمضان)، ومصاريفها ولوائحها منفصلة تمامًا عن الجامعات التكنولوجية الحكومية.\n\nالمصدر: دليل التنسيق والجامعات 2026",
+   "ms": 719,
+   "error": null
+  },
+  {
+   "id": "wr095",
+   "type": "wrong-premise",
+   "q": "الدراسة في التكنولوجية 5 سنين؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "2+2"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، الدراسة في الجامعات التكنولوجية الحكومية مش 5 سنين، دي **4 سنين** بس ومقسمة بنظام **(2+2)**:\n\n- **أول سنتين:** بتخلصهم وتاخد \"الدبلوم المهني في التكنولوجيا\"، وتقدر تخرج بيهم لسوق العمل.\n- **السنة التالتة والرابعة:** بتكملهم وتاخد \"البكالوريوس المهني في التكنولوجيا\"، بشرط تنجح في أول سنتين وتجيب تقدير \"جيد\" على الأقل عشان تنقل للمرحلة دي.\n\nالمصدر: دليل القبول الرسمي 2026 — tansik.digital.gov.eg",
+   "ms": 948,
+   "error": null
+  },
+  {
+   "id": "wr096",
+   "type": "wrong-premise",
+   "q": "حلوان التكنولوجية مالهاش برامج معلومات؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "معلومات"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-hitu",
+    "uni-other-faculties",
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، جامعة حلوان التكنولوجية الدولية (HITU) فيها برامج خاصة بالمعلومات، ومن ضمن برامجها: ميكاترونكس، أوتوترونكس، معلومات، تحكم في العمليات الصناعية، علوم بيانات، ذكاء اصطناعي، وملابس جاهزة.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 848,
+   "error": null
+  }
+ ]
+}

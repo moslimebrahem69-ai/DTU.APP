@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T03:39:14.685Z",
+  "questions": 8,
+  "answered": 8,
+  "failed": 0,
+  "accuracy": 1,
+  "groundedness": 0.971875,
+  "source_attribution": 1,
+  "retrieval_relevance": 0.375,
+  "hallucination_rate": 0.25,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0.125,
+  "by_type": {
+   "two-sources": {
+    "n": 8,
+    "accuracy": 1
+   }
+  },
+  "duration_ms": 6080
+ },
+ "results": [
+  {
+   "id": "tw049",
+   "type": "two-sources",
+   "q": "مصاريف السويدي كام وبرامجه إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154",
+    "Computer Science"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 11,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بك يا بشمهندس! بالنسبة لجامعة السويدي التكنولوجية (SUTech)، دي تفاصيل مصاريفها وبرامجها حسب المعلن رسمياً:\n\n**1. المصاريف (للعام الدراسي 2026/2027):**\nبتختلف حسب البرامج وتتراوح بين 132 ألف و160 ألف جنيه في السنة، كالتالي:\n* **160 ألف جنيه:** برامج (Energy Engineering) و(Game Development).\n* **154 ألف جنيه:** برامج (Computer Science)، (AI & Data Science)، (Network & Cyber Security)، (Electri",
+   "ms": 1787,
+   "error": null
+  },
+  {
+   "id": "tw050",
+   "type": "two-sources",
+   "q": "قارن مصاريف السويدي وساكسوني",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154",
+    "66"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-sewedy-admission",
+    "uni-not-published"
+   ],
+   "answerNumbers": 20,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "مقارنة مصاريف الجامعتين التكنولوجيتين الخاصتين (للعام الدراسي 2026/2027):\n\n**1. جامعة السويدي التكنولوجية (SUTech - العاشر من رمضان):**\n* **المصاريف الساسية:** تتراوح بين **132,000 إلى 160,000 جنيه** سنويًا حسب البرنامج:\n  * 160 ألف جنيه: هندسة الطاقة وتطوير الألعاب (Energy Engineering & Game Development).\n  * 154 ألف جنيه: علوم الحاسب، الذكاء الاصطناعي، الأمن السيبراني، تكنولوجيا المعلومات، والهن",
+   "ms": 1607,
+   "error": null
+  },
+  {
+   "id": "tw051",
+   "type": "two-sources",
+   "q": "الحد الأدنى في طيبة ومصاريفها كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "87",
+    "15"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 14,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بك! بالنسبة لأسئلتك عن جامعة طيبة التكنولوجية:\n\n1. **الحد الأدنى للقبول (التنسيق التكميلي):**\n   - مدارس تطبيقية: ٨٧٪\n   - علمي علوم: ٥٨.٩٢٪\n   - علمي رياضة: ٥٥.٩٤٪\n   - فني صناعي: ٨٥.٧١٪\n   - زراعي: ٨٦٪\n   - فندقي: ٨٥.٨٣٪\n   - أدبي: ٥٠٪\n   - تجاري: ٨٥.٧٢٪\n   *(المصدر: منصة التنسيق التكميلي 2026/2027)*\n\n2. **المصاريف:**\n   بما أن جامعة طيبة هي جامعة حكومية تكنولوجية، فالمصاريف الموحدة حسب ال",
+   "ms": 1506,
+   "error": null
+  },
+  {
+   "id": "tw052",
+   "type": "two-sources",
+   "q": "يعني إيه تكنولوجية والفرق بينها وبين هندسة؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 1,
+   "matched": [
+    "تكنولوجية"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 3,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بك يا بطل! منور **DTU Learning Hub**. بص يا سيدي، الإجابة باختصار في النقاط دي:\n\n1. **يعني إيه جامعة تكنولوجية؟**\n   - هي جامعة حكومية (زي جامعة الدلتا التكنولوجية) بتقدم تعليم عالي تكنولوجي بيعتمد بشكل أساسي على **الجانب التطبيقي والعملي (حوالي 60% عملي ونظري)** والتدريب الميداني في المصانع والشركات، عشان يخرج طالب جاهز لسوق العمل فوراً.\n   - نظام الدراسة فيها بيعتمد على نظام الـ (2+2): أول",
+   "ms": 1817,
+   "error": null
+  },
+  {
+   "id": "tw053",
+   "type": "two-sources",
+   "q": "إزاي أقدم وإيه المطلوب مني؟",
+   "correct": true,
+   "refused": true,
+   "asked": true,
+   "expectRatio": 1,
+   "matched": [
+    "تنسيق"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "عشان تقدم في جامعة الدلتا التكنولوجية، القبول بيتم عن طريق **تنسيق الثانوية العامة والدبلومات الفنية** من خلال مكتب التنسيق الرسمي لوزارة التعليم العالي.\n\n**إيه المطلوب منك؟**\n1. **الشهادة:** تكون حاصل على الثانوية العامة (بكل الشعب حسب استيفاء الحد الأدنى والمواد المؤهلة) أو الثانوية الفنية وخريجي المعاهد الفنية.\n2. **التقديم:** بتسجل رغباتك على موقع التنسيق الإلكتروني الرسمي لما يفتح باب التنسيق",
+   "ms": 1392,
+   "error": null
+  },
+  {
+   "id": "tw054",
+   "type": "two-sources",
+   "q": "الشهادة اللي باخدها ولقب المهندس؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "بكالوريوس",
+    "مهندس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-engineer-title",
+    "work-market-note"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "التخرج من الجامعة التكنولوجية بيمنحك «البكالوريوس المهني في التكنولوجيا» في التخصص بتاعك. \n\nأما بالنسبة للقب «مهندس» وقيد النقابة، فهي مسألة تنظيمية منفصلة بتتحدد حسب التخصص واللائحة؛ فالدرجة العلمية حاجة، ولقب المهنة وقيد النقابة حاجة تالتة خالص، وتقدر تراجع شئون الطلاب في الجامعة والنقابة المختصة عشان تتأكد من التفاصيل دي.\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 1496,
+   "error": null
+  },
+  {
+   "id": "tw055",
+   "type": "two-sources",
+   "q": "مصاريف الحكومية والخاصة كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15",
+    "132"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 8,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "- **مصاريف الجامعات التكنولوجية الحكومية:** موحدة حسب لائحة 2026/2027 بـ ١٥٠٠٠ جنيه في السنة للفرقة الأولى والثانية، و٢٠٠٠٠ جنيه في السنة للفرقة الثالثة والرابعة.\n- **مصاريف الجامعات الخاصة التكنولوجية:** بتختلف حسب الجامعة والبرنامج؛ ففي جامعة السويدي بتتراوح بين ١٣٢ إلى ١٦٠ ألف جنيه في السنة حسب البرنامج (بالإضافة إلى رسوم إدارية وغير أكاديمية)، وفي جامعة ساكسوني مصر بتتراوح بين ٦٦ إلى ٩٩ ألف جن",
+   "ms": 1413,
+   "error": null
+  },
+  {
+   "id": "tw056",
+   "type": "two-sources",
+   "q": "الدراسات العليا بعد البكالوريوس المهني؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ماجستير",
+    "دكتوراه"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-postgrad",
+    "uni-system",
+    "uni-engineer-title",
+    "uni-law72"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "بعد ما تخلص البكالوريوس المهني في التكنولوجيا، المسار المتاح هو الدراسات العليا المهنية، وهي:\n\n1. **الماجستير المهني في التكنولوجيا**.\n2. **الدكتوراه المهنية في التكنولوجيا**.\n\nبس خد بالك إن تفعيل البرامج دي بيتم تدريجيًا جامعة بجامعة حسب جاهزيتها واعتماد لائحتها؛ فالأفضل دايماً تراجع وحدة الدراسات العليا في جامعتك عشان تتأكد من البرامج المتاحة حالياً.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 976,
+   "error": null
+  }
+ ]
+}

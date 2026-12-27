@@ -1,0 +1,386 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T03:36:35.733Z",
+  "questions": 15,
+  "answered": 15,
+  "failed": 0,
+  "accuracy": 1,
+  "groundedness": 0.9357142857142857,
+  "source_attribution": 1,
+  "retrieval_relevance": 0.5333333333333333,
+  "hallucination_rate": 0.14285714285714285,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0,
+  "by_type": {
+   "dialect": {
+    "n": 15,
+    "accuracy": 1
+   }
+  },
+  "duration_ms": 9313
+ },
+ "results": [
+  {
+   "id": "di016",
+   "type": "dialect",
+   "q": "المصاريف عندهم كام في السنادى؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-not-published"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف الجامعات التكنولوجية الحكومية للسنة الدراسية (2026/2027) هي:\n- **الفرقة الأولى والثانية:** ١٥,٠٠٠ جنيه في السنة.\n- **الفرقة الثالثة والرابعة:** ٢٠,٠٠٠ جنيه في السنة.\n\nالمصدر: لائحة المصاريف 2026/2027 (مؤكدة من إدارة التطبيق)",
+   "ms": 1428,
+   "error": null
+  },
+  {
+   "id": "di017",
+   "type": "dialect",
+   "q": "يعني ايه 2+2 في التكنولوجية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "دبلوم",
+    "بكالوريوس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 3,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "نظام (2+2) في الجامعات التكنولوجية معناه إن مرحلة البكالوريوس متقسمة لمرحلتين:\n\n1. **أول سنتين:** بتدرس وتتخرج بـ «الدبلوم المهني في التكنولوجيا»، وتقدر في النقطة دي تكتفي بالدبلوم وتنزل سوق العمل.\n2. **السنة الثالثة والرابعة:** لو جبت تقدير «جيد» على الأقل في الدبلوم، تقدر تكمل السنتين دول عشان تحصّل «البكالوريوس المهني في التكنولوجيا».\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 1656,
+   "error": null
+  },
+  {
+   "id": "di018",
+   "type": "dialect",
+   "q": "أنا عايز أعرف برامج قويسنا إيه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس",
+    "أوتوترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-delta"
+   ],
+   "answerNumbers": 6,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة الدلتا التكنولوجية بقويسنا (كلية تكنولوجيا الصناعة والطاقة) هي:\n\n1. الميكاترونكس\n2. الأوتوترونكس\n3. الطاقة الجديدة والمتجددة\n4. التبريد والتكييف\n5. إنتاج وتصنيع الاسطمبات\n\n(ملحوظة: فيه برنامج تالت كمان تبع الجامعة وهو \"تكنولوجيا المعلومات\" بس ده موجود بفرع الجامعة بمدينة السادات).\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 805,
+   "error": null
+  },
+  {
+   "id": "di019",
+   "type": "dialect",
+   "q": "حنكش انت بتعرف تجاوب على ايه؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 1,
+   "matched": [
+    "التطبيق",
+    "جامعة"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "app-tools",
+    "uni-delta"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أنا «حنكش»، مساعدك الذكي جوه تطبيق DTU Learning Hub، وموجود عشان أساعدك في كل حاجة تخص دراستك وجامعتك.\n\nتقدر تسألني في:\n- **الشرح الأكاديمي:** هندسة، رياضة، برمجة، وأي مواد تانية بتدرسها.\n- **المذاكرة والتلخيص:** تنظيم وقتك، وتلخيص المحاضرات (لو لصقت محتواها هنا).\n- **معلومات الجامعة:** البرامج الدراسية، نظام الـ 2+2، المصاريف، وشؤون الطلاب.\n- **أدوات التطبيق:** إزاي تستخدم التايمر، خطة المذاكرة، ",
+   "ms": 1129,
+   "error": null
+  },
+  {
+   "id": "di020",
+   "type": "dialect",
+   "q": "مش فاهم يعني ايه دبلوم مهني وبعدها بكالوريوس",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "دبلوم",
+    "بكالوريوس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 5,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "نظام الدراسة في الجامعات التكنولوجية بيمشي على نظام (2+2)، ومعناه ببساطة:\n\n1. **أول سنتين (الدبلوم المهني في التكنولوجيا):** بتدرس سنتين تخلصهم وتستلم شهادة «الدبلوم المهني في التكنولوجيا»، وساعتها بيكون معاك شهادة معتمدة وتقدر تخرج لسوق العمل على طول لو حابب.\n2. **السنة الثالثة والرابعة (البكالوريوس المهني في التكنولوجيا):** لو حابب تكمل تعليمك العالي، بتقدر تدخل السنتين 3 و 4 بشرط تكون نجحت في م",
+   "ms": 1421,
+   "error": null
+  },
+  {
+   "id": "di021",
+   "type": "dialect",
+   "q": "السويدي غالي ولا ايه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "132",
+    "160"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "فعلاً يا بطل، جامعة السويدي التكنولوجية (SUTech) مصاريفها عالية لأنها جامعة خاصة وليست حكومية، ودي تفاصيل مصاريفها للعام الدراسي 2026/2027:\n\n- **المصاريف الدراسية:** بتتراوح بين **132 ألف إلى 160 ألف جنيه** في السنة حسب البرنامج (مثلاً: برامج الـ Computer Science والـ AI بـ 154 ألف، وبرامج الـ Energy Engineering والـ Game Development بـ 160 ألف، وبرامج الـ Animation والـ Product Design بـ 132 ألف)",
+   "ms": 1541,
+   "error": null
+  },
+  {
+   "id": "di022",
+   "type": "dialect",
+   "q": "ساكسوني بتاخد كام في السنادى؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "66",
+    "71.5",
+    "99"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private-saxony"
+   ],
+   "answerNumbers": 7,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة ساكسوني مصر (SEU) بتختلف حسب البرنامج الدراسي في السنة:\n\n- **التمريض (Nursing):** 66,000 جنيه في السنة.\n- **إدارة الفنادق (Hotel Management):** 70,000 جنيه في السنة.\n- **اللجستيات (Logistics) وميكاترونكس السيارات (Automotive Mechatronics):** 71,500 جنيه في السنة لكل برنامج.\n- **إدارة الرياضة (Sports Management):** 77,000 جنيه في السنة.\n- **الصحة العامة (Public Health):** 82,500 جنيه ف",
+   "ms": 1050,
+   "error": null
+  },
+  {
+   "id": "di023",
+   "type": "dialect",
+   "q": "أنا مجموعي 70% أقدر أدخل تكنولوجية؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0.5,
+   "matched": [
+    "تنسيق"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 2,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بك يا بطل! \n\nمبدئياً، بخصوص تنسيق الجامعات التكنولوجية، فالحد الأدنى بيختلف حسب المسار أو الشعبة (علمي علوم، علمي رياضة، دبلومات فنية، مدارس تطبيقية) وبيختلف من جامعة للتانية وفي التنسيق التكميلي. \n\nبشكل عام، مجموع 70% ممكن يناسب بعض التخصصات والجامعات في التنسيق (خصوصاً لو علمي رياضة أو دبلومات، أو حسب الحد الأدنى للتنسيق التكميلي وقتها)، بس عشان أقدر أديك المعلومة بدقة، **قسّمت مجموعك في أ",
+   "ms": 1395,
+   "error": null
+  },
+  {
+   "id": "di024",
+   "type": "dialect",
+   "q": "المواد بتتدرس ازاي في الميكاترونكس؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "work-roles",
+    "uni-btu",
+    "uni-delta"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "المواد في تخصص **الميكاترونكس** بتجمع بين الجانب النظري والتطبيق العملي (اللي بيمثل نسبة كبيرة، حوالي 60% في الجامعات التكنولوجية). الدراسة بتتقسم لمجموعات رئيسية:\n\n1. **الجانب الميكانيكي:** زي دراسة الميكانيكا، الآنابيب، والماكينات.\n2. **الجانب الكهربي والإلكتروني:** زي الدوائر الكهربية، الإلكترونيات، والأنظمة المدمجة.\n3. **جانب التحكم والبرمجة:** زي دراسة أنظمة التحكم الآلي، و برمجة الـ PLC والـ",
+   "ms": 1500,
+   "error": null
+  },
+  {
+   "id": "di025",
+   "type": "dialect",
+   "q": "فين ألاقي الماتريال بتاعة الترم؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "درايف",
+    "/college"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-materials",
+    "app-drive-feed"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "هتلاقي كل ماتريال الترم (محاضرات، سكاشن، شيتات، امتحانات سابقة، وملخصات) في قسم **المقررات والمواد** (`/college`) هنا في التطبيق. \n\nكل اللي عليك تعمله إنك تدخل تختص فرقَتَك وقسمك، وبعدين تختار المادة والنوع اللي محتاجه، وهتفتح معاك على جوجل درايف مباشرة.\n\nلو مادة معينة مش ظاهرة، فغالباً فولدرها لسه متمش إضافته في كتالوج الكلية.\n\nالمصدر: كود التطبيق (src/)",
+   "ms": 1022,
+   "error": null
+  },
+  {
+   "id": "di026",
+   "type": "dialect",
+   "q": "الدلتا فيها تخصص الأطراف الصناعية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "مش موجود"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-delta",
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، تخصص الأطراف الصناعية والأجهزة التقويمية مش موجود في جامعة الدلتا التكنولوجية. التخصصات المتاحة عندنا هي: ميكاترونكس، أوتوترونكس، تكنولوجيا المعلومات (بفرع السادات)، طاقة جديدة ومتجددة، تبريد وتكييف، وإنتاج وتصنيع الاسطمبات. \n\nأما تخصص الأطراف الصناعية فهو موجود في جامعات تكنولوجية تاني زي جامعة القاهرة الجديدة التكنولوجية وجامعة بني سويف التكنولوجية.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 803,
+   "error": null
+  },
+  {
+   "id": "di027",
+   "type": "dialect",
+   "q": "يعني لقب مهندس هيتكتب في الشهادة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "مهندس",
+    "نقابة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-engineer-title"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "التخرج من الجامعة التكنولوجية بيمنحك «البكالوريوس المهني في التكنولوجيا»، أما لقب «مهندس» وقيد النقابة فدي مسألة تنظيمية منفصلة بتتحدد حسب التخصص واللائحة؛ فالدرجة العلمية حاجة، ولقب المهنة وقيد النقابة حاجة تالتة خالص.\n\nالأفضل تراجع شئون الطلاب في الجامعة أو النقابة المختصة عشان تعرف تفاصيل القيد واللقب لتخصصك بالتحديد.\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 828,
+   "error": null
+  },
+  {
+   "id": "di028",
+   "type": "dialect",
+   "q": "الجامعة دي حكومية ولا خاصة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "حكومية"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "uni-law72",
+    "uni-fees",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة الدلتا التكنولوجية (DTU) جامعة حكومية تابعة لوزارة التعليم العالي والبحث العلمي، وأُنشئت بقانون الجامعات التكنولوجية رقم 72 لسنة 2019.\n\nالمصدر: نص القانون 72/2019 (الجريدة الرسمية 3 يونيو 2019) + btu.edu.eg",
+   "ms": 1362,
+   "error": null
+  },
+  {
+   "id": "di029",
+   "type": "dialect",
+   "q": "مصاريف السويدي في السنة كام جنيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "154"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private",
+    "uni-fees",
+    "uni-not-published",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "المصاريف الرسمية لجامعة السويدي التكنولوجية (SUTech) للعام الدراسي 2026/2027 بتختلف حسب البرنامج كالتالي:\n\n- **154,000 جنيه** في السنة لبرامج: Computer Science، AI & Data Science، Network & Cyber Security، Electrical & Electronic، وIT.\n- **160,000 جنيه** في السنة لبرامج: Energy Engineering وGame Development.\n- **140,000 جنيه** في السنة لبرنامج: Smart Water Management.\n- **132,000 جنيه** في السنة ل",
+   "ms": 992,
+   "error": null
+  },
+  {
+   "id": "di030",
+   "type": "dialect",
+   "q": "لو جبت مجموع قليل أعمل ايه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تنسيق"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "uni-delta",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لو مجموعك جابك في التنسيق التكميلي أو الكليات التكنولوجية المتاحة، تقدر تقدم فيها، لأن الجامعات التكنولوجية (زي جامعة الدلتا التكنولوجية) بتقبل طلاب الثانوية العامة والفنية بشعب مختلفة وبتوفر مسار عملي مميز (2+2).\n\nولو حابب تعرف التفاصيل أو عندك استفسار تاني عن البرامج المتاحة، ممكن تراجع المنصة الرسمية `https://dtu.deltateach.com` أو صفحة الكلية، أو تسألني هنا!\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 939,
+   "error": null
+  }
+ ]
+}

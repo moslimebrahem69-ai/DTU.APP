@@ -58,6 +58,8 @@ async function ask(item, attempt = 1) {
         mode: 'chat',
         subject: 'عام',
         lang: 'ar',
+        // زي التطبيق بالظبط: الطالب في جامعة الدلتا.
+        university: 'delta',
         debug: true,
       }),
       signal: controller.signal,

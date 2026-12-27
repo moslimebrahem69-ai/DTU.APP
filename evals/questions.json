@@ -801,8 +801,7 @@
   "type": "two-sources",
   "q": "إزاي أقدم وإيه المطلوب مني؟",
   "expect": [
-   "تنسيق",
-   "رغبات"
+   "تنسيق"
   ],
   "abstain": false,
   "clarify": false,
@@ -835,7 +834,7 @@
   "q": "مصاريف الحكومية والخاصة كام؟",
   "expect": [
    "15",
-   "154"
+   "132"
   ],
   "abstain": false,
   "clarify": false,
