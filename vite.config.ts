@@ -18,6 +18,9 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
+        // صفحة التشخيص وملف المانيفست لازم يروحوا للشبكة، مش لـ index.html:
+        // من غير كده الـ navigateFallback بيرجّع التطبيق بدل الصفحة نفسها.
+        navigateFallbackDenylist: [/^\/diag\.html/, /^\/manifest\.json$/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

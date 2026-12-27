@@ -15,15 +15,15 @@
   td { padding: 6px 4px; border-bottom: 1px solid #222; vertical-align: top; }
   td:first-child { color: #9aa3b2; width: 46%; }
   b { color: #fff; }
-  .probe { height: 0; padding-bottom: env(safe-area-inset-bottom); background: #4338CA; }
+  .probe { height: 0; padding-bottom: env(safe-area-inset-bottom); background: #00E08A; }
   .note { font-size: 12px; color: #9aa3b2; margin: 12px 0 0; line-height: 1.6; }
-  .last { position: fixed; inset-inline: 0; bottom: 0; height: 24px; background: #4338CA; }
+  .last { position: fixed; inset-inline: 0; bottom: 0; height: 24px; background: #00E08A; }
 </style>
 </head>
 <body>
 <h1>تشخيص الشاشة داخل التطبيق</h1>
 <table id="t"></table>
-<p class="note">آخر شريط تحت الصفحة ده لونه بنفسجي عن قصد: لو ظهر شريط تاني تحته بلون مختلف، يبقى اللي بيرسمه النظام مش الصفحة.</p>
+<p class="note">آخر شريط تحت الصفحة ده لونه أخضر عن قصد ومش من التطبيق. لو ظهر تحته شريط بنفسجي أو أي لون تاني، يبقى اللي بيرسمه النظام أو حاجة برّه الصفحة.</p>
 <div class="probe" id="probe"></div>
 <div class="last"></div>
 <script>
@@ -46,7 +46,21 @@
   add('theme-color', [...document.querySelectorAll('meta[name=theme-color]')].map(m => m.content).join(' / '));
   add('service worker', navigator.serviceWorker?.controller ? 'مسيطر: ' + navigator.serviceWorker.controller.scriptURL : 'مفيش سيطرة');
   add('آخر مسار', location.href);
+  const bottom = document.elementFromPoint(Math.round(innerWidth / 2), innerHeight - 2);
+  add('العنصر تحت الشريط', bottom ? bottom.tagName + ' · ' + getComputedStyle(bottom).backgroundColor : 'n/a');
   document.getElementById('t').innerHTML = rows.join('');
+
+  fetch('/manifest.json', { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((m) => {
+      add('manifest theme_color', m.theme_color || 'مفيش');
+      add('manifest background_color', m.background_color || 'مفيش');
+      document.getElementById('t').innerHTML = rows.join('');
+    })
+    .catch(() => {
+      add('manifest', 'مقدرتش أقراه');
+      document.getElementById('t').innerHTML = rows.join('');
+    });
 </script>
 </body>
 </html>
