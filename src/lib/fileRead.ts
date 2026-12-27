@@ -48,11 +48,15 @@ export async function imageToDataUrl(file: File): Promise<string> {
   }
 }
 
-export async function readPdfText(file: File, maxChars = 15000): Promise<string> {
+/* الـPDF بيتقرا صور صفحات، مش نص: العربي في الـPDF بيطلع مقلوب أو مش واضح
+   لما يتستخرج نص، والسكانر ما بيديش نص أصلًا. */
+export const MAX_PAGES_PER_REQUEST = 3;
+
+export async function pdfToPageImages(file: File, startPage = 1, count = MAX_PAGES_PER_REQUEST) {
   const data = await file.arrayBuffer();
   /* التحميل متأخر: مكتبة الـPDF ما بتدخلش أول تحميل للصفحة */
-  const { extractPdfText } = await import('./pdfText');
-  return extractPdfText(data, 20, maxChars);
+  const { renderPdfPages } = await import('./pdfPages');
+  return renderPdfPages(data, startPage, count);
 }
 
 export async function readTextFile(file: File, maxChars = 15000): Promise<string> {

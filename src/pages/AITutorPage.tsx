@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
-import { classifyFile, imageToDataUrl, readPdfText, readTextFile } from '../lib/fileRead';
+import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface Attachment {
@@ -180,6 +180,7 @@ export function AITutorPage() {
     const images: string[] = [];
     const texts: string[] = [];
     const problems: string[] = [];
+    let pagesNote = '';
 
     for (const file of files) {
       const raw = file.raw;
@@ -190,9 +191,21 @@ export function AITutorPage() {
           if (images.length >= 3) problems.push('أقصى حاجة ٣ صور في المرة');
           else images.push(await imageToDataUrl(raw));
         } else if (kind === 'pdf') {
-          const text = await readPdfText(raw);
-          if (text.trim().length < 40) problems.push('الـPDF ده صور مش نص، مش قادر أقراه، ابعته صورة منه');
-          else texts.push(`${file.name}:\n${text}`);
+          /* الـPDF بيتقرا صور صفحات، فالعربي والسكانر بيشتغلوا */
+          const room = Math.min(MAX_PAGES_PER_REQUEST - images.length, 3);
+          if (room <= 0) {
+            problems.push('الصور وصلت الحد، ابعت الـPDF لوحده');
+            continue;
+          }
+          const rendered = await pdfToPageImages(raw, 1, room);
+          if (!rendered.pages.length) {
+            problems.push('مش قادر أفتح الـPDF ده');
+          } else {
+            images.push(...rendered.pages);
+            if (rendered.last < rendered.total) {
+              pagesNote = `قريت الصفحات ${rendered.first}–${rendered.last} من ${rendered.total}، ولو عايز الباقي قوللي`;
+            }
+          }
         } else if (kind === 'text') {
           texts.push(`${file.name}:\n${await readTextFile(raw)}`);
         } else if (kind === 'office') {
@@ -205,7 +218,23 @@ export function AITutorPage() {
       }
     }
 
-    return { images, fileText: texts.join('\n\n'), problems };
+    return { images, fileText: texts.join('\n\n'), problems, pagesNote };
+  };
+
+  /* متابعة عن صفحة معينة: بناخد رقم الصفحة من السؤال ونرسمها من نفس الـPDF
+     اللي في المحادثة، من غير ما يرفعه تاني. */
+  const pageFromQuery = (text: string) => {
+    const match = text.match(/صفح(?:ة|ه)\s*(\d+)|page\s*(\d+)/i);
+    const number = match ? Number(match[1] || match[2]) : NaN;
+    return Number.isFinite(number) && number > 0 ? number : 0;
+  };
+
+  const threadPdf = (list: Message[]) => {
+    for (let index = list.length - 1; index >= 0; index -= 1) {
+      const found = list[index].attachments?.find((file) => file.raw && classifyFile(file.raw) === 'pdf');
+      if (found?.raw) return found;
+    }
+    return null;
   };
 
   const handleSend = async (textToSend?: string, mode: AiMode = 'mechatronics') => {
@@ -229,9 +258,26 @@ export function AITutorPage() {
     setIsLoading(true);
 
     /* المرفقات بتتقرا هنا في المتصفح: الصورة بتتصغر والـPDF بيتحول نص */
-    const read = attachments
+    let read = attachments
       ? await readAttachments(attachments)
-      : { images: [], fileText: '', problems: [] };
+      : { images: [], fileText: '', problems: [], pagesNote: '' };
+
+    /* سؤال عن صفحة بعد ما الملف اتبعت: بنرسم الصفحة دي ونبعتها */
+    if (!attachments && query) {
+      const pageNumber = pageFromQuery(query);
+      const pdf = pageNumber ? threadPdf(threads[thread] ?? []) : null;
+      if (pdf?.raw) {
+        try {
+          const rendered = await pdfToPageImages(pdf.raw, pageNumber, 1);
+          if (rendered.pages.length) {
+            read = { images: rendered.pages, fileText: '', problems: [], pagesNote: `صفحة ${rendered.first} من ${rendered.total}` };
+          }
+        } catch {
+          /* لو الرسم فشل، بنكمل بالسؤال النصي عادي */
+        }
+      }
+    }
+
     const readable = read.images.length > 0 || Boolean(read.fileText);
 
     /* مفيش حاجة اتقريت ومعندوش سؤال: بنقولها زي ما هي بدل ما نبعت للموديل */
@@ -256,7 +302,8 @@ export function AITutorPage() {
       fileText: read.fileText || undefined
     });
 
-    const note = read.problems.length ? ` (${read.problems[0]})` : '';
+    const notes = [read.problems[0], read.pagesNote].filter(Boolean);
+    const note = notes.length ? ` (${notes.join(' · ')})` : '';
 
     setMessages((list) => [...list, {
       id: `${Date.now()}-a`,
@@ -288,13 +335,14 @@ export function AITutorPage() {
 
     const read = previous.attachments?.length
       ? await readAttachments(previous.attachments)
-      : { images: [], fileText: '', problems: [] };
+      : { images: [], fileText: '', problems: [], pagesNote: '' };
 
     const result = await askDTUAssistant(previous.text, history, 'mechatronics', thread, {
       images: read.images.length ? read.images : undefined,
       fileText: read.fileText || undefined
     });
-    const note = read.problems.length ? ` (${read.problems[0]})` : '';
+    const notes = [read.problems[0], read.pagesNote].filter(Boolean);
+    const note = notes.length ? ` (${notes.join(' · ')})` : '';
 
     setMessages((current) => [...current, {
       id: `${Date.now()}-a`,
