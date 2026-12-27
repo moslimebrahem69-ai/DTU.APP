@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "منصة DTU",
   "short_name": "DTU",
   "description": "مركز تعليمي شامل مع تايمر دراسة احترافي",
@@ -10,7 +11,10 @@
   "scope": "/",
   "lang": "ar",
   "dir": "rtl",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

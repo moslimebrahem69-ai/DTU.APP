@@ -9,7 +9,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // المانيفست الوحيد هو public/manifest.json — مفيش ملف تاني يتولّد
       manifest: false,
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg', 'robots.txt', 'push-sw.js'],
+      includeAssets: ['robots.txt', 'push-sw.js'],
       workbox: {
         importScripts: ['/push-sw.js'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,jpg,jpeg}'],
