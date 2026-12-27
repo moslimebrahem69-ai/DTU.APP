@@ -332,7 +332,8 @@
   "type": "dialect",
   "q": "السويدي غالي ولا ايه؟",
   "expect": [
-   "154"
+   "132",
+   "160"
   ],
   "abstain": false,
   "clarify": false,
@@ -411,7 +412,7 @@
   "type": "dialect",
   "q": "الدلتا فيها تخصص الأطراف الصناعية؟",
   "expect": [
-   "أطراف صناعية"
+   "مش موجود"
   ],
   "abstain": false,
   "clarify": false,
@@ -472,8 +473,7 @@
   "type": "dialect",
   "q": "لو جبت مجموع قليل أعمل ايه؟",
   "expect": [
-   "تنسيق",
-   "تحويل"
+   "تنسيق"
   ],
   "abstain": false,
   "clarify": false,

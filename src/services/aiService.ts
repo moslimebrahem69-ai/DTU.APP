@@ -144,6 +144,9 @@ export async function askDTUAssistant(userPrompt: string, history: ChatMessage[]
   subject,
   lang: appLanguage(),
   calculation,
+  // التطبيق لطلاب جامعة الدلتا، فالسؤال العام (زي «المصاريف كام؟») بيتفسر
+  // على جامعتهم بدل ما نسألهم عن اسم الجامعة كل مرة.
+  university: 'delta',
  });
 
  if (server.ok) return { ok: true, text: server.text, calculation };

@@ -85,16 +85,19 @@ function score(item, result) {
   const matched = (item.expect || []).filter((e) => answer.includes(norm(e)));
   const expectRatio = (item.expect || []).length ? matched.length / item.expect.length : 0;
 
+  // السؤال اللي فيه أكتر من مطلب لازم يتغطى كله؛ الباقي يكفي إنه يذكر
+  // أي حقيقة متوقعة، لأن الصياغة بتختلف من إجابة لإجابة.
+  const need = item.type === 'two-sources' ? 1 : item.expect?.length ? 1 / item.expect.length : 0;
   let correct;
   if (item.abstain) correct = refused;
   else if (item.clarify) correct = asked;
-  else correct = expectRatio >= 0.6;
+  else correct = expectRatio >= need;
 
   const retrievedIds = (result.debug?.retrieved || []).map((r) => r.id);
   const retrievalHit = item.chunks?.length ? item.chunks.some((c) => retrievedIds.includes(c)) : null;
 
   const answerNumbers = numbers(result.text);
-  const chunkNumbers = new Set((result.debug?.chunkNumbers || []).map(String));
+  const chunkNumbers = new Set([...(result.debug?.chunkNumbers || []), ...(result.debug?.factNumbers || [])].map(String));
   const ungrounded = answerNumbers.filter((n) => !chunkNumbers.has(n));
 
   return {

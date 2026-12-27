@@ -3,7 +3,7 @@
 // Serverless endpoint for the DTU assistant. The model key lives in Vercel
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
-import { systemInstruction } from './_knowledge.js';
+import { systemInstruction, UNIVERSITY_FACTS, UNIVERSITIES_FACTS, APP_FACTS } from './_knowledge.js';
 import { retrievalBlock, retrievalBlockMulti, detectUniversity, hasEntity, isGeneralScope, questionParts, classify, normalize } from './_retrieval.js';
 import { logGap, coverageState } from './_gaps.js';
 
@@ -201,7 +201,11 @@ export default async function handler(req, res) {
         .map((m) => m.content)
         .join(' ')
     : '';
-  const universityHint = detectUniversity(message) || detectUniversity(historyText) || null;
+  // الجامعة اللي الطالب بيدرس فيها (التطبيق لجامعة الدلتا) بتتحسب سياق،
+  // فسؤال زي «المصاريف كام؟» يجاوب على جامعته بدل ما يسأله يحدد جامعة.
+  const profileUniversity = typeof body.university === 'string' ? body.university.trim().toLowerCase() : '';
+  const universityHint =
+    detectUniversity(message) || profileUniversity || detectUniversity(historyText) || null;
   const parts = questionParts(message);
   const retrieval = parts.length >= 2
     ? retrievalBlockMulti(parts, { university: universityHint })
@@ -261,10 +265,14 @@ export default async function handler(req, res) {
       ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
       : GEMINI_MODELS;
     result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
-    // إعادة محاولة واحدة قبل ما نعتبر الرد فاضي: الطالب ما يستقبلش فقاعة فاضية.
-    if (result.error && result.error !== 'bad_key' && result.error !== 'blocked') {
+    // إعادة محاولة واحدة قبل ما نعتبر الرد فاضي، وكذلك لو الرد طلع مقطوع
+    // (بينتهي بنقطتين أو شرطة أو فقرة ناقصة): الطالب ما يستقبلش فقاعة فاضية.
+    const truncated = (text) => /[:\-،]$/.test(String(text || '').trim()) || String(text || '').trim().length < 25;
+    if ((result.error && result.error !== 'bad_key' && result.error !== 'blocked') || (!result.error && truncated(result.text))) {
       await new Promise((resolve) => setTimeout(resolve, 400));
-      result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+      const retry = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+      if (!retry.error && !truncated(retry.text)) result = retry;
+      else if (result.error) result = retry;
     }
   }
 
@@ -288,7 +296,23 @@ export default async function handler(req, res) {
     });
   }
 
-  const state = coverageState({ retrieved: retrieval.matched || [], answer: result.text });
+  let answerText = String(result.text || '').trim();
+
+  // سؤال فيه أكتر من مطلب: لو جزء منه مش متغطي، بنقولها صريح بدل ما نسيبها.
+  if (parts.length >= 2) {
+    const missing = parts.filter((part) => !addressesPart(answerText, part));
+    if (missing.length) {
+      answerText += `\n\nمش عندي معلومة موثقة عن: ${missing.join(' — ')}.`;
+    }
+  }
+
+  // المصدر بيتضاف من بيانات القطعة نفسها، مش سايبينه لاجتهاد الموديل.
+  const state = coverageState({ retrieved: retrieval.matched || [], answer: answerText });
+  if (state === 'covered' && retrieval.chunks?.length && !/المصدر\s*:/.test(answerText)) {
+    const source = String(retrieval.chunks[0].source || '').split('(')[0].trim();
+    if (source) answerText += `\n\nالمصدر: ${source}`;
+  }
+  result = { ...result, text: answerText };
   const payload = { ok: true, text: result.text, model: result.model, provider: result.provider };
 
   if (body.debug === true) {
@@ -297,6 +321,7 @@ export default async function handler(req, res) {
       state,
       retrieved: (retrieval.matched || []).map((c) => ({ id: c.id, score: c.score })),
       chunkNumbers: numbersIn((retrieval.chunks || []).map((c) => `${c.title} ${c.text}`).join(' ')),
+      factNumbers: numbersIn(`${UNIVERSITY_FACTS} ${UNIVERSITIES_FACTS} ${APP_FACTS}`),
     };
   }
 
@@ -313,6 +338,15 @@ export default async function handler(req, res) {
     }).catch(() => {});
   }
   return;
+}
+
+// هل الإجابة بتتكلم عن الجزء ده من السؤال؟
+function addressesPart(answer, part) {
+  const answerTokens = new Set(normalize(answer).split(/\s+/).filter((t) => t.length >= 4));
+  return normalize(part)
+    .split(/\s+/)
+    .filter((t) => t.length >= 4)
+    .some((t) => answerTokens.has(t));
 }
 
 // أرقام الإجابة (عربي أو إنجليزي) عشان نقيس مدى ارتكازها على المقتطفات.
