@@ -143,7 +143,7 @@ export function MaterialViewer({
   }, [pdfDoc]);
 
   return createPortal(
-    <div className="fixed inset-0 z-[200] flex flex-col bg-canvas" dir="rtl">
+    <div data-material-viewer className="fixed inset-0 z-[200] flex flex-col bg-canvas" dir="rtl">
       <header className="flex items-center gap-2 border-b border-hair bg-card px-3 py-2">
         <button
           type="button"

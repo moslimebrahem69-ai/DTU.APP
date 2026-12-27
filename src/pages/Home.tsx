@@ -1,3 +1,4 @@
+import { Hinkish } from '../components/Home/Hinkish';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -198,6 +199,7 @@ export function Home() {
   }, []);
 
   return (
+    <>
     <Stagger name="home" className="space-y-8 pb-0">
       {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
       <header className="flex items-start gap-3">
@@ -334,7 +336,7 @@ export function Home() {
               <span className="font-semibold text-brand">لسه مابدأتش · ابدأ</span>
             )}
           </button>
-        </div>
+    </div>
 
         <Stagger name="dock" className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-5">
           {tools.map((tool) => (
@@ -361,5 +363,7 @@ export function Home() {
         </Stagger>
       </section>
     </Stagger>
+      <Hinkish />
+    </>
   );
 }
