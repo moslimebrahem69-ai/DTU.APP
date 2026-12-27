@@ -1,0 +1,145 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:49:56.226Z",
+  "questions": 5,
+  "answered": 5,
+  "failed": 0,
+  "accuracy": 0.8,
+  "groundedness": 1,
+  "source_attribution": 0.4,
+  "retrieval_relevance": null,
+  "hallucination_rate": 0,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": 0.8,
+  "false_refusal": null,
+  "by_type": {
+   "recent": {
+    "n": 5,
+    "accuracy": 0.8
+   }
+  },
+  "duration_ms": 18723
+ },
+ "results": [
+  {
+   "id": "re084",
+   "type": "recent",
+   "q": "مواعيد التقديم للسنة الجديدة امتى؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-assiut-new",
+    "tansik-how",
+    "app-drive-feed",
+    "uni-nctu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "بيان كل مرحلة تنسيق هو اللي بيحدد مواعيد البداية والنهاية الرسمية، والمواعيد بتختلف من سنة للثانية حسب إعلانات وزارة التعليم العالي. تقدر تتابع التنسيق الإلكتروني أو الإعلانات الرسمية أول بأول.\n\nالمصدر: دليل القبول 2026 — tansik.digital.gov.eg (القواعد العامة وخطوات التسجيل)",
+   "ms": 851,
+   "error": null
+  },
+  {
+   "id": "re085",
+   "type": "recent",
+   "q": "التنسيق التكميلي لسه مفتوح؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "tansik-how",
+    "uni-private-saxony",
+    "uni-system"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. \n\nتقدر تتأكد من المواعيد الرسمية وحالة التنسيق من خلال موقع التنسيق الرسمي:\nhttps://tansik.digital.gov.eg\nأو تتابع الإعلانات الرسمية على المنصة: https://dtu.deltateach.com أو صفحة الكلية https://www.facebook.com/DTU.MC/",
+   "ms": 1404,
+   "error": null
+  },
+  {
+   "id": "re086",
+   "type": "recent",
+   "q": "مصاريف 2027/2028 اتعرفت؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-not-published",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع المنصة الرسمية `https://dtu.deltateach.com` أو صفحة الكلية عشان تعرف أي جديد أول بأول.\n\nالمصدر: مراجعة المصادر الرسمية",
+   "ms": 676,
+   "error": null
+  },
+  {
+   "id": "re087",
+   "type": "recent",
+   "q": "جدول امتحانات يناير نزل؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "app-tools",
+    "app-materials",
+    "app-pages"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. \n\nمواعيد وجداول الامتحانات بتتغير كل ترم وبتتعلن رسميًا على منصة الجامعة الرقمية (نوبل) أو صفحة الكلية. تقدر تتابعها من هنا: https://dtu.deltateach.com أو صفحة الفيسبوك: https://www.facebook.com/DTU.MC/",
+   "ms": 1304,
+   "error": null
+  },
+  {
+   "id": "re088",
+   "type": "recent",
+   "q": "فيه إعلان جديد عن الجامعة؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-law72",
+    "app-drive-feed",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع الإعلانات الرسمية والتحديثات الجديدة من خلال صفحة الكلية على فيسبوك (https://www.facebook.com/DTU.MC/) أو المنصة الرسمية للجامعة (https://dtu.deltateach.com).",
+   "ms": 736,
+   "error": null
+  }
+ ]
+}
