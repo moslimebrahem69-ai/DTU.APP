@@ -384,18 +384,8 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, text: vision.text, model: vision.model, provider: 'groq' });
       }
       console.error('[api/chat] vision failed:', vision.error, vision.detail);
-      /* الصورة فشلت وعنده سؤال نصي: بنجاوب على النص ونقولها صريح إن الصورة ما اتقريتش */
-      if (composed) {
-        const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history: [], message: composed });
-        if (!textOnly.error) {
-          return res.status(200).json({
-            ok: true,
-            text: `${textOnly.text} (مش قادر أفتح الصورة دلوقتي)`,
-            model: textOnly.model,
-            provider: 'groq',
-          });
-        }
-      }
+      /* المرفق ما اتقراش: بنقولها صريحة بدل ما نجاوب من غير ما نبص للملف.
+         rate limit بيرجع برسالة «الخدمة مشغولة» والعميل بيعرض «جرّب تاني». */
       const code = vision.error === 'no_vision' ? 'no_vision' : vision.error === 'rate_limited' ? 'rate_limited' : 'file';
       return res
         .status(vision.error === 'rate_limited' ? 429 : 502)
