@@ -51,7 +51,7 @@ export function MaterialViewer({
       if (isPdf(url)) {
         try {
           const data = new Uint8Array(await got.blob.arrayBuffer());
-          const doc = await pdfjs.getDocument({ data, standardFontDataUrl: '/pdfjs/standard_fonts/' }).promise;
+          const doc = await pdfjs.getDocument({ data, standardFontDataUrl: '/pdfjs/standard_fonts/', disableFontFace: true }).promise;
           if (cancelled) return;
           setPdfDoc(doc);
           setPages(doc.numPages);
@@ -79,6 +79,13 @@ export function MaterialViewer({
     if (!container) return;
 
     (async () => {
+      /* الخطوط المدمجة في الملف بتتحمّل بشكل غير متزامن؛ لو رسمنا قبلها
+         pdf.js بيستبدلها بخط تاني والمسافات بين الحروف بتتلخبط. */
+      try {
+        await pdfDoc.fonts?.ready;
+      } catch {
+        /* لو فشلت، بنرسم بالخط البديل بدل ما نعلّق الشاشة */
+      }
       for (let pageNo = 1; pageNo <= pdfDoc.numPages; pageNo++) {
         if (cancelled) return;
         const slot = container.querySelector<HTMLDivElement>(`[data-page="${pageNo}"]`);
