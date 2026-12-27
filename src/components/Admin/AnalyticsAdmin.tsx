@@ -367,6 +367,7 @@ function Row({ label, value, sub, wrap = false }: { label: string; value: string
 }
 
 
+
 export function AnalyticsAdmin() {
   const [range, setRange] = useState<RangeKey>('7d');
   const [group, setGroup] = useState<GroupKey>('day');
@@ -471,13 +472,13 @@ export function AnalyticsAdmin() {
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="flex flex-wrap gap-1.5">
         {RANGES.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => pickRange(item.key)}
-            className={`h-8 shrink-0 rounded-full px-3 text-micro font-semibold transition-colors ${
+            className={`h-8 rounded-full px-3 text-micro font-semibold transition-colors ${
               range === item.key ? 'bg-brand text-brand-ink' : 'border border-hair bg-card text-muted-ink hover:text-ink'
             }`}
           >
