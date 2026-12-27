@@ -11,10 +11,18 @@ import { logGap, coverageState } from './_gaps.js';
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 10;
 const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
-const GROQ_MODEL = 'llama-3.1-8b-instant';
+/* موديلات Groq النصية المتاحة حاليًا، بالترتيب. llama-3.1-8b اتشال من الحساب
+   فبقى آخر الخيارات بدل ما يكون الوحيد. */
+const GROQ_TEXT_MODELS = (process.env.GROQ_TEXT_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b,llama-3.1-8b-instant')
+  .split(',')
+  .map((m) => m.trim())
+  .filter(Boolean);
 // قراءة الملفات بتمشي على Groq بس (مش Gemini): شروط Groq ما بتستخدمش المدخلات
 // في تدريب الموديلات، وده اللي يهمنا في ملفات الطلبة.
-const GROQ_VISION_MODEL = (process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b').trim();
+const GROQ_VISION_MODELS = (process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b')
+  .split(',')
+  .map((m) => m.trim())
+  .filter(Boolean);
 const MAX_FILE_TEXT_CHARS = 16000;
 const MAX_IMAGES = 3;
 const IMAGE_DATA_URL = /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -111,41 +119,61 @@ async function callGemini({ apiKey, models, instruction, history, message }) {
 }
 
 async function callGroq({ apiKey, instruction, history, message }) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30000);
-  try {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        temperature: 0.6,
-        max_tokens: 900,
-        messages: [
-          { role: 'system', content: instruction },
-          ...history.map((m) => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
-          { role: 'user', content: message },
-        ],
-      }),
-      signal: controller.signal,
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok) {
-      const msg = data?.error?.message || `HTTP ${res.status}`;
-      if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
-      if (res.status === 429) return { error: 'rate_limited', detail: msg };
-      return { error: 'upstream', detail: msg };
+  let lastError = 'upstream';
+  let sawRateLimit = false;
+
+  for (const model of GROQ_TEXT_MODELS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model,
+          temperature: 0.6,
+          max_tokens: 900,
+          messages: [
+            { role: 'system', content: instruction },
+            ...history.map((m) => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
+            { role: 'user', content: message },
+          ],
+        }),
+        signal: controller.signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
+        if (res.status === 429) {
+          sawRateLimit = true;
+          lastError = `${model}: ${msg}`;
+          continue;
+        }
+        /* موديل مش موجود أو مقفول: نجرب اللي بعده */
+        lastError = `${model}: ${msg}`;
+        continue;
+      }
+      const text = data?.choices?.[0]?.message?.content?.trim();
+      if (!text) {
+        lastError = `${model}: empty response`;
+        continue;
+      }
+      return { text, model, provider: 'groq' };
+    } catch (err) {
+      lastError = `${model}: ${err?.name === 'AbortError' ? 'timeout' : String(err)}`;
+    } finally {
+      clearTimeout(timer);
     }
-    const text = data?.choices?.[0]?.message?.content?.trim();
-    return text ? { text, model: GROQ_MODEL, provider: 'groq' } : { error: 'upstream', detail: 'empty response' };
-  } catch (err) {
-    return { error: 'upstream', detail: err?.name === 'AbortError' ? 'timeout' : String(err) };
-  } finally {
-    clearTimeout(timer);
   }
+
+  return { error: sawRateLimit ? 'rate_limited' : 'upstream', detail: lastError };
 }
 
 async function callGroqVision({ apiKey, instruction, history, message, images }) {
+  let lastError = 'upstream';
+  let sawRateLimit = false;
+  for (const visionModel of GROQ_VISION_MODELS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45000);
   try {
@@ -153,7 +181,7 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: GROQ_VISION_MODEL,
+        model: visionModel,
         temperature: 0.4,
         max_tokens: 1200,
         messages: [
@@ -179,21 +207,27 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
     if (!res.ok) {
       const msg = data?.error?.message || `HTTP ${res.status}`;
       if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
-      if (res.status === 429) return { error: 'rate_limited', detail: msg };
-      if (res.status === 404 || /model|decommission|not found|not supported/i.test(msg)) {
-        return { error: 'no_vision', detail: msg };
+      if (res.status === 429) {
+        sawRateLimit = true;
+        lastError = `${visionModel}: ${msg}`;
+        continue;
       }
-      return { error: 'upstream', detail: msg };
+      lastError = `${visionModel}: ${msg}`;
+      continue;
     }
     const text = data?.choices?.[0]?.message?.content?.trim();
-    return text
-      ? { text, model: GROQ_VISION_MODEL, provider: 'groq' }
-      : { error: 'upstream', detail: 'empty response' };
+    if (!text) {
+      lastError = `${visionModel}: empty response`;
+      continue;
+    }
+    return { text, model: visionModel, provider: 'groq' };
   } catch (err) {
-    return { error: 'upstream', detail: err?.name === 'AbortError' ? 'timeout' : String(err) };
+    lastError = `${visionModel}: ${err?.name === 'AbortError' ? 'timeout' : String(err)}`;
   } finally {
     clearTimeout(timer);
   }
+  }
+  return { error: sawRateLimit ? 'rate_limited' : 'no_vision', detail: lastError };
 }
 
 const FAILURE_TEXT = {
