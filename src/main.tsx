@@ -42,5 +42,16 @@ if ('serviceWorker' in navigator) {
       },
       onOfflineReady() {},
     });
+
+    /* التطبيق المثبّت ممكن يفضل مفتوح أيام من غير تنقّل، وساعتها مفيش
+       فحص لتحديث الـservice worker: الطالب يقعد على بندل قديم. بنفحص لما
+       يرجع للتطبيق — ومن غير ما نقاطع امتحان مفتوح. */
+    void navigator.serviceWorker.ready.then((registration) => {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (document.querySelector('[data-exam-player]')) return;
+        void registration.update();
+      });
+    });
   });
 }
