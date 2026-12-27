@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Bot, Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check 
+  Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
@@ -46,6 +46,9 @@ const TEMPLATE_PROMPTS: Array<{ icon: typeof BookOpen; title: string; prompt: st
   }
 ];
 
+/* وش حنكش من الرسمة الأمامية، مش أيقونة روبوت عامة */
+const HINKISH_FACE = '/hinkish/avatar.webp';
+
 const SUBJECTS: EngineeringSubject[] = ['عام', 'PLC', 'Computer Control', 'MATLAB', 'Materials Selection', 'Pneumatics & Hydraulics', 'PCB', 'Electromechanical Maintenance', 'Mechatronics Systems', 'Capstone Design', 'Entrepreneurship', 'Manufacturing Technology'];
 export function AITutorPage() {
   const { animationsEnabled } = useTheme();
@@ -53,7 +56,7 @@ export function AITutorPage() {
     {
       id: 'welcome-msg',
       sender: 'ai',
-      text: 'أهلاً بيك في حنكش\nاسألني أي حاجة: شرح هندسي، رياضة، برمجة، خطة مذاكرة، أو سؤال عن الجامعة والتطبيق. ولو سألتني معلومة رسمية مش عندي دليل عليها، هقولك مش متأكد وأوجهك للمصدر الصح.',
+      text: 'أهلاً بيك في حنكش\nاسألني في أي مادة، وأنا معاك.',
       time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -120,7 +123,7 @@ export function AITutorPage() {
       {
         id: 'welcome-msg',
         sender: 'ai',
-        text: 'تم إعادة ضبط المحادثة. كيف يمكنني مساعدتك في دراستك الآن؟',
+        text: 'ابتدينا من جديد. اسألني أي حاجة.',
         time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
       }
     ]);
@@ -132,26 +135,38 @@ export function AITutorPage() {
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="flex items-center justify-between gap-3 bg-card border border-border/80 p-3 sm:p-4 rounded-2xl sm:rounded-2xl sm:shadow-sm"
+        className="bg-card border border-border/80 p-3.5 sm:p-4 rounded-2xl sm:shadow-sm space-y-3"
       >
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="relative shrink-0 p-2.5 rounded-2xl bg-primary/10 text-primary">
-            <Bot className="h-7 w-7" />
-            <Sparkles className="h-3 w-3 text-amber-500 absolute top-1 right-1 animate-spin" style={{ animationDuration: '4s' }} />
+        <div className="flex items-center gap-3">
+          <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
+            <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />
           </div>
-          <div>
-            <h1 className="whitespace-nowrap text-lg sm:text-xl font-black text-foreground">
-              حنكش
-            </h1>
-            <p className="hidden sm:block text-xs text-muted-foreground">
-              مساعد طلاب DTU: أي سؤال، أي مادة
-            </p>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-base sm:text-lg font-black leading-tight text-foreground">حنكش</h1>
+            <p className="mt-1 truncate text-[11px] sm:text-xs text-muted-foreground">مساعد طلاب DTU · أي سؤال، أي مادة</p>
           </div>
+          {messages.length > 1 && (
+            <button
+              onClick={handleClearChat}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+              title="مسح المحادثة"
+              aria-label="مسح المحادثة"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          )}
         </div>
-
-        <div className="flex items-center gap-2">
-          <select value={subject} onChange={(event) => setSubject(event.target.value as EngineeringSubject)} aria-label="اختار المادة" className="min-h-[44px] max-w-[8rem] sm:max-w-none rounded-xl border border-border bg-background px-2 py-2 text-sm text-foreground"><option value="عام">اختار المادة</option>{SUBJECTS.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}</select>
-          {messages.length > 1 && <button onClick={handleClearChat} className="flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-muted/50 px-3 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer" title="مسح المحادثة"><Trash2 className="h-4 w-4" /><span className="hidden sm:inline">مسح المحادثة</span></button>}
+        <div className="flex items-center gap-2.5">
+          <span className="shrink-0 text-[11px] font-semibold text-muted-foreground">المادة</span>
+          <select
+            value={subject}
+            onChange={(event) => setSubject(event.target.value as EngineeringSubject)}
+            aria-label="اختار المادة"
+            className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
+          >
+            <option value="عام">اختار المادة</option>
+            {SUBJECTS.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
         </div>
       </motion.div>
 
@@ -160,7 +175,7 @@ export function AITutorPage() {
         initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col min-h-[280px] max-h-[calc(100dvh-15.5rem)] sm:max-h-[70vh] overflow-hidden"
+        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col min-h-[240px] max-h-[calc(100dvh-19.5rem)] sm:max-h-[70vh] overflow-hidden"
       >
         {/* Messages Scroll Area */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-4">
@@ -172,18 +187,20 @@ export function AITutorPage() {
             >
               {/* Avatar */}
               <div
-                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${
-                  msg.sender === 'user' 
-                    ? 'bg-primary text-primary-foreground' 
-                    : 'bg-primary/15 text-primary border border-primary/30'
+                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden ${
+                  msg.sender === 'user'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-primary/10 border border-primary/15'
                 }`}
               >
-                {msg.sender === 'user' ? <User className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
+                {msg.sender === 'user' ? <User className="h-5 w-5" /> : <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />}
               </div>
 
               {/* Message Bubble */}
               <div
-                className={`group relative max-w-[85%] sm:max-w-[75%] px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
+                className={`group relative min-w-0 px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
+                  msg.sender === 'ai' ? 'flex-1' : 'max-w-[85%]'
+                } ${
                   msg.sender === 'user'
                     ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap'
                     : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none'
@@ -220,26 +237,22 @@ export function AITutorPage() {
 
         {/* Templates Prompt Bar */}
         {messages.length < 3 && (
-          <div
-            className="shrink-0 bg-muted/20 border-t border-border/40 overflow-x-auto no-scrollbar px-3"
-            style={{
-              maskImage: 'linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)',
-            }}
-          >
-            <div className="flex gap-2 py-2.5">
+          <div className="shrink-0 border-t border-border/40 bg-muted/10 px-3 py-3">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {TEMPLATE_PROMPTS.map((tp, i) => {
                 const Icon = tp.icon;
                 return (
                   <button
                     key={i}
                     onClick={() => handleSend(tp.prompt, tp.mode)}
-                    className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-2xl bg-background border border-border/60 hover:border-primary text-right text-sm transition-all shrink-0 cursor-pointer hover:shadow-md whitespace-nowrap"
+                    className={`flex min-h-[48px] items-center gap-2 rounded-2xl border border-border/60 bg-background px-3 py-2.5 text-right text-[13px] leading-snug transition-colors hover:border-primary cursor-pointer ${
+                      i >= 4 ? 'hidden sm:flex' : ''
+                    }`}
                   >
-                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                    <span className="shrink-0 rounded-lg bg-primary/10 p-1.5 text-primary">
                       <Icon className="h-4 w-4" />
-                    </div>
-                    <span className="font-bold text-foreground">{tp.title}</span>
+                    </span>
+                    <span className="min-w-0 font-bold text-foreground">{tp.title}</span>
                   </button>
                 );
               })}
