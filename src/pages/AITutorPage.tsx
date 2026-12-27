@@ -194,7 +194,7 @@ export function AITutorPage() {
       setMessages((list) => [...list, {
         id: `${Date.now()}-a`,
         sender: 'ai',
-        text: 'مش قادر أفتح الصور أو الملفات لسه. الملف محفوظ هنا في المحادثة، بس لو عايزني أساعد فيه اكتبلي هو فيه إيه أو اسألني عن الجزء اللي واقف معاك.',
+        text: 'مش قادر أفتح الملفات لسه. قوللي فيه إيه وأنا أساعدك.',
         time: nowTime()
       }], thread);
       return;
@@ -209,9 +209,7 @@ export function AITutorPage() {
 
     const result = await askDTUAssistant(query, history, mode, subject);
 
-    const note = attachments
-      ? '\n\n— ملاحظة: مش قادر أقرا الملف المرفق، ردي ده على كلامك بس.'
-      : '';
+    const note = attachments ? ' (مش قادر أقرا الملف المرفق)' : '';
 
     setMessages((list) => [...list, {
       id: `${Date.now()}-a`,
@@ -326,7 +324,7 @@ export function AITutorPage() {
                         <div key={file.id} className="flex items-center gap-2 rounded-xl border border-border/50 bg-background/70 px-2.5 py-2 text-[11px] text-foreground">
                           <FileText className="h-4 w-4 shrink-0 text-primary" />
                           <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                          <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{Math.max(1, Math.round(file.size / 1024))} KB</span>
+                          <span dir="ltr" className="shrink-0 font-mono text-[10px] text-muted-foreground">{`${Math.max(1, Math.round(file.size / 1024))} KB`}</span>
                         </div>
                       )
                     ))}
