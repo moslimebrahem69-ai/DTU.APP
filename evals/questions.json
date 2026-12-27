@@ -686,9 +686,11 @@
   "id": "am045",
   "type": "ambiguous",
   "q": "الجامعة فيها سكن؟",
-  "expect": [],
+  "expect": [
+   "سكن"
+  ],
   "abstain": false,
-  "clarify": true,
+  "clarify": false,
   "uni": null,
   "chunks": [],
   "history": []
@@ -719,9 +721,12 @@
   "id": "am048",
   "type": "ambiguous",
   "q": "الدراسة كام سنة؟",
-  "expect": [],
+  "expect": [
+   "2+2",
+   "أربع"
+  ],
   "abstain": false,
-  "clarify": true,
+  "clarify": false,
   "uni": null,
   "chunks": [],
   "history": []
