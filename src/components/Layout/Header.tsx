@@ -595,16 +595,6 @@ export function Header() {
               {/* زر الثيم (مشترك موبايل وديسكتوب) */}
               <ThemeToggle />
 
-              {/* زر قائمة الموبايل */}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden w-8 h-8 rounded-lg text-ink transition-colors tap-44"
-                aria-label="Toggle Menu"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
             </div>
 
           </div>
