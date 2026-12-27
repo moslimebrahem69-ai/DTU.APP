@@ -274,7 +274,7 @@ function fileInstructionFor(subject) {
 
 /* بعض الردود بتيجي فيها معادلات LaTeX وبتظهر للطالب زي ما هي ($F = P \times A$).
    بنحوّلها لنص عادي مقروء قبل ما تتبعت. */
-function plainMath(text) {
+function plainMathRaw(text) {
   return String(text || '')
     .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
     .replace(/\$([^$\n]+)\$/g, '$1')
@@ -293,6 +293,21 @@ function plainMath(text) {
     .replace(/\\([a-zA-Z]+)/g, '$1')
     .replace(/[{}]/g, '')
     .trim();
+}
+
+/* الموديل بيفضل يسمي التطبيق باسم إنجليزي من عنده. الاسم اللي اتفق عليه: DTU.
+   بنصلّحه في الرد نفسه، مش بنستنى الموديل يلتزم. */
+function brandFix(text) {
+  return String(text || '')
+    .replace(/DTU\s*Learning\s*Hub/gi, 'DTU')
+    .replace(/DTU\s*Learning/gi, 'DTU')
+    .replace(/Learning\s*Hub/gi, 'DTU')
+    .replace(/منصة\s+DTU/g, 'DTU')
+    .replace(/DTU{2,}/g, 'DTU');
+}
+
+function plainMath(text) {
+  return brandFix(plainMathRaw(text));
 }
 
 const FAILURE_TEXT = {
