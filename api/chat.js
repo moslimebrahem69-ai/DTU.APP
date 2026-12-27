@@ -256,6 +256,16 @@ async function callGroqVision({ apiKey, instruction, history, message, images })
   };
 }
 
+/* تعليمات مختصرة لسؤال الملف: التعليمات الكاملة فيها حقائق الجامعات والمقتطفات
+   وبتاكل توكنز كتير، والخطة المجانية على موديل الرؤية سقفها 7000 توكن في الدقيقة. */
+function fileInstructionFor(subject) {
+  return `أنت حنكش 🤖، مساعد مذاكرة مصري لطلاب الفرقة التانية ميكاترونكس في DTU. اتكلم بالمصري بس، وبأسلوب بسيط ومباشر بدون إطالة. المادة: ${subject}.
+
+المرفق في الرسالة دي هو المصدر الوحيد. أي ملف أو صورة أو كلام عن ملف اتكلمنا عنه قبل كده مش دليل هنا، ومتستخدمش منه أي معلومة أو أسماء أو عناوين. لو المرفق مش فيه الإجابة، قول إنها مش موجودة فيه بدل ما تكملها من بره.
+
+ما تألفش قوانين أو أرقام أو مراجع. لو الصورة أو الصفحة مش واضحة، قول إنها مش واضحة بدل ما تخمّن. ساعد في التعلم مش الغش، ونبّه باختصار لأمان الكهرباء والضغط والماكينات.`;
+}
+
 const FAILURE_TEXT = {
   bad_key: 'مفتاح الـ AI مش مقبول. صاحب التطبيق لازم يتأكد من GEMINI_API_KEY في إعدادات Vercel.',
   rate_limited: 'الأسئلة كتير دلوقتي والخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
@@ -392,9 +402,9 @@ export default async function handler(req, res) {
     }
     /* سؤال الملف بيتجاوب من الملف بس: الهيستوري بيتمسح، والتعليمات بتقول صريح
        إن أي ملف أو صورة اتكلمنا عنها قبل كده مش دليل على الملف ده. */
-    const fileInstruction = `${instruction}
-
-المرفق في الرسالة دي هو المصدر الوحيد. أي ملف أو صورة أو كلام عن ملف اتكلمنا عنه قبل كده مش دليل هنا، ومتستخدمش منه أي معلومة أو أسماء أو عناوين. لو المرفق مش فيه الإجابة، قول إنها مش موجودة فيه بدل ما تكملها من بره.`;
+    const fileInstruction = fileInstructionFor(
+      typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام'
+    );
     const ask = message || (fileText ? 'لخّص الملف ده وقوللي أهم حاجة فيه بالعربي المصري.' : '');
     const composed = fileText ? `${ask}\n\nنص الملف المرفق:\n${fileText}` : ask;
 
@@ -410,6 +420,26 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, text: vision.text, model: vision.model, provider: 'groq' });
       }
       console.error('[api/chat] vision failed:', vision.error, vision.detail);
+
+      /* الطلب أكبر من سقف الخطة المجانية: بنعيد بأول صفحة بس بدل ما نرجع خطأ */
+      if (images.length > 1 && /Request too large|ITPM|input tokens per minute/i.test(String(vision.detail || ''))) {
+        const single = await callGroqVision({
+          apiKey: groqKey,
+          instruction: fileInstruction,
+          history: [],
+          message: composed,
+          images: [images[0]],
+        });
+        if (!single.error) {
+          return res.status(200).json({
+            ok: true,
+            text: `${single.text} (قريت أول صفحة بس، الملف أكبر من سعة الخطة في الطلب الواحد)`,
+            model: single.model,
+            provider: 'groq',
+          });
+        }
+      }
+
       /* المرفق ما اتقراش: بنقولها صريحة بدل ما نجاوب من غير ما نبص للملف.
          rate limit بيرجع برسالة «الخدمة مشغولة» والعميل بيعرض «جرّب تاني». */
       const code = vision.error === 'no_vision' ? 'no_vision' : vision.error === 'rate_limited' ? 'rate_limited' : 'file';

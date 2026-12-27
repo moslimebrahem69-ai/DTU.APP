@@ -6,7 +6,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 /* أطول ضلع للصفحة بعد الرسم. صفحة فيها نص 1400px كفاية، وصفحة سكانر
    (مفيش طبقة نص) بتحتاج بكسل أكتر عشان تبان. */
 const TEXT_EDGE = 1400;
-const SCAN_EDGE = 2200;
+const SCAN_EDGE = 1700;
 
 export interface RenderedPages {
   pages: string[];
