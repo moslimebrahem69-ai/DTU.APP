@@ -263,7 +263,30 @@ function fileInstructionFor(subject) {
 
 المرفق في الرسالة دي هو المصدر الوحيد. أي ملف أو صورة أو كلام عن ملف اتكلمنا عنه قبل كده مش دليل هنا، ومتستخدمش منه أي معلومة أو أسماء أو عناوين. لو المرفق مش فيه الإجابة، قول إنها مش موجودة فيه بدل ما تكملها من بره.
 
-ما تألفش قوانين أو أرقام أو مراجع. لو الصورة أو الصفحة مش واضحة، قول إنها مش واضحة بدل ما تخمّن. ساعد في التعلم مش الغش، ونبّه باختصار لأمان الكهرباء والضغط والماكينات.`;
+ما تألفش قوانين أو أرقام أو مراجع. لو الصورة أو الصفحة مش واضحة، قول إنها مش واضحة بدل ما تخمّن. اكتب المعادلات نص عادي زي F = P × A، من غير LaTeX ولا علامات $. ساعد في التعلم مش الغش، ونبّه باختصار لأمان الكهرباء والضغط والماكينات.`;
+}
+
+/* بعض الردود بتيجي فيها معادلات LaTeX وبتظهر للطالب زي ما هي ($F = P \times A$).
+   بنحوّلها لنص عادي مقروء قبل ما تتبعت. */
+function plainMath(text) {
+  return String(text || '')
+    .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
+    .replace(/\$([^$\n]+)\$/g, '$1')
+    .replace(/\\\(([\s\S]+?)\\\)/g, '$1')
+    .replace(/\\\[/g, '')
+    .replace(/\\\]/g, '')
+    .replace(/\\times|\\cdot/g, '×')
+    .replace(/\\div/g, '÷')
+    .replace(/\\approx/g, '≈')
+    .replace(/\\leq?/g, '≤')
+    .replace(/\\geq?/g, '≥')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\pi/g, 'π')
+    .replace(/\^2/g, '²')
+    .replace(/\^3/g, '³')
+    .replace(/\\([a-zA-Z]+)/g, '$1')
+    .replace(/[{}]/g, '')
+    .trim();
 }
 
 const FAILURE_TEXT = {
@@ -417,7 +440,7 @@ export default async function handler(req, res) {
         images,
       });
       if (!vision.error) {
-        return res.status(200).json({ ok: true, text: vision.text, model: vision.model, provider: 'groq' });
+        return res.status(200).json({ ok: true, text: plainMath(vision.text), model: vision.model, provider: 'groq' });
       }
       console.error('[api/chat] vision failed:', vision.error, vision.detail);
 
@@ -433,7 +456,7 @@ export default async function handler(req, res) {
         if (!single.error) {
           return res.status(200).json({
             ok: true,
-            text: `${single.text} (قريت أول صفحة بس، الملف أكبر من سعة الخطة في الطلب الواحد)`,
+            text: `${plainMath(single.text)} (قريت أول صفحة بس، الملف أكبر من سعة الخطة في الطلب الواحد)`,
             model: single.model,
             provider: 'groq',
           });
@@ -460,7 +483,7 @@ export default async function handler(req, res) {
         .status(textOnly.error === 'rate_limited' ? 429 : 502)
         .json({ ok: false, code: textOnly.error, message: FAILURE_TEXT[textOnly.error] || FAILURE_TEXT.file });
     }
-    return res.status(200).json({ ok: true, text: textOnly.text, model: textOnly.model, provider: 'groq' });
+    return res.status(200).json({ ok: true, text: plainMath(textOnly.text), model: textOnly.model, provider: 'groq' });
   }
 
   if (!geminiKey && !groqKey) {
@@ -505,7 +528,7 @@ export default async function handler(req, res) {
     });
   }
 
-  let answerText = String(result.text || '').trim();
+  let answerText = plainMath(String(result.text || '').trim());
 
   // سؤال فيه أكتر من مطلب: لو جزء منه مش متغطي، بنقولها صريح بدل ما نسيبها.
   if (parts.length >= 2) {
