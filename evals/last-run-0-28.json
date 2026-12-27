@@ -1,0 +1,707 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:13:57.350Z",
+  "questions": 28,
+  "answered": 28,
+  "failed": 0,
+  "accuracy": 0.6428571428571429,
+  "groundedness": 0.48550724637681164,
+  "source_attribution": 0.75,
+  "retrieval_relevance": 0.75,
+  "hallucination_rate": 0.5652173913043478,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0,
+  "by_type": {
+   "direct": {
+    "n": 15,
+    "accuracy": 0.6666666666666666
+   },
+   "dialect": {
+    "n": 13,
+    "accuracy": 0.6153846153846154
+   }
+  },
+  "duration_ms": 83403
+ },
+ "results": [
+  {
+   "id": "di001",
+   "type": "direct",
+   "q": "إيه البرامج المتاحة في جامعة برج العرب التكنولوجية؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "معلومات",
+    "غزل"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-borg",
+    "uni-tansik-numbers",
+    "work-market-note"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "البرامج المتاحة في جامعة برج العرب التكنولوجية هي:\n\n- **كلية الصناعة والطاقة:** تكنولوجيا المعلومات، التصنيع الغذائي، الزراعة المتكاملة، السكك الحديد والنقل الحديث، وغزل ونسيج.\n- **كلية العلوم الصحية التطبيقية:** الإنتاج الدوائي، تركيبات الأسنان، المعلوماتية الصحية، والرعاية الصحية.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1254,
+   "error": null
+  },
+  {
+   "id": "di002",
+   "type": "direct",
+   "q": "جامعة القاهرة الجديدة فيها كليات إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الصناعة والطاقة",
+    "العلوم الصحية التطبيقية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-nctu",
+    "uni-tansik-numbers",
+    "app-drive-feed",
+    "uni-law72"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة القاهرة الجديدة التكنولوجية فيها كليتين:\n1. **كلية الصناعة والطاقة** (وتضم برامج: طاقة متجددة، ميكاترونكس، أوتوترونكس، تكنولوجيا المعلومات والاتصالات ICT، إنتاج ومعالجة ونقل البترول).\n2. **كلية العلوم الصحية التطبيقية** (وتضم برنامج: أطراف صناعية وأجهزة تقويمية).\n\nالمصدر: دليل القبول الرسمي 2026.",
+   "ms": 835,
+   "error": null
+  },
+  {
+   "id": "di003",
+   "type": "direct",
+   "q": "برامج جامعة سمنود التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "غزل ونسيج",
+    "تصنيع غذائي",
+    "ملابس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة سمنود التكنولوجية في كلية الصناعة والطاقة هي:\n1. غزل ونسيج\n2. تصنيع غذائي\n3. ملابس جاهزة\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 587,
+   "error": null
+  },
+  {
+   "id": "di004",
+   "type": "direct",
+   "q": "جامعة طيبة التكنولوجية فيها إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تصنيع غذائي",
+    "صناعات خشبية",
+    "فندقية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-taiba"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة طيبة التكنولوجية موجودة في الأقصر (طيبة الجديدة، المنطقة الاستثمارية خلف المرور الجديدة)، وفيها كليتين:\n\n1. **كلية الصناعات والطاقة:** برامج (تصنيع غذائي، صناعات خشبية).\n2. **كلية الخدمات الفندقية والسياحية:** برامج (فندقية، سياحية وسفر، أغذية ومشروبات).\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 865,
+   "error": null
+  },
+  {
+   "id": "di005",
+   "type": "direct",
+   "q": "الحد الأدنى للقبول في جامعة طيبة كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "87",
+    "58.92"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "uni-taiba",
+    "tansik-geography",
+    "tansik-how"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "الحد الأدنى للقبول في جامعة طيبة التكنولوجية في التنسيق التكميلي (2026/2027) هو:\n- الشعبة التطبيقية: ٨٧٪\n- علمي علوم: ٥٨.٩٢٪\n- علمي رياضة: ٥٥.٩٤٪\n- فني صناعي: ٨٥.٧١٪\n- زراعي: ٨٦٪\n- فندقي: ٨٥.٨٣٪\n- أدبي: ٥٠٪\n- تجاري: ٨٥.٧٢٪\n\n(ملاحظة: الأرقام دي خاصة بسنة 2026/2027 وبتتغير كل سنة).\n\nالمصدر: منصة التنسيق التكميلي 2026/2027",
+   "ms": 893,
+   "error": null
+  },
+  {
+   "id": "di006",
+   "type": "direct",
+   "q": "مصاريف الجامعات التكنولوجية الحكومية كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15",
+    "20"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "uni-not-published"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "حسب لائحة 2026/2027، المصاريف موحدة على الجامعات التكنولوجية الحكومية كالتالي:\n- الفرقة الأولى والثانية: ١٥٠٠٠ جنيه في السنة.\n- الفرقة الثالثة والرابعة: ٢٠٠٠٠ جنيه في السنة.\n\nالمصدر: لائحة المصاريف 2026/2027 (مؤكدة من إدارة التطبيق)",
+   "ms": 686,
+   "error": null
+  },
+  {
+   "id": "di007",
+   "type": "direct",
+   "q": "نظام الدراسة في الجامعة التكنولوجية كام سنة؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system",
+    "tansik-geography",
+    "uni-law72"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 85,
+   "error": null
+  },
+  {
+   "id": "di008",
+   "type": "direct",
+   "q": "مصاريف جامعة سمنود التكنولوجية كام؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-samannoud",
+    "uni-fees",
+    "uni-not-published"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة سمنود التكنولوجية (باعتبارها جامعة حكومية تكنولوجية) موحدة حسب لائحة 2026/2027:\n- الفرقة الأولى والثانية: ١٥٠٠٠ جنيه في السنة.\n- الفرقة الثالثة والرابعة: ٢٠٠٠٠ جنيه في السنة.\n\nالمصدر: لائحة المصاريف 2026/2027 (مؤكدة من إدارة التطبيق)",
+   "ms": 691,
+   "error": null
+  },
+  {
+   "id": "di009",
+   "type": "direct",
+   "q": "برامج جامعة بني سويف التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس",
+    "أوتوترونكس",
+    "سكة حديد"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu",
+    "uni-legal",
+    "uni-tansik-numbers",
+    "uni-law72"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج الكلية المصرية الكورية لتكنولوجيا الصناعة والطاقة بجامعة بني سويف التكنولوجية هي:\n- ميكاترونكس\n- أوتوترونكس\n- تسويق خدمات مالية وتأمينية\n- تكنولوجيا المعلومات (معلومات)\n- تبريد وتكييف\n- طاقة متجددة\n- تحكم في العمليات الصناعية\n- سكة حديد\n- أطراف صناعية وأجهزة تقويمية\n\nالمصدر: دليل التنسيق الرسمي 2026",
+   "ms": 794,
+   "error": null
+  },
+  {
+   "id": "di010",
+   "type": "direct",
+   "q": "جامعة حلوان التكنولوجية الدولية فيها برامج إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس",
+    "ذكاء اصطناعي",
+    "علوم بيانات"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-hitu",
+    "uni-tansik-numbers",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة حلوان التكنولوجية الدولية (HITU) فيها البرامج دي:\n- ميكاترونكس\n- أوتوترونكس\n- معلومات\n- تحكم في العمليات الصناعية\n- علوم بيانات\n- ذكاء اصطناعي\n- ملابس جاهزة\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 677,
+   "error": null
+  },
+  {
+   "id": "di011",
+   "type": "direct",
+   "q": "الفيوم التكنولوجية الدولية برامجها إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "آلية صناعية",
+    "ميكاترونكس",
+    "أوتوترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fitu",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة الفيوم التكنولوجية الدولية (كلية الصناعة والطاقة) هي:\n- آلية صناعية\n- ميكاترونكس\n- أوتوترونكس\n- معلومات\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 605,
+   "error": null
+  },
+  {
+   "id": "di012",
+   "type": "direct",
+   "q": "أسيوط الجديدة التكنولوجية فيها كليات إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "أجهزة كهربائية",
+    "شبكات نقل وتوزيع الكهرباء"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-assiut-new",
+    "uni-tansik-numbers",
+    "app-drive-feed",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة أسيوط الجديدة التكنولوجية فيها كلية واحدة وهي **كلية الصناعة والطاقة**، وبتقدم البرامج دي:\n- تكنولوجيا المعلومات\n- تصنيع غذائي\n- أجهزة كهربائية وإلكترونية\n- شبكات نقل وتوزيع الكهرباء\n\nوفيها كمان **كلية العلوم الصحية التطبيقية**، وبتقدم البرامج دي:\n- تركيبات أسنان\n- إنتاج دوائي\n- معلوماتية صحية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 743,
+   "error": null
+  },
+  {
+   "id": "di013",
+   "type": "direct",
+   "q": "شرق بورسعيد التكنولوجية فيها برنامج السفن؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تشغيل وصيانة السفن"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-ept"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "أيوه، جامعة شرق بورسعيد التكنولوجية فيها برنامج \"تشغيل وصيانة السفن\" ضمن كلية الصناعة والطاقة.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 545,
+   "error": null
+  },
+  {
+   "id": "di014",
+   "type": "direct",
+   "q": "أكتوبر التكنولوجية برامجها إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-oct"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة أكتوبر التكنولوجية فيها الكليات والبرامج دي:\n\n1. **كلية الصناعة والطاقة:** وتضم تخصصات:\n   - تكنولوجيا المعلومات\n   - التصنيع الغذائي\n   - تكنولوجيا السكك الحديدية\n   - تكنولوجيا الغزل والنسيج\n\n2. **كلية العلوم الصحية التطبيقية:** وتضم تخصصات:\n   - الإنتاج الدوائي\n   - تركيبات الأسنان\n   - المعلوماتية الصحية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 680,
+   "error": null
+  },
+  {
+   "id": "di015",
+   "type": "direct",
+   "q": "أسيوط التكنولوجية الدولية فيها برامج إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-aitu",
+    "uni-tansik-numbers",
+    "uni-assiut-new",
+    "uni-hitu"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 87,
+   "error": null
+  },
+  {
+   "id": "di016",
+   "type": "dialect",
+   "q": "المصاريف عندهم كام في السنادى؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "uni-not-published"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 77,
+   "error": null
+  },
+  {
+   "id": "di017",
+   "type": "dialect",
+   "q": "يعني ايه 2+2 في التكنولوجية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "دبلوم",
+    "بكالوريوس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 2,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "نظام الـ **2+2** في الجامعات التكنولوجية معناه إن الدراسة متقسمة لمرحلتين:\n\n1. **أول سنتين:** بتدرس وبتتخرج بـ **«الدبلوم المهني في التكنولوجيا»**، وتقدر تكتفي بالشهادة دي وتنزّل سوق العمل على طول.\n2. **السنة الثالثة والرابعة:** لو جبت تقدير **«جيد»** على الأقل في الدبلوم، تقدر تكمل السنتين دول عشان تاخد **«البكالوريوس المهني في التكنولوجيا»**. \n\nالمصدر: دليل الجامعات التكنولوجية الرسمي",
+   "ms": 883,
+   "error": null
+  },
+  {
+   "id": "di018",
+   "type": "dialect",
+   "q": "أنا عايز أعرف برامج قويسنا إيه",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس",
+    "أوتوترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-delta"
+   ],
+   "answerNumbers": 6,
+   "ungrounded": 6,
+   "cited": true,
+   "clear": true,
+   "text": "برامج كلية تكنولوجيا الصناعة والطاقة بفرع جامعة الدلتا التكنولوجية بقويسنا هي:\n1. الميكاترونكس\n2. الأوتوترونكس\n3. الطاقة الجديدة والمتجددة\n4. التبريد والتكييف\n5. إنتاج وتصنيع الاسطمبات\n\n(ملاحظة: برنامج تكنولوجيا المعلومات تابع لفرع الجامعة بمدينة السادات).\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 728,
+   "error": null
+  },
+  {
+   "id": "di019",
+   "type": "dialect",
+   "q": "حنكش انت بتعرف تجاوب على ايه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "التطبيق",
+    "جامعة"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "app-tools"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": false,
+   "clear": true,
+   "text": "أنا **حنكش**، المساعد الذكي بتاعك هنا في DTU Learning Hub! \n\nبقدر أساعدك في حاجات كتير، زي:\n1. **الشرح والمذاكرة:** في أي مادة (رياضة، برمجة، هندسة، وغيرها)، وتلخيص المحاضرات.\n2. **الأسئلة الأكاديمية والعامة:** أي سؤال يقابلك في دراستك أو حياتك العامة.\n3. **التعريف بالجامعة وتطبيقنا:** الإجابة عن أي استفسار يخص جامعة الدلتا التكنولوجية (DTU) أو مميزات وأقسام التطبيق هنا.\n\nسواء عندك سؤال علمي، مسأل",
+   "ms": 1150,
+   "error": null
+  },
+  {
+   "id": "di020",
+   "type": "dialect",
+   "q": "مش فاهم يعني ايه دبلوم مهني وبعدها بكالوريوس",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "دبلوم",
+    "بكالوريوس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "نظام الدراسة في الجامعات التكنولوجية الحكومية قائم على نظام اسمه **(2+2)**، وده معناه إن الـ 4 سنين بتوع الدراسة مقسومين مرحلتين:\n\n1. **أول سنتين (الدبلوم المهني):**\n   بتدرس أول سنتين، ولو قررت تكتفي بيعلموك الجانب العملي وبتتخرج بشهادة **«الدبلوم المهني في التكنولوجيا»** وتقدر تطلع بيها لسوق العمل مباشرة.\n\n2. **السنة التالتة والرابعة (البكالوريوس المهني):**\n   لو عاوز تكمل دراستك عشان تاخد شهادة",
+   "ms": 46517,
+   "error": null
+  },
+  {
+   "id": "di021",
+   "type": "dialect",
+   "q": "السويدي غالي ولا ايه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 7,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "فعلاً جامعة السويدي التكنولوجية (SUTech) تعتبر غالية مقارنة بالجامعات التكنولوجية الحكومية، لأنها جامعة خاصة ومصاريفها بتختلف حسب البرنامج:\n- البرامج التكنولوجية بتراوح بين **132 ألف لـ 160 ألف جنيه** في السنة.\n- بيضاف عليها رسوم إدارية (17,500 جنيه)، رسوم غير أكاديمية (15,000 جنيه)، ورسوم تقديم (2,000 جنيه).\n\nفي المقابل، الجامعات التكنولوجية الحكومية زي \"جامعة الدلتا التكنولوجية\" مصاريفها أرخص بك",
+   "ms": 963,
+   "error": null
+  },
+  {
+   "id": "di022",
+   "type": "dialect",
+   "q": "ساكسوني بتاخد كام في السنادى؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private-saxony"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 2,
+   "cited": false,
+   "clear": true,
+   "text": "يا هلا بيك! لو قصدك **المصاريف** لجامعة ساكسوني مصر (SEU) للسنة الدراسية (2026/2027)، فهي بتختلف حسب البرنامج:\n\n-",
+   "ms": 17207,
+   "error": null
+  },
+  {
+   "id": "di023",
+   "type": "dialect",
+   "q": "أنا مجموعي 70% أقدر أدخل تكنولوجية؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 126,
+   "error": null
+  },
+  {
+   "id": "di024",
+   "type": "dialect",
+   "q": "المواد بتتدرس ازاي في الميكاترونكس؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "work-roles",
+    "uni-btu"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 1,
+   "cited": false,
+   "clear": true,
+   "text": "أهلاً بك! دراسة تكنولوجيا الميكاترونكس بتركز بشكل أساسي على التطبيق العملي، وطريقة التدريس بتتوزع كالتالي:\n\n1. **الجانب العملي (حوالي 60%):** بتعت",
+   "ms": 14149,
+   "error": null
+  },
+  {
+   "id": "di025",
+   "type": "dialect",
+   "q": "فين ألاقي الماتريال بتاعة الترم؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "درايف",
+    "/college"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-materials",
+    "app-drive-feed"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "هتلاقي الماتريال كلها في صفحة **المقررات والمواد** (`/college`) جوه التطبيق.\n\n**الخطوات ببساطة:**\n1. ادخل على صفحة **المقررات والمواد**.\n2. اختر فرقتك وقسمك.\n3. افتح المادة اللي عاوزها، وهتلاقي الفولدرات متقسمة (محاضرات، سكاشن، شيتات، امتحانات سابقة، وملخصات) بتفتح معاك على جوجل درايف مباشرة.\n\n💡 **إضافة صغيرة:** أي ملف جديد ينزل لمادتك بيجيلك بيه إشعار وبيظهر في قسم \"ماتريال جديدة\" في صفحة التنبي",
+   "ms": 12727,
+   "error": null
+  },
+  {
+   "id": "di026",
+   "type": "dialect",
+   "q": "الدلتا فيها تخصص الأطراف الصناعية؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-delta",
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "لا، مش موجود في جامعة الدلتا التكنولوجية. التخصص ده موجود في جامعات تانية زي جامعة بني سويف التكنولوجية، وجامعة القاهرة الجديدة التكنولوجية.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 31282,
+   "error": null
+  },
+  {
+   "id": "di027",
+   "type": "dialect",
+   "q": "يعني لقب مهندس هيتكتب في الشهادة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "مهندس",
+    "نقابة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-engineer-title",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، الشهادة اللي بتستلمها عند التخرج بيكتب فيها **«البكالوريوس المهني في التكنولوجيا»** (في التخصص بتاعك).\n\nلقب \"مهندس\" والقيد في النقابة دي مسألة تنظيمية منفصلة بتعتمد على النقابة المختصة واللوائح، فالشهادة العلمية نفسها بتكون بكالوريوس مهني تكنولوجي مش هندسة أكاديمية.\n\nالمصدر: اللائحة العامة للجامعات التكنولوجية",
+   "ms": 20955,
+   "error": null
+  },
+  {
+   "id": "di028",
+   "type": "dialect",
+   "q": "الجامعة دي حكومية ولا خاصة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "حكومية"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "uni-law72",
+    "uni-fees",
+    "uni-tansik-numbers",
+    "uni-private"
+   ],
+   "answerNumbers": 2,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة الدلتا التكنولوجية (DTU) هي **جامعة حكومية** تابعة لوزارة التعليم العالي والبحث العلمي، وأُنشئت بقانون الجامعات التكنولوجية رقم 72 لسنة 2019.\n\nالمصدر: قانون 72 لسنة 2019: الدرجات العلمية والأساس القانوني",
+   "ms": 651,
+   "error": null
+  }
+ ]
+}

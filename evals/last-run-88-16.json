@@ -1,0 +1,411 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:31:30.291Z",
+  "questions": 16,
+  "answered": 16,
+  "failed": 0,
+  "accuracy": 0.8125,
+  "groundedness": 0.3732767232767233,
+  "source_attribution": 0.8125,
+  "retrieval_relevance": 0.875,
+  "hallucination_rate": 0.7692307692307693,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0,
+  "by_type": {
+   "wrong-premise": {
+    "n": 8,
+    "accuracy": 0.75
+   },
+   "study": {
+    "n": 8,
+    "accuracy": 0.875
+   }
+  },
+  "duration_ms": 16394
+ },
+ "results": [
+  {
+   "id": "wr089",
+   "type": "wrong-premise",
+   "q": "جامعة سمنود فيها كلية طب؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الصناعة والطاقة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، جامعة سمنود التكنولوجية مافيش فيها كلية طب. الجامعة بتضم كلية واحدة وهي \"كلية تكنولوجيا الصناعة والطاقة\"، وبتشمل برامج زي: غزل ونسيج، تصنيع غذائي، وملابس جاهزة.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1231,
+   "error": null
+  },
+  {
+   "id": "wr090",
+   "type": "wrong-premise",
+   "q": "الجامعة التكنولوجية بتدي بكالوريوس هندسة؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system",
+    "uni-engineer-title",
+    "uni-private"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 406,
+   "error": null
+  },
+  {
+   "id": "wr091",
+   "type": "wrong-premise",
+   "q": "طيبة التكنولوجية في القاهرة صح؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الأقصر",
+    "طيبة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-taiba",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، مش في القاهرة. جامعة طيبة التكنولوجية موجودة في الأقصر (طيبة الجديدة، المنطقة الاستثمارية خلف المرور الجديدة).\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 628,
+   "error": null
+  },
+  {
+   "id": "wr092",
+   "type": "wrong-premise",
+   "q": "مصاريف الحكومية 30 ألف في السنة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "15"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private-saxony",
+    "uni-not-published",
+    "uni-private"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لا، مش صح. مصاريف الجامعات التكنولوجية الحكومية للعام الدراسي 2026/2027 هي ١٥٠٠٠ جنيه في السنة للفرقة الأولى والثانية، و٢٠٠٠٠ جنيه في السنة للفرقة الثالثة والرابعة.\n\nالمصدر: لائحة المصاريف 2026/2027 (مؤكدة من إدارة التطبيق)",
+   "ms": 663,
+   "error": null
+  },
+  {
+   "id": "wr093",
+   "type": "wrong-premise",
+   "q": "بني سويف فيها برنامج طب بشري؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "لا، جامعة بني سويف التكنولوجية مفيهاش برنامج طب بشري. البرامج الموجودة فيها خاصة بتكنولوجيا الصناعة والطاقة (زي الميكاترونكس، الأوتوترونكس، تكنولوجيا المعلومات، وغيرها). \n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 823,
+   "error": null
+  },
+  {
+   "id": "wr094",
+   "type": "wrong-premise",
+   "q": "السويدي جامعة حكومية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "خاصة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-sewedy-admission"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، جامعة السويدي التكنولوجية (SUTech) مش جامعة حكومية، دي جامعة خاصة تكنولوجية (بوليتكنيك) في العاشر من رمضان. \n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 532,
+   "error": null
+  },
+  {
+   "id": "wr095",
+   "type": "wrong-premise",
+   "q": "الدراسة في التكنولوجية 5 سنين؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "2+2"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-system"
+   ],
+   "answerNumbers": 5,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "لأ، الدراسة في الجامعات التكنولوجية مش 5 سنين، دي **4 سنين** بس ومقسمة بنظام الـ (2+2):\n\n1. **أول سنتين:** بتدرس وبتتخرج بـ «الدبلوم المهني في التكنولوجيا»، وتقدر تنزل لسوق العمل بعدها لو حابب.\n2. **السنة الثالثة والرابعة:** بتكملهم عشان تاخد «البكالوريوس المهني في التكنولوجيا»، بشرط تكون نجحت في السنتين الأولى وجبت تقدير «جيد» على الأقل.\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 920,
+   "error": null
+  },
+  {
+   "id": "wr096",
+   "type": "wrong-premise",
+   "q": "حلوان التكنولوجية مالهاش برامج معلومات؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "معلومات"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-hitu",
+    "uni-other-faculties",
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "بالعكس، جامعة حلوان التكنولوجية الدولية (HITU) فيها برامج معلومات! \n\nالبرامج المتاحة هناك تشمل:\n- ميكاترونكس\n- أوتوترونكس\n- معلومات\n- تحكم في العمليات الصناعية\n- علوم بيانات\n- ذكاء اصطناعي\n- ملابس جاهزة\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 612,
+   "error": null
+  },
+  {
+   "id": "st097",
+   "type": "study",
+   "q": "اشرح قانون أوم",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "أوم",
+    "فولت",
+    "أمبير"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-ohm-power",
+    "uni-law72"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أهلاً بيك يا بطل! أنا «حنكش» معاك، ويلا بينا نفهم قانون أوم ببساطة:\n\nقانون أوم (Ohm's Law) بيوضح العلاقة بين **الجهد (Voltage)**، **التيار (Current)**، و**المقاومة (Resistance)** في أي دايرة كهربائية.\n\n**الصيغة الرياضية:**\n$$V = I \\times R$$\n\n* **$V$ (الجهد - Voltage):** بيتقاس بالفولت (V)، وهو القوة اللي بتزق الإلكترونات في الدايرة.\n* **$I$ (التيار - Current):** بيتقاس بالأمبير (A)، وهو كمية الشح",
+   "ms": 1314,
+   "error": null
+  },
+  {
+   "id": "st098",
+   "type": "study",
+   "q": "إزاي أحسب قوة أسطوانة هيدروليكية؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ضغط",
+    "مساحة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-hydraulic-force",
+    "study-pneumatics"
+   ],
+   "answerNumbers": 11,
+   "ungrounded": 5,
+   "cited": true,
+   "clear": true,
+   "text": "حساب قوة أسطوانة هيدروليكية بيعتمد على القانون البسيط ده:\n**القوة ($F$) = الضغط ($P$) × المساحة ($A$)**\n\n**الخطوات بالتفصيل:**\n1. **حساب مساحة المكبس ($A$):**\n   بنحسبها بمساحة الدائرة: $A = \\pi \\times (d / 2)^2$\n   (حيث $d$ هو قطر الاسطوانة).\n\n2. **توحيد الوحدات:**\n   - الضغط بـ Pascal ($Pa$) (الـ 1 bar بيساوي $10^5 Pa$).\n   - القطر بالمتر ($m$).\n   - النتيجة بتطلع بالـ Newton ($N$)، وتقدر تقسم ع",
+   "ms": 2466,
+   "error": null
+  },
+  {
+   "id": "st099",
+   "type": "study",
+   "q": "دورة تشغيل PLC بتمشي إزاي؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "PLC"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-plc-cycle"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "دورة تشغيل الـ PLC بتمشي في 4 خطوات أساسية متكررة ورا بعضها (اسمها Scan Cycle):\n\n1. **قراءة المدخلات (Input Scan):** الـ PLC بيبص على حالة كل الحساسات والمفاتيح المتصلة بمداخله (شغال ولا مش شغال) وبيخزن حالتهم في الذاكرة.\n2. **تنفيذ البرنامج (Program Execution):** المعالج بينفذ الكود أو اللوجيك اللي البرمجية كتبته سطر بـ سطر بناءً على الحالة اللي قراها في الخطوة اللي فاتت.\n3. **تحديث المخارج (Outp",
+   "ms": 1800,
+   "error": null
+  },
+  {
+   "id": "st100",
+   "type": "study",
+   "q": "إيه الفرق بين النيوماتيك والهيدروليك؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "نيوماتيك",
+    "هيدروليك"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-pneumatics",
+    "tansik-transfer",
+    "study-hydraulic-force"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "الفرق بين النيوماتيك والهيدروليك باختصار في النقاط دي:\n\n* **وسط التشغيل:** النيوماتيك بيعتمد على الهواء المضغوط، بينما الهيدروليك بيعتمد على الزيوت والسوائل الهيدروليكية.\n* **السرعة والنظافة:** النيوماتيك أسرع وأنضف بكتير في التشغيل.\n* **القوة:** الهيدروليك بيتحمل أحمال وقوى عالية جداً، بينما النيوماتيك قوته أقل وبيُستخدم في الحركات الخفيفة والسريعة.\n* **الضغط التشغيلي:** النيوماتيك شغال غالباً بض",
+   "ms": 1390,
+   "error": null
+  },
+  {
+   "id": "st101",
+   "type": "study",
+   "q": "إزاي أختار حساس لمشروع؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 1,
+   "matched": [
+    "حساس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 9,
+   "ungrounded": 9,
+   "cited": false,
+   "clear": true,
+   "text": "عشان تختار الحساس المناسب لمشروعك، مشي على الخطوات البسيطة دي:\n\n1. **حدد إنت عايز تقيس إيه؟** (حرارة، مسافة، حركة، ضغط، ضوء، غاز...).\n2. **المدى (Range):** الحساس بيقيس من كام لكام؟ (مثلاً درجة حرارة من 0 لـ 100 مئوية).\n3. **الدقة (Accuracy & Resolution):** محتاج قياس دقيق جداً ولا تقديري؟\n4. **نوع الإشارة الخارجة:** هل الحساس بيدي قراءة رقمية (Digital)، تناظرية (Analog)، ولا بيطلع بيانات (I2C / S",
+   "ms": 1633,
+   "error": null
+  },
+  {
+   "id": "st102",
+   "type": "study",
+   "q": "نسبة التروس بتحسب إزاي؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-gears"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 81,
+   "error": null
+  },
+  {
+   "id": "st103",
+   "type": "study",
+   "q": "PID بيتظبط إزاي؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "PID"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-pid"
+   ],
+   "answerNumbers": 4,
+   "ungrounded": 4,
+   "cited": true,
+   "clear": true,
+   "text": "عشان تظبط وحدة التحكم PID (Proportional-Integral-Derivative)، بنمشي بخطوات منظمة عشان نوصل لأحسن استجابة للنظام من غير تذبذب عالي:\n\n1. **البداية مع $K_p$ (التناسب):**\n   - صفّر $K_i$ و$K_d$.\n   - زود $K_p$ تدريجيًا لحد ما النظام يبدأ يعمل تذبذب (Oscillation) مستمر وثابت، وسجل القيمة دي (Ultimate Gain - $K_u$).\n   - خد نص القيمة دي ($K_p = 0.5 K_u$) كبداية. $K_p$ بيقلل الخطأ ويسرّع الاستجابة.\n\n2. *",
+   "ms": 2589,
+   "error": null
+  },
+  {
+   "id": "st104",
+   "type": "study",
+   "q": "عزم الموتور والقدرة علاقتهم إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "عزم",
+    "قدرة"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 7,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "عزم الموتور والقدرة علاقتهم مرتبطة بقانون رياضي مباشر ومهم جداً في الميكانيكا، وبتتلخص في النقاط دي:\n\n1. **العلاقة الرياضية:**\n   القدرة الميكانيكية ($P$) بتساوي حاصل ضرب عزم الموتور ($T$) في السرعة الزاوية ($ω$):\n   $P = T \\times ω$\n   *(حيث السرعة الزاوية $ω = \\frac{2\\pi N}{60}$، و $N$ هي عدد لفات الموتور في الدقيقة RPM).*\n\n2. **طبيعة العلاقة:**\n   - القدرة بتعبر عن الشغل المبذول في وحدة الزمن.\n",
+   "ms": 2366,
+   "error": null
+  }
+ ]
+}

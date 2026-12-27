@@ -1,0 +1,402 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:31:48.421Z",
+  "questions": 15,
+  "answered": 15,
+  "failed": 0,
+  "accuracy": 0.9333333333333333,
+  "groundedness": 0.17373737373737375,
+  "source_attribution": 0.8666666666666667,
+  "retrieval_relevance": 0.6666666666666666,
+  "hallucination_rate": 0.9090909090909091,
+  "context_retention": 1,
+  "clarity": 1,
+  "correct_abstention": null,
+  "false_refusal": 0.06666666666666667,
+  "by_type": {
+   "study": {
+    "n": 2,
+    "accuracy": 1
+   },
+   "app": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "followup": {
+    "n": 5,
+    "accuracy": 1
+   }
+  },
+  "duration_ms": 16877
+ },
+ "results": [
+  {
+   "id": "st105",
+   "type": "study",
+   "q": "أحسب حمل التبريد لغرفة 20 متر؟",
+   "correct": true,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 1,
+   "matched": [
+    "تبريد"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "study-hvac-load",
+    "study-motor-torque",
+    "study-ohm-power"
+   ],
+   "answerNumbers": 9,
+   "ungrounded": 8,
+   "cited": true,
+   "clear": true,
+   "text": "الحساب السريع بالمساحة وحدها (زي تقدير 500 إلى 600 وبات للمتر المربع) بيدي رقم تقريبي بس ومش دقيق، وما ينفعش نعتمد عليه كرقم تصميمي نهائي.\n\nحمل التبريد الحقيقي بيتحدد بدقة عن طريق جمع:\n1. **الحمل الحساس:** (الحرارة المكتسبة عبر الجدران، الأسقف، والزجاج).\n2. **الحمل الكامن:** (الرطوبة الناتجة عن التهوية أو الأشخاص).\n3. **أحمال الأحماض والأجهزة:** (حرارة الأجهزة الكهربائية والإضاءة).\n4. **حمل التهوي",
+   "ms": 2277,
+   "error": null
+  },
+  {
+   "id": "st106",
+   "type": "study",
+   "q": "حوّل 5 بار لباسكال",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "بار",
+    "باسكال"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": false,
+   "clear": true,
+   "text": "الـ 5 بار بيساو كام باسكال؟\n\nالبار الواحد بيساوي $10^5$ باسكال (أو نيوتن على المتر المربع).\nيبقى **5 بار = 500,000 باسكال** (أو $5 \\times 10^5$ Pa).",
+   "ms": 1710,
+   "error": null
+  },
+  {
+   "id": "ap107",
+   "type": "app",
+   "q": "الماتريال بتاعت المحاضرات فين في التطبيق؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "/college",
+    "درايف"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-materials",
+    "app-pages",
+    "app-drive-feed",
+    "app-profile"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "ماتريال المحاضرات والسكاشن والشيتات والامتحانات السابقة موجودة في صفحة **المقررات والمواد** (`/college`). \n\nكل اللي عليك تعمله إنك تدخل الصفحة، وتختار فرقتك وقسمك، وبعدين تفتح المادة المطلوبة عشان تلاقيهات منظمة في فولدرات بتفتح معاك مباشرة على جوجل درايف.\n\n(لو مادة معينة مش ظاهرة، تأكد الأول إنك مظبط الفرقة والقسم بتوعك صح من صفحة الإعدادات `/settings`).\n\nالمصدر: كود التطبيق (src/) — مراجعة · 202",
+   "ms": 2132,
+   "error": null
+  },
+  {
+   "id": "ap108",
+   "type": "app",
+   "q": "إيه الصفحات اللي في التطبيق؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "/exams",
+    "/schedule"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-pages",
+    "app-tools",
+    "work-internships",
+    "work-market-note"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "تطبيق DTU Learning Hub فيه الصفحات دي:\n\n* **الرئيسية** (الصفحة الرئيسية)\n* **حنكش المساعد الذكي** (`/ai-tutor`) - أنا موجود هنا عشان أساعدك!\n* **المقررات والمواد** (`/college`) - محاضرات، سكاشن، وامتحانات سابقة لكل فرقة وقسم بروابط جوجل درايف.\n* **بنك الامتحانات** (`/exams`)\n* **الجدول الدراسي** (`/schedule`) مع إمكانية طباعته.\n* **خطة المذاكرة** (`/study-plan`)\n* **تايمر الدراسة** (`/timer`) - بو",
+   "ms": 2185,
+   "error": null
+  },
+  {
+   "id": "ap109",
+   "type": "app",
+   "q": "جرس الإشعارات بيعمل إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0.5,
+   "matched": [
+    "جرس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-drive-feed"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "جرس الإشعارات بيعرفك أول ما ينزل ملف جديد (زي محاضرة، سكشن، أو امتحان سابق) في فولدر مادة من مواد فرقتك وقسمك. لما تدوس عليه، بيفتح لك الملف على جوجل درايف على طول من غير ما تقعد تدور.\n\nالمصدر: كود التطبيق (src/) — مراجعة · 2026-12-27",
+   "ms": 1647,
+   "error": null
+  },
+  {
+   "id": "ap110",
+   "type": "app",
+   "q": "التطبيق فيه تايمر بومودورو؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تايمر",
+    "بومودورو"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-tools",
+    "app-pages"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "أهبعاً، التطبيق فيه تايمر بومودورو بيشتغل في الخلفية عشان يساعدك تظبط وقت مذاكرتك وتريح في النص. تقدر تدخله من صفحة التايمر (`/timer`).\n\nالمصدر: كود التطبيق (src/) — مراجعة · 2026-12-27",
+   "ms": 1023,
+   "error": null
+  },
+  {
+   "id": "ap111",
+   "type": "app",
+   "q": "غيّرت فرقتي من الإعدادات إزاي؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "الإعدادات",
+    "الفرقة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-profile"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تقدر تغيّر فرقتك بكل سهولة من صفحة الإعدادات جوه التطبيق. ادخل على **الإعدادات (/settings)** ومن هناك هتقدر تعدل بياناتك زي الفرقة والقسم بكل راحتك.",
+   "ms": 1711,
+   "error": null
+  },
+  {
+   "id": "ap112",
+   "type": "app",
+   "q": "فيه بنك امتحانات في التطبيق؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "/exams",
+    "امتحانات"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-tools",
+    "app-pages",
+    "app-materials"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "أيون، التطبيق فيه بنك امتحانات إلكترونية تقدر تدخله من صفحة `/exams` عشان تتدرب على الامتحانات. \n\nالمصدر: كود التطبيق (src/) — مراجعة · 2026-12-27",
+   "ms": 1239,
+   "error": null
+  },
+  {
+   "id": "ap113",
+   "type": "app",
+   "q": "حنكش بيشتغل إزاي؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "حنكش"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "app-tools",
+    "work-roles"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "أنا \"حنكش\"، مساعدك الذكي في تطبيق **DTU Learning Hub**. مهمتي إني أساعدك في المذاكرة، وأشرح لك أي جزئية صعبة (رياضة، برمجة، هندسة، وغيرها)، وأجاوب على أسئلتك الدراسية أو العامة. \n\nلو عايز تستفيد مني صح، اسألني في أي حاجة واقفة قدامك، وأنا هبسطها لك في نقط واضحة ومباشرة.\n\nالمصدر: دليل استخدام التطبيق",
+   "ms": 1392,
+   "error": null
+  },
+  {
+   "id": "ap114",
+   "type": "app",
+   "q": "فين خطة المذاكرة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "/study-plan",
+    "خطة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "app-tools",
+    "app-pages"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "خطة المذاكرة تلاقيها في صفحة «خطة المذاكرة» (/study-plan) جوه التطبيق هنا.\n\nالمصدر: كود التطبيق (src/) — مراجعة · 2026-12-27",
+   "ms": 692,
+   "error": null
+  },
+  {
+   "id": "fo115",
+   "type": "followup",
+   "q": "ومصاريف الفرقة التالتة كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "20"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [
+    "app-profile"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف الفرقة الثالثة والرابعة في الجامعات التكنولوجية الحكومية هي ٢٠,٠٠٠ جنيه في السنة (لائحة 2026/2027).\n\nالمصدر: دليل التنسيق الرسمي 2026",
+   "ms": 1232,
+   "error": null
+  },
+  {
+   "id": "fo116",
+   "type": "followup",
+   "q": "والبرامج بتاعتها إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "الكلية المصرية الكورية لتكنولوجيا الصناعة والطاقة في جامعة بني سويف التكنولوجية بتضم البرامج دي:\n\n- الميكاترونكس\n- الأوتوترونكس\n- تسويق خدمات مالية وتأمينية\n- تكنولوجيا المعلومات\n- التبريد والتكييف\n- الطاقة الجديدة والمتجددة\n- التحكم في العمليات الصناعية\n- سكة حديد\n- أطراف صناعية\n\nالمصدر: دليل الجامعات التكنولوجية 2026",
+   "ms": 1612,
+   "error": null
+  },
+  {
+   "id": "fo117",
+   "type": "followup",
+   "q": "وبتاخد كام في السنة؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "66",
+    "71.5",
+    "99"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-private-saxony",
+    "uni-fees",
+    "uni-tansik-numbers",
+    "uni-not-published"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "مصاريف جامعة ساكسوني مصر (SEU) بتختلف حسب البرنامج اللي هتقدم فيه، ودي المصاريف المعلنة للفرقة الأولى:\n\n- **التمريض (Nursing):** 66,000 جنيه في السنة.\n- **إدارة الفنادق (Hotel Management):** 70,000 جنيه في السنة.\n- **اللوجستيات (Logistics) وميكاترونكس السيارات (Automotive Mechatronics):** 71,500 جنيه في السنة لكل برنامج.\n- **إدارة الرياضة (Sports Management):** 77,000 جنيه في السنة.\n- **الصحة العا",
+   "ms": 3326,
+   "error": null
+  },
+  {
+   "id": "fo118",
+   "type": "followup",
+   "q": "والحد الأدنى بتاعها كام؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "87"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "tansik-how",
+    "uni-tansik-numbers",
+    "tansik-geography",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 10,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "الحد الأدنى للقبول في جامعة طيبة التكنولوجية (حسب التنسيق التكميلي 2026/2027) بيختلف حسب المسار أو الشعبة:\n- تكنولوجيا تطبيقية: ٨٧٪\n- علمي علوم: ٥٨.٩٢٪\n- علمي رياضة: ٥٥.٩٤٪\n- فني صناعي: ٨٥.٧١٪\n- زراعي: ٨٦٪\n- فندقية: ٨٥.٨٣٪\n- أدبي: ٥٠٪\n- تجاري: ٨٥.٧٢٪\n\n(ملاحظة: الأرقام دي خاصة بالتنسيق التكميلي للسنة دي وممكن تتغير من سنة للثانية).\n\nالمصدر: منصة التنسيق التكميلي 2026/2027",
+   "ms": 2886,
+   "error": null
+  },
+  {
+   "id": "fo119",
+   "type": "followup",
+   "q": "يعني أقدر أحول لها؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "تحويل"
+   ],
+   "retrievalHit": false,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "التحويل للجامعات التكنولوجية (زي جامعة طيبة) بيخضع لقواعد التحويلات المركزية (المقترنة بالتنسيق أو الإدارة المركزية لوزارة التعليم العالي)، وغالباً بيشترط استيفاء الحد الأدنى للقبول بالكلية وتوافر أماكن شاغرة. \n\nالقرار الرسمي وشروط التحويل التفصيلية مش عندي موثقة، فالأفضل تراجع شئون الطلاب بجامعة طيبة التكنولوجية أو تتابع موقع التنسيق الإلكتروني الرسمي. \n\nالمصدر: دليل التنسيق الرسمي",
+   "ms": 1281,
+   "error": null
+  }
+ ]
+}

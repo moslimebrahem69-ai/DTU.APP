@@ -72,7 +72,9 @@ const UNI_INDEX = Object.entries(UNI_ALIASES).flatMap(([slug, aliases]) =>
 
 /** بيرجّع مفتاح الجامعة اللي السؤال بيسميها، أو null. */
 export function detectUniversity(text) {
-  const n = ` ${normalize(text)} `;
+  // «أسيوط التكنولوجية الدولية» و«الفيوم التكنولوجية الدولية»: بنشيل كلمة
+  // «تكنولوجية» قبل المطابقة عشان الاسم يطابق مهما اتكتب بالكامل.
+  const n = ` ${normalize(text).replace(/\bتكنولوجيه\b/g, ' ').replace(/\s+/g, ' ')} `;
   let found = null;
   let foundLen = 0;
   for (const { slug, alias } of UNI_INDEX) {

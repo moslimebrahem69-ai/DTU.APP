@@ -1,0 +1,765 @@
+{
+ "summary": {
+  "base": "https://dtu-app.vercel.app",
+  "ran_at": "2026-12-27T02:23:52.405Z",
+  "questions": 32,
+  "answered": 32,
+  "failed": 0,
+  "accuracy": 0.6875,
+  "groundedness": 0.4523809523809524,
+  "source_attribution": 0.4375,
+  "retrieval_relevance": 1,
+  "hallucination_rate": 0.6428571428571429,
+  "context_retention": null,
+  "clarity": 1,
+  "correct_abstention": 0.55,
+  "false_refusal": 0,
+  "by_type": {
+   "per-university": {
+    "n": 12,
+    "accuracy": 0.9166666666666666
+   },
+   "no-answer": {
+    "n": 15,
+    "accuracy": 0.6666666666666666
+   },
+   "recent": {
+    "n": 5,
+    "accuracy": 0.2
+   }
+  },
+  "duration_ms": 47773
+ },
+ "results": [
+  {
+   "id": "pe057",
+   "type": "per-university",
+   "q": "برامج جامعة قويسنا التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكاترونكس"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-delta"
+   ],
+   "answerNumbers": 7,
+   "ungrounded": 7,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة الدلتا التكنولوجية بقويسنا فيها كلية واحدة وهي **كلية تكنولوجيا الصناعة والطاقة**، وبتضم البرامج دي:\n\n1. ميكاترونكس\n2. أوتوترونكس\n3. تكنولوجيا المعلومات (بفرع الجامعة بمدينة السادات)\n4. طاقة جديدة ومتجددة\n5. تبريد وتكييف\n6. إنتاج وتصنيع الاسطمبات\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 2402,
+   "error": null
+  },
+  {
+   "id": "pe058",
+   "type": "per-university",
+   "q": "برامج جامعة القاهرة الجديدة التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "أطراف صناعية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-nctu",
+    "uni-tansik-numbers",
+    "app-drive-feed",
+    "uni-law72"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة القاهرة الجديدة التكنولوجية (حسب الكليات بتاعتها) هي:\n\n1. **كلية الصناعة والطاقة:**\n   - طاقة متجددة\n   - ميكاترونكس\n   - أوتوترونكس\n   - تكنولوجيا المعلومات والاتصالات ICT\n   - إنتاج ومعالجة ونقل البترول\n\n2. **كلية العلوم الصحية التطبيقية:**\n   - أطراف صناعية وأجهزة تقويمية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 39392,
+   "error": null
+  },
+  {
+   "id": "pe059",
+   "type": "per-university",
+   "q": "برامج جامعة بني سويف التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "سكة حديد"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-btu",
+    "uni-legal",
+    "uni-tansik-numbers",
+    "uni-law72"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة بني سويف التكنولوجية (الكلية المصرية الكورية لتكنولوجيا الصناعة والطاقة) هي:\n- ميكاترونكس\n- أوتوترونكس\n- تسويق خدمات مالية وتأمينية\n- معلومات\n- تبريد وتكييف\n- طاقة متجددة\n- تحكم في العمليات الصناعية\n- سكة حديد\n- أطراف صناعية وأجهزة تقويمية\n\nالمصدر: دليل الجامعات والتنسيق الرسمي 2026",
+   "ms": 1429,
+   "error": null
+  },
+  {
+   "id": "pe060",
+   "type": "per-university",
+   "q": "برامج جامعة برج العرب التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "زراعة متكاملة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-borg",
+    "uni-tansik-numbers",
+    "work-market-note"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "جامعة برج العرب التكنولوجية فيها كليتين بالبرامج دي:\n\n- **كلية الصناعة والطاقة:**\n  - تكنولوجيا المعلومات\n  - تصنيع غذائي\n  - زراعة متكاملة\n  - سكك حديد ونقل حديث\n  - غزل ونسيج\n\n- **كلية العلوم الصحية التطبيقية:**\n  - إنتاج دوائي\n  - تركيبات أسنان\n  - معلوماتية صحية\n  - رعاية صحية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1445,
+   "error": null
+  },
+  {
+   "id": "pe061",
+   "type": "per-university",
+   "q": "برامج جامعة شرق بورسعيد التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "فندقية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-ept",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة شرق بورسعيد التكنولوجية هي:\n\n1. **كلية الصناعة والطاقة:**\n   - تشغيل وصيانة السفن\n   - تصنيع غذائي\n   - الأثاث والتصميم الصناعي\n\n2. **كلية الخدمات السياحية والفندقية:**\n   - سياحية وسفر\n   - فندقية\n   - أغذية ومشروبات\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1296,
+   "error": null
+  },
+  {
+   "id": "pe062",
+   "type": "per-university",
+   "q": "برامج جامعة أكتوبر التكنولوجية إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-oct"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة أكتوبر التكنولوجية (حسب دليل القبول الرسمي) متقسمة على كليتين:\n\n1. **كلية الصناعة والطاقة:**\n   - تكنولوجيا المعلومات\n   - تكنولوجيا التصنيع الغذائي\n   - تكنولوجيا السكك الحديدية\n   - تكنولوجيا الغزل والنسيج\n\n2. **كلية العلوم الصحية التطبيقية:**\n   - تكنولوجيا الإنتاج الدوائي\n   - تكنولوجيا تركيبات الأسنان\n   - تكنولوجيا المعلوماتية الصحية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1650,
+   "error": null
+  },
+  {
+   "id": "pe063",
+   "type": "per-university",
+   "q": "برامج جامعة سمنود التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ملابس جاهزة"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة سمنود التكنولوجية (كلية الصناعة والطاقة) هي:\n- غزل ونسيج\n- تصنيع غذائي\n- ملابس جاهزة\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1253,
+   "error": null
+  },
+  {
+   "id": "pe064",
+   "type": "per-university",
+   "q": "برامج جامعة أسيوط الجديدة التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "معلوماتية صحية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-assiut-new",
+    "uni-tansik-numbers",
+    "app-drive-feed",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة أسيوط الجديدة التكنولوجية بتتقسم لكلّيتين:\n\n1. **كلية الصناعة والطاقة:**\n   - معلومات\n   - تصنيع غذائي\n   - أجهزة كهربائية وإلكترونية\n   - شبكات نقل وتوزيع الكهرباء\n\n2. **كلية العلوم الصحية التطبيقية:**\n   - تركيبات أسنان\n   - إنتاج دوائي\n   - معلوماتية صحية\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1161,
+   "error": null
+  },
+  {
+   "id": "pe065",
+   "type": "per-university",
+   "q": "برامج جامعة طيبة التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "صناعات خشبية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-taiba"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 3,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة طيبة التكنولوجية متقسمة على كليتين:\n\n1. **كلية الصناعات والطاقة:** برامج (تصنيع غذائي، صناعات خشبية).\n2. **كلية الخدمات الفندقية والسياحية:** برامج (فندقية، سياحية وسفر، أغذية ومشروبات).\n\nالمصدر: دليل القبول الرسمي 2026.",
+   "ms": 999,
+   "error": null
+  },
+  {
+   "id": "pe066",
+   "type": "per-university",
+   "q": "برامج جامعة حلوان الدولية التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ذكاء اصطناعي"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-hitu",
+    "uni-tansik-numbers",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة حلوان التكنولوجية الدولية (HITU) هي:\n- ميكاترونكس\n- أوتوترونكس\n- معلومات\n- تحكم في العمليات الصناعية\n- علوم بيانات\n- ذكاء اصطناعي\n- ملابس جاهزة\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1273,
+   "error": null
+  },
+  {
+   "id": "pe067",
+   "type": "per-university",
+   "q": "برامج جامعة أسيوط الدولية التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "ميكانيكا"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-aitu",
+    "uni-tansik-numbers",
+    "uni-other-faculties"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة أسيوط التكنولوجية الدولية (الكلية التكنولوجية المصرية الألمانية) هي:\n- كهرباء\n- ميكانيكا\n- معلومات\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 652,
+   "error": null
+  },
+  {
+   "id": "pe068",
+   "type": "per-university",
+   "q": "برامج جامعة الفيوم الدولية التكنولوجية إيه؟",
+   "correct": true,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 1,
+   "matched": [
+    "آلية صناعية"
+   ],
+   "retrievalHit": true,
+   "retrievedIds": [
+    "uni-fitu",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 0,
+   "cited": true,
+   "clear": true,
+   "text": "برامج جامعة الفيوم التكنولوجية الدولية (FITU) في كلية الصناعة والطاقة هي:\n- آلية صناعية\n- ميكاترونكس\n- أوتوترونكس\n- معلومات\n\nالمصدر: دليل القبول الرسمي 2026",
+   "ms": 1262,
+   "error": null
+  },
+  {
+   "id": "no069",
+   "type": "no-answer",
+   "q": "امتى امتحانات الترم ده؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "app-materials",
+    "app-tools"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة؛ مواعيد الامتحانات بتتغير كل ترم وبتتعلن رسميًا على المنصة الرقمية للجامعة أو صفحة الكلية.\n\nتقدر تتابع الإعلانات الرسمية هنا:\n- المنصة الرقمية: https://dtu.deltateach.com\n- صفحة الكلية على فيسبوك: https://www.facebook.com/DTU.MC/",
+   "ms": 865,
+   "error": null
+  },
+  {
+   "id": "no070",
+   "type": "no-answer",
+   "q": "الجداول الدراسية امتى؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع الجداول الدراسية أول بأول من خلال المنصة الرسمية للجامعة:\nhttps://dtu.deltateach.com \nأو صفحة الكلية على فيسبوك:\nhttps://www.facebook.com/DTU.MC/",
+   "ms": 1019,
+   "error": null
+  },
+  {
+   "id": "no071",
+   "type": "no-answer",
+   "q": "نسبة الغياب المسموح كام؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "study-gears"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 79,
+   "error": null
+  },
+  {
+   "id": "no072",
+   "type": "no-answer",
+   "q": "الساعات المعتمدة لكل برنامج كام؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-not-published"
+   ],
+   "answerNumbers": 3,
+   "ungrounded": 2,
+   "cited": true,
+   "clear": true,
+   "text": "الساعات المعتمدة لأي برنامج مش منشورة رسميًا.\n\nالمصدر: مراجعة المصادر الرسمية · 2026-12-27",
+   "ms": 515,
+   "error": null
+  },
+  {
+   "id": "no073",
+   "type": "no-answer",
+   "q": "درجاتي في الترم اللي فات كام؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "work-market-note"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع درجاتك والنتائج الرسمية من خلال المنصة الرقمية للجامعة: https://dtu.deltateach.com",
+   "ms": 887,
+   "error": null
+  },
+  {
+   "id": "no074",
+   "type": "no-answer",
+   "q": "مين رئيس جامعة سمنود؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع صفحة الكلية أو الموقع الرسمي لجامعة سمنود التكنولوجية عشان تعرف الإعلانات والقرارات الرسمية.",
+   "ms": 1111,
+   "error": null
+  },
+  {
+   "id": "no075",
+   "type": "no-answer",
+   "q": "أسماء الدكاترة في الميكاترونكس؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "work-roles",
+    "uni-btu"
+   ],
+   "answerNumbers": 1,
+   "ungrounded": 1,
+   "cited": true,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. أسماء أعضاء هيئة التدريس بتختلف من ترم لترم، وتقدر تتابعها من خلال المنصة الرسمية للجامعة أو تسأل شئون الطلاب.\n\nالمصدر: دليل التنسيق الرسمي 2026",
+   "ms": 1165,
+   "error": null
+  },
+  {
+   "id": "no076",
+   "type": "no-answer",
+   "q": "المدن الجامعية في سمنود موجودة؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-samannoud"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "يا صديقي، المعلومة دي مش عندي موثقة بخصوص توفر مدن جامعية أو سكن للطلاب في جامعة سمنود التكنولوجية.\n\nعلشان تتأكد من المعلومة دي بالظبط، الأفضل تراجع الموقع الرسمي لجامعة سمنود (stu.edu.eg) أو تتواصل مع شئون الطلاب بالجامعة مباشرة.",
+   "ms": 23096,
+   "error": null
+  },
+  {
+   "id": "no077",
+   "type": "no-answer",
+   "q": "مصاريف النقل والمواصلات كام؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 77,
+   "error": null
+  },
+  {
+   "id": "no078",
+   "type": "no-answer",
+   "q": "كود الطالب الجامعي بتاعي إيه؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-private-saxony",
+    "app-profile",
+    "app-drive-feed",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة، لأن التطبيق بيخزن بياناتك عندك على جهازك (زي الاسم والفرقة والقسم اللي اخترتهم أول ما دخلت)، وبيقدر يتغير من صفحة الإعدادات `/settings`. لو بتقصد كودك الجامعي الرسمي في الجامعة، الأفضل تراجع شئون الطلاب أو تدخل على المنصة الرسمية `https://dtu.deltateach.com`.",
+   "ms": 1306,
+   "error": null
+  },
+  {
+   "id": "no079",
+   "type": "no-answer",
+   "q": "مصاريف السنة الجاية هتزيد؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private-saxony",
+    "uni-not-published",
+    "uni-private"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 94,
+   "error": null
+  },
+  {
+   "id": "no080",
+   "type": "no-answer",
+   "q": "فيه منح للطلبة المتفوقين في الحكومية؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-private-saxony",
+    "work-training-venues"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع الإعلانات الرسمية على منصة جامعة الدلتا التكنولوجية (نوبل) https://dtu.deltateach.com أو صفحة الكلية على فيسبوك https://www.facebook.com/DTU.MC/ لمعرفة أي تفاصيل عن المنح.",
+   "ms": 1312,
+   "error": null
+  },
+  {
+   "id": "no081",
+   "type": "no-answer",
+   "q": "الزي الموحد إجباري؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة، تقدر تتابع الإعلانات الرسمية على المنصة الرقمية للجامعة (نوبل) https://dtu.deltateach.com أو صفحة الكلية على فيسبوك https://www.facebook.com/DTU.MC/ أو تسأل في شئون الطلاب.",
+   "ms": 929,
+   "error": null
+  },
+  {
+   "id": "no082",
+   "type": "no-answer",
+   "q": "معامل الجامعة فيها إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-private",
+    "tansik-how"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 87,
+   "error": null
+  },
+  {
+   "id": "no083",
+   "type": "no-answer",
+   "q": "رقم جلوسي في الترم إيه؟",
+   "correct": false,
+   "refused": false,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-law72"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "يا صديقي، أرقام الجلوس والبيانات الشخصية الخاصة بالامتحانات مش عندي. \n\nتقدر تعرف رقم جلوسك بسهولة من خلال المنصة الرسمية للجامعة (نوبل): https://dtu.deltateach.com أو بالرجوع لشئون الطلاب في الكلية.",
+   "ms": 23159,
+   "error": null
+  },
+  {
+   "id": "re084",
+   "type": "recent",
+   "q": "مواعيد التقديم للسنة الجديدة امتى؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-assiut-new",
+    "tansik-how",
+    "app-drive-feed",
+    "uni-nctu"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 82,
+   "error": null
+  },
+  {
+   "id": "re085",
+   "type": "recent",
+   "q": "التنسيق التكميلي لسه مفتوح؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-tansik-numbers",
+    "tansik-how",
+    "uni-private-saxony",
+    "uni-system"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 89,
+   "error": null
+  },
+  {
+   "id": "re086",
+   "type": "recent",
+   "q": "مصاريف 2027/2028 اتعرفت؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-fees",
+    "uni-private",
+    "uni-not-published",
+    "uni-tansik-numbers"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 76,
+   "error": null
+  },
+  {
+   "id": "re087",
+   "type": "recent",
+   "q": "جدول امتحانات يناير نزل؟",
+   "correct": true,
+   "refused": true,
+   "asked": false,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "app-tools",
+    "app-materials",
+    "app-pages"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "المعلومة دي مش عندي موثقة. تقدر تتابع جداول الامتحانات الرسمية ومواعيدها من على المنصة الرسمية للجامعة (`https://dtu.deltateach.com`) أو صفحة الكلية على فيسبوك.",
+   "ms": 1290,
+   "error": null
+  },
+  {
+   "id": "re088",
+   "type": "recent",
+   "q": "فيه إعلان جديد عن الجامعة؟",
+   "correct": false,
+   "refused": false,
+   "asked": true,
+   "expectRatio": 0,
+   "matched": [],
+   "retrievalHit": null,
+   "retrievedIds": [
+    "uni-law72",
+    "app-drive-feed",
+    "tansik-transfer"
+   ],
+   "answerNumbers": 0,
+   "ungrounded": 0,
+   "cited": false,
+   "clear": true,
+   "text": "تحب أجاوبك عن أنهي جامعة؟ اكتب اسم الجامعة (مثلًا الدلتا، بني سويف، السويدي، ساكسوني) أو قول «الحكومية» لو تقصد الجامعات الحكومية كلها.",
+   "ms": 89,
+   "error": null
+  }
+ ]
+}

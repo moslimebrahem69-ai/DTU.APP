@@ -4,7 +4,7 @@
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
 import { systemInstruction } from './_knowledge.js';
-import { retrievalBlock, retrievalBlockMulti, detectUniversity, hasEntity, isGeneralScope, questionParts, classify } from './_retrieval.js';
+import { retrievalBlock, retrievalBlockMulti, detectUniversity, hasEntity, isGeneralScope, questionParts, classify, normalize } from './_retrieval.js';
 import { logGap, coverageState } from './_gaps.js';
 
 const MAX_MESSAGE_CHARS = 4000;
@@ -212,11 +212,17 @@ export default async function handler(req, res) {
   // بنسأل سؤال توضيحي واحد بدل ما نجاوب على واحدة بالتخمين.
   const distinctUnis = new Set((retrieval.chunks || []).filter((c) => c.uni).map((c) => c.uni));
   const cls = classify(message);
+  // المواضيع اللي إجابتها واحدة مهما كانت الجامعة: ما ينفعش نسأل عن جامعة فيها.
+  const genericTopic = /(مواصلات|نقل|سكن|مدن جامعيه|غياب|معامل|ورش|مواعيد|اعلان|اعلانات|السنه الجايه|تنسيق|تكميلي|جلوس|درجاتي|جداول)/;
+  const topChunk = (retrieval.chunks || [])[0];
+  const topIsUniSpecific = Boolean(topChunk && topChunk.uni);
   const needsClarify =
     !universityHint &&
     !hasEntity(message) &&
     !isGeneralScope(message) &&
-    (distinctUnis.size >= 2 || ['money', 'admissions', 'university-info'].includes(cls.main));
+    !genericTopic.test(normalize(message)) &&
+    distinctUnis.size >= 2 &&
+    (topIsUniSpecific || cls.main === 'money');
 
   if (needsClarify) {
     const clarifyText =
