@@ -629,7 +629,7 @@ export function Header() {
                     </div>
                     <div>
                       <h2 className="text-xs sm:text-sm font-bold text-foreground">
-                        DTU Learning Hub
+                        DTU
                       </h2>
                       <p className="text-[10px] text-muted-foreground">
                         منصتك الهندسية المتكاملة

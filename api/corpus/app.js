@@ -8,7 +8,7 @@ export const APP_CHUNKS = [
     domain: 'app',
     title: 'صفحات التطبيق وأسماؤها',
     text:
-      'صفحات «منصة DTU»: الرئيسية /، حنكش المساعد الذكي /ai-tutor، المقررات والمواد /college (محاضرات وسكاشن وامتحانات سابقة لكل فرقة وقسم وروابطها على جوجل درايف)، بنك الامتحانات /exams، الجدول /schedule، خطة المذاكرة /study-plan، تايمر بومودورو /timer، أدوات الذكاء الاصطناعي /ai-tools، قنوات يوتيوب /youtube، منصات تعلّم /platforms، التنبيهات /updates، التدريبات /trainings، الدليل /directory، مشروعي /projects، الفريلانس /freelance وكورس الفريلانس /course، برومبتات لينكدإن /prompts، الإعدادات /settings، لوحة الإدارة /admin.',
+      'صفحات تطبيق DTU: الرئيسية /، حنكش المساعد الذكي /ai-tutor، المقررات والمواد /college (محاضرات وسكاشن وامتحانات سابقة لكل فرقة وقسم وروابطها على جوجل درايف)، بنك الامتحانات /exams، الجدول /schedule، خطة المذاكرة /study-plan، تايمر بومودورو /timer، أدوات الذكاء الاصطناعي /ai-tools، قنوات يوتيوب /youtube، منصات تعلّم /platforms، التنبيهات /updates، التدريبات /trainings، الدليل /directory، مشروعي /projects، الفريلانس /freelance وكورس الفريلانس /course، برومبتات لينكدإن /prompts، الإعدادات /settings، لوحة الإدارة /admin.',
     source: SRC,
     date: D,
     tags: ['صفحات', 'التطبيق', 'روابط', 'أين أجد', 'فين'],

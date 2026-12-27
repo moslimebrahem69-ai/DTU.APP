@@ -124,7 +124,7 @@ export const PrintableSchedule = forwardRef<HTMLDivElement, PrintableSchedulePro
 
           {/* Footer */}
           <div className="mt-8 text-center text-gray-500 text-sm font-bold border-t border-gray-200 pt-4">
-            تم إنشاء هذا الجدول عبر منصة DTU Learning Hub
+            تم إنشاء هذا الجدول عبر تطبيق DTU
           </div>
         </div>
       </div>
