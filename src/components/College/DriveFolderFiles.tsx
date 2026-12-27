@@ -248,7 +248,7 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
             <FolderOpen className="h-3 w-3 text-muted-ink" />
             <span className="text-[10px] font-semibold text-muted-ink">{group.name}</span>
             {!group.failed && (
-              <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+              <span className="text-[11.5px] font-bold tabular-nums text-muted-ink/80">
                 {group.files.length.toLocaleString('ar-EG')}
               </span>
             )}

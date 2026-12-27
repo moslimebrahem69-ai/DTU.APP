@@ -346,7 +346,7 @@ export function StudyTimer() {
                           max={max}
                           value={settings[key]}
                           onChange={(e) => updateSettings(key, parseInt(e.target.value) || 0)}
-                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                          className="h-12 rounded-xl px-1 text-center text-[22px] font-black tabular-nums"
                         />
                       </div>
                     ))}
@@ -373,7 +373,7 @@ export function StudyTimer() {
                           max="120"
                           value={settings.workDuration}
                           onChange={(e) => updateSettings('workDuration', parseInt(e.target.value) || 25)}
-                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                          className="h-12 rounded-xl px-1 text-center text-[22px] font-black tabular-nums"
                         />
                       </div>
                       <div>
@@ -386,7 +386,7 @@ export function StudyTimer() {
                           max="60"
                           value={settings.breakDuration}
                           onChange={(e) => updateSettings('breakDuration', parseInt(e.target.value) || 5)}
-                          className="h-9 rounded-lg px-1 text-center text-[13px] font-bold tabular-nums"
+                          className="h-12 rounded-xl px-1 text-center text-[22px] font-black tabular-nums"
                         />
                       </div>
                     </div>
@@ -478,7 +478,7 @@ export function StudyTimer() {
                     className="h-1.5 w-full cursor-pointer accent-[var(--brand)]"
                     aria-label={t('volume')}
                   />
-                  <span className="w-9 shrink-0 text-left text-[11px] font-bold tabular-nums text-muted-ink">
+                  <span className="w-11 shrink-0 text-left text-[12.5px] font-bold tabular-nums text-muted-ink">
                     {Math.round((settings.soundVolume ?? 1) * 100)}٪
                   </span>
                 </div>

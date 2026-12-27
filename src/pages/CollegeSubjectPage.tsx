@@ -152,7 +152,7 @@ export function CollegeSubjectPage() {
             {course.name as string}
           </h3>
           {total > 0 && (
-            <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
+            <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
               {countLabel(total)}
             </span>
           )}
@@ -165,7 +165,7 @@ export function CollegeSubjectPage() {
               <div className="mb-1.5 flex items-center gap-1.5">
                 <FolderOpen className="h-3 w-3 text-muted-ink" />
                 <span className="text-[10px] font-semibold text-muted-ink">الملفات</span>
-                <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+                <span className="text-[11.5px] font-bold tabular-nums text-muted-ink/80">
                   {files.length.toLocaleString('ar-EG')}
                 </span>
               </div>
@@ -196,7 +196,7 @@ export function CollegeSubjectPage() {
                 <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400">
                   الامتحانات السابقة
                 </span>
-                <span className="text-[10px] font-bold tabular-nums text-amber-700/70 dark:text-amber-400/70">
+                <span className="text-[11.5px] font-bold tabular-nums text-amber-700/80 dark:text-amber-400/80">
                   {exams.length.toLocaleString('ar-EG')}
                 </span>
               </div>

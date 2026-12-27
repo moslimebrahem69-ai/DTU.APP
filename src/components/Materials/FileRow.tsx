@@ -36,7 +36,7 @@ export function FileRow({
             {name}
           </span>
           {size > 0 && (
-            <span className="shrink-0 text-[10px] font-semibold tabular-nums text-muted-ink">
+            <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-muted-ink">
               {formatBytes(size)}
             </span>
           )}

@@ -332,7 +332,7 @@ export function DynamicMaterials({
           <span className="rounded bg-emerald-500/12 px-1 py-0.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
             جديد
           </span>
-          <span className="text-[10px] font-bold tabular-nums text-muted-ink/70">
+          <span className="text-[11.5px] font-bold tabular-nums text-muted-ink/80">
             {materials.length.toLocaleString('ar-EG')}
           </span>
         </div>
