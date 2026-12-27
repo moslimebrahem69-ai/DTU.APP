@@ -3,7 +3,8 @@
 // Serverless endpoint for the DTU assistant. The model key lives in Vercel
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
-import { systemInstruction, UNIVERSITY_FACTS, UNIVERSITIES_FACTS, APP_FACTS } from './_knowledge.js';
+import { systemInstruction, UNIVERSITY_FACTS, APP_FACTS } from './_knowledge.js';
+import { UNIVERSITIES_FACTS } from './_universities.js';
 import { retrievalBlock, retrievalBlockMulti, detectUniversity, hasEntity, isGeneralScope, questionParts, classify, normalize } from './_retrieval.js';
 import { logGap, coverageState } from './_gaps.js';
 
