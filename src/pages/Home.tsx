@@ -34,7 +34,7 @@ interface HomeTool {
 
 /* أدوات الرئيسية — نفس المسارات الموجودة في التطبيق */
 const tools: HomeTool[] = [
-  { id: 'college', title: 'المقررات', icon: BookOpen, route: '/college' },
+  { id: 'college', title: 'الماتريال', icon: BookOpen, route: '/college' },
   { id: 'ai-tools', title: 'مواقع AI', icon: Sparkles, route: '/ai-tools' },
   { id: 'youtube', title: 'يوتيوب', icon: Youtube, route: '/youtube' },
   { id: 'exams', title: 'الاختبارات', icon: FileCheck2, route: '/exams' },
@@ -163,10 +163,14 @@ export function Home() {
   const studentFirstName = useMemo(() => profileFirstName(profile?.fullName ?? ''), [profile?.fullName]);
 
   const greeting = useMemo(() => {
-    const hour = new Date().getHours();
-    /* الصبح من ٥ الصبح لـ ١٢ الضهر. أي وقت تاني، بما فيه بعد نص الليل، مساء الخير. */
-    if (hour >= 5 && hour < 12) return 'صباح الخير';
-    return 'مساء الخير';
+    /* الساعة بتتقرأ بتوقيت القاهرة مهما كان توقيت الجهاز. */
+    const cairoHour = Number(
+      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date())
+    );
+    if (cairoHour >= 5 && cairoHour < 12) return 'صباح الخير';
+    if (cairoHour >= 12 && cairoHour < 18) return 'نهارك سعيد';
+    if (cairoHour >= 18 && cairoHour < 24) return 'مساء الخير';
+    return 'سهران لسه';
   }, []);
 
   const todayLabel = useMemo(
@@ -204,17 +208,6 @@ export function Home() {
           </h1>
           <p className="mt-0.5 text-body-sm text-muted-ink">{todayLabel}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate('/updates')}
-          aria-label="التنبيهات"
-          className="tap-44 relative -me-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted-ink transition-colors active:bg-brand-tint cursor-pointer"
-        >
-          {notifPermission === 'granted' ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
-          {notifPermission !== 'granted' && (
-            <i className="absolute end-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand ring-2 ring-background" />
-          )}
-        </button>
       </header>
 
       {/* ── الهيرو: أقرب امتحان. السطح الوحيد اللي بيرتفع في الصفحة ── */}

@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
 import { BottomNav } from './BottomNav';
+import { RatingPrompt, trackAppOpen } from '../Feedback/RatingPrompt';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -16,6 +17,10 @@ export function Layout({ children }: LayoutProps) {
   const { i18n } = useTranslation();
 
   const isHomePage = location.pathname === '/';
+
+  useEffect(() => {
+    trackAppOpen();
+  }, []);
   const isRtl = i18n.language === 'ar' || document.documentElement.dir === 'rtl';
 
   return (
@@ -55,6 +60,7 @@ export function Layout({ children }: LayoutProps) {
 
       {/* الشريط السفلي: ثابت فوق المحتوى، وبمساحة أمان تحت للـ iPhone */}
       <BottomNav />
+      <RatingPrompt />
 
       {/* The floating tutor button is gone: the tutor is a row on the home screen. */}
     </div>

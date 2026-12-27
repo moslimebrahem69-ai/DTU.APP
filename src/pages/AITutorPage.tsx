@@ -132,15 +132,15 @@ export function AITutorPage() {
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="flex items-center justify-between gap-2 bg-card border border-border/80 p-3 sm:p-6 rounded-2xl sm:rounded-3xl sm:shadow-xl"
+        className="flex items-center justify-between gap-3 bg-card border border-border/80 p-3 sm:p-4 rounded-2xl sm:rounded-2xl sm:shadow-sm"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <div className="relative shrink-0 p-2.5 sm:p-3 rounded-2xl bg-primary/10 text-primary">
+          <div className="relative shrink-0 p-2.5 rounded-2xl bg-primary/10 text-primary">
             <Bot className="h-7 w-7" />
             <Sparkles className="h-3 w-3 text-amber-500 absolute top-1 right-1 animate-spin" style={{ animationDuration: '4s' }} />
           </div>
           <div>
-            <h1 className="whitespace-nowrap text-lg sm:text-2xl font-black text-foreground">
+            <h1 className="whitespace-nowrap text-lg sm:text-xl font-black text-foreground">
               حنكش
             </h1>
             <p className="hidden sm:block text-xs text-muted-foreground">
@@ -160,7 +160,7 @@ export function AITutorPage() {
         initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col h-[calc(100dvh-15.5rem)] min-h-[340px] sm:h-[650px] overflow-hidden"
+        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col min-h-[280px] max-h-[calc(100dvh-15.5rem)] sm:max-h-[70vh] overflow-hidden"
       >
         {/* Messages Scroll Area */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-4">
@@ -220,8 +220,14 @@ export function AITutorPage() {
 
         {/* Templates Prompt Bar */}
         {messages.length < 3 && (
-          <div className="shrink-0 p-2.5 bg-muted/20 border-t border-border/40 overflow-x-auto no-scrollbar">
-            <div className="flex gap-2">
+          <div
+            className="shrink-0 bg-muted/20 border-t border-border/40 overflow-x-auto no-scrollbar px-3"
+            style={{
+              maskImage: 'linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)',
+            }}
+          >
+            <div className="flex gap-2 py-2.5">
               {TEMPLATE_PROMPTS.map((tp, i) => {
                 const Icon = tp.icon;
                 return (
