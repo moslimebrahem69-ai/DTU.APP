@@ -28,10 +28,10 @@ export function FileRow({
     'inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors';
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-hair bg-card px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-      <div className="flex min-w-0 items-center gap-2">
+    <div className="flex flex-col gap-1.5 rounded-lg border border-hair bg-card px-2.5 py-1.5 sm:flex-row sm:items-center sm:gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <FileText className="h-3.5 w-3.5 shrink-0 text-brand" />
-        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink" dir="auto">
+        <span className="min-w-0 truncate text-[12px] font-semibold text-ink" dir="auto">
           {name}
         </span>
         {size > 0 && (
@@ -46,7 +46,7 @@ export function FileRow({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1" dir="rtl">
+      <div className="flex shrink-0 items-center justify-start gap-1 sm:flex-none" dir="rtl">
         <button
           type="button"
           onClick={onOpen}
