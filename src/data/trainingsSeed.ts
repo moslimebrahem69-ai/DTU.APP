@@ -35,6 +35,9 @@ const BUE_WINTER: Training = {
       deadlineNoteTone: 'open',
     };
 
+
+/* إعلانات اتفتحت لينكاتها واتأكدت في 26 ديسمبر 2026 */
+const RESEARCHED: Training[] = [
   {
     id: "seed-itida-gigs-round2",
     title: "ITIDA Gigs — الدورة التانية: تأهيل للعمل الحر بأول مشروع مدفوع",
@@ -64,9 +67,6 @@ const BUE_WINTER: Training = {
     deadlineNote: "التقديم مفتوح من ٢٥ ديسمبر ٢٠٢٦، ومفيش آخر موعد معلن على الموقع الرسمي.",
     deadlineNoteTone: "open",
   },
-
-/* إعلانات اتفتحت لينكاتها واتأكدت في 26 ديسمبر 2026 */
-const RESEARCHED: Training[] = [
   {
     id: "seed-hitachi-energy-intern",
     title: "تدريب هندسي في مصنع محولات هيتاشي إنرجي",
