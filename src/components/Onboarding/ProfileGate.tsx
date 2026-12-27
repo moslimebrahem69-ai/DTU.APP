@@ -1,10 +1,23 @@
+import { useEffect } from 'react';
 import { Bot } from 'lucide-react';
 import { useStudentProfile } from '../../contexts/StudentProfileContext';
 import { ProfileForm } from './ProfileForm';
+import { trackGate } from '../../lib/analytics';
+import type { StudentProfile } from '../../lib/studentProfile';
 
 /** أول تشغيل: مفيش أي حاجة تانية على الشاشة غير التسجيل ده. */
 export function ProfileGate() {
   const { save } = useStudentProfile();
+
+  /* قِمع التسجيل: ظهرت البوابة، وبعدها اتسلّمت. الفرق بينهم هو اللي بيسيب المنصة. */
+  useEffect(() => {
+    trackGate('gate_view');
+  }, []);
+
+  const handleSave = (profile: StudentProfile) => {
+    save(profile);
+    trackGate('gate_submit');
+  };
 
   return (
     <div className="min-h-screen bg-canvas px-4 py-8" style={{ minHeight: '100dvh' }}>
@@ -25,7 +38,7 @@ export function ProfileGate() {
         </p>
 
         <div className="mt-5 rounded-2xl border border-hair bg-card p-3.5">
-          <ProfileForm submitLabel="يلا نبدأ" onSubmit={save} />
+          <ProfileForm submitLabel="يلا نبدأ" onSubmit={handleSave} />
         </div>
 
         <p className="mt-3 text-center text-micro text-muted-ink">

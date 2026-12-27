@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabase";
 import { usePresenceState } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
+import { AnalyticsAdmin } from "../components/Admin/AnalyticsAdmin";
 import {
   Lock,
   LogOut,
@@ -125,7 +126,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
+type ActiveTab = "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -1368,6 +1369,18 @@ export function AdminDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-6 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
           <button
             type="button"
+            onClick={() => setActiveTab("analytics")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "analytics"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <BarChart3 className="w-4 h-4 shrink-0" /> التحليلات
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("manage_materials")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "manage_materials"
@@ -1587,6 +1600,8 @@ export function AdminDashboard() {
         {/* ========================================================= */}
         {/* TAB: TRAININGS & EVENTS */}
         {/* ========================================================= */}
+        {activeTab === "analytics" && <AnalyticsAdmin />}
+
         {activeTab === "feedback" && <FeedbackAdmin />}
 
         {activeTab === "manage_trainings" && (

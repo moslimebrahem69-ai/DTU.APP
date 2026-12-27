@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
 import { BottomNav } from './BottomNav';
 import { RatingPrompt, trackAppOpen } from '../Feedback/RatingPrompt';
+import { startAnalytics, trackView } from '../../lib/analytics';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -20,7 +21,13 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     trackAppOpen();
+    startAnalytics();
   }, []);
+
+  /* كل صفحة بتفتح بتتسجل مرة واحدة، من غير ما تستنى الشبكة */
+  useEffect(() => {
+    trackView(location.pathname);
+  }, [location.pathname]);
   const isRtl = i18n.language === 'ar' || document.documentElement.dir === 'rtl';
 
   return (

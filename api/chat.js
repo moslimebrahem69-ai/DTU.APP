@@ -329,16 +329,15 @@ export default async function handler(req, res) {
 
   res.status(200).json(payload);
 
-  // بعد ما الرد اتبعت: تسجيل الفجوة. أي خطأ هنا مش بيأثر على الطالب.
-  if (state !== 'covered') {
-    logGap({
-      question: message,
-      answer: result.text,
-      retrieved: retrieval.matched || [],
-      university: retrieval.university,
-      state,
-    }).catch(() => {});
-  }
+  // بعد ما الرد اتبعت: تسجيل السؤال، مغطّى أو فجوة، عشان لوحة الأدمن تشوف
+  // الطالب بيسأل في إيه فعلاً. أي خطأ هنا مش بيأثر على الطالب.
+  logGap({
+    question: message,
+    answer: result.text,
+    retrieved: retrieval.matched || [],
+    university: retrieval.university,
+    state,
+  }).catch(() => {});
   return;
 }
 

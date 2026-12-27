@@ -51,7 +51,6 @@ export function coverageState({ retrieved = [], answer = '' }) {
 export async function logGap({ question, answer = '', retrieved = [], university = null, state }) {
   const cfg = config();
   if (!cfg) return { skipped: 'no_supabase' };
-  if (state === 'covered') return { skipped: 'covered' };
 
   const cls = classify(question);
   const payload = {
