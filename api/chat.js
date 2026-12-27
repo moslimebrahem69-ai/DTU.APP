@@ -251,6 +251,7 @@ export default async function handler(req, res) {
     lang: body.lang === 'en' ? 'en' : 'ar',
     calculation: body.calculation && typeof body.calculation === 'object' ? body.calculation : undefined,
     retrieved,
+    studentUniversity: universityHint === 'delta' ? 'جامعة الدلتا التكنولوجية' : '',
   });
 
   const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
