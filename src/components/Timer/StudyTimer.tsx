@@ -270,7 +270,18 @@ export function StudyTimer() {
                       ? `${timerDigits.part1}:${timerDigits.part2}:${timerDigits.part3}`
                       : `${timerDigits.part1}:${timerDigits.part2}`
                 }
-                style={{ '--fc-size': 'clamp(54px, 14vw, 92px)' } as React.CSSProperties}
+                style={
+                  {
+                    /* الحجم بيعتمد على عدد الخانات: ساعتين ودقيقتين وثواني
+                       محتاجة أصغر من ٠١:٠٠ عشان ماتطلعش برة الكارت. */
+                    '--fc-size':
+                      mode === 'clock'
+                        ? 'clamp(56px, 17vw, 92px)'
+                        : timerDigits.hasHours
+                          ? 'clamp(64px, 20vw, 104px)'
+                          : 'clamp(80px, 26vw, 128px)',
+                  } as React.CSSProperties
+                }
               />
 
               {mode === 'timer' && settings.pomodoroMode && (

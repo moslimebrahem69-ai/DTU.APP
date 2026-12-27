@@ -694,7 +694,7 @@ body, html {
    من ورا الشرحة، والنص السفلي بيفضل على القديم لحد ما الشرحة الجديدة تقفل.
    الأرقام بخط أحادي العرض عشان مفيش حاجة تتحرك وهي بتتغير. */
 .fc-clock {
-  --fc-size: clamp(58px, 16vw, 132px);
+  --fc-size: clamp(88px, 30vw, 176px);
   --fc-card: var(--card);
   --fc-ink: var(--ink);
   --fc-edge: var(--hairline);
@@ -730,9 +730,13 @@ body, html {
 
 .fc-card {
   position: relative;
-  width: calc(var(--fc-size) * 0.68);
+  width: calc(var(--fc-size) * 0.64);
   height: var(--fc-size);
-  font-size: calc(var(--fc-size) * 0.8);
+  font-size: calc(var(--fc-size) * 0.78);
+  font-family: 'DTU Clock', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   border-radius: calc(var(--fc-size) * 0.09);
   background: var(--fc-card);
@@ -892,15 +896,16 @@ body, html {
 }
 
 .fc-colon {
-  font-size: calc(var(--fc-size) * 0.42);
-  margin: 0 0.16em;
-  opacity: 0.32;
+  font-size: calc(var(--fc-size) * 0.32);
+  font-family: 'DTU Clock', ui-monospace, monospace;
+  margin: 0 0.09em;
+  opacity: 0.42;
   transform: translateY(-0.06em);
 }
 
 /* أرقام التايمر في الوضع العادي: نفس الوش بلا كروت */
 .fc-numerals {
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'DTU Clock', 'Inter', ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
   letter-spacing: -0.01em;

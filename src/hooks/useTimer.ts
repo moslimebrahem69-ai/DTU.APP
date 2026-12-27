@@ -66,6 +66,7 @@ export function useTimer() {
 
   // تحديث الوقت المتبقي عند تغيير الإعدادات إذا لم يكن العداد يعمل
   useEffect(() => {
+    if (finishedRef.current) return;
     if (!isRunning && !isPaused) {
       setTimeLeft(calculateTotalSeconds(settings, currentSession));
     }
@@ -81,6 +82,9 @@ export function useTimer() {
   /* المنبّه بيرن لحد ما الطالب يوقفه، وبعد دقيقة بيسكت لوحده — عشان لو
      ساب الموبايل وقفل الشاشة مايفضلش يرن للصبح. */
   const [isRinging, setIsRinging] = useState(false);
+  /* خلص التايمر: الساعة تفضل على 00:00 لحد ما الطالب يبدأ أو يعيد،
+     مش ترجع لمدة الجلسة كأنها ما اشتغلتش. */
+  const finishedRef = useRef(false);
 
   /** بيشغّل نغمة من الملفات: صوت حقيقي مسجّل، بمستوى الصوت اللي اختاره،
    *  وبيعيد من غير ما يقصّ. المعاينة مرة واحدة، والمنبّه بيفضل يرن. */
@@ -140,6 +144,7 @@ export function useTimer() {
   }, []);
 
   const startTimer = useCallback(() => {
+    finishedRef.current = false;
     stopSound();
     let targetTime = timeLeft;
 
@@ -199,6 +204,8 @@ export function useTimer() {
         if (type === 'tick') {
           setTimeLeft(newTimeLeft);
         } else if (type === 'finished') {
+          finishedRef.current = true;
+          setTimeLeft(0);
           setIsRunning(false);
           setIsPaused(false);
           playSound({ loop: true });
@@ -246,6 +253,7 @@ export function useTimer() {
   }, []);
 
   const resetTimer = useCallback(() => {
+    finishedRef.current = false;
     stopSound();
     setIsRunning(false);
     setIsPaused(false);
