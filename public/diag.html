@@ -28,7 +28,7 @@
 <div class="last"></div>
 <script>
   const rows = [];
-  const add = (k, v) => rows.push(`<tr><td>${k}</td><td><b>${v}</b></td></tr>`);
+  const add = (k, v) => rows.push(`<tr><td>${k}</td><td dir="ltr" style="text-align:left"><b>${v}</b></td></tr>`);
   const safeBottom = () => {
     const el = document.getElementById('probe');
     const cs = getComputedStyle(el);
