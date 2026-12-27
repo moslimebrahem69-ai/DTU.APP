@@ -156,6 +156,9 @@
 }
 
 html {
+  /* خلفية الصفحة نفسها على مستوى html كمان، عشان أي شريط تحت الصفحة
+     (منطقة الأمان في iPhone أو شريط النظام) يطلع بلون الصفحة مش لون تاني. */
+  background-color: hsl(var(--background));
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
