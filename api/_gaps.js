@@ -25,8 +25,15 @@ export function normalizeQuestion(q = '') {
 }
 
 function config() {
-  const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || '').trim();
+  // VITE_* مش سر: نفس المتغيرات اللي التطبيق بيستخدمها، وموجودة أصلاً على Vercel.
+  // بنقراها كخط تاني عشان السجل يشتغل من غير ما يتضاف أي متغير جديد.
+  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
   return url && key ? { url, key } : null;
 }
 
