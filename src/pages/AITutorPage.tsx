@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check,
-  Paperclip, FileText, X
+  Paperclip, FileText, X, RotateCcw, ChevronDown
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
@@ -221,6 +221,37 @@ export function AITutorPage() {
     setIsLoading(false);
   };
 
+  /* إعادة السؤال اللي فشل: بنشيل فقاعة الخطأ وبنعيد نفس السؤال، من غير ما يكتبه تاني */
+  const handleRetry = async (failedId: string) => {
+    if (isLoading) return;
+    const thread = subject;
+    const list = threads[thread] ?? [];
+    const index = list.findIndex((m) => m.id === failedId);
+    if (index < 1) return;
+    const previous = [...list.slice(0, index)].reverse().find((m) => m.sender === 'user');
+    if (!previous || !previous.text.trim()) return;
+
+    setMessages((current) => current.filter((m) => m.id !== failedId), thread);
+    setIsLoading(true);
+
+    const history: ChatMessage[] = list.slice(0, Math.max(0, index - 1)).map((message) => ({
+      role: message.sender === 'user' ? 'user' : 'assistant',
+      content: message.text
+    })).filter((m) => m.content.trim().length > 0);
+
+    const result = await askDTUAssistant(previous.text, history, 'mechatronics', thread);
+    const note = previous.attachments?.length ? ' (مش قادر أقرا الملف المرفق)' : '';
+
+    setMessages((current) => [...current, {
+      id: `${Date.now()}-a`,
+      sender: 'ai',
+      text: `${result.text}${note}`,
+      error: !result.ok,
+      time: nowTime()
+    }], thread);
+    setIsLoading(false);
+  };
+
   const handleCopyText = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
@@ -234,43 +265,48 @@ export function AITutorPage() {
   return (
     <div
       dir="rtl"
-      className="-mx-4 flex h-[calc(100dvh-11.75rem)] flex-col gap-2 sm:mx-auto sm:h-[calc(100dvh-10rem)] sm:w-full sm:max-w-3xl sm:gap-3 lg:max-w-4xl"
+      className="-mx-4 flex h-[calc(100dvh-8.5rem-env(safe-area-inset-bottom))] flex-col gap-2 sm:mx-auto sm:w-full sm:max-w-3xl sm:gap-2.5 md:h-[calc(100dvh-7.5rem)] lg:max-w-4xl"
     >
       {/* Header */}
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="shrink-0 space-y-2.5 border-y border-border/80 bg-card px-3.5 py-3 sm:rounded-2xl sm:border sm:p-4 sm:shadow-sm"
+        className="shrink-0 border-y border-border/80 bg-card px-3 py-2 sm:rounded-2xl sm:border sm:px-3.5 sm:py-2.5 sm:shadow-sm"
       >
-        <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
+        {/* سطر واحد: وشّه واسمه، وجنبه اختيار المادة في نفس السطر بدل ما ياخد سطر لوحده */}
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
             <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-base font-black leading-tight text-foreground sm:text-lg">حنكش</h1>
-            <p className="mt-0.5 truncate text-[11px] text-muted-foreground sm:text-xs">مساعد طلاب DTU · أي سؤال، أي مادة</p>
+            <h1 className="text-[13px] font-black leading-tight text-foreground sm:text-sm">حنكش</h1>
+            <p className="truncate text-[10px] leading-tight text-muted-foreground sm:text-[11px]">
+              مساعد طلاب DTU<span className="hidden sm:inline"> · أي سؤال، أي مادة</span>
+            </p>
+          </div>
+          <div className="relative shrink-0">
+            <BookOpen className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <select
+              value={subject}
+              onChange={(event) => setSubject(event.target.value as EngineeringSubject)}
+              aria-label="اختار المادة"
+              title="المادة"
+              className="h-11 w-[7.25rem] appearance-none truncate rounded-xl border border-border bg-background pe-6 ps-7 text-[12px] font-semibold text-foreground sm:w-[9rem]"
+            >
+              {SUBJECTS.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute end-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           </div>
           {messages.length > 1 && (
             <button
               onClick={handleClearChat}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
               title={`مسح محادثة ${subject}`}
               aria-label={`مسح محادثة ${subject}`}
             >
               <Trash2 className="h-4 w-4" />
             </button>
           )}
-        </div>
-        <div className="flex items-center gap-2.5">
-          <span className="shrink-0 text-[11px] font-semibold text-muted-foreground">المادة</span>
-          <select
-            value={subject}
-            onChange={(event) => setSubject(event.target.value as EngineeringSubject)}
-            aria-label="اختار المادة"
-            className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
-          >
-            {SUBJECTS.map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
         </div>
       </motion.div>
 
@@ -307,7 +343,7 @@ export function AITutorPage() {
                 } ${
                   msg.sender === 'user'
                     ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap'
-                    : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none'
+                    : msg.error ? 'bg-amber-500/10 text-foreground border border-amber-500/30 rounded-tr-none' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none'
                 }`}
               >
                 {msg.attachments?.length ? (
@@ -336,14 +372,26 @@ export function AITutorPage() {
                 <div className="flex items-center justify-between gap-4 pt-1 text-[10px] opacity-70">
                   <span className="font-mono">{msg.time}</span>
                   {msg.sender === 'ai' && msg.text && (
-                    <button
-                      onClick={() => handleCopyText(msg.text, msg.id)}
-                      className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
-                      title="نسخ النص"
-                    >
-                      {copiedId === msg.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedId === msg.id ? 'تم النسخ' : 'نسخ'}</span>
-                    </button>
+                    <div className="flex items-center gap-1">
+                      {msg.error && (
+                        <button
+                          onClick={() => handleRetry(msg.id)}
+                          className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
+                          title="إعادة السؤال"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          <span>جرّب تاني</span>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleCopyText(msg.text, msg.id)}
+                        className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
+                        title="نسخ النص"
+                      >
+                        {copiedId === msg.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                        <span>{copiedId === msg.id ? 'تم النسخ' : 'نسخ'}</span>
+                      </button>
+                    </div>
                   )}
                 </div>
               </div>

@@ -18,6 +18,8 @@ export function Layout({ children }: LayoutProps) {
   const { i18n } = useTranslation();
 
   const isHomePage = location.pathname === '/';
+  /* الشات عنده «الرئيسية» في الشريط السفلي، فزر الرجوع فوق بيبقى مكرر */
+  const hideBackButton = location.pathname === '/ai-tutor';
 
   useEffect(() => {
     trackAppOpen();
@@ -38,7 +40,7 @@ export function Layout({ children }: LayoutProps) {
 
           {/* زر الرجوع للرئيسية - يظهر فقط في الصفحات الفرعية */}
           <AnimatePresence>
-            {!isHomePage && (
+            {!isHomePage && !hideBackButton && (
               <motion.div
                 initial={{ opacity: 0, x: isRtl ? 8 : -8 }}
                 animate={{ opacity: 1, x: 0 }}
