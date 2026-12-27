@@ -1,0 +1,41 @@
+import { materialBytes } from './materialCache';
+import { canSaveToDevice, fileNameFromUrl, isAndroidWebView, nativeBridge } from './platform';
+
+export type DownloadOutcome = 'saved' | 'needs-update' | 'failed';
+
+/** بينزّل الملف على جهاز الطالب: جسر أصلي جوه التطبيق، ولينك عادي في المتصفح. */
+export async function downloadMaterial(url: string, title: string): Promise<DownloadOutcome> {
+  const got = await materialBytes(url);
+  if (!got) return 'failed';
+
+  const name = fileNameFromUrl(url, title);
+  const bridge = nativeBridge();
+
+  if (canSaveToDevice() && bridge?.saveFile) {
+    try {
+      const bytes = new Uint8Array(await got.blob.arrayBuffer());
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      bridge.saveFile(name, btoa(binary));
+      return 'saved';
+    } catch {
+      return 'failed';
+    }
+  }
+
+  /* جوه التطبيق من غير الجسر: التنزيل مش ممكن، وبنقولها صريح بدل ما الزرار يعلّق */
+  if (isAndroidWebView()) return 'needs-update';
+
+  const href = URL.createObjectURL(got.blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(href), 60_000);
+  return 'saved';
+}

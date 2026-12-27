@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { supabase } from "../lib/supabase";
 import { trackMaterialView } from "../lib/trackView";
@@ -14,7 +14,21 @@ import {
   Play,
   Eye,
   X,
+  WifiOff,
+  CheckCircle2,
+  CloudDownload,
+  BookOpen,
 } from "lucide-react";
+import { MaterialViewer } from "../components/Materials/MaterialViewer";
+import { downloadMaterial } from "../lib/download";
+import {
+  askPersistentStorage,
+  formatBytes,
+  isSaved,
+  removeMaterial,
+  saveMaterial,
+} from "../lib/materialCache";
+import { isCacheable, isFolderLink } from "../lib/platform";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface DynamicMaterialsProps {
@@ -112,25 +126,68 @@ export function DynamicMaterials({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeMedia, setActiveMedia] = useState<MaterialItem | null>(null);
+  const [viewerItem, setViewerItem] = useState<MaterialItem | null>(null);
+  const [savedMap, setSavedMap] = useState<Record<string, boolean>>({});
+  const [savingMap, setSavingMap] = useState<Record<string, number>>({});
+  const [toast, setToast] = useState<string | null>(null);
+  const [offline, setOffline] = useState(typeof navigator !== "undefined" ? !navigator.onLine : false);
+  const [fromCacheList, setFromCacheList] = useState(false);
 
   useEffect(() => {
+    const cacheKey = `dtu-materials:${academicYear}:${department}:${semester}:${courseName}`;
+
     async function fetchDynamicMaterials() {
       try {
         setLoading(true);
         setError(null);
 
-        const { data, error: fetchError } = await supabase
+        /* من غير نت: القائمة المحفوظة فورًا بدل ما ندور على الشبكة */
+        if (typeof navigator !== "undefined" && !navigator.onLine) {
+          const cached = localStorage.getItem(cacheKey);
+          if (cached) {
+            setMaterials(JSON.parse(cached) as MaterialItem[]);
+            setFromCacheList(true);
+            return;
+          }
+        }
+
+        const { data, error: fetchError } = await Promise.race([
+          supabase
           .from("materials")
           .select("*")
           .eq("academic_year", academicYear)
           .eq("department", department)
           .eq("semester", semester)
           .eq("course_name", courseName)
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: false }),
+          /* شبكة بطيئة أو مقطوعة: منستناش للأبد */
+          new Promise<never>((_, reject) =>
+            window.setTimeout(() => reject(new Error("timeout")), 8000),
+          ),
+        ]);
 
         if (fetchError) throw fetchError;
-        setMaterials((data as MaterialItem[]) || []);
+        const rows = (data as MaterialItem[]) || [];
+        setMaterials(rows);
+        setFromCacheList(false);
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify(rows));
+        } catch {
+          /* التخزين ممتلئ: القائمة بتشتغل من الشبكة عادي */
+        }
       } catch (err: unknown) {
+        /* من غير نت: بنعرض آخر نسخة محفوظة من القائمة بدل شاشة فاضية */
+        try {
+          const cached = localStorage.getItem(cacheKey);
+          if (cached) {
+            setMaterials(JSON.parse(cached) as MaterialItem[]);
+            setFromCacheList(true);
+            setError(null);
+            return;
+          }
+        } catch {
+          /* مفيش نسخة محفوظة */
+        }
         const errorMsg =
           err instanceof Error ? err.message : "حدث خطأ أثناء جلب الملفات.";
         setError(errorMsg);
@@ -143,6 +200,78 @@ export function DynamicMaterials({
       fetchDynamicMaterials();
     }
   }, [academicYear, department, semester, courseName]);
+
+  /* حالة الحفظ لكل ملف: بنقراها مرة بعد ما القائمة توصل */
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const entries = await Promise.all(
+        materials
+          .filter((m) => isCacheable(m.file_url))
+          .map(async (m) => [m.id, await isSaved(m.file_url)] as const),
+      );
+      if (!alive) return;
+      setSavedMap(Object.fromEntries(entries));
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [materials]);
+
+  useEffect(() => {
+    const on = () => setOffline(false);
+    const off = () => setOffline(true);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const handleSave = useCallback(async (item: MaterialItem) => {
+    if (savedMap[item.id]) {
+      await removeMaterial(item.file_url);
+      setSavedMap((prev) => ({ ...prev, [item.id]: false }));
+      setToast("اتشال من الجهاز.");
+      return;
+    }
+    setSavingMap((prev) => ({ ...prev, [item.id]: 0.01 }));
+    try {
+      await askPersistentStorage();
+      const size = await saveMaterial(item.file_url, (received, total) => {
+        const ratio = total > 0 ? received / total : 0.5;
+        setSavingMap((prev) => ({ ...prev, [item.id]: Math.min(0.99, ratio) }));
+      });
+      setSavedMap((prev) => ({ ...prev, [item.id]: true }));
+      setToast(`اتحفظ على الجهاز — ${formatBytes(size)}. بيفتح من غير نت.`);
+    } catch {
+      setToast("مش قادرين نحفظ الملف دلوقتي. جرّب تاني وانت على شبكة.");
+    } finally {
+      setSavingMap((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+    }
+  }, [savedMap]);
+
+  const handleDownload = useCallback(async (item: MaterialItem) => {
+    const outcome = await downloadMaterial(item.file_url, item.title);
+    if (outcome === "needs-update") {
+      setToast("التنزيل على الجهاز محتاج نسخة أحدث من التطبيق. حدّث التطبيق الأول.");
+    } else if (outcome === "failed") {
+      setToast("الملف مش محفوظ ومفيش نت. حمّله للمذاكرة أول ما تلاقي شبكة.");
+    } else {
+      setToast("الملف اتنزّل على جهازك.");
+    }
+  }, []);
 
   const trackView = (id: string) => {
     let isUnique = false;
@@ -205,6 +334,17 @@ export function DynamicMaterials({
           </span>
         </div>
 
+        {(offline || fromCacheList) && (
+          <div className="mb-1.5 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5">
+            <WifiOff className="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <p className="text-[11px] leading-snug text-amber-700 dark:text-amber-300">
+              {offline
+                ? "مفيش نت. الماتريال المحفوظة بتفتح عادي، واللي مش محفوظ هيحتاج شبكة."
+                : "بتقرا القائمة من نسخة محفوظة على الجهاز."}
+            </p>
+          </div>
+        )}
+
         <div className="space-y-1.5">
           {materials.map((item, index) => {
             const kind = detectMediaKind(item.file_url, item.category);
@@ -242,6 +382,22 @@ export function DynamicMaterials({
                     </p>
                     <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                       <span>{CATEGORY_LABELS[item.category] || item.category}</span>
+                      {isFolderLink(item.file_url) && (
+                        <>
+                          <span>•</span>
+                          <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                            <WifiOff className="w-3 h-3" /> فولدر — محتاج نت
+                          </span>
+                        </>
+                      )}
+                      {savedMap[item.id] && (
+                        <>
+                          <span>•</span>
+                          <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                            محفوظ
+                          </span>
+                        </>
+                      )}
                       {(item.views_count || 0) > 0 && (
                         <>
                           <span>•</span>
@@ -254,44 +410,75 @@ export function DynamicMaterials({
                   </div>
                 </div>
 
-                {kind === "video" || kind === "image" ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      trackView(item.id);
-                      setActiveMedia(item);
-                    }}
-                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
-                  >
-                    {kind === "video" ? (
-                      <>
-                        مشاهدة <Play className="w-3 h-3 fill-current" />
-                      </>
-                    ) : (
-                      <>
-                        عرض <Eye className="w-3.5 h-3.5" />
-                      </>
-                    )}
-                  </button>
-                ) : (
-                  <a
-                    href={item.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackView(item.id)}
-                    className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1 shrink-0"
-                  >
-                    {item.file_url.includes("supabase") ? (
-                      <>
-                        تحميل <Download className="w-3.5 h-3.5" />
-                      </>
-                    ) : (
-                      <>
-                        فتح <ExternalLink className="w-3.5 h-3.5" />
-                      </>
-                    )}
-                  </a>
-                )}
+                <div className="flex items-center gap-1 shrink-0">
+                  {kind === "video" || kind === "image" ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackView(item.id);
+                        setActiveMedia(item);
+                      }}
+                      className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1"
+                    >
+                      {kind === "video" ? "شاهد" : "اعرض"}
+                      {kind === "video" ? <Play className="w-3 h-3 fill-current" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
+                  ) : isFolderLink(item.file_url) ? (
+                    <a
+                      href={item.file_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackView(item.id)}
+                      className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1"
+                    >
+                      فتح الفولدر
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackView(item.id);
+                          setViewerItem(item);
+                        }}
+                        className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1"
+                      >
+                        افتح
+                        <BookOpen className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleDownload(item)}
+                        className="px-2.5 py-1 rounded-lg border border-hair bg-transparent text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand transition-colors flex items-center gap-1"
+                      >
+                        نزّل
+                        <Download className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleSave(item)}
+                        title={savedMap[item.id] ? "امسح النسخة المحفوظة" : "حمّله للمذاكرة من غير نت"}
+                        aria-label={savedMap[item.id] ? "امسح النسخة المحفوظة" : "حمّله للمذاكرة من غير نت"}
+                        className={`grid h-7 w-7 place-items-center rounded-lg border transition-colors ${
+                          savedMap[item.id]
+                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                            : "border-hair text-sub hover:border-brand/40 hover:text-brand"
+                        }`}
+                      >
+                        {savingMap[item.id] !== undefined ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : savedMap[item.id] ? (
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                        ) : (
+                          <CloudDownload className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </>
+                  )}
+                </div>
               </motion.div>
             );
           })}
@@ -365,6 +552,21 @@ export function DynamicMaterials({
           </div>
         )}
       </AnimatePresence>
+
+      {viewerItem && (
+        <MaterialViewer
+          url={viewerItem.file_url}
+          title={readableTitle(viewerItem.title)}
+          onClose={() => setViewerItem(null)}
+          onDownload={() => void handleDownload(viewerItem)}
+        />
+      )}
+
+      {toast && (
+        <div className="fixed inset-x-3 bottom-24 z-[90] mx-auto max-w-md rounded-xl border border-hair bg-card px-3 py-2 text-center text-[11px] font-semibold text-ink shadow-lg">
+          {toast}
+        </div>
+      )}
     </>
   );
 }

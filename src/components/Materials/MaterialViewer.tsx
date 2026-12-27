@@ -1,0 +1,183 @@
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import * as pdfjs from 'pdfjs-dist';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { ArrowRight, Download, Loader2, AlertCircle, FileText } from 'lucide-react';
+import { materialBytes, isSaved } from '../../lib/materialCache';
+import { isPdf } from '../../lib/platform';
+
+pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+type Status = 'loading' | 'ready' | 'error';
+
+/**
+ * عارض الماتريال جوه التطبيق.
+ * PDF بيترسم على canvas بـ pdf.js لأن WebView أندرويد مش بيعرض PDF في إطار،
+ * والبايتات بتيجي من الكاش الأول — فالملف المحفوظ بيفتح من غير نت.
+ */
+export function MaterialViewer({
+  url,
+  title,
+  onClose,
+  onDownload,
+}: {
+  url: string;
+  title: string;
+  onClose: () => void;
+  onDownload: () => void;
+}) {
+  const [status, setStatus] = useState<Status>('loading');
+  const [pages, setPages] = useState(0);
+  const [fromCache, setFromCache] = useState(false);
+  const [objectUrl, setObjectUrl] = useState<string | null>(null);
+  const [pdfDoc, setPdfDoc] = useState<pdfjs.PDFDocumentProxy | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let createdUrl: string | null = null;
+
+    (async () => {
+      setStatus('loading');
+      const cached = await isSaved(url);
+      const got = await materialBytes(url);
+      if (cancelled) return;
+      if (!got) {
+        setStatus('error');
+        return;
+      }
+      setFromCache(cached || got.fromCache);
+
+      if (isPdf(url)) {
+        try {
+          const data = new Uint8Array(await got.blob.arrayBuffer());
+          const doc = await pdfjs.getDocument({ data, standardFontDataUrl: '/pdfjs/standard_fonts/' }).promise;
+          if (cancelled) return;
+          setPdfDoc(doc);
+          setPages(doc.numPages);
+          setStatus('ready');
+        } catch {
+          if (!cancelled) setStatus('error');
+        }
+      } else {
+        createdUrl = URL.createObjectURL(got.blob);
+        setObjectUrl(createdUrl);
+        setStatus('ready');
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (createdUrl) URL.revokeObjectURL(createdUrl);
+    };
+  }, [url]);
+
+  useEffect(() => {
+    if (!pdfDoc) return;
+    let cancelled = false;
+    const container = scrollRef.current;
+    if (!container) return;
+
+    (async () => {
+      for (let pageNo = 1; pageNo <= pdfDoc.numPages; pageNo++) {
+        if (cancelled) return;
+        const slot = container.querySelector<HTMLDivElement>(`[data-page="${pageNo}"]`);
+        if (!slot) return;
+
+        const page = await pdfDoc.getPage(pageNo);
+        const base = page.getViewport({ scale: 1 });
+        const width = container.clientWidth || 360;
+        const scale = Math.min(2, Math.max(0.8, (width - 16) / base.width));
+        const viewport = page.getViewport({ scale });
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+        canvas.className = 'rounded-lg bg-white';
+
+        slot.style.height = 'auto';
+        slot.replaceChildren(canvas);
+
+        await page.render({
+          canvasContext: canvas.getContext('2d') as CanvasRenderingContext2D,
+          viewport,
+          transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0],
+        }).promise;
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pdfDoc]);
+
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex flex-col bg-canvas" dir="rtl">
+      <header className="flex items-center gap-2 border-b border-hair bg-card px-3 py-2">
+        <button
+          type="button"
+          onClick={onClose}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted-ink transition-colors hover:bg-canvas hover:text-ink"
+          aria-label="إغلاق"
+        >
+          <ArrowRight className="h-5 w-5" />
+        </button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-body-sm font-semibold text-ink">{title}</p>
+          <p className="text-micro text-muted-ink">
+            {status === 'loading' ? 'بنجهّز الملف…' : fromCache ? 'محفوظ على الجهاز — بيفتح من غير نت' : 'من الإنترنت'}
+            {pages > 0 ? ` · ${new Intl.NumberFormat('ar-EG').format(pages)} صفحة` : ''}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onDownload}
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3 text-micro font-semibold text-brand-ink"
+        >
+          <Download className="h-4 w-4" />
+          نزّل
+        </button>
+      </header>
+
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-2 py-3">
+        {status === 'loading' ? (
+          <div className="flex h-full items-center justify-center gap-2 text-micro text-muted-ink">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            بنجهّز الملف…
+          </div>
+        ) : status === 'error' ? (
+          <div className="mx-auto mt-10 flex max-w-sm items-start gap-2 rounded-xl border border-dashed border-hair px-3 py-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted-ink" />
+            <p className="text-micro leading-relaxed text-muted-ink">
+              الملف مش محفوظ على الجهاز، ومفيش نت دلوقتي. ارجع للقائمة وحمّله للمذاكرة أول ما تلاقي شبكة.
+            </p>
+          </div>
+        ) : pdfDoc ? (
+          <div className="space-y-2">
+            {Array.from({ length: pages }, (_, i) => (
+              <div
+                key={i}
+                data-page={i + 1}
+                className="mx-auto w-full max-w-[900px] rounded-lg bg-white shadow-sm"
+                style={{ minHeight: 220 }}
+              />
+            ))}
+          </div>
+        ) : objectUrl && /\.(mp4|webm|mov)(\?|$)/i.test(url) ? (
+          <video src={objectUrl} controls autoPlay className="mx-auto max-h-[80vh] w-full rounded-xl" />
+        ) : objectUrl ? (
+          <img src={objectUrl} alt={title} className="mx-auto max-h-[85vh] w-auto rounded-xl object-contain" />
+        ) : (
+          <div className="flex h-full items-center justify-center gap-2 text-micro text-muted-ink">
+            <FileText className="h-4 w-4" />
+            مفيش حاجة تتعرض
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body,
+  );
+}

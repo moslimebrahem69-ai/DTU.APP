@@ -12,7 +12,7 @@ export default defineConfig({
       includeAssets: ['robots.txt', 'push-sw.js'],
       workbox: {
         importScripts: ['/push-sw.js'],
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,jpg,jpeg}'],
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff2,json,jpg,jpeg}'],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
         globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
         cleanupOutdatedCaches: true,
