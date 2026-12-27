@@ -73,6 +73,7 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
   const meta: Array<[string, string]> = [];
   if (item.duration) meta.push(['المدة', item.duration]);
   if (item.eligibility) meta.push(['متاح لـ', item.eligibility]);
+  if (item.prep) meta.push(['جهّز قبل التقديم', item.prep]);
   if (item.mode) meta.push(['الحضور', item.mode]);
   if (item.fee) meta.push(['الرسوم', item.fee]);
   if (item.certificate) meta.push(['الشهادة', item.certificate]);
