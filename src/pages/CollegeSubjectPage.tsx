@@ -23,6 +23,35 @@ import { SavedSpace } from '../components/Materials/SavedSpace';
 
 type MaterialRow = { name: string; url: string; type: string };
 
+/* ExamAI: تطبيق تاني لصاحبه، بيحوّل المحاضرة لملخص وبطاقات وامتحان بيتصحح.
+   مكانه هنا لأن الطالب واقف على مادة ومعاه ملفاتها، فالفكرة واضحة من غير شرح. */
+const EXAM_AI_URL = 'https://exam-ai-1.lovable.app';
+
+function PracticeCard() {
+  return (
+    <a
+      href={EXAM_AI_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center gap-3 rounded-2xl border border-hair bg-card p-3.5 transition-colors hover:border-brand/40"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+        <FileCheck2 className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-bold text-ink">اختبر نفسك على مادتك</span>
+        <span className="mt-0.5 block text-[11px] leading-snug text-sub">
+          حوّل المحاضرة لملخص وبطاقات، وامتحان بيتصحح ويشرح كل سؤال.
+        </span>
+      </span>
+      <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand">
+        ExamAI
+        <ExternalLink className="h-3.5 w-3.5" />
+      </span>
+    </a>
+  );
+}
+
 const materialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   lectures: FileText,
   sheets: ClipboardList,
@@ -263,6 +292,8 @@ export function CollegeSubjectPage() {
           <SavedSpace />
         </div>
       </motion.div>
+
+      <PracticeCard />
 
       <Tabs defaultValue="semester1" dir="rtl" className="w-full">
         <TabsList className="mb-3 grid h-9 w-full grid-cols-2 rounded-xl border border-hair bg-accent/40 p-0.5">
