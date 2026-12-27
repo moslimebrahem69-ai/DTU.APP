@@ -12,6 +12,12 @@ const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 10;
 const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
 const GROQ_MODEL = 'llama-3.1-8b-instant';
+// قراءة الملفات بتمشي على Groq بس (مش Gemini): شروط Groq ما بتستخدمش المدخلات
+// في تدريب الموديلات، وده اللي يهمنا في ملفات الطلبة.
+const GROQ_VISION_MODEL = (process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b').trim();
+const MAX_FILE_TEXT_CHARS = 16000;
+const MAX_IMAGES = 3;
+const IMAGE_DATA_URL = /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/;
 
 // Best-effort per-instance throttle. Serverless instances are recycled, so this
 // only stops a single client from hammering one warm instance.
@@ -139,6 +145,57 @@ async function callGroq({ apiKey, instruction, history, message }) {
   }
 }
 
+async function callGroqVision({ apiKey, instruction, history, message, images }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45000);
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: GROQ_VISION_MODEL,
+        temperature: 0.4,
+        max_tokens: 1200,
+        messages: [
+          { role: 'system', content: instruction },
+          ...history.map((m) => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text:
+                  message ||
+                  'اشرح اللي في الصورة دي بالعربي المصري وبساطة، ولو فيها كلام أو رسمة قوللي هي بتقول إيه.',
+              },
+              ...images.map((url) => ({ type: 'image_url', image_url: { url } })),
+            ],
+          },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const msg = data?.error?.message || `HTTP ${res.status}`;
+      if (res.status === 401 || res.status === 403) return { error: 'bad_key', detail: msg };
+      if (res.status === 429) return { error: 'rate_limited', detail: msg };
+      if (res.status === 404 || /model|decommission|not found|not supported/i.test(msg)) {
+        return { error: 'no_vision', detail: msg };
+      }
+      return { error: 'upstream', detail: msg };
+    }
+    const text = data?.choices?.[0]?.message?.content?.trim();
+    return text
+      ? { text, model: GROQ_VISION_MODEL, provider: 'groq' }
+      : { error: 'upstream', detail: 'empty response' };
+  } catch (err) {
+    return { error: 'upstream', detail: err?.name === 'AbortError' ? 'timeout' : String(err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const FAILURE_TEXT = {
   bad_key: 'مفتاح الـ AI مش مقبول. صاحب التطبيق لازم يتأكد من GEMINI_API_KEY في إعدادات Vercel.',
   rate_limited: 'الأسئلة كتير دلوقتي والخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
@@ -146,6 +203,9 @@ const FAILURE_TEXT = {
   upstream: 'مش قادر أوصل لموديل الذكاء الاصطناعي دلوقتي. جرب تاني بعد شوية.',
   no_key: 'المساعد لسه مش متظبط: مفتاح GEMINI_API_KEY مش مضاف في إعدادات Vercel.',
   server: 'حصل خطأ عندي. جرب تاني بعد شوية.',
+  file: 'مش قادر أفتح الملف دلوقتي. جرب تاني بعد شوية.',
+  no_vision: 'قراءة الملفات مش متظبطة على السيرفر لسه.',
+  no_file_key: 'قراءة الملفات محتاجة مفتاح GROQ_API_KEY في إعدادات Vercel.',
 };
 
 export default async function handler(req, res) {
@@ -181,7 +241,14 @@ export default async function handler(req, res) {
   }
 
   const message = typeof body.message === 'string' ? body.message.trim() : '';
-  if (!message) {
+  /* المرفقات: صور (data URL بعد التصغير في المتصفح) ونص مستخرج من ملف في المتصفح.
+     التكست الخام ما بيتبعتش للسيرفر أصلًا. */
+  const images = Array.isArray(body.images)
+    ? body.images.filter((url) => typeof url === 'string' && url.length < 4000000 && IMAGE_DATA_URL.test(url)).slice(0, MAX_IMAGES)
+    : [];
+  const fileText =
+    typeof body.fileText === 'string' ? body.fileText.trim().slice(0, MAX_FILE_TEXT_CHARS) : '';
+  if (!message && !images.length && !fileText) {
     return res.status(400).json({ ok: false, code: 'bad_request', message: 'اكتب سؤالك الأول.' });
   }
   if (message.length > MAX_MESSAGE_CHARS) {
@@ -257,34 +324,86 @@ export default async function handler(req, res) {
   const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
   const groqKey = (process.env.GROQ_API_KEY || '').trim();
 
+  /* مسار الملفات: بيمشي على Groq بس. الصور لموديل الرؤية، ونص الـPDF/التكست
+     لموديل نصي. مقصود إن محتوى ملفات الطلبة ما يوصلش لـ Gemini. */
+  if (images.length || fileText) {
+    if (!groqKey) {
+      return res.status(503).json({ ok: false, code: 'no_file_key', message: FAILURE_TEXT.no_file_key });
+    }
+    const fileInstruction = fileText
+      ? `${instruction}\n\nالطالب رفع ملف وانت قريت نصه اللي جاي في رسالته، فتقدر تعتمد عليه وتقول إنك قريته.`
+      : instruction;
+    const ask = message || (fileText ? 'لخّص الملف ده وقوللي أهم حاجة فيه بالعربي المصري.' : '');
+    const composed = fileText ? `${ask}\n\nنص الملف المرفق:\n${fileText}` : ask;
+
+    if (images.length) {
+      const vision = await callGroqVision({
+        apiKey: groqKey,
+        instruction: fileInstruction,
+        history,
+        message: composed,
+        images,
+      });
+      if (!vision.error) {
+        return res.status(200).json({ ok: true, text: vision.text, model: vision.model, provider: 'groq' });
+      }
+      console.error('[api/chat] vision failed:', vision.error, vision.detail);
+      /* الصورة فشلت وعنده سؤال نصي: بنجاوب على النص ونقولها صريح إن الصورة ما اتقريتش */
+      if (composed) {
+        const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history, message: composed });
+        if (!textOnly.error) {
+          return res.status(200).json({
+            ok: true,
+            text: `${textOnly.text} (مش قادر أفتح الصورة دلوقتي)`,
+            model: textOnly.model,
+            provider: 'groq',
+          });
+        }
+      }
+      const code = vision.error === 'no_vision' ? 'no_vision' : vision.error === 'rate_limited' ? 'rate_limited' : 'file';
+      return res
+        .status(vision.error === 'rate_limited' ? 429 : 502)
+        .json({ ok: false, code, message: FAILURE_TEXT[code] || FAILURE_TEXT.file });
+    }
+
+    const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history, message: composed });
+    if (textOnly.error) {
+      return res
+        .status(textOnly.error === 'rate_limited' ? 429 : 502)
+        .json({ ok: false, code: textOnly.error, message: FAILURE_TEXT[textOnly.error] || FAILURE_TEXT.file });
+    }
+    return res.status(200).json({ ok: true, text: textOnly.text, model: textOnly.model, provider: 'groq' });
+  }
+
   if (!geminiKey && !groqKey) {
     return res.status(503).json({ ok: false, code: 'no_key', message: FAILURE_TEXT.no_key });
   }
 
+  /* الترتيب: Groq الأول (مش بيدرّب على المدخلات)، وجوجل خطة تانية لو Groq وقع
+     أو خد rate limit. نفس السؤال ونفس التعليمات، فالرد بيفضل صح. */
   let result = null;
-  if (geminiKey) {
-    const models = (process.env.GEMINI_MODEL || '').trim()
-      ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
-      : GEMINI_MODELS;
-    result = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
-    // إعادة محاولة واحدة قبل ما نعتبر الرد فاضي، وكذلك لو الرد طلع مقطوع
-    // (بينتهي بنقطتين أو شرطة أو فقرة ناقصة): الطالب ما يستقبلش فقاعة فاضية.
-    const truncated = (text) => /[:\-،]$/.test(String(text || '').trim()) || String(text || '').trim().length < 25;
-    if ((result.error && result.error !== 'bad_key' && result.error !== 'blocked') || (!result.error && truncated(result.text))) {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      const retry = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
-      if (!retry.error && !truncated(retry.text)) result = retry;
-      else if (result.error) result = retry;
+  if (groqKey) {
+    result = await callGroq({ apiKey: groqKey, instruction, history, message });
+    if (result.error) {
+      console.error('[api/chat] groq failed, trying gemini:', result.error, result.detail);
     }
   }
 
-  // Gemini failed (rate limited, down, bad key) and a Groq key exists: use Groq.
-  if ((!result || result.error) && groqKey) {
-    if (result && result.error) {
-      console.error('[api/chat] gemini failed, falling back to groq:', result.error, result.detail);
+  if ((!result || result.error) && geminiKey) {
+    const models = (process.env.GEMINI_MODEL || '').trim()
+      ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
+      : GEMINI_MODELS;
+    let geminiResult = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+    // إعادة محاولة واحدة قبل ما نعتبر الرد فاضي، وكذلك لو الرد طلع مقطوع
+    // (بينتهي بنقطتين أو شرطة أو فقرة ناقصة): الطالب ما يستقبلش فقاعة فاضية.
+    const truncated = (text) => /[:\-،]$/.test(String(text || '').trim()) || String(text || '').trim().length < 25;
+    if ((geminiResult.error && geminiResult.error !== 'bad_key' && geminiResult.error !== 'blocked') || (!geminiResult.error && truncated(geminiResult.text))) {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      const retry = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+      if (!retry.error && !truncated(retry.text)) geminiResult = retry;
+      else if (geminiResult.error) geminiResult = retry;
     }
-    const groqResult = await callGroq({ apiKey: groqKey, instruction, history, message });
-    if (!groqResult.error || !result) result = groqResult;
+    if (!geminiResult.error || !result) result = geminiResult;
   }
 
   if (result.error) {

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
+import { classifyFile, imageToDataUrl, readPdfText, readTextFile } from '../lib/fileRead';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface Attachment {
@@ -16,6 +17,8 @@ interface Attachment {
   isImage: boolean;
   /* رابط مؤقت للعرض في نفس الجلسة بس. الملف نفسه ما بيتقراش في الذاكرة. */
   url?: string;
+  /* الملف الأصلي في الذاكرة لحد الإرسال: بيتقرا ساعتها، وما بيتحفظش في المتصفح. */
+  raw?: File;
 }
 
 interface Message {
@@ -119,7 +122,7 @@ export function AITutorPage() {
     Object.entries(threads).forEach(([key, list]) => {
       plain[key] = list.map((m) => ({
         ...m,
-        attachments: m.attachments?.map(({ url: _url, ...rest }) => rest)
+        attachments: m.attachments?.map(({ url: _url, raw: _raw, ...rest }) => rest)
       }));
     });
     try {
@@ -156,7 +159,8 @@ export function AITutorPage() {
         type: file.type,
         isImage: file.type.startsWith('image/'),
         /* معاينة الصور من الملف نفسه على القرص، مش نسخة في الذاكرة */
-        url: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
+        url: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+        raw: file
       });
     });
     setPending((prev) => [...prev, ...picked].slice(0, 3));
@@ -169,6 +173,39 @@ export function AITutorPage() {
       if (gone?.url) URL.revokeObjectURL(gone.url);
       return prev.filter((p) => p.id !== id);
     });
+  };
+
+  /* قراءة المرفقات: صورة مصغّرة أو نص مستخرج. بيرجع كمان أي ملف ما اتقراش. */
+  const readAttachments = async (files: Attachment[]) => {
+    const images: string[] = [];
+    const texts: string[] = [];
+    const problems: string[] = [];
+
+    for (const file of files) {
+      const raw = file.raw;
+      if (!raw) continue;
+      const kind = classifyFile(raw);
+      try {
+        if (kind === 'image') {
+          if (images.length >= 3) problems.push('أقصى حاجة ٣ صور في المرة');
+          else images.push(await imageToDataUrl(raw));
+        } else if (kind === 'pdf') {
+          const text = await readPdfText(raw);
+          if (text.trim().length < 40) problems.push('الـPDF ده صور مش نص، مش قادر أقراه، ابعته صورة منه');
+          else texts.push(`${file.name}:\n${text}`);
+        } else if (kind === 'text') {
+          texts.push(`${file.name}:\n${await readTextFile(raw)}`);
+        } else if (kind === 'office') {
+          problems.push('مش قادر أقرا Word أو PowerPoint، حوّله PDF');
+        } else {
+          problems.push('مش قادر أفتح النوع ده من الملفات');
+        }
+      } catch {
+        problems.push('مش قادر أفتح الملف ده');
+      }
+    }
+
+    return { images, fileText: texts.join('\n\n'), problems };
   };
 
   const handleSend = async (textToSend?: string, mode: AiMode = 'mechatronics') => {
@@ -189,27 +226,37 @@ export function AITutorPage() {
     }], thread);
     if (!textToSend) setInput('');
 
-    /* الملف لوحده من غير كلام: مفيش سؤال يتقال، فبنقول الحقيقة على طول. */
-    if (!query) {
+    setIsLoading(true);
+
+    /* المرفقات بتتقرا هنا في المتصفح: الصورة بتتصغر والـPDF بيتحول نص */
+    const read = attachments
+      ? await readAttachments(attachments)
+      : { images: [], fileText: '', problems: [] };
+    const readable = read.images.length > 0 || Boolean(read.fileText);
+
+    /* مفيش حاجة اتقريت ومعندوش سؤال: بنقولها زي ما هي بدل ما نبعت للموديل */
+    if (!query && !readable) {
       setMessages((list) => [...list, {
         id: `${Date.now()}-a`,
         sender: 'ai',
-        text: 'مش قادر أفتح الملفات لسه. قوللي فيه إيه وأنا أساعدك.',
+        text: read.problems[0] ? `${read.problems[0]}.` : 'مش قادر أفتح الملف ده.',
         time: nowTime()
       }], thread);
+      setIsLoading(false);
       return;
     }
-
-    setIsLoading(true);
 
     const history: ChatMessage[] = (threads[thread] ?? []).map((message) => ({
       role: message.sender === 'user' ? 'user' : 'assistant',
       content: message.text
     })).filter((m) => m.content.trim().length > 0);
 
-    const result = await askDTUAssistant(query, history, mode, subject);
+    const result = await askDTUAssistant(query, history, mode, subject, {
+      images: read.images.length ? read.images : undefined,
+      fileText: read.fileText || undefined
+    });
 
-    const note = attachments ? ' (مش قادر أقرا الملف المرفق)' : '';
+    const note = read.problems.length ? ` (${read.problems[0]})` : '';
 
     setMessages((list) => [...list, {
       id: `${Date.now()}-a`,
@@ -229,7 +276,7 @@ export function AITutorPage() {
     const index = list.findIndex((m) => m.id === failedId);
     if (index < 1) return;
     const previous = [...list.slice(0, index)].reverse().find((m) => m.sender === 'user');
-    if (!previous || !previous.text.trim()) return;
+    if (!previous || (!previous.text.trim() && !previous.attachments?.length)) return;
 
     setMessages((current) => current.filter((m) => m.id !== failedId), thread);
     setIsLoading(true);
@@ -239,8 +286,15 @@ export function AITutorPage() {
       content: message.text
     })).filter((m) => m.content.trim().length > 0);
 
-    const result = await askDTUAssistant(previous.text, history, 'mechatronics', thread);
-    const note = previous.attachments?.length ? ' (مش قادر أقرا الملف المرفق)' : '';
+    const read = previous.attachments?.length
+      ? await readAttachments(previous.attachments)
+      : { images: [], fileText: '', problems: [] };
+
+    const result = await askDTUAssistant(previous.text, history, 'mechatronics', thread, {
+      images: read.images.length ? read.images : undefined,
+      fileText: read.fileText || undefined
+    });
+    const note = read.problems.length ? ` (${read.problems[0]})` : '';
 
     setMessages((current) => [...current, {
       id: `${Date.now()}-a`,

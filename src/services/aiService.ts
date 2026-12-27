@@ -6,6 +6,8 @@ export type EngineeringSubject = 'عام' | 'PLC' | 'Computer Control' | 'MATLAB
 export interface ChatMessage { role: 'user' | 'assistant'; content: string; }
 export interface EngineeringCalculation { title: string; steps: string[]; result: string; }
 export interface AssistantResponse { ok: boolean; text: string; calculation?: EngineeringCalculation; }
+/* مرفقات: صور مصغّرة (data URL) ونص مستخرج من ملف في المتصفح */
+export interface FilePayload { images?: string[]; fileText?: string; }
 
 // المسار الأساسي: سيرفر صغير على Vercel (api/chat) بيحتفظ بالمفتاح بعيد عن المتصفح.
 // VITE_GROQ_API_KEY بيفضل موجود كخيار احتياطي للتشغيل المحلي أو استضافة ستاتيك.
@@ -132,7 +134,7 @@ async function askGroqDirect(userPrompt: string, history: ChatMessage[], mode: A
  return text ? { ok: true, text } : { ok: false, text: 'ما رجّعش إجابة المرة دي. جرّب تاني يا صاحبي.' };
 }
 
-export async function askDTUAssistant(userPrompt: string, history: ChatMessage[] = [], mode: AiMode = 'chat', subject: EngineeringSubject = 'عام'): Promise<AssistantResponse> {
+export async function askDTUAssistant(userPrompt: string, history: ChatMessage[] = [], mode: AiMode = 'chat', subject: EngineeringSubject = 'عام', files?: FilePayload): Promise<AssistantResponse> {
  if (userPrompt.trim().length > 4000) return { ok: false, text: 'الرسالة طويلة شوية. ابعتها على أجزاء عشان أركز معاك كويس.' };
 
  const calculation = calculateEngineeringProblem(userPrompt);
@@ -147,11 +149,17 @@ export async function askDTUAssistant(userPrompt: string, history: ChatMessage[]
   // التطبيق لطلاب جامعة الدلتا، فالسؤال العام (زي «المصاريف كام؟») بيتفسر
   // على جامعتهم بدل ما نسألهم عن اسم الجامعة كل مرة.
   university: 'delta',
+  ...(files?.images?.length ? { images: files.images } : {}),
+  ...(files?.fileText ? { fileText: files.fileText } : {}),
  });
 
  if (server.ok) return { ok: true, text: server.text, calculation };
 
  if (server.unavailable) {
+  /* المرفقات بتحتاج السيرفر: المسار المباشر النصي ما بيشوفش صور ولا ملفات */
+  if (files?.images?.length || files?.fileText) {
+   return { ok: false, text: 'قراءة الملفات محتاجة السيرفر. جرب تاني بعد شوية.', calculation };
+  }
   if (!DIRECT_GROQ_KEY) {
    return {
     ok: false,
