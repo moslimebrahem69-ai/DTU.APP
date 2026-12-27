@@ -31,19 +31,21 @@ export function FileRow({
     <div className="flex flex-col gap-1.5 rounded-lg border border-hair bg-card px-2.5 py-1.5 sm:flex-row sm:items-center sm:gap-3">
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <FileText className="h-3.5 w-3.5 shrink-0 text-brand" />
-        <span className="min-w-0 truncate text-[12px] font-semibold text-ink" dir="auto">
-          {name}
-        </span>
-        {size > 0 && (
-          <span className="shrink-0 text-[10px] font-semibold tabular-nums text-muted-ink">
-            {formatBytes(size)}
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate text-[12px] font-semibold text-ink" dir="auto">
+            {name}
           </span>
-        )}
-        {saved && (
-          <span className="shrink-0 rounded bg-emerald-500/12 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400">
-            محفوظ
-          </span>
-        )}
+          {size > 0 && (
+            <span className="shrink-0 text-[10px] font-semibold tabular-nums text-muted-ink">
+              {formatBytes(size)}
+            </span>
+          )}
+          {saved && (
+            <span className="shrink-0 rounded bg-emerald-500/12 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400">
+              محفوظ
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center justify-start gap-1 sm:flex-none" dir="rtl">
