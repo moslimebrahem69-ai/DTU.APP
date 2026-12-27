@@ -764,9 +764,9 @@ export const aiToolsData: AITool[] = [
   },
   {
     id: '65',
-    name: 'Codeium',
-    description: 'بديل مجاني ممتاز لـ GitHub Copilot للإكمال التلقائي للأكواد للطلاب.',
-    url: 'https://codeium.com',
+    name: 'Windsurf (Codeium)',
+    description: 'محرر أكواد بوكيل ذكاء اصطناعي (Codeium سابقًا) للإكمال التلقائي وتعديل المشروع كله.',
+    url: 'https://windsurf.com/',
     category: 'programming',
     subcategory: 'ides',
     paid: false,
@@ -1653,5 +1653,49 @@ export const aiToolsData: AITool[] = [
     paid: false,
     language: 'both',
     tags: ['ملاحظات', 'ai']
+  },
+  {
+    id: '146',
+    name: 'Kimi',
+    description: 'مساعد Moonshot AI اللي بياخد ملفات ومحاضرات طويلة جدًا ويلخصها ويجاوب منها.',
+    url: 'https://www.kimi.ai/',
+    category: 'study_tools',
+    subcategory: 'notes_ai',
+    paid: false,
+    language: 'both',
+    tags: ['عام', 'ai']
+  },
+  {
+    id: '147',
+    name: 'Qwen',
+    description: 'مساعد علي بابا المجاني، قوي في العربي والبرمجة وحل المسائل.',
+    url: 'https://chat.qwen.ai/',
+    category: 'study_tools',
+    subcategory: 'notes_ai',
+    paid: false,
+    language: 'both',
+    tags: ['عام', 'ai']
+  },
+  {
+    id: '148',
+    name: 'Meta AI',
+    description: 'مساعد ميتا: أسئلة عامة وشرح وتوليد صور، ومجاني.',
+    url: 'https://ai.meta.com/',
+    category: 'study_tools',
+    subcategory: 'notes_ai',
+    paid: false,
+    language: 'both',
+    tags: ['عام', 'ai']
+  },
+  {
+    id: '149',
+    name: 'Grok',
+    description: 'مساعد xAI المتصل بأحدث الأخبار على منصة X.',
+    url: 'https://grok.com/',
+    category: 'study_tools',
+    subcategory: 'notes_ai',
+    paid: false,
+    language: 'both',
+    tags: ['عام', 'ai']
   },
 ];
