@@ -127,7 +127,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                         active
                           ? 'bg-brand-tint text-brand'
                           : 'text-sub hover:bg-canvas hover:text-ink'
-                      }`}
+                      } ${to === '/ai-tutor' ? 'hanaksh-glow' : ''}`}
                     >
                       <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 1.75} />
                       <span className="text-center text-[10.5px] font-semibold leading-tight">{label}</span>
