@@ -9,6 +9,16 @@ import { isPdf } from '../../lib/platform';
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 type Status = 'loading' | 'ready' | 'error';
+type BlobKind = 'video' | 'image' | 'other';
+
+function kindOf(blob: Blob, name?: string): BlobKind {
+  const type = (blob.type || '').toLowerCase();
+  if (type.startsWith('video/')) return 'video';
+  if (type.startsWith('image/')) return 'image';
+  if (/\.(mp4|webm|mov|mkv)(\?|$)/i.test(name || '')) return 'video';
+  if (/\.(jpg|jpeg|png|webp|gif|svg)(\?|$)/i.test(name || '')) return 'image';
+  return 'other';
+}
 
 /**
  * عارض الماتريال جوه التطبيق.
@@ -18,11 +28,14 @@ type Status = 'loading' | 'ready' | 'error';
 export function MaterialViewer({
   url,
   title,
+  name,
   onClose,
   onDownload,
 }: {
   url: string;
   title: string;
+  /** اسم الملف الحقيقي: ملفات درايف بتيجي من رابط تحميل مفيهوش امتداد. */
+  name?: string;
   onClose: () => void;
   onDownload: () => void;
 }) {
@@ -30,6 +43,7 @@ export function MaterialViewer({
   const [pages, setPages] = useState(0);
   const [fromCache, setFromCache] = useState(false);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
+  const [blobKind, setBlobKind] = useState<BlobKind>('other');
   const [pdfDoc, setPdfDoc] = useState<pdfjs.PDFDocumentProxy | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -48,7 +62,13 @@ export function MaterialViewer({
       }
       setFromCache(cached || got.fromCache);
 
-      if (isPdf(url)) {
+      /* الامتداد مش دايماً موجود (درايف بيرجّع octet-stream)، فبنبص على
+         أول بايتات الملف: أي PDF بيبدأ بـ%PDF. */
+      const head = new Uint8Array(await got.blob.slice(0, 5).arrayBuffer());
+      const magic = String.fromCharCode(...head);
+      const looksPdf = isPdf(url) || /\.pdf$/i.test(name || '') || magic.startsWith('%PDF');
+
+      if (looksPdf) {
         try {
           const data = new Uint8Array(await got.blob.arrayBuffer());
           const doc = await pdfjs.getDocument({ data, standardFontDataUrl: '/pdfjs/standard_fonts/', disableFontFace: true }).promise;
@@ -62,6 +82,7 @@ export function MaterialViewer({
       } else {
         createdUrl = URL.createObjectURL(got.blob);
         setObjectUrl(createdUrl);
+        setBlobKind(kindOf(got.blob, name));
         setStatus('ready');
       }
     })();
@@ -173,10 +194,25 @@ export function MaterialViewer({
               />
             ))}
           </div>
-        ) : objectUrl && /\.(mp4|webm|mov)(\?|$)/i.test(url) ? (
+        ) : objectUrl && blobKind === 'video' ? (
           <video src={objectUrl} controls autoPlay className="mx-auto max-h-[80vh] w-full rounded-xl" />
-        ) : objectUrl ? (
+        ) : objectUrl && blobKind === 'image' ? (
           <img src={objectUrl} alt={title} className="mx-auto max-h-[85vh] w-auto rounded-xl object-contain" />
+        ) : objectUrl ? (
+          <div className="mx-auto mt-10 flex max-w-sm flex-col items-center gap-3 rounded-xl border border-dashed border-hair px-3 py-6 text-center">
+            <FileText className="h-6 w-6 text-muted-ink" />
+            <p className="text-micro leading-relaxed text-muted-ink">
+              الملف ده مش PDF، فمش بيتعرض جوه التطبيق. نزّله على جهازك وافتحه من هناك.
+            </p>
+            <button
+              type="button"
+              onClick={onDownload}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3 text-micro font-semibold text-brand-ink"
+            >
+              <Download className="h-4 w-4" />
+              نزّل الملف
+            </button>
+          </div>
         ) : (
           <div className="flex h-full items-center justify-center gap-2 text-micro text-muted-ink">
             <FileText className="h-4 w-4" />

@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { useTheme } from '../contexts/ThemeContext';
 import { DynamicMaterials } from './DynamicMaterials';
 import { DriveFolderFiles } from '../components/College/DriveFolderFiles';
+import { SavedSpace } from '../components/Materials/SavedSpace';
 
 type MaterialRow = { name: string; url: string; type: string };
 
@@ -259,6 +260,7 @@ export function CollegeSubjectPage() {
           <p className="mt-0.5 text-[11.5px] text-sub">
             {deptName} · {yearTitle} · كل الملفات والامتحانات لكل مادة في مكان واحد
           </p>
+          <SavedSpace />
         </div>
       </motion.div>
 

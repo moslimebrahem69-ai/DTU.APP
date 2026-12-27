@@ -20,14 +20,15 @@ export function canSaveToDevice(): boolean {
 
 /** لينك فولدر درايف: مش ملف، فمينفعش يتخزن ولا يتنزّل. */
 export function isFolderLink(url: string): boolean {
-  return /drive\.google\.com\/drive\/folders/i.test(url);
+  return /drive\.google\.com\/(?:drive\/)?folders\//i.test(url) || /drive\.google\.com\/drive\/u\//i.test(url);
 }
 
 /** الملف اللي نقدر نحتفظ ببياناته على الجهاز. */
 export function isCacheable(url: string): boolean {
   if (!url || isFolderLink(url)) return false;
   if (/youtube\.com|youtu\.be/i.test(url)) return false;
-  return /supabase\.co\/storage/i.test(url) || url.startsWith('/');
+  /* ملفات درايف بترجّع CORS مفتوح، فبتتحفظ وتتفتح زي ملفات التخزين بالظبط */
+  return /supabase\.co\/storage/i.test(url) || /drive\.(?:usercontent\.)?google\.com/i.test(url) || url.startsWith('/');
 }
 
 export function isPdf(url: string): boolean {

@@ -22,6 +22,7 @@ import {
 import { MaterialViewer } from "../components/Materials/MaterialViewer";
 import { downloadMaterial } from "../lib/download";
 import {
+  announceSavedChange,
   askPersistentStorage,
   formatBytes,
   isSaved,
@@ -239,6 +240,7 @@ export function DynamicMaterials({
     if (savedMap[item.id]) {
       await removeMaterial(item.file_url);
       setSavedMap((prev) => ({ ...prev, [item.id]: false }));
+      announceSavedChange();
       setToast("اتشال من الجهاز.");
       return;
     }
@@ -250,6 +252,7 @@ export function DynamicMaterials({
         setSavingMap((prev) => ({ ...prev, [item.id]: Math.min(0.99, ratio) }));
       });
       setSavedMap((prev) => ({ ...prev, [item.id]: true }));
+      announceSavedChange();
       setToast(`اتحفظ على الجهاز — ${formatBytes(size)}. بيفتح من غير نت.`);
     } catch {
       setToast("مش قادرين نحفظ الملف دلوقتي. جرّب تاني وانت على شبكة.");
@@ -556,6 +559,7 @@ export function DynamicMaterials({
       {viewerItem && (
         <MaterialViewer
           url={viewerItem.file_url}
+          name={viewerItem.title}
           title={readableTitle(viewerItem.title)}
           onClose={() => setViewerItem(null)}
           onDownload={() => void handleDownload(viewerItem)}

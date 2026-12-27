@@ -1,6 +1,17 @@
-import { useEffect, useState } from 'react';
-import { FolderOpen, ExternalLink, AlertCircle } from 'lucide-react';
-import { openInNewTab } from '../../utils/urlHelper';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FolderOpen, AlertCircle } from 'lucide-react';
+import { FileRow } from '../Materials/FileRow';
+import { MaterialViewer } from '../Materials/MaterialViewer';
+import {
+  announceSavedChange,
+  askPersistentStorage,
+  formatBytes,
+  isSaved,
+  removeMaterial,
+  saveMaterial,
+} from '../../lib/materialCache';
+import { downloadMaterial } from '../../lib/download';
+import { cachedSize, driveDownloadUrl, fileSize, fileSizes } from '../../lib/driveFile';
 
 /** أسماء الماتريال اللي مش عايزينها تظهر: القديم ومحاضرات السنة اللي فاتت. */
 const HIDDEN = [/ماتريال\s*قديم/, /محاضرات\s*(ال)?سنة\s*(اللي\s*فاتت|الماضي|السابقة)/, /محاضرات\s*العام\s*الماضي/];
@@ -17,19 +28,51 @@ interface DriveEntry {
   failed?: boolean;
 }
 
+type FolderBody = { title?: string; entries: DriveEntry[] };
+
 function folderIdFromUrl(url: string): string | null {
   const match = url.match(/\/folders\/([A-Za-z0-9_-]+)/);
   return match ? match[1] : null;
 }
 
-/** قائمة ملفات أي فولدر درايف من الماتريال: بنقراها من الدالة على السيرفر
- *  (Drive مش بيسمح للبراوزر يقرا الصفحة دي)، ولو القراية فشلت بنسيب
- *  الزرار القديم اللي بيفتح الفولدر ومش بنعرض حاجة.
+const LIST_KEY = 'dtu-drive-list-v1:';
+
+function readCachedList(folderId: string): FolderBody | null {
+  try {
+    const raw = localStorage.getItem(LIST_KEY + folderId);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as FolderBody;
+    return Array.isArray(parsed?.entries) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedList(folderId: string, body: FolderBody) {
+  try {
+    localStorage.setItem(LIST_KEY + folderId, JSON.stringify(body));
+  } catch {
+    /* التخزين ممتلئ: القايمة هتتقري من الشبكة المرة الجاية */
+  }
+}
+
+/**
+ * قائمة ملفات أي فولدر درايف من الماتريال: بنقراها من الدالة على السيرفر
+ * (Drive مش بيسمح للبراوزر يقرا الصفحة دي)، وبنحتفظ بنسخة منها على الجهاز
+ * عشان القايمة تفضل ظاهرة من غير نت — الملف المحفوظ بيتفتح، والباقي بيتعلّم
+ * إنه محتاج شبكة.
  *
- *  بنعرض الفولدر زي ما هو: كل فولدر جواه بمجموعة باسمه، والملفات اللي
- *  ملقاهاش فولدر بتتحط في مجموعة باسم الفولدر نفسه. */
+ * كل ملف ليه أزراره لوحده: افتح، نزّل، واحفظه للمذاكرة. الحفظ والتشغيل
+ * بيقروا بايتات الملف من رابط التحميل المباشر في درايف (CORS مفتوح)، مش من
+ * صفحة العرض.
+ */
 export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
-  const [data, setData] = useState<{ title?: string; entries: DriveEntry[] } | null>(null);
+  const [data, setData] = useState<FolderBody | null>(null);
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const [saving, setSaving] = useState<Record<string, number>>({});
+  const [sizes, setSizes] = useState<Record<string, number>>({});
+  const [viewer, setViewer] = useState<{ id: string; name: string } | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     const id = folderIdFromUrl(folderUrl);
@@ -41,10 +84,16 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
         const res = await fetch(`/api/drive-folder?id=${id}&depth=2`);
         if (!res.ok) throw new Error('bad status');
         const body = (await res.json()) as { ok?: boolean; title?: string; entries?: DriveEntry[] };
-        if (cancelled || !body?.ok || !Array.isArray(body.entries)) return;
-        setData({ title: body.title, entries: body.entries });
+        if (!body?.ok || !Array.isArray(body.entries)) throw new Error('bad body');
+        if (cancelled) return;
+        const clean = { title: body.title, entries: body.entries };
+        setData(clean);
+        writeCachedList(id, clean);
       } catch {
-        /* الفشل مش مشكلة: الزرار اللي بيفتح الفولدر بيفضل زي ما هو */
+        /* مفيش نت أو الدالة وقعت: بنعرض النسخة المحفوظة بدل ما نختفي */
+        if (cancelled) return;
+        const cached = readCachedList(id);
+        if (cached) setData(cached);
       }
     };
 
@@ -53,6 +102,121 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
       cancelled = true;
     };
   }, [folderUrl]);
+
+  const fileIds = useMemo(() => {
+    if (!data) return [] as string[];
+    const out: string[] = [];
+    for (const entry of data.entries) {
+      if (entry.kind === 'file' && !hidden(entry.name)) out.push(entry.id);
+      for (const child of entry.entries || []) {
+        if (child.kind === 'file' && !hidden(child.name)) out.push(child.id);
+      }
+    }
+    return out;
+  }, [data]);
+
+  /* حالة الحفظ لكل ملف: بنقراها مرة بعد ما القايمة توصل */
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const entries = await Promise.all(
+        fileIds.map(async (id) => [id, await isSaved(driveDownloadUrl(id))] as const),
+      );
+      if (!alive) return;
+      setSaved(Object.fromEntries(entries));
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [fileIds]);
+
+  /* الأحجام: اللي في الكاش بيظهر فورًا، والباقي في طلب واحد للدالة */
+  useEffect(() => {
+    if (!fileIds.length) return;
+    let alive = true;
+    const known: Record<string, number> = {};
+    for (const id of fileIds) {
+      const size = cachedSize(driveDownloadUrl(id));
+      if (size) known[id] = size;
+    }
+    setSizes(known);
+
+    void fileSizes(fileIds).then((sizes) => {
+      if (alive) setSizes((prev) => ({ ...prev, ...sizes }));
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, [fileIds]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const toggleSave = useCallback(
+    async (id: string, name: string) => {
+      const url = driveDownloadUrl(id);
+      if (saved[id]) {
+        await removeMaterial(url);
+        setSaved((prev) => ({ ...prev, [id]: false }));
+        announceSavedChange();
+        setToast('اتشال من الجهاز.');
+        return;
+      }
+
+      const size = sizes[id] || (await fileSize(url));
+      try {
+        const estimate = await navigator.storage?.estimate?.();
+        if (estimate?.quota && estimate?.usage != null && size > 0) {
+          const free = estimate.quota - estimate.usage;
+          if (size > free * 0.95) {
+            setToast(
+              `مساحة الجهاز مش كفاية للملف ده (${formatBytes(size)}). امسح ملف قديم من المحفوظ وجرّب تاني.`,
+            );
+            return;
+          }
+        }
+      } catch {
+        /* مش قادرين نقيس المساحة: بنكمل الحفظ عادي */
+      }
+
+      setSaving((prev) => ({ ...prev, [id]: 0.01 }));
+      try {
+        await askPersistentStorage();
+        const bytes = await saveMaterial(url, (received, total) => {
+          const ratio = total > 0 ? received / total : 0.5;
+          setSaving((prev) => ({ ...prev, [id]: Math.min(0.99, ratio) }));
+        });
+        setSaved((prev) => ({ ...prev, [id]: true }));
+        setSizes((prev) => ({ ...prev, [id]: bytes }));
+        announceSavedChange();
+        setToast(`اتحفظ على الجهاز — ${formatBytes(bytes)}. بيفتح من غير نت.`);
+      } catch {
+        setToast(`مش قادرين نحفظ «${name}» دلوقتي. جرّب تاني وانت على شبكة.`);
+      } finally {
+        setSaving((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+      }
+    },
+    [saved, sizes],
+  );
+
+  const download = useCallback(async (id: string, name: string) => {
+    const outcome = await downloadMaterial(driveDownloadUrl(id), name, name);
+    if (outcome === 'needs-update') {
+      setToast('التنزيل على الجهاز محتاج نسخة أحدث من التطبيق. حدّث التطبيق الأول.');
+    } else if (outcome === 'failed') {
+      setToast('الملف مش محفوظ ومفيش نت. احفظه للمذاكرة أول ما تلاقي شبكة.');
+    } else {
+      setToast('الملف اتنزّل على جهازك.');
+    }
+  }, []);
 
   if (!data) return null;
 
@@ -77,7 +241,7 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
   if (visible.length === 0) return null;
 
   return (
-    <div className="mt-2 space-y-2">
+    <div className="mt-2 space-y-2.5">
       {visible.map((group) => (
         <div key={group.id}>
           <div className="mb-1.5 flex items-center gap-1.5">
@@ -95,22 +259,39 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
               <span>مقدرناش نقرا الفولدر ده دلوقتي، افتحه من الرابط فوق</span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <div className="space-y-1.5">
               {group.files.map((file) => (
-                <button
+                <FileRow
                   key={file.id}
-                  type="button"
-                  onClick={() => openInNewTab(`https://drive.google.com/file/d/${file.id}/view`)}
-                  className="group inline-flex w-full items-center gap-1.5 rounded-lg border border-hair tap-44 bg-transparent px-2.5 py-1.5 text-[11.5px] font-semibold text-ink transition-colors hover:border-amber-500/50 hover:bg-amber-500/8 cursor-pointer"
-                >
-                  <span className="min-w-0 flex-1 truncate text-start">{file.name}</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
-                </button>
+                  name={file.name}
+                  size={sizes[file.id] || 0}
+                  saved={saved[file.id] === true}
+                  progress={saving[file.id]}
+                  onOpen={() => setViewer({ id: file.id, name: file.name })}
+                  onDownload={() => void download(file.id, file.name)}
+                  onToggleSave={() => void toggleSave(file.id, file.name)}
+                />
               ))}
             </div>
           )}
         </div>
       ))}
+
+      {viewer && (
+        <MaterialViewer
+          url={driveDownloadUrl(viewer.id)}
+          name={viewer.name}
+          title={viewer.name}
+          onClose={() => setViewer(null)}
+          onDownload={() => void download(viewer.id, viewer.name)}
+        />
+      )}
+
+      {toast && (
+        <div className="fixed inset-x-3 bottom-24 z-[90] mx-auto max-w-md rounded-xl border border-hair bg-card px-3 py-2 text-center text-[11px] font-semibold text-ink shadow-lg">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

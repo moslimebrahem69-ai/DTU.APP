@@ -3,12 +3,23 @@ import { canSaveToDevice, fileNameFromUrl, isAndroidWebView, nativeBridge } from
 
 export type DownloadOutcome = 'saved' | 'needs-update' | 'failed';
 
-/** بينزّل الملف على جهاز الطالب: جسر أصلي جوه التطبيق، ولينك عادي في المتصفح. */
-export async function downloadMaterial(url: string, title: string): Promise<DownloadOutcome> {
+/** بينزّل الملف على جهاز الطالب: جسر أصلي جوه التطبيق، ولينك عادي في المتصفح.
+ *  `explicitName` بيجي من اسم الملف الحقيقي (ملفات درايف اسمها في الفولدر
+ *  مش في الرابط، والرابط بيرجّع «download» بس). */
+export async function downloadMaterial(
+  url: string,
+  title: string,
+  explicitName?: string,
+): Promise<DownloadOutcome> {
   const got = await materialBytes(url);
   if (!got) return 'failed';
 
-  const name = fileNameFromUrl(url, title);
+  const base = (explicitName || title || '').trim();
+  const name = base
+    ? /\.[a-z0-9]{2,5}$/i.test(base)
+      ? base
+      : `${base}.pdf`
+    : fileNameFromUrl(url, title);
   const bridge = nativeBridge();
 
   if (canSaveToDevice() && bridge?.saveFile) {

@@ -132,6 +132,25 @@ export async function askPersistentStorage(): Promise<void> {
   }
 }
 
+/** المساحة الكبيرة بالجيجا، والصغيرة بالميجا — للسلاسل زي «٢.١ ج.ب». */
+export function formatSpace(bytes: number): string {
+  if (!bytes) return '٠';
+  const gb = bytes / (1024 * 1024 * 1024);
+  if (gb >= 1) {
+    return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 }).format(gb)} ج.ب`;
+  }
+  return formatBytes(bytes);
+}
+
+/** بعد أي حفظ أو مسح: نخلي سطر المساحة يعرف يتحدّث. */
+export function announceSavedChange(): void {
+  try {
+    window.dispatchEvent(new Event('dtu-saved-changed'));
+  } catch {
+    /* مفيش مشكلة: السطر هيتحدّث في أول تحميل */
+  }
+}
+
 export function formatBytes(bytes: number): string {
   if (!bytes) return '٠';
   const mb = bytes / (1024 * 1024);
