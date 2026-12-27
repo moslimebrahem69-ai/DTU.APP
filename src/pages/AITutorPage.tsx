@@ -1,11 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check
+import { motion } from 'framer-motion';
+import {
+  Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check,
+  Paperclip, FileText, X
 } from 'lucide-react';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { useTheme } from '../contexts/ThemeContext';
+
+interface Attachment {
+  id: string;
+  name: string;
+  size: number;
+  type: string;
+  isImage: boolean;
+  /* رابط مؤقت للعرض في نفس الجلسة بس. الملف نفسه ما بيتقراش في الذاكرة. */
+  url?: string;
+}
 
 interface Message {
   id: string;
@@ -13,6 +24,7 @@ interface Message {
   text: string;
   time: string;
   error?: boolean;
+  attachments?: Attachment[];
 }
 
 const TEMPLATE_PROMPTS: Array<{ icon: typeof BookOpen; title: string; prompt: string; mode: AiMode }> = [
@@ -46,26 +58,83 @@ const TEMPLATE_PROMPTS: Array<{ icon: typeof BookOpen; title: string; prompt: st
   }
 ];
 
+const SUBJECTS: EngineeringSubject[] = ['عام', 'PLC', 'Computer Control', 'MATLAB', 'Materials Selection', 'Pneumatics & Hydraulics', 'PCB', 'Electromechanical Maintenance', 'Mechatronics Systems', 'Capstone Design', 'Entrepreneurship', 'Manufacturing Technology'];
+
 /* وش حنكش من الرسمة الأمامية، مش أيقونة روبوت عامة */
 const HINKISH_FACE = '/hinkish/avatar.webp';
 
-const SUBJECTS: EngineeringSubject[] = ['عام', 'PLC', 'Computer Control', 'MATLAB', 'Materials Selection', 'Pneumatics & Hydraulics', 'PCB', 'Electromechanical Maintenance', 'Mechatronics Systems', 'Capstone Design', 'Entrepreneurship', 'Manufacturing Technology'];
+/* كل مادة ليها محادثتها. التخزين محلي، مفيش سيرفر. */
+const THREADS_KEY = 'dtu-chat-threads-v1';
+type Threads = Record<string, Message[]>;
+
+function nowTime() {
+  return new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+}
+
+function welcomeMessage(subject: string): Message {
+  return {
+    id: `welcome-${subject}`,
+    sender: 'ai',
+    text: subject === 'عام'
+      ? 'أهلاً بيك في حنكش\nاسألني في أي مادة، وأنا معاك.'
+      : `أهلاً بيك في حنكش\nالمحادثة دي عن ${subject}. اسألني وأنا معاك.`,
+    time: nowTime()
+  };
+}
+
+function loadThreads(): Threads {
+  try {
+    const raw = localStorage.getItem(THREADS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Threads;
+  } catch {
+    /* تخزين تالف أو ممنوع: بنبدأ من جديد */
+  }
+  return {};
+}
+
 export function AITutorPage() {
   const { animationsEnabled } = useTheme();
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 'welcome-msg',
-      sender: 'ai',
-      text: 'أهلاً بيك في حنكش\nاسألني في أي مادة، وأنا معاك.',
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    }
-  ]);
+  const [threads, setThreads] = useState<Threads>(() => loadThreads());
+  const [subject, setSubject] = useState<EngineeringSubject>('عام');
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [subject, setSubject] = useState<EngineeringSubject>('عام');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [pending, setPending] = useState<Attachment[]>([]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  /* المحادثة المعروضة هي بتاعة المادة المختارة. لو أول مرة، بنفتحها برسالة الترحيب. */
+  const messages = threads[subject] ?? [welcomeMessage(subject)];
+
+  useEffect(() => {
+    setThreads((prev) => (prev[subject] ? prev : { ...prev, [subject]: [welcomeMessage(subject)] }));
+  }, [subject]);
+
+  /* الحفظ: نص الرسالة + بيانات الملفات، من غير روابط المعاينة المؤقتة. */
+  useEffect(() => {
+    const plain: Threads = {};
+    Object.entries(threads).forEach(([key, list]) => {
+      plain[key] = list.map((m) => ({
+        ...m,
+        attachments: m.attachments?.map(({ url: _url, ...rest }) => rest)
+      }));
+    });
+    try {
+      localStorage.setItem(THREADS_KEY, JSON.stringify(plain));
+    } catch {
+      /* المساحة اتملت أو التخزين ممنوع: الشات بيكمل في الجلسة بس */
+    }
+  }, [threads]);
+
+  const setMessages = (updater: (list: Message[]) => Message[], forSubject: string) => {
+    setThreads((prev) => {
+      const list = prev[forSubject] ?? [welcomeMessage(forSubject)];
+      return { ...prev, [forSubject]: updater(list) };
+    });
+  };
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -76,39 +145,81 @@ export function AITutorPage() {
     el.scrollTo({ top: node ? Math.max(0, node.offsetTop - 12) : el.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading]);
 
+  const pickFiles = (files: FileList | null) => {
+    if (!files || !files.length) return;
+    const picked: Attachment[] = [];
+    Array.from(files).slice(0, 3).forEach((file, index) => {
+      picked.push({
+        id: `${Date.now()}-${index}-${file.name}`,
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        isImage: file.type.startsWith('image/'),
+        /* معاينة الصور من الملف نفسه على القرص، مش نسخة في الذاكرة */
+        url: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
+      });
+    });
+    setPending((prev) => [...prev, ...picked].slice(0, 3));
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const removePending = (id: string) => {
+    setPending((prev) => {
+      const gone = prev.find((p) => p.id === id);
+      if (gone?.url) URL.revokeObjectURL(gone.url);
+      return prev.filter((p) => p.id !== id);
+    });
+  };
+
   const handleSend = async (textToSend?: string, mode: AiMode = 'mechatronics') => {
-    const query = textToSend || input;
-    if (!query.trim() || isLoading) return;
+    const query = (textToSend ?? input).trim();
+    const files = pending;
+    if ((!query && !files.length) || isLoading) return;
 
-    const currentTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    const thread = subject;
+    const attachments = files.length ? files : undefined;
+    setPending([]);
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
+    setMessages((list) => [...list, {
+      id: `${Date.now()}-u`,
       sender: 'user',
       text: query,
-      time: currentTime
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
+      time: nowTime(),
+      attachments
+    }], thread);
     if (!textToSend) setInput('');
+
+    /* الملف لوحده من غير كلام: مفيش سؤال يتقال، فبنقول الحقيقة على طول. */
+    if (!query) {
+      setMessages((list) => [...list, {
+        id: `${Date.now()}-a`,
+        sender: 'ai',
+        text: 'مش قادر أفتح الصور أو الملفات لسه. الملف محفوظ هنا في المحادثة، بس لو عايزني أساعد فيه اكتبلي هو فيه إيه أو اسألني عن الجزء اللي واقف معاك.',
+        time: nowTime()
+      }], thread);
+      return;
+    }
+
     setIsLoading(true);
 
-    const history: ChatMessage[] = messages.map((message) => ({
+    const history: ChatMessage[] = (threads[thread] ?? []).map((message) => ({
       role: message.sender === 'user' ? 'user' : 'assistant',
-      content: message.text,
-    }));
+      content: message.text
+    })).filter((m) => m.content.trim().length > 0);
+
     const result = await askDTUAssistant(query, history, mode, subject);
-    const replyText = result.text;
 
-    const aiMessage: Message = {
-      id: (Date.now() + 1).toString(),
+    const note = attachments
+      ? '\n\n— ملاحظة: مش قادر أقرا الملف المرفق، ردي ده على كلامك بس.'
+      : '';
+
+    setMessages((list) => [...list, {
+      id: `${Date.now()}-a`,
       sender: 'ai',
-      text: replyText,
+      text: `${result.text}${note}`,
       error: !result.ok,
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setMessages((prev) => [...prev, aiMessage]);
+      time: nowTime()
+    }], thread);
     setIsLoading(false);
   };
 
@@ -119,38 +230,34 @@ export function AITutorPage() {
   };
 
   const handleClearChat = () => {
-    setMessages([
-      {
-        id: 'welcome-msg',
-        sender: 'ai',
-        text: 'ابتدينا من جديد. اسألني أي حاجة.',
-        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-      }
-    ]);
+    setThreads((prev) => ({ ...prev, [subject]: [welcomeMessage(subject)] }));
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-0 sm:px-4 py-0 sm:py-4 space-y-3 sm:space-y-4" dir="rtl">
+    <div
+      dir="rtl"
+      className="-mx-4 flex h-[calc(100dvh-11.75rem)] flex-col gap-2 sm:mx-auto sm:h-[calc(100dvh-10rem)] sm:w-full sm:max-w-3xl sm:gap-3 lg:max-w-4xl"
+    >
       {/* Header */}
       <motion.div
         initial={animationsEnabled ? { y: 15, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
-        className="bg-card border border-border/80 p-3.5 sm:p-4 rounded-2xl sm:shadow-sm space-y-3"
+        className="shrink-0 space-y-2.5 border-y border-border/80 bg-card px-3.5 py-3 sm:rounded-2xl sm:border sm:p-4 sm:shadow-sm"
       >
         <div className="flex items-center gap-3">
-          <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
+          <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
             <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-base sm:text-lg font-black leading-tight text-foreground">حنكش</h1>
-            <p className="mt-1 truncate text-[11px] sm:text-xs text-muted-foreground">مساعد طلاب DTU · أي سؤال، أي مادة</p>
+            <h1 className="text-base font-black leading-tight text-foreground sm:text-lg">حنكش</h1>
+            <p className="mt-0.5 truncate text-[11px] text-muted-foreground sm:text-xs">مساعد طلاب DTU · أي سؤال، أي مادة</p>
           </div>
           {messages.length > 1 && (
             <button
               onClick={handleClearChat}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
-              title="مسح المحادثة"
-              aria-label="مسح المحادثة"
+              title={`مسح محادثة ${subject}`}
+              aria-label={`مسح محادثة ${subject}`}
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -164,8 +271,7 @@ export function AITutorPage() {
             aria-label="اختار المادة"
             className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm text-foreground"
           >
-            <option value="عام">اختار المادة</option>
-            {SUBJECTS.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}
+            {SUBJECTS.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </div>
       </motion.div>
@@ -175,10 +281,10 @@ export function AITutorPage() {
         initial={animationsEnabled ? { y: 20, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl sm:shadow-2xl flex flex-col min-h-[240px] max-h-[calc(100dvh-19.5rem)] sm:max-h-[70vh] overflow-hidden"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden border-y border-border/80 bg-card sm:rounded-3xl sm:border sm:shadow-xl"
       >
         {/* Messages Scroll Area */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-4">
+        <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-6">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -187,10 +293,10 @@ export function AITutorPage() {
             >
               {/* Avatar */}
               <div
-                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden ${
+                className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-2xl ${
                   msg.sender === 'user'
                     ? 'bg-primary text-primary-foreground'
-                    : 'bg-primary/10 border border-primary/15'
+                    : 'border border-primary/15 bg-primary/10'
                 }`}
               >
                 {msg.sender === 'user' ? <User className="h-5 w-5" /> : <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />}
@@ -206,11 +312,32 @@ export function AITutorPage() {
                     : msg.error ? 'bg-destructive/10 text-destructive dark:bg-red-500/15 dark:text-red-300 border border-destructive/30 dark:border-red-400/40 rounded-tr-none' : 'bg-muted/60 text-foreground border border-border/60 rounded-tr-none'
                 }`}
               >
-                {msg.sender === 'ai' ? <ChatMarkdown text={msg.text} /> : <div>{msg.text}</div>}
+                {msg.attachments?.length ? (
+                  <div className="space-y-2 pb-1">
+                    {msg.attachments.map((file) => (
+                      file.isImage && file.url ? (
+                        <img
+                          key={file.id}
+                          src={file.url}
+                          alt={file.name}
+                          className="max-h-40 w-auto max-w-full rounded-xl border border-border/40 object-cover"
+                        />
+                      ) : (
+                        <div key={file.id} className="flex items-center gap-2 rounded-xl border border-border/50 bg-background/70 px-2.5 py-2 text-[11px] text-foreground">
+                          <FileText className="h-4 w-4 shrink-0 text-primary" />
+                          <span className="min-w-0 flex-1 truncate">{file.name}</span>
+                          <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{Math.max(1, Math.round(file.size / 1024))} KB</span>
+                        </div>
+                      )
+                    ))}
+                  </div>
+                ) : null}
+
+                {msg.text ? (msg.sender === 'ai' ? <ChatMarkdown text={msg.text} /> : <div>{msg.text}</div>) : null}
 
                 <div className="flex items-center justify-between gap-4 pt-1 text-[10px] opacity-70">
                   <span className="font-mono">{msg.time}</span>
-                  {msg.sender === 'ai' && (
+                  {msg.sender === 'ai' && msg.text && (
                     <button
                       onClick={() => handleCopyText(msg.text, msg.id)}
                       className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
@@ -232,12 +359,11 @@ export function AITutorPage() {
               <span>جاري المعالجة وتوليد الإجابة الهندسية...</span>
             </div>
           )}
-
         </div>
 
         {/* Templates Prompt Bar */}
         {messages.length < 3 && (
-          <div className="shrink-0 border-t border-border/40 bg-muted/10 px-3 py-3">
+          <div className="shrink-0 border-t border-border/40 bg-muted/10 px-3 py-2.5">
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {TEMPLATE_PROMPTS.map((tp, i) => {
                 const Icon = tp.icon;
@@ -245,7 +371,7 @@ export function AITutorPage() {
                   <button
                     key={i}
                     onClick={() => handleSend(tp.prompt, tp.mode)}
-                    className={`flex min-h-[48px] items-center gap-2 rounded-2xl border border-border/60 bg-background px-3 py-2.5 text-right text-[13px] leading-snug transition-colors hover:border-primary cursor-pointer ${
+                    className={`flex min-h-[44px] items-center gap-2 rounded-2xl border border-border/60 bg-background px-3 py-2 text-right text-[13px] leading-snug transition-colors hover:border-primary cursor-pointer ${
                       i >= 4 ? 'hidden sm:flex' : ''
                     }`}
                   >
@@ -260,8 +386,45 @@ export function AITutorPage() {
           </div>
         )}
 
+        {/* Attachments waiting to be sent */}
+        {pending.length > 0 && (
+          <div className="shrink-0 border-t border-border/40 bg-muted/10 px-3 pt-2">
+            <div className="flex flex-wrap gap-2">
+              {pending.map((file) => (
+                <div key={file.id} className="flex max-w-full items-center gap-1.5 rounded-xl border border-border/60 bg-background px-2 py-1.5 text-[11px]">
+                  {file.isImage && file.url ? (
+                    <img src={file.url} alt="" className="h-7 w-7 rounded-md object-cover" />
+                  ) : (
+                    <FileText className="h-4 w-4 shrink-0 text-primary" />
+                  )}
+                  <span className="max-w-[120px] truncate">{file.name}</span>
+                  <button onClick={() => removePending(file.id)} aria-label="شيل الملف" className="text-muted-foreground hover:text-destructive cursor-pointer">
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Input Bar */}
-        <div className="shrink-0 p-2.5 sm:p-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-card border-t border-border/60 flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 border-t border-border/60 bg-card p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:p-4">
+          <input
+            ref={fileRef}
+            type="file"
+            multiple
+            accept="image/*,.pdf,.doc,.docx,.txt,.ppt,.pptx"
+            className="hidden"
+            onChange={(e) => pickFiles(e.target.files)}
+          />
+          <button
+            onClick={() => fileRef.current?.click()}
+            aria-label="ارفع صورة أو ملف"
+            title="ارفع صورة أو ملف"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground hover:text-primary cursor-pointer"
+          >
+            <Paperclip className="h-5 w-5" />
+          </button>
           <input
             type="text"
             value={input}
@@ -271,13 +434,13 @@ export function AITutorPage() {
             enterKeyHint="send"
             placeholder="اكتب سؤالك هنا..."
             aria-label="اكتب سؤالك"
-            className="min-w-0 flex-1 h-11 bg-background border border-border rounded-2xl px-4 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-inner"
+            className="h-11 min-w-0 flex-1 rounded-2xl border border-border bg-background px-4 text-base text-foreground shadow-inner transition-all focus:outline-none focus:ring-2 focus:ring-primary/50"
           />
           <button
             onClick={() => handleSend()}
-            disabled={isLoading || !input.trim()}
+            disabled={isLoading || (!input.trim() && pending.length === 0)}
             aria-label="إرسال"
-            className="h-11 min-w-[44px] px-3 sm:px-5 rounded-2xl bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="flex h-11 min-w-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-primary px-3 font-bold text-primary-foreground transition-all hover:opacity-90 disabled:opacity-50 sm:px-5 cursor-pointer"
           >
             <span className="hidden sm:inline">إرسال</span>
             <Send className="h-4 w-4 rtl:rotate-180" />
