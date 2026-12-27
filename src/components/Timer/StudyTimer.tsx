@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft } from 'lucide-react';
+import { Play, Pause, Square, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
@@ -32,6 +32,7 @@ export function StudyTimer() {
     resetTimer,
     playSound,
     stopSound,
+    isRinging,
   } = useTimer();
 
   useEffect(() => {
@@ -396,6 +397,26 @@ export function StudyTimer() {
                   )}
                 </div>
               </div>
+
+              {/* المنبّه رنّ: زرار كبير يوقفه، وشكل الشاشة كلها بتقول إنه بيرن */}
+              {isRinging && (
+                <div className="mx-4 mt-4 flex flex-col gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 sm:mx-6">
+                  <p className="text-center text-[13px] font-bold text-rose-700 dark:text-rose-300">
+                    المنبّه شغال
+                  </p>
+                  <button
+                    type="button"
+                    onClick={stopSound}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-rose-600 text-[15px] font-bold text-white transition-colors hover:bg-rose-700"
+                  >
+                    <Square className="h-5 w-5 fill-current" />
+                    إيقاف المنبّه
+                  </button>
+                  <p className="text-center text-[10.5px] text-rose-700/80 dark:text-rose-300/80">
+                    بيسكت لوحده بعد دقيقة لو سبت الموبايل.
+                  </p>
+                </div>
+              )}
 
               {/* مكتبة النغمات */}
               <div className="px-4 py-4 sm:px-6">

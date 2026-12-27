@@ -77,6 +77,10 @@ export function useTimer() {
   }, []);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const stopTimerRef = useRef<number | null>(null);
+  /* المنبّه بيرن لحد ما الطالب يوقفه، وبعد دقيقة بيسكت لوحده — عشان لو
+     ساب الموبايل وقفل الشاشة مايفضلش يرن للصبح. */
+  const [isRinging, setIsRinging] = useState(false);
 
   /** بيشغّل نغمة من الملفات: صوت حقيقي مسجّل، بمستوى الصوت اللي اختاره،
    *  وبيعيد من غير ما يقصّ. المعاينة مرة واحدة، والمنبّه بيفضل يرن. */
@@ -95,6 +99,7 @@ export function useTimer() {
           /* المتصفح رافض يشغّل صوت قبل أي لمسة — بنسكت ومش بنكسر التايمر */
         });
         audioRef.current = audio;
+        if (options?.loop) setIsRinging(true);
       } catch {
         /* مفيش صوت؟ التايمر بيكمل شغله عادي */
       }
@@ -103,6 +108,20 @@ export function useTimer() {
   );
 
   const stopSound = useCallback(() => {
+    if (stopTimerRef.current !== null) {
+      window.clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    setIsRinging(false);
+  }, []);
+
+  /* قافل الصفحة أو راح لصفحة تانية: الصوت يقف معاه، مايفضلش يرن في الخلفية */
+  useEffect(() => () => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -121,6 +140,7 @@ export function useTimer() {
   }, []);
 
   const startTimer = useCallback(() => {
+    stopSound();
     let targetTime = timeLeft;
 
     // إصلاح المشكلة الأساسية: إذا كان الوقت 0 يتم حسابه محلياً فوراً
@@ -182,6 +202,15 @@ export function useTimer() {
           setIsRunning(false);
           setIsPaused(false);
           playSound({ loop: true });
+          if (stopTimerRef.current !== null) window.clearTimeout(stopTimerRef.current);
+          stopTimerRef.current = window.setTimeout(() => {
+            if (audioRef.current) {
+              audioRef.current.pause();
+              audioRef.current.currentTime = 0;
+              audioRef.current = null;
+            }
+            setIsRinging(false);
+          }, 60_000);
 
           // جلسة شغل خلصت: سجّل دقايقها عشان الرئيسية تعرض تقدم اليوم
           if (currentSession === 'work') {
@@ -206,7 +235,7 @@ export function useTimer() {
 
     // إرسال targetTime المضمون بدلاً من timeLeft القديم
     workerRef.current.postMessage({ type: 'start', time: targetTime });
-  }, [timeLeft, settings, currentSession, calculateTotalSeconds, playSound, showNotification]);
+  }, [timeLeft, settings, currentSession, calculateTotalSeconds, playSound, showNotification, stopSound]);
 
   const pauseTimer = useCallback(() => {
     setIsRunning(false);
@@ -217,6 +246,7 @@ export function useTimer() {
   }, []);
 
   const resetTimer = useCallback(() => {
+    stopSound();
     setIsRunning(false);
     setIsPaused(false);
     const total = calculateTotalSeconds(settings, currentSession);
@@ -316,5 +346,6 @@ export function useTimer() {
     resetTimer,
     playSound,
     stopSound,
+    isRinging,
   };
 }
