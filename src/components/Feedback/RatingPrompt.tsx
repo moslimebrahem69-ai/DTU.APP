@@ -60,6 +60,13 @@ export function RatingPrompt() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  /* حنكش بيفتح نفس البانل ده لما حد يلمس «قول رأيك» */
+  useEffect(() => {
+    const openIt = () => setOpen(true);
+    window.addEventListener('dtu-feedback', openIt);
+    return () => window.removeEventListener('dtu-feedback', openIt);
+  }, []);
+
   useEffect(() => {
     const state = read();
     if (!shouldAsk(state)) return;

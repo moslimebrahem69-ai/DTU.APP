@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 /* ── حنكش: شخصية التطبيق ────────────────────────────────────────────────
-   مش ستيكر بيرقص في مكانه. بيطلع من تحت الشاشة أو من فوقها، يمشي على
-   الشريط اللي فوق الشريط السفلي، يقف، يبص، يقول جملة، يعمل حركة، ويمشي.
-   بعد شوية يرجع من ناحية تانية.
+   بيمشي حر في الصفحة كلها: فوق الكروت، يقف على كارت، يعدّي الصفحة،
+   يطلع من حرف الشاشة، ويرجع من ناحية تانية. الكلام بيطلع منه هو: البابل
+   متثبت على دماغه وبيتحرك معاه، والنص بيتكتب حرف حرف كأنه بيتكلم.
 
-   قواعد مش قابلة للتفاوض:
-   - بيمشي في الشريط بتاعه بس، ومش بيغطي أي زرار (pointer-events: none).
-   - بيسكت خالص على صفحة التايمر، ووقت أي عارض PDF أو فورم مفتوح.
-   - الحركة كلها transform/opacity عشان تفضل برة الـmain thread.
-   - على موبايل ضعيف: وضع واحد ثابت ونص، من غير مشي ولا تبديل صور.
+   قواعد ثابتة:
+   - الشخصية والبابل كله pointer-events: none، فأي لمسة بتعدي للكارت
+     اللي هو واقف عليه. الاستثناء الوحيد زرار «قول رأيك» وعلامة الإخفاء.
+   - مفيش أي تأثير على الـlayout: كله fixed + transform، مفيش reflow.
+   - بيسكت خالص على التايمر، ووقت أي عارض PDF، وأي فورم مفتوح، وأي ديالوج.
+   - reduced motion: ما بيظهرش أصلاً. موبايل ضعيف: وضع واحد ثابت ونص.
    - الصور بتتحمّل بعد أول رسم، ومفيش حاجة على المسار الحرج. */
 
 type Pose = 'idle' | 'walk1' | 'walk2' | 'walk3' | 'run' | 'peek' | 'wave' | 'point' | 'shrug' | 'celebrate' | 'sleep';
@@ -44,7 +46,41 @@ const LINES = [
   'أنا هنا لو احتجت حاجة، ومش هقعد كتير',
 ];
 
+/* الجملة اللي بيعرض فيها الفيدباك، ومعاها زرار حقيقي. */
+const FEEDBACK_LINES = [
+  'قولي إيه اللي ناقص، بجد بسمع',
+  'حاجة مضايقاك في المنصة؟ اكتبها',
+  'رأيك بيظبط اللي بعده، قوله',
+];
+
+/* السحب: بيتشال، بيتلخبط، وبيقع على رجله. */
+const PICKUP_LINES = [
+  'انزلني! أنا مش لعبة',
+  'إيدك… إيدك، أنا بتحرك لوحدي',
+  'يا ساتر، أنا باطير',
+  'لأ لأ، أنا لسه مش جاهز للسفر',
+];
+const DRAG_LINES = [
+  'بطّأ شوية، أنا بتلخبط',
+  'خدني فين؟ ده مش مكاني',
+  'أنا مش فأر تجارب يا عم',
+  'أنا مش شايف حاجة من هنا',
+];
+const DROP_LINES = [
+  'أه… نزلت على رجلي، الحمد لله',
+  'كده أحسن، شكراً',
+  'لسه مش متأكد إني مبسوط، بس ماشي',
+  'أنا هكمل مشي كأن حاجة ما حصلتش',
+];
+
+function pick<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 const STORAGE_KEY = 'dtu-hinkish-off';
+const SPRITE_H = 96;
+const HEADER_H = 68;
+const NAV_H = 64;
 
 /** جهاز ضعيف؟ ذاكرة أقل من ٤ جيجا أو معالج أقل من ٤ أنوية. */
 function lowPower(): boolean {
@@ -67,22 +103,31 @@ function busy(): boolean {
   return false;
 }
 
+type Pos = { x: number; y: number };
+
 export function Hinkish() {
   const [mounted, setMounted] = useState(false);
   const [pose, setPose] = useState<Pose>('idle');
-  const [line, setLine] = useState<string | null>(null);
-  const [edge, setEdge] = useState<'bottom' | 'top'>('bottom');
-  /* الشريط دايمًا فوق الشريط السفلي. مفيش نسخة من فوق: فوق بيغطي الكروت. */
-  const [dir, setDir] = useState<1 | -1>(1);
+  const [pos, setPos] = useState<Pos>({ x: 16, y: 0 });
+  const [moveMs, setMoveMs] = useState(0);
+  const [facing, setFacing] = useState<1 | -1>(1);
   const [visible, setVisible] = useState(false);
-  const [phase, setPhase] = useState<{ kind: 'enter' | 'exit'; from: number; to: number; ms: number } | null>(null);
-  const [bubbleSide, setBubbleSide] = useState<'left' | 'right'>('right');
+  const [text, setText] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [tailDown, setTailDown] = useState(true);
+  const [offerFeedback, setOfferFeedback] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [bubbleShift, setBubbleShift] = useState(0);
+
   const timers = useRef<number[]>([]);
   const frameTimer = useRef<number | null>(null);
+  const typeTimer = useRef<number | null>(null);
   const lastLine = useRef(-1);
   const stopped = useRef(false);
-  const stripRef = useRef<HTMLDivElement>(null);
   const spriteRef = useRef<HTMLImageElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean } | null>(null);
+  const size = useRef({ w: 68, h: SPRITE_H });
 
   const later = useCallback((fn: () => void, ms: number) => {
     const id = window.setTimeout(fn, ms);
@@ -97,6 +142,10 @@ export function Hinkish() {
       window.clearInterval(frameTimer.current);
       frameTimer.current = null;
     }
+    if (typeTimer.current !== null) {
+      window.clearInterval(typeTimer.current);
+      typeTimer.current = null;
+    }
   }, []);
 
   const pickLine = useCallback(() => {
@@ -106,59 +155,174 @@ export function Hinkish() {
     return LINES[index];
   }, []);
 
-  /* ظهور كامل: يدخل، يمشي لحد نص الشريط، يقف، يقول جملة، يعمل حركة،
-     وبعدها يكمل ويطلع برة الشاشة. */
-  const appearance = useCallback(() => {
-    if (stopped.current || busy() || document.hidden) {
-      later(appearance, 20_000);
-      return;
-    }
-    const rightToLeft = Math.random() < 0.5;
-    /* بيقف في النص، والبابل بيقف في الناحية التانية عشان ما يغطيش عليه.
-       الأرقام بالبكسل من عرض الشريط نفسه، مش نسب من الصورة. */
-    const strip = stripRef.current;
-    const w = strip ? strip.clientWidth : window.innerWidth;
-    const spriteW = spriteRef.current?.offsetWidth || 86;
-    const stopX = rightToLeft
-      ? Math.round(w * 0.5 + Math.random() * w * 0.12)
-      : Math.round(w * 0.16 + Math.random() * w * 0.14);
-    setBubbleSide(rightToLeft ? 'left' : 'right');
-    setEdge('bottom');
-    setDir(rightToLeft ? -1 : 1);
-    setPhase({ kind: 'enter', from: rightToLeft ? w + 20 : -spriteW - 20, to: stopX, ms: 2400 });
-    setVisible(true);
-    setPose('walk1');
+  /* نقطة عشوائية في المساحة الآمنة: تحت الهيدر وفوق الشريط السفلي. */
+  const spot = useCallback((): Pos => {
+    const w = size.current.w;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const minX = 8;
+    const maxX = Math.max(minX, vw - w - 8);
+    const minY = HEADER_H + 6;
+    const maxY = Math.max(minY, vh - NAV_H - size.current.h - 10);
+    return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
+  }, []);
 
+  /* مكان آمن: كله جوّه الشاشة، وفوق الشريط السفلي. */
+  const clampPos = useCallback((p: Pos): Pos => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = size.current.w;
+    const h = size.current.h;
+    return {
+      x: Math.min(Math.max(6, p.x), Math.max(6, vw - w - 6)),
+      y: Math.min(Math.max(HEADER_H, p.y), Math.max(HEADER_H, vh - NAV_H - h - 8)),
+    };
+  }, []);
+
+  /* حد الشاشة اللي بيطلع أو يدخل منه. */
+  const edgePoint = useCallback((side: 'bottom' | 'top' | 'left' | 'right'): Pos => {
+    const w = size.current.w;
+    const h = size.current.h;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (side === 'bottom') return { x: 16 + Math.random() * Math.max(8, vw - w - 32), y: vh + 8 };
+    if (side === 'top') return { x: 16 + Math.random() * Math.max(8, vw - w - 32), y: -h - 8 };
+    if (side === 'left') return { x: -w - 8, y: HEADER_H + Math.random() * Math.max(8, vh - HEADER_H - NAV_H - h) };
+    return { x: vw + 8, y: HEADER_H + Math.random() * Math.max(8, vh - HEADER_H - NAV_H - h) };
+  }, []);
+
+  const walkFrames = useCallback(() => {
+    if (frameTimer.current !== null) window.clearInterval(frameTimer.current);
     let frame = 1;
+    setPose('walk1');
     frameTimer.current = window.setInterval(() => {
       frame = frame === 1 ? 2 : frame === 2 ? 3 : 1;
       setPose(frame === 1 ? 'walk1' : frame === 2 ? 'walk2' : 'walk3');
-    }, 170);
+    }, 150);
+  }, []);
 
-    later(() => {
-      if (frameTimer.current !== null) {
-        window.clearInterval(frameTimer.current);
-        frameTimer.current = null;
-      }
-      setPose('idle');
-      setLine(pickLine());
+  const stopFrames = useCallback(() => {
+    if (frameTimer.current !== null) {
+      window.clearInterval(frameTimer.current);
+      frameTimer.current = null;
+    }
+  }, []);
+
+  const posRef = useRef<Pos>({ x: 16, y: 0 });
+
+  /* مشي لمسافة حقيقية: السرعة ثابتة تقريبًا، فالخطوة القصيرة بتاخد وقت أقل. */
+  const walkTo = useCallback(
+    (target: Pos, then: () => void, speed = 95) => {
+      const dx = target.x - posRef.current.x;
+      const dy = target.y - posRef.current.y;
+      const dist = Math.hypot(dx, dy);
+      const ms = Math.max(500, Math.round((dist / speed) * 1000));
+      if (Math.abs(dx) > 6) setFacing(dx > 0 ? 1 : -1);
+      setMoveMs(ms);
+      setPos(target);
+      posRef.current = target;
+      walkFrames();
       later(() => {
-        setPose(Math.random() < 0.5 ? 'wave' : Math.random() < 0.5 ? 'point' : 'shrug');
-        later(() => {
-          setLine(null);
-          setPose('celebrate');
+        stopFrames();
+        then();
+      }, ms);
+    },
+    [later, stopFrames, walkFrames],
+  );
+
+  /* الكتابة حرف حرف. */
+  const say = useCallback(
+    (line: string, then: () => void, feedback = false) => {
+      setText('');
+      setTyping(true);
+      setOfferFeedback(feedback);
+      let i = 0;
+      if (typeTimer.current !== null) window.clearInterval(typeTimer.current);
+      typeTimer.current = window.setInterval(() => {
+        i += 1;
+        setText(line.slice(0, i));
+        if (i >= line.length) {
+          if (typeTimer.current !== null) window.clearInterval(typeTimer.current);
+          typeTimer.current = null;
+          setTyping(false);
+          const hold = feedback ? 7000 : 2600 + Math.min(1800, line.length * 40);
           later(() => {
-            setPose('walk1');
-            setPhase({ kind: 'exit', from: stopX, to: rightToLeft ? -spriteW - 20 : w + 20, ms: 1500 });
-            later(() => {
-              setVisible(false);
-              later(appearance, 26_000 + Math.random() * 30_000);
-            }, 1500);
-          }, 1200);
-        }, 3600);
-      }, 700);
-    }, 2400);
-  }, [later, pickLine]);
+            setOfferFeedback(false);
+            setText('');
+            then();
+          }, hold);
+        }
+      }, 45);
+    },
+    [later],
+  );
+
+  /* ظهور كامل: يدخل من حد، يمشي لنقطة، يقول، يمشي لنقطة تانية، ويطلع. */
+  const appearance = useCallback(() => {
+    if (stopped.current || busy() || document.hidden) {
+      later(appearance, 15_000);
+      return;
+    }
+    const sides: Array<'bottom' | 'top' | 'left' | 'right'> = ['bottom', 'bottom', 'left', 'right', 'top'];
+    const entry = sides[Math.floor(Math.random() * sides.length)];
+    const exit = sides[Math.floor(Math.random() * sides.length)];
+
+    const start = edgePoint(entry);
+    posRef.current = start;
+    setPos(start);
+    setMoveMs(0);
+    setText('');
+    setOfferFeedback(false);
+    setVisible(true);
+    setPose('walk1');
+
+    const legs = 2 + (Math.random() < 0.4 ? 1 : 0);
+
+    const leave = () => {
+      setPose('walk1');
+      walkTo(edgePoint(exit), () => {
+        setVisible(false);
+        setText('');
+        later(appearance, 22_000 + Math.random() * 30_000);
+      }, 130);
+    };
+
+    const talkAt = (index: number) => {
+      if (index >= legs) {
+        leave();
+        return;
+      }
+      const feedback = Math.random() < 0.3;
+      const line = feedback
+        ? FEEDBACK_LINES[Math.floor(Math.random() * FEEDBACK_LINES.length)]
+        : pickLine();
+      setPose(Math.random() < 0.5 ? 'idle' : Math.random() < 0.5 ? 'wave' : 'point');
+      setTailDown(posRef.current.y > 140);
+      say(line, () => {
+        setPose(Math.random() < 0.5 ? 'celebrate' : 'shrug');
+        later(() => {
+          walkTo(spot(), () => talkAt(index + 1));
+        }, 700);
+      }, feedback);
+    };
+
+    /* الدخول: من برة الشاشة لأول نقطة. */
+    const first = spot();
+    const dx = first.x - start.x;
+    const dy = first.y - start.y;
+    const ms = Math.max(600, Math.round((Math.hypot(dx, dy) / 130) * 1000));
+    if (Math.abs(dx) > 6) setFacing(dx > 0 ? 1 : -1);
+    later(() => {
+      setMoveMs(ms);
+      setPos(first);
+      posRef.current = first;
+      walkFrames();
+      later(() => {
+        stopFrames();
+        talkAt(0);
+      }, ms);
+    }, 60);
+  }, [edgePoint, later, pickLine, say, spot, stopFrames, walkFrames, walkTo]);
 
   /* على جهاز ضعيف: وضع واحد ثابت ونص، من غير أي حركة */
   const staticAppearance = useCallback(() => {
@@ -166,16 +330,20 @@ export function Hinkish() {
       later(staticAppearance, 30_000);
       return;
     }
-    setEdge('bottom');
-    setDir(1);
+    const vh = window.innerHeight;
     setPose('idle');
+    setPos({ x: 16, y: vh - NAV_H - size.current.h - 14 });
+    posRef.current = { x: 16, y: vh - NAV_H - size.current.h - 14 };
+    setMoveMs(0);
     setVisible(true);
-    setLine(pickLine());
+    setTailDown(true);
+    setText(pickLine());
+    setOfferFeedback(false);
     later(() => {
-      setLine(null);
+      setText('');
       setVisible(false);
-      later(staticAppearance, 60_000);
-    }, 7000);
+      later(staticAppearance, 70_000);
+    }, 8000);
   }, [later, pickLine]);
 
   useEffect(() => {
@@ -189,16 +357,18 @@ export function Hinkish() {
     let cancelled = false;
     const weak = lowPower();
 
-    /* بعد أول رسم وبعد ما الصفحة تهدى، نجيب الصور بهدوء */
     const start = () => {
       if (cancelled) return;
+      if (spriteRef.current) {
+        size.current = { w: spriteRef.current.offsetWidth || 68, h: spriteRef.current.offsetHeight || SPRITE_H };
+      }
       const poses: Pose[] = weak ? ['idle'] : ['idle', 'walk1', 'walk2', 'walk3', 'wave', 'point', 'shrug', 'celebrate'];
       poses.forEach((p) => {
         const img = new Image();
         img.src = SRC[p];
       });
       setMounted(true);
-      later(weak ? staticAppearance : appearance, 4500);
+      later(weak ? staticAppearance : appearance, 3500);
     };
 
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void })
@@ -216,7 +386,7 @@ export function Hinkish() {
     stopped.current = true;
     clearAll();
     setVisible(false);
-    setLine(null);
+    setText('');
     try {
       localStorage.setItem(STORAGE_KEY, '1');
     } catch {
@@ -224,65 +394,199 @@ export function Hinkish() {
     }
   }, [clearAll]);
 
+  const openFeedback = useCallback(() => {
+    window.dispatchEvent(new CustomEvent('dtu-feedback'));
+  }, []);
+
+  /* البابل ما يطلعش برة الشاشة لما حنكش يبقى على الطرف: بنزحزحه لجوّه
+     والذيل بيفضل شاور على دماغه. */
+  useLayoutEffect(() => {
+    const el = bubbleRef.current;
+    if (!el) return;
+    const bw = el.offsetWidth;
+    const center = pos.x + size.current.w / 2;
+    const want = Math.min(Math.max(8, center - bw / 2), Math.max(8, window.innerWidth - bw - 8));
+    setBubbleShift(want - (center - bw / 2));
+  }, [text, pos.x, tailDown, visible]);
+
+  /* ── السحب ───────────────────────────────────────────────────────────
+     المساحة اللي بتتشال هي الشخصية بس. touch-action: none بتمنع إن
+     السحب يتحوّل لسكرول، والـpointer capture بتمنع إن اللمسة توصل للكارت. */
+  const onPointerDown = useCallback(
+    (e: React.PointerEvent<HTMLImageElement>) => {
+      if (stopped.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* مش مشكلة */
+      }
+      clearAll();
+      stopFrames();
+      const here = posRef.current;
+      dragRef.current = {
+        dx: e.clientX - here.x,
+        dy: e.clientY - here.y,
+        ox: here.x,
+        oy: here.y,
+        moved: false,
+        said: false,
+      };
+      setMoveMs(0);
+      setDragging(true);
+      setOfferFeedback(false);
+      setText('');
+      setPose('peek');
+      /* دندنة في الإيد: عينه بتلف */
+      frameTimer.current = window.setInterval(() => {
+        setPose((p) => (p === 'peek' ? 'shrug' : 'peek'));
+      }, 260);
+      say(pick(PICKUP_LINES), () => {}, false);
+    },
+    [clearAll, say, stopFrames],
+  );
+
+  const onPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLImageElement>) => {
+      const d = dragRef.current;
+      if (!d) return;
+      e.preventDefault();
+      const next = { x: e.clientX - d.dx, y: e.clientY - d.dy };
+      posRef.current = next;
+      setPos(next);
+      setTailDown(next.y > 150);
+      if (Math.abs(next.x - d.ox) > 4) setFacing(next.x > d.ox ? 1 : -1);
+      if (!d.said && Math.hypot(next.x - d.ox, next.y - d.oy) > 55) {
+        d.said = true;
+        d.moved = true;
+        say(pick(DRAG_LINES), () => {}, false);
+      }
+    },
+    [say],
+  );
+
+  const onPointerUp = useCallback(
+    (e: React.PointerEvent<HTMLImageElement>) => {
+      const d = dragRef.current;
+      dragRef.current = null;
+      if (!d) return;
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        /* مش مشكلة */
+      }
+      stopFrames();
+      setDragging(false);
+      const landed = clampPos(posRef.current);
+      posRef.current = landed;
+      setMoveMs(0);
+      setPos(landed);
+      setPose('celebrate');
+      const vh = window.innerHeight;
+      const line =
+        landed.y < HEADER_H
+          ? 'هنا فوق؟ أنا لسه صاحي، بس عالي أوي'
+          : landed.y > vh - NAV_H - size.current.h - 40
+            ? 'على الزراير؟ لأ شكراً، أنا أنزل تحت'
+            : pick(DROP_LINES);
+      say(line, () => {
+        later(() => {
+          setPose('idle');
+          walkTo(spot(), () => {
+            setPose('wave');
+            say(pickLine(), () => later(appearance, 9000));
+          });
+        }, 500);
+      }, false);
+    },
+    [appearance, clampPos, later, pickLine, say, stopFrames, walkTo, spot],
+  );
+
   if (!mounted) return null;
 
-  return (
+  /* portal على body: عشان يطلع فوق الهيدر والشريط السفلي وقت السحب،
+     ومن غير ما يدخل جوّه أي stacking context بتاع الصفحة. */
+  return createPortal(
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-0 z-30 select-none ${
-        edge === 'top' ? 'top-16' : 'bottom-[calc(3.75rem+env(safe-area-inset-bottom))] md:bottom-4'
-      }`}
+      className={`pointer-events-none fixed inset-0 select-none overflow-hidden ${dragging ? 'z-[70]' : 'z-30'}`}
     >
-      <div ref={stripRef} className="relative mx-auto h-[92px] w-full max-w-3xl overflow-hidden">
-        {/* النص في الشريط نفسه مش مع الشخصية: عشان ما يطلعش برة الشاشة
-            لما حنكش يبقى واقف على الطرف. */}
-        {visible && line && (
+      {/* الشخصية: مفيش أي حاجة هنا بتاخد لمسة، والبابل بيمشي معاها. */}
+      <div
+        className="absolute left-0 top-0"
+        style={{
+          transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
+          transition: moveMs ? `transform ${moveMs}ms linear` : 'none',
+          opacity: visible ? 1 : 0,
+          transitionProperty: moveMs ? 'transform, opacity' : 'opacity',
+          transitionDuration: moveMs ? `${moveMs}ms, 240ms` : '240ms',
+          transitionTimingFunction: 'linear, ease-out',
+          willChange: 'transform',
+        }}
+      >
+        <img
+          ref={spriteRef}
+          src={SRC[pose]}
+          alt=""
+          width={96}
+          height={104}
+          decoding="async"
+          loading="lazy"
+          draggable={false}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          className={`block w-auto select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+          style={{
+            height: SPRITE_H,
+            pointerEvents: 'auto',
+            touchAction: 'none',
+            transform: facing === 1 ? 'scaleX(1)' : 'scaleX(-1)',
+            filter: dragging ? 'drop-shadow(0 6px 10px rgba(0,0,0,0.18))' : undefined,
+          }}
+        />
+
+        {visible && text && (
           <div
+            ref={bubbleRef}
             dir="rtl"
-            className={`pointer-events-auto absolute bottom-1 z-10 max-w-[140px] rounded-xl border border-hair bg-card px-2 py-1.5 text-center text-[11px] font-semibold leading-snug text-ink shadow-sm ${
-              bubbleSide === 'right' ? 'right-2 rounded-bl-sm' : 'left-2 rounded-br-sm'
+            className={`absolute left-1/2 z-10 w-max max-w-[190px] rounded-xl border border-hair bg-card px-2.5 py-1.5 text-center text-[11.5px] font-semibold leading-snug text-ink shadow-sm ${
+              tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
+            style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}
           >
+            {/* الذيل بيشاور على دماغه */}
+            <span
+              className={`absolute h-2 w-2 -translate-x-1/2 rotate-45 border-hair bg-card ${
+                tailDown ? '-bottom-1 border-b border-r' : '-top-1 border-l border-t'
+              }`}
+              style={{ left: `calc(50% - ${bubbleShift}px)` }}
+            />
+            <span>{text}</span>
+            {typing && <span className="ms-0.5 inline-block h-3 w-[2px] animate-pulse bg-ink align-middle" />}
+            {offerFeedback && !typing && (
+              <button
+                type="button"
+                onClick={openFeedback}
+                className="pointer-events-auto mt-1.5 block w-full rounded-lg bg-brand px-2 py-1 text-[11px] font-bold text-white"
+              >
+                قول رأيك
+              </button>
+            )}
             <button
               type="button"
               onClick={dismiss}
               aria-label="إخفاء حنكش"
-              className="absolute -top-2 -left-2 grid h-5 w-5 place-items-center rounded-full border border-hair bg-card text-muted-ink"
+              className="pointer-events-auto absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full border border-hair bg-card text-muted-ink"
             >
               <X className="h-3 w-3" />
             </button>
-            {line}
-          </div>
-        )}
-        {visible && (
-          <div
-            key={phase ? phase.kind : 'idle'}
-            dir="ltr"
-            className={`absolute inset-y-0 left-0 w-full ${phase ? 'hinkish-walk' : ''}`}
-            style={
-              phase
-                ? ({
-                    animationDuration: `${phase.ms}ms`,
-                    ['--hk-from' as string]: `${phase.from}px`,
-                    ['--hk-to' as string]: `${phase.to}px`,
-                  } as React.CSSProperties)
-                : ({ transform: 'translate3d(18px, 0, 0)' } as React.CSSProperties)
-            }
-          >
-            <img
-              ref={spriteRef}
-              src={SRC[pose]}
-              alt=""
-              width={96}
-              height={104}
-              decoding="async"
-              loading="lazy"
-              className="block h-[86px] w-auto"
-              style={{ transform: dir === 1 ? 'scaleX(1)' : 'scaleX(-1)' }}
-            />
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
