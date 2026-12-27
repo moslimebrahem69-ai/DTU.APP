@@ -4,7 +4,8 @@
 // environment variables (GEMINI_API_KEY, optionally GROQ_API_KEY) and never
 // reaches the browser.
 import { systemInstruction } from './_knowledge.js';
-import { retrievalBlock } from './_retrieval.js';
+import { retrievalBlock, detectUniversity } from './_retrieval.js';
+import { logGap, coverageState } from './_gaps.js';
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 10;
@@ -191,7 +192,18 @@ export default async function handler(req, res) {
   }
 
   const history = cleanHistory(body.history);
-  const retrieved = retrievalBlock(message).block;
+
+  // سياق الطالب: لو سمّى جامعة في أي رسالة سابقة، نفضل فاكرينها بدل ما نسأله تاني.
+  const historyText = Array.isArray(body.history)
+    ? body.history
+        .filter((m) => m && m.role === 'user' && typeof m.content === 'string')
+        .slice(-6)
+        .map((m) => m.content)
+        .join(' ')
+    : '';
+  const universityHint = detectUniversity(message) || detectUniversity(historyText) || null;
+  const retrieval = retrievalBlock(message, { university: universityHint });
+  const retrieved = retrieval.block;
   const instruction = systemInstruction({
     mode: typeof body.mode === 'string' ? body.mode : 'chat',
     subject: typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام',
@@ -235,5 +247,38 @@ export default async function handler(req, res) {
     });
   }
 
-  return res.status(200).json({ ok: true, text: result.text, model: result.model, provider: result.provider });
+  const state = coverageState({ retrieved: retrieval.matched || [], answer: result.text });
+  const payload = { ok: true, text: result.text, model: result.model, provider: result.provider };
+
+  if (body.debug === true) {
+    payload.debug = {
+      university: retrieval.university,
+      state,
+      retrieved: (retrieval.matched || []).map((c) => ({ id: c.id, score: c.score })),
+      chunkNumbers: numbersIn((retrieval.chunks || []).map((c) => `${c.title} ${c.text}`).join(' ')),
+    };
+  }
+
+  res.status(200).json(payload);
+
+  // بعد ما الرد اتبعت: تسجيل الفجوة. أي خطأ هنا مش بيأثر على الطالب.
+  if (state !== 'covered') {
+    logGap({
+      question: message,
+      answer: result.text,
+      retrieved: retrieval.matched || [],
+      university: retrieval.university,
+      state,
+    }).catch(() => {});
+  }
+  return;
+}
+
+// أرقام الإجابة (عربي أو إنجليزي) عشان نقيس مدى ارتكازها على المقتطفات.
+function numbersIn(text) {
+  const western = String(text || '')
+    .replace(/[\u0660-\u0669]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/,/g, '');
+  return [...new Set(western.match(/\d+(?:\.\d+)?/g) || [])];
 }

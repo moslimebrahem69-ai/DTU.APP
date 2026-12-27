@@ -7,6 +7,7 @@ const D = '2026-12-27';
 const uni = (id, title, city, faculties, extra = '') => ({
   id,
   domain: 'universities',
+  uni: id.replace(/^uni-/, ''),
   title,
   text: `المدينة/المقر: ${city}. الكليات والبرامج: ${faculties}.${extra ? ' ' + extra : ''}`,
   source: SRC_GUIDE,
@@ -68,6 +69,7 @@ export const UNIVERSITIES_CHUNKS = [
   uni('uni-fitu', 'جامعة الفيوم التكنولوجية الدولية (FITU)', 'الفيوم', 'كلية الصناعة والطاقة: آلية صناعية، ميكاترونكس، أوتوترونكس، معلومات'),
   {
     id: 'uni-private',
+    uni: 'sewedy',
     domain: 'universities',
     title: 'جامعة السويدي التكنولوجية SUTech — البرامج والمصاريف',
     text:
@@ -78,6 +80,7 @@ export const UNIVERSITIES_CHUNKS = [
   },
   {
     id: 'uni-private-sewedy-admission',
+    uni: 'sewedy',
     domain: 'universities',
     title: 'القبول والشهادة في جامعة السويدي SUTech',
     text:
@@ -88,6 +91,7 @@ export const UNIVERSITIES_CHUNKS = [
   },
   {
     id: 'uni-private-saxony',
+    uni: 'saxony',
     domain: 'universities',
     title: 'جامعة ساكسوني مصر SEU — البرامج والمصاريف',
     text:

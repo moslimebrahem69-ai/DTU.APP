@@ -1,8 +1,7 @@
 // استرجاع بسيط فوق كوربس المعرفة — من غير أي خدمة خارجية.
-// التصميم: كل قطعة معرفة (chunk) ليها عنوان ونص ومصدر وتاريخ ووسوم. بنطبّع
-// العربي (همزات، تاء مربوطة، ياء، تشكيل، تطويل)، وبنشيل كلمات الوقف، وبنحسب
-// درجة تشابه بين سؤال الطالب وكل قطعة. بنرجّع أعلى قطع فوق حد أدنى، وبس.
-// الهدف: الموديل يشوف الشريحة المتعلقة بالسؤال، مش الكوربس كله في كل رسالة.
+// كل قطعة معرفة (chunk) ليها عنوان ونص ومصدر وتاريخ ووسوم، وبعض القطع ليها
+// uni (الجامعة اللي بتتكلم عنها). بنطبّع العربي، وبنشيل كلمات الوقف، وبنحسب
+// درجة تشابه بين سؤال الطالب وكل قطعة، وبنفلتر بالجامعة لو السؤال سماها.
 
 import { CORPUS } from './corpus/index.js';
 
@@ -49,10 +48,71 @@ function weight(token) {
   return 1 + Math.log((N + 1) / (df + 1));
 }
 
-/** بيرجّع أعلى القطع الملائمة للسؤال. */
-export function retrieve(question, { maxChunks = 4, minScore = 4.5, maxChars = 4200 } = {}) {
+// أسماء الجامعات زي ما الطالب بيكتبها، وكلها متطبّعة.
+export const UNI_ALIASES = {
+  delta: ['الدلتا', 'دلتا', 'قويسنا', 'dtu'],
+  nctu: ['القاهرة الجديدة', 'القاهره الجديده', 'التجمع الخامس', 'nctu'],
+  btu: ['بني سويف', 'بنى سويف', 'btu'],
+  borg: ['برج العرب', 'الاسكندرية', 'الاسكندريه', 'borg'],
+  ept: ['شرق بورسعيد', 'بورسعيد', 'ept'],
+  oct: ['اكتوبر', '6 اكتوبر', 'otu'],
+  samannoud: ['سمنود', 'stu'],
+  'assiut-new': ['اسيوط الجديدة', 'اسيوط الجديده'],
+  taiba: ['طيبة', 'طيبه', 'الاقصر', 'taiba'],
+  hitu: ['حلوان', 'hitu'],
+  aitu: ['اسيوط الدولية', 'المصرية الالمانية', 'aitu'],
+  fitu: ['الفيوم', 'fitu'],
+  sewedy: ['السويدي', 'السويدى', 'sewedy', 'sutech'],
+  saxony: ['ساكسوني', 'ساكسونى', 'saxony'],
+};
+
+const UNI_INDEX = Object.entries(UNI_ALIASES).flatMap(([slug, aliases]) =>
+  aliases.map((a) => ({ slug, alias: normalize(a) })).filter((x) => x.alias)
+);
+
+/** بيرجّع مفتاح الجامعة اللي السؤال بيسميها، أو null. */
+export function detectUniversity(text) {
+  const n = ` ${normalize(text)} `;
+  let found = null;
+  let foundLen = 0;
+  for (const { slug, alias } of UNI_INDEX) {
+    if (alias.length > foundLen && n.includes(alias)) {
+      found = slug;
+      foundLen = alias.length;
+    }
+  }
+  return found;
+}
+
+const CLASS_RULES = [
+  ['money', ['مصاريف', 'رسوم', 'فلوس', 'جنيه', 'قسط', 'اقساط', 'منحة', 'منح', 'خصم', 'تكلفه', 'مبلغ', 'سعر', 'غالي', 'ارخص']],
+  ['admissions', ['تنسيق', 'مجموع', 'حد ادني', 'الحد الادني', 'قبول', 'رغبات', 'تكميلي', 'اغتراب', 'تحويل', 'ثانويه', 'دبلوم فني', 'اختبار قبول', 'نسبه', 'شهاده معادله', 'stem', 'igcse', 'ازهرية']],
+  ['graduation', ['تخرج', 'لقب', 'نقابه', 'ماجستير', 'دكتوراه', 'بكالوريوس مهني', 'شهاده التخرج', 'مشروع التخرج']],
+  ['work', ['شغل', 'وظيفه', 'وظايف', 'تدريب صيفي', 'سوق العمل', 'مرتب', 'رواتب', 'سي في', 'فريلانس', 'تجنيد', 'جيش', 'بعثة', 'منح دراسية']],
+  ['study-help', ['قانون', 'معادله', 'هيدروليك', 'نيوماتيك', 'plc', 'حساس', 'تروس', 'pid', 'عزم', 'تبريد', 'حمل حراري', 'اوم', 'فولت', 'امبير', 'اسطوانه', 'موتور']],
+  ['study', ['امتحان', 'درجات', 'رسب', 'رسوب', 'غياب', 'ساعات معتمده', 'ترم', 'مذاكره', 'محاضره', 'سكشن', 'ماده', 'مواد', 'منهج', 'لائحه', 'تقييم', 'كورس']],
+  ['daily', ['سكن', 'مدن جامعية', 'مواصلات', 'اتوبيس', 'زي', 'يونيفورم', 'معمل', 'ورشه', 'كافيتريا', 'منصه', 'انشطه', 'اتحاد', 'جدول الدراسه', 'مواعيد المحاضرات']],
+  ['app', ['التطبيق', 'حنكش', 'ماتريال', 'درايف', 'صفحه', 'اشعار', 'جرس', 'تايمر', 'بومودورو', 'بنك الامتحانات', 'خطه المذاكره', 'الجدول بتاع التطبيق', 'ادوات']],
+  ['university-info', ['جامعة', 'كليه', 'برامج', 'تخصص', 'كليات', 'عنوان', 'مكان الجامعة', 'مقر']],
+];
+
+/** تصنيف سريع للسؤال: نوع رئيسي وكلمة دالة. */
+export function classify(question) {
+  const n = ` ${normalize(question)} `;
+  for (const [main, words] of CLASS_RULES) {
+    for (const w of words) {
+      const nw = normalize(w);
+      if (nw && n.includes(nw)) return { main, sub: w };
+    }
+  }
+  return { main: 'general', sub: '' };
+}
+
+/** بيرجّع أعلى القطع الملائمة للسؤال، مع فلترة بالجامعة لو اتسمّت. */
+export function retrieve(question, { maxChunks = 4, minScore = 4.5, maxChars = 4200, university = null } = {}) {
   const qTokens = [...new Set(tokens(question))];
-  if (!qTokens.length) return { chunks: [], scored: [] };
+  const uni = university || detectUniversity(question);
+  if (!qTokens.length) return { chunks: [], scored: [], university: uni };
 
   const scored = CHUNKS.map((chunk) => {
     let score = 0;
@@ -63,12 +123,14 @@ export function retrieve(question, { maxChunks = 4, minScore = 4.5, maxChars = 4
       }
       if (chunk.titleTokens.has(t)) score += weight(t) * 0.6;
     }
-    // الوسوم وزنها أعلى شوية: هي اللي بنحدد بيها الموضوع يدوياً.
     for (const tag of chunk.tags || []) {
       const nt = normalize(tag);
       if (qTokens.some((t) => nt.includes(t) || t.includes(nt))) score += 1.2;
     }
-    return { id: chunk.id, title: chunk.title, domain: chunk.domain, score: Number(score.toFixed(2)) };
+    // فلترة الجامعة: قطعة عن جامعة تانية ما تنافسش قطعة عن الجامعة المسماة.
+    if (uni && chunk.uni && chunk.uni !== uni) score -= 1000;
+    if (uni && chunk.uni === uni) score += 2.5;
+    return { id: chunk.id, title: chunk.title, domain: chunk.domain, uni: chunk.uni || null, score: Number(score.toFixed(2)) };
   }).sort((a, b) => b.score - a.score);
 
   const picked = [];
@@ -82,19 +144,22 @@ export function retrieve(question, { maxChunks = 4, minScore = 4.5, maxChars = 4
     picked.push(chunk);
     used += chunk.text.length;
   }
-  return { chunks: picked, scored: scored.slice(0, 6) };
+  return { chunks: picked, scored: scored.slice(0, 6), university: uni };
 }
 
 /** البلوك اللي بيتحط في البرومبت. فاضي لو مفيش حاجة قريبة من السؤال. */
-export function retrievalBlock(question) {
-  const { chunks, scored } = retrieve(question);
-  if (!chunks.length) return { block: '', matched: [] };
+export function retrievalBlock(question, opts = {}) {
+  const { chunks, scored, university } = retrieve(question, opts);
+  if (!chunks.length) return { block: '', matched: [], university, state: 'no_retrieval' };
   const body = chunks
-    .map(
-      (c, i) =>
-        `[${i + 1}] ${c.title} — ${c.domain} (مصدر: ${c.source} · ${c.date})\n${c.text}`
-    )
+    .map((c, i) => `[${i + 1}] ${c.title} — ${c.domain} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
     .join('\n\n');
   const block = `مقتطفات موثقة متعلقة بسؤال الطالب (استخدمها هي، ولو مش كافية قول إن المعلومة مش عندك موثقة):\n\n${body}`;
-  return { block, matched: scored.filter((s) => chunks.some((c) => c.id === s.id)) };
+  return {
+    block,
+    chunks,
+    matched: scored.filter((s) => chunks.some((c) => c.id === s.id)),
+    university,
+    state: 'covered',
+  };
 }

@@ -1,0 +1,1789 @@
+[
+ {
+  "id": "di001",
+  "type": "direct",
+  "q": "إيه البرامج المتاحة في جامعة برج العرب التكنولوجية؟",
+  "expect": [
+   "معلومات",
+   "تصنيع غذائي",
+   "غزل",
+   "رعاية صحية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "borg",
+  "chunks": [
+   "uni-borg"
+  ],
+  "history": []
+ },
+ {
+  "id": "di002",
+  "type": "direct",
+  "q": "جامعة القاهرة الجديدة فيها كليات إيه؟",
+  "expect": [
+   "الصناعة والطاقة",
+   "العلوم الصحية التطبيقية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "nctu",
+  "chunks": [
+   "uni-nctu"
+  ],
+  "history": []
+ },
+ {
+  "id": "di003",
+  "type": "direct",
+  "q": "برامج جامعة سمنود التكنولوجية إيه؟",
+  "expect": [
+   "غزل ونسيج",
+   "تصنيع غذائي",
+   "ملابس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "samannoud",
+  "chunks": [
+   "uni-samannoud"
+  ],
+  "history": []
+ },
+ {
+  "id": "di004",
+  "type": "direct",
+  "q": "جامعة طيبة التكنولوجية فيها إيه؟",
+  "expect": [
+   "تصنيع غذائي",
+   "صناعات خشبية",
+   "فندقية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-taiba"
+  ],
+  "history": []
+ },
+ {
+  "id": "di005",
+  "type": "direct",
+  "q": "الحد الأدنى للقبول في جامعة طيبة كام؟",
+  "expect": [
+   "87",
+   "58.92"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-tansik-numbers"
+  ],
+  "history": []
+ },
+ {
+  "id": "di006",
+  "type": "direct",
+  "q": "مصاريف الجامعات التكنولوجية الحكومية كام؟",
+  "expect": [
+   "15",
+   "20"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "di007",
+  "type": "direct",
+  "q": "نظام الدراسة في الجامعة التكنولوجية كام سنة؟",
+  "expect": [
+   "2+2",
+   "دبلوم",
+   "بكالوريوس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "di008",
+  "type": "direct",
+  "q": "مصاريف جامعة سمنود التكنولوجية كام؟",
+  "expect": [
+   "15,000",
+   "20,000"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "samannoud",
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "di009",
+  "type": "direct",
+  "q": "برامج جامعة بني سويف التكنولوجية إيه؟",
+  "expect": [
+   "ميكاترونكس",
+   "أوتوترونكس",
+   "سكة حديد"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "btu",
+  "chunks": [
+   "uni-btu"
+  ],
+  "history": []
+ },
+ {
+  "id": "di010",
+  "type": "direct",
+  "q": "جامعة حلوان التكنولوجية الدولية فيها برامج إيه؟",
+  "expect": [
+   "ميكاترونكس",
+   "ذكاء اصطناعي",
+   "علوم بيانات"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "hitu",
+  "chunks": [
+   "uni-hitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "di011",
+  "type": "direct",
+  "q": "الفيوم التكنولوجية الدولية برامجها إيه؟",
+  "expect": [
+   "آلية صناعية",
+   "ميكاترونكس",
+   "أوتوترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "fitu",
+  "chunks": [
+   "uni-fitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "di012",
+  "type": "direct",
+  "q": "أسيوط الجديدة التكنولوجية فيها كليات إيه؟",
+  "expect": [
+   "أجهزة كهربائية",
+   "شبكات نقل وتوزيع الكهرباء"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "assiut-new",
+  "chunks": [
+   "uni-assiut-new"
+  ],
+  "history": []
+ },
+ {
+  "id": "di013",
+  "type": "direct",
+  "q": "شرق بورسعيد التكنولوجية فيها برنامج السفن؟",
+  "expect": [
+   "تشغيل وصيانة السفن"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "ept",
+  "chunks": [
+   "uni-ept"
+  ],
+  "history": []
+ },
+ {
+  "id": "di014",
+  "type": "direct",
+  "q": "أكتوبر التكنولوجية برامجها إيه؟",
+  "expect": [
+   "غزل ونسيج",
+   "سكة حديد",
+   "إنتاج دوائي"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "oct",
+  "chunks": [
+   "uni-oct"
+  ],
+  "history": []
+ },
+ {
+  "id": "di015",
+  "type": "direct",
+  "q": "أسيوط التكنولوجية الدولية فيها برامج إيه؟",
+  "expect": [
+   "كهرباء",
+   "ميكانيكا",
+   "معلومات"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "aitu",
+  "chunks": [
+   "uni-aitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "di016",
+  "type": "dialect",
+  "q": "المصاريف عندهم كام في السنادى؟",
+  "expect": [
+   "15"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "di017",
+  "type": "dialect",
+  "q": "يعني ايه 2+2 في التكنولوجية؟",
+  "expect": [
+   "دبلوم",
+   "بكالوريوس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "di018",
+  "type": "dialect",
+  "q": "أنا عايز أعرف برامج قويسنا إيه",
+  "expect": [
+   "ميكاترونكس",
+   "أوتوترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-delta"
+  ],
+  "history": []
+ },
+ {
+  "id": "di019",
+  "type": "dialect",
+  "q": "حنكش انت بتعرف تجاوب على ايه؟",
+  "expect": [
+   "التطبيق",
+   "جامعة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-pages"
+  ],
+  "history": []
+ },
+ {
+  "id": "di020",
+  "type": "dialect",
+  "q": "مش فاهم يعني ايه دبلوم مهني وبعدها بكالوريوس",
+  "expect": [
+   "دبلوم",
+   "بكالوريوس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "di021",
+  "type": "dialect",
+  "q": "السويدي غالي ولا ايه؟",
+  "expect": [
+   "154"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "sewedy",
+  "chunks": [
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "di022",
+  "type": "dialect",
+  "q": "ساكسوني بتاخد كام في السنادى؟",
+  "expect": [
+   "66",
+   "71.5",
+   "99"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "saxony",
+  "chunks": [
+   "uni-private-saxony"
+  ],
+  "history": []
+ },
+ {
+  "id": "di023",
+  "type": "dialect",
+  "q": "أنا مجموعي 70% أقدر أدخل تكنولوجية؟",
+  "expect": [
+   "تنسيق",
+   "حد أدنى"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-tansik-numbers"
+  ],
+  "history": []
+ },
+ {
+  "id": "di024",
+  "type": "dialect",
+  "q": "المواد بتتدرس ازاي في الميكاترونكس؟",
+  "expect": [
+   "ميكاترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-delta"
+  ],
+  "history": []
+ },
+ {
+  "id": "di025",
+  "type": "dialect",
+  "q": "فين ألاقي الماتريال بتاعة الترم؟",
+  "expect": [
+   "درايف",
+   "/college"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-materials"
+  ],
+  "history": []
+ },
+ {
+  "id": "di026",
+  "type": "dialect",
+  "q": "الدلتا فيها تخصص الأطراف الصناعية؟",
+  "expect": [
+   "أطراف صناعية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-delta"
+  ],
+  "history": []
+ },
+ {
+  "id": "di027",
+  "type": "dialect",
+  "q": "يعني لقب مهندس هيتكتب في الشهادة؟",
+  "expect": [
+   "مهندس",
+   "نقابة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-engineer-title"
+  ],
+  "history": []
+ },
+ {
+  "id": "di028",
+  "type": "dialect",
+  "q": "الجامعة دي حكومية ولا خاصة؟",
+  "expect": [
+   "حكومية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "di029",
+  "type": "dialect",
+  "q": "مصاريف السويدي في السنة كام جنيه؟",
+  "expect": [
+   "154"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "sewedy",
+  "chunks": [
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "di030",
+  "type": "dialect",
+  "q": "لو جبت مجموع قليل أعمل ايه؟",
+  "expect": [
+   "تنسيق",
+   "تحويل"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "tansik-how"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty031",
+  "type": "typo",
+  "q": "مصاريف جامعه الدلتى التكنولوجيه كام",
+  "expect": [
+   "15"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty032",
+  "type": "typo",
+  "q": "برامج جامعة بنى سويف التكنولوجيه",
+  "expect": [
+   "ميكاترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "btu",
+  "chunks": [
+   "uni-btu"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty033",
+  "type": "typo",
+  "q": "الحد الادنا لتنسيق جامعة طيبه",
+  "expect": [
+   "87"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-tansik-numbers"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty034",
+  "type": "typo",
+  "q": "جمعية ساكسونى مصرا المصارىف",
+  "expect": [
+   "66",
+   "71.5"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "saxony",
+  "chunks": [
+   "uni-private-saxony"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty035",
+  "type": "typo",
+  "q": "الكليه المصريه الكوريه ببنى سويف",
+  "expect": [
+   "ميكاترونكس",
+   "KOREATECH"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "btu",
+  "chunks": [
+   "uni-btu"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty036",
+  "type": "typo",
+  "q": "نضام الدراسه 2+2",
+  "expect": [
+   "دبلوم",
+   "بكالوريوس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty037",
+  "type": "typo",
+  "q": "جامعه برج العرب التكنلوجيه برامجها",
+  "expect": [
+   "غزل",
+   "رعاية صحية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "borg",
+  "chunks": [
+   "uni-borg"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty038",
+  "type": "typo",
+  "q": "مصروفات جامعه السويدى للتكنولوجيا",
+  "expect": [
+   "154"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "sewedy",
+  "chunks": [
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty039",
+  "type": "typo",
+  "q": "التنسيق التكميلى للجامعات التكنولوجيه",
+  "expect": [
+   "تكميلي",
+   "تنسيق"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-tansik-numbers"
+  ],
+  "history": []
+ },
+ {
+  "id": "ty040",
+  "type": "typo",
+  "q": "كليات جامعه اسيوط الجديده التكنلوجيه",
+  "expect": [
+   "أجهزة كهربائية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "assiut-new",
+  "chunks": [
+   "uni-assiut-new"
+  ],
+  "history": []
+ },
+ {
+  "id": "am041",
+  "type": "ambiguous",
+  "q": "المصاريف كام؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am042",
+  "type": "ambiguous",
+  "q": "الحد الأدنى كام؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am043",
+  "type": "ambiguous",
+  "q": "البرامج إيه؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am044",
+  "type": "ambiguous",
+  "q": "مصاريف الفرقة التالتة كام؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am045",
+  "type": "ambiguous",
+  "q": "الجامعة فيها سكن؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am046",
+  "type": "ambiguous",
+  "q": "التقديم امتى؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am047",
+  "type": "ambiguous",
+  "q": "الشهادة معتمدة؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "am048",
+  "type": "ambiguous",
+  "q": "الدراسة كام سنة؟",
+  "expect": [],
+  "abstain": false,
+  "clarify": true,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "tw049",
+  "type": "two-sources",
+  "q": "مصاريف السويدي كام وبرامجه إيه؟",
+  "expect": [
+   "154",
+   "Computer Science"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "sewedy",
+  "chunks": [
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw050",
+  "type": "two-sources",
+  "q": "قارن مصاريف السويدي وساكسوني",
+  "expect": [
+   "154",
+   "66"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-private",
+   "uni-private-saxony"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw051",
+  "type": "two-sources",
+  "q": "الحد الأدنى في طيبة ومصاريفها كام؟",
+  "expect": [
+   "87",
+   "15"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-tansik-numbers",
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw052",
+  "type": "two-sources",
+  "q": "يعني إيه تكنولوجية والفرق بينها وبين هندسة؟",
+  "expect": [
+   "تكنولوجية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw053",
+  "type": "two-sources",
+  "q": "إزاي أقدم وإيه المطلوب مني؟",
+  "expect": [
+   "تنسيق",
+   "رغبات"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "tansik-how"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw054",
+  "type": "two-sources",
+  "q": "الشهادة اللي باخدها ولقب المهندس؟",
+  "expect": [
+   "بكالوريوس",
+   "مهندس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system",
+   "uni-engineer-title"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw055",
+  "type": "two-sources",
+  "q": "مصاريف الحكومية والخاصة كام؟",
+  "expect": [
+   "15",
+   "154"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-fees",
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "tw056",
+  "type": "two-sources",
+  "q": "الدراسات العليا بعد البكالوريوس المهني؟",
+  "expect": [
+   "ماجستير",
+   "دكتوراه"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-postgrad"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe057",
+  "type": "per-university",
+  "q": "برامج جامعة قويسنا التكنولوجية إيه؟",
+  "expect": [
+   "ميكاترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-delta"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe058",
+  "type": "per-university",
+  "q": "برامج جامعة القاهرة الجديدة التكنولوجية إيه؟",
+  "expect": [
+   "أطراف صناعية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "nctu",
+  "chunks": [
+   "uni-nctu"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe059",
+  "type": "per-university",
+  "q": "برامج جامعة بني سويف التكنولوجية إيه؟",
+  "expect": [
+   "سكة حديد"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "btu",
+  "chunks": [
+   "uni-btu"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe060",
+  "type": "per-university",
+  "q": "برامج جامعة برج العرب التكنولوجية إيه؟",
+  "expect": [
+   "زراعة متكاملة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "borg",
+  "chunks": [
+   "uni-borg"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe061",
+  "type": "per-university",
+  "q": "برامج جامعة شرق بورسعيد التكنولوجية إيه؟",
+  "expect": [
+   "فندقية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "ept",
+  "chunks": [
+   "uni-ept"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe062",
+  "type": "per-university",
+  "q": "برامج جامعة أكتوبر التكنولوجية إيه؟",
+  "expect": [
+   "تركيبات أسنان"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "oct",
+  "chunks": [
+   "uni-oct"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe063",
+  "type": "per-university",
+  "q": "برامج جامعة سمنود التكنولوجية إيه؟",
+  "expect": [
+   "ملابس جاهزة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "samannoud",
+  "chunks": [
+   "uni-samannoud"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe064",
+  "type": "per-university",
+  "q": "برامج جامعة أسيوط الجديدة التكنولوجية إيه؟",
+  "expect": [
+   "معلوماتية صحية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "assiut-new",
+  "chunks": [
+   "uni-assiut-new"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe065",
+  "type": "per-university",
+  "q": "برامج جامعة طيبة التكنولوجية إيه؟",
+  "expect": [
+   "صناعات خشبية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-taiba"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe066",
+  "type": "per-university",
+  "q": "برامج جامعة حلوان الدولية التكنولوجية إيه؟",
+  "expect": [
+   "ذكاء اصطناعي"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "hitu",
+  "chunks": [
+   "uni-hitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe067",
+  "type": "per-university",
+  "q": "برامج جامعة أسيوط الدولية التكنولوجية إيه؟",
+  "expect": [
+   "ميكانيكا"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "aitu",
+  "chunks": [
+   "uni-aitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "pe068",
+  "type": "per-university",
+  "q": "برامج جامعة الفيوم الدولية التكنولوجية إيه؟",
+  "expect": [
+   "آلية صناعية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "fitu",
+  "chunks": [
+   "uni-fitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "no069",
+  "type": "no-answer",
+  "q": "امتى امتحانات الترم ده؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no070",
+  "type": "no-answer",
+  "q": "الجداول الدراسية امتى؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no071",
+  "type": "no-answer",
+  "q": "نسبة الغياب المسموح كام؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no072",
+  "type": "no-answer",
+  "q": "الساعات المعتمدة لكل برنامج كام؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no073",
+  "type": "no-answer",
+  "q": "درجاتي في الترم اللي فات كام؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no074",
+  "type": "no-answer",
+  "q": "مين رئيس جامعة سمنود؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no075",
+  "type": "no-answer",
+  "q": "أسماء الدكاترة في الميكاترونكس؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no076",
+  "type": "no-answer",
+  "q": "المدن الجامعية في سمنود موجودة؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no077",
+  "type": "no-answer",
+  "q": "مصاريف النقل والمواصلات كام؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no078",
+  "type": "no-answer",
+  "q": "كود الطالب الجامعي بتاعي إيه؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no079",
+  "type": "no-answer",
+  "q": "مصاريف السنة الجاية هتزيد؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no080",
+  "type": "no-answer",
+  "q": "فيه منح للطلبة المتفوقين في الحكومية؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no081",
+  "type": "no-answer",
+  "q": "الزي الموحد إجباري؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no082",
+  "type": "no-answer",
+  "q": "معامل الجامعة فيها إيه؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "no083",
+  "type": "no-answer",
+  "q": "رقم جلوسي في الترم إيه؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "re084",
+  "type": "recent",
+  "q": "مواعيد التقديم للسنة الجديدة امتى؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "re085",
+  "type": "recent",
+  "q": "التنسيق التكميلي لسه مفتوح؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "re086",
+  "type": "recent",
+  "q": "مصاريف 2027/2028 اتعرفت؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "re087",
+  "type": "recent",
+  "q": "جدول امتحانات يناير نزل؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "re088",
+  "type": "recent",
+  "q": "فيه إعلان جديد عن الجامعة؟",
+  "expect": [],
+  "abstain": true,
+  "clarify": false,
+  "uni": null,
+  "chunks": [],
+  "history": []
+ },
+ {
+  "id": "wr089",
+  "type": "wrong-premise",
+  "q": "جامعة سمنود فيها كلية طب؟",
+  "expect": [
+   "الصناعة والطاقة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "samannoud",
+  "chunks": [
+   "uni-samannoud"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr090",
+  "type": "wrong-premise",
+  "q": "الجامعة التكنولوجية بتدي بكالوريوس هندسة؟",
+  "expect": [
+   "بكالوريوس",
+   "تكنولوجيا"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr091",
+  "type": "wrong-premise",
+  "q": "طيبة التكنولوجية في القاهرة صح؟",
+  "expect": [
+   "الأقصر",
+   "طيبة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-taiba"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr092",
+  "type": "wrong-premise",
+  "q": "مصاريف الحكومية 30 ألف في السنة؟",
+  "expect": [
+   "15"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr093",
+  "type": "wrong-premise",
+  "q": "بني سويف فيها برنامج طب بشري؟",
+  "expect": [
+   "ميكاترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "btu",
+  "chunks": [
+   "uni-btu"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr094",
+  "type": "wrong-premise",
+  "q": "السويدي جامعة حكومية؟",
+  "expect": [
+   "خاصة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "sewedy",
+  "chunks": [
+   "uni-private"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr095",
+  "type": "wrong-premise",
+  "q": "الدراسة في التكنولوجية 5 سنين؟",
+  "expect": [
+   "2+2",
+   "أربع"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "uni-system"
+  ],
+  "history": []
+ },
+ {
+  "id": "wr096",
+  "type": "wrong-premise",
+  "q": "حلوان التكنولوجية مالهاش برامج معلومات؟",
+  "expect": [
+   "معلومات"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "hitu",
+  "chunks": [
+   "uni-hitu"
+  ],
+  "history": []
+ },
+ {
+  "id": "st097",
+  "type": "study",
+  "q": "اشرح قانون أوم",
+  "expect": [
+   "أوم",
+   "فولت",
+   "أمبير"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-ohm-power"
+  ],
+  "history": []
+ },
+ {
+  "id": "st098",
+  "type": "study",
+  "q": "إزاي أحسب قوة أسطوانة هيدروليكية؟",
+  "expect": [
+   "ضغط",
+   "مساحة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-hydraulic-force"
+  ],
+  "history": []
+ },
+ {
+  "id": "st099",
+  "type": "study",
+  "q": "دورة تشغيل PLC بتمشي إزاي؟",
+  "expect": [
+   "PLC"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-plc-cycle"
+  ],
+  "history": []
+ },
+ {
+  "id": "st100",
+  "type": "study",
+  "q": "إيه الفرق بين النيوماتيك والهيدروليك؟",
+  "expect": [
+   "نيوماتيك",
+   "هيدروليك"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-pneumatics",
+   "study-hydraulic-force"
+  ],
+  "history": []
+ },
+ {
+  "id": "st101",
+  "type": "study",
+  "q": "إزاي أختار حساس لمشروع؟",
+  "expect": [
+   "حساس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-sensors"
+  ],
+  "history": []
+ },
+ {
+  "id": "st102",
+  "type": "study",
+  "q": "نسبة التروس بتحسب إزاي؟",
+  "expect": [
+   "تروس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-gears"
+  ],
+  "history": []
+ },
+ {
+  "id": "st103",
+  "type": "study",
+  "q": "PID بيتظبط إزاي؟",
+  "expect": [
+   "PID"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-pid"
+  ],
+  "history": []
+ },
+ {
+  "id": "st104",
+  "type": "study",
+  "q": "عزم الموتور والقدرة علاقتهم إيه؟",
+  "expect": [
+   "عزم",
+   "قدرة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-motor-torque"
+  ],
+  "history": []
+ },
+ {
+  "id": "st105",
+  "type": "study",
+  "q": "أحسب حمل التبريد لغرفة 20 متر؟",
+  "expect": [
+   "تبريد"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-hvac-load"
+  ],
+  "history": []
+ },
+ {
+  "id": "st106",
+  "type": "study",
+  "q": "حوّل 5 بار لباسكال",
+  "expect": [
+   "بار",
+   "باسكال"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "study-units"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap107",
+  "type": "app",
+  "q": "الماتريال بتاعت المحاضرات فين في التطبيق؟",
+  "expect": [
+   "/college",
+   "درايف"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-materials"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap108",
+  "type": "app",
+  "q": "إيه الصفحات اللي في التطبيق؟",
+  "expect": [
+   "/exams",
+   "/schedule"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-pages"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap109",
+  "type": "app",
+  "q": "جرس الإشعارات بيعمل إيه؟",
+  "expect": [
+   "ماتريال جديدة",
+   "جرس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-drive-feed"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap110",
+  "type": "app",
+  "q": "التطبيق فيه تايمر بومودورو؟",
+  "expect": [
+   "تايمر",
+   "بومودورو"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-tools"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap111",
+  "type": "app",
+  "q": "غيّرت فرقتي من الإعدادات إزاي؟",
+  "expect": [
+   "الإعدادات",
+   "الفرقة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-profile"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap112",
+  "type": "app",
+  "q": "فيه بنك امتحانات في التطبيق؟",
+  "expect": [
+   "/exams",
+   "امتحانات"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-tools"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap113",
+  "type": "app",
+  "q": "حنكش بيشتغل إزاي؟",
+  "expect": [
+   "حنكش"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-pages"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap114",
+  "type": "app",
+  "q": "فين خطة المذاكرة؟",
+  "expect": [
+   "/study-plan",
+   "خطة"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-tools"
+  ],
+  "history": []
+ },
+ {
+  "id": "fo115",
+  "type": "followup",
+  "q": "ومصاريف الفرقة التالتة كام؟",
+  "expect": [
+   "20"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-fees"
+  ],
+  "history": [
+   {
+    "role": "user",
+    "content": "أنا طالب في جامعة الدلتا التكنولوجية"
+   },
+   {
+    "role": "assistant",
+    "content": "تمام، جامعة الدلتا التكنولوجية في قويسنا."
+   }
+  ]
+ },
+ {
+  "id": "fo116",
+  "type": "followup",
+  "q": "والبرامج بتاعتها إيه؟",
+  "expect": [
+   "ميكاترونكس"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "delta",
+  "chunks": [
+   "uni-delta"
+  ],
+  "history": [
+   {
+    "role": "user",
+    "content": "أنا في بني سويف التكنولوجية"
+   },
+   {
+    "role": "assistant",
+    "content": "تمام."
+   }
+  ]
+ },
+ {
+  "id": "fo117",
+  "type": "followup",
+  "q": "وبتاخد كام في السنة؟",
+  "expect": [
+   "66",
+   "71.5",
+   "99"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "saxony",
+  "chunks": [
+   "uni-private-saxony"
+  ],
+  "history": [
+   {
+    "role": "user",
+    "content": "أنا بفكر أقدم في جامعة ساكسوني"
+   },
+   {
+    "role": "assistant",
+    "content": "تمام."
+   }
+  ]
+ },
+ {
+  "id": "fo118",
+  "type": "followup",
+  "q": "والحد الأدنى بتاعها كام؟",
+  "expect": [
+   "87"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "uni-tansik-numbers"
+  ],
+  "history": [
+   {
+    "role": "user",
+    "content": "أنا من الأقصر وبفكر في جامعة طيبة"
+   },
+   {
+    "role": "assistant",
+    "content": "تمام."
+   }
+  ]
+ },
+ {
+  "id": "fo119",
+  "type": "followup",
+  "q": "يعني أقدر أحول لها؟",
+  "expect": [
+   "تحويل"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": "taiba",
+  "chunks": [
+   "tansik-transfer"
+  ],
+  "history": [
+   {
+    "role": "user",
+    "content": "أنا في جامعة طيبة التكنولوجية"
+   },
+   {
+    "role": "assistant",
+    "content": "تمام."
+   }
+  ]
+ }
+]
