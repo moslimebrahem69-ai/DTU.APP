@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, CloudDownload, Download, FileText, Loader2 } from 'lucide-react';
+import { BookOpen, Bookmark, BookmarkCheck, Download, FileText, Loader2 } from 'lucide-react';
 import { formatBytes } from '../../lib/materialCache';
 
 /**
@@ -40,11 +40,6 @@ export function FileRow({
               {formatBytes(size)}
             </span>
           )}
-          {saved && (
-            <span className="shrink-0 rounded bg-emerald-500/12 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400">
-              محفوظ
-            </span>
-          )}
         </div>
       </div>
 
@@ -65,23 +60,35 @@ export function FileRow({
           نزّل
           <Download className="h-3.5 w-3.5" />
         </button>
+        {/* الحفظ على الجهاز مش تنزيل: علامة مرجعية ونص واضح، والحالات
+            التلاتة شكلها مختلف — مش محفوظ، بيتحفظ، محفوظ. */}
         <button
           type="button"
           onClick={onToggleSave}
-          title={saved ? 'امسح النسخة المحفوظة' : 'احفظه للمذاكرة من غير نت'}
+          title={saved ? 'امسح النسخة المحفوظة من الجهاز' : 'احفظه جوه التطبيق للمذاكرة من غير نت'}
           aria-label={saved ? 'امسح النسخة المحفوظة' : 'احفظه للمذاكرة من غير نت'}
-          className={`grid h-7 w-7 place-items-center rounded-lg border transition-colors ${
+          aria-pressed={saved}
+          className={`${action} min-w-[4.25rem] justify-center ${
             saved
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+              ? 'border-emerald-500/35 bg-emerald-500/12 font-bold text-emerald-700 dark:text-emerald-400'
               : 'border-hair text-sub hover:border-brand/40 hover:text-brand'
           }`}
         >
           {saving ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <>
+              بيتحفظ
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            </>
           ) : saved ? (
-            <CheckCircle2 className="h-3.5 w-3.5" />
+            <>
+              محفوظ
+              <BookmarkCheck className="h-3.5 w-3.5 fill-current" />
+            </>
           ) : (
-            <CloudDownload className="h-3.5 w-3.5" />
+            <>
+              احفظ
+              <Bookmark className="h-3.5 w-3.5" />
+            </>
           )}
         </button>
       </div>
