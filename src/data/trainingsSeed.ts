@@ -355,7 +355,7 @@ const OBour: Training = {
   starts_at: null,
   ends_at: null,
   location: "أونلاين — التعلم على منصة المنتور",
-  application_url: "http://spr.ly/Obour",
+  application_url: "https://www.etisalat.com.eg/StaticFiles/registrationForm/#/?type=obour",
   deadline: null,
   academic_year: "all",
   department: "all",
@@ -364,9 +364,8 @@ const OBour: Training = {
   provider: "وزارة الشباب والرياضة واتصالات مصر ومنصة المنتور",
   mode: "أونلاين",
   certificate: "جواز مهارات رقمي بيسجل المهارات والشهادات والتقدم في المسار.",
-  dateNote:
-    "مفيش موعد بدء معلن. الإعلان اتقال يوم ٣٠ نوفمبر ٢٠٢٦، ولينك التسجيل اللي في الإعلان هو اللي بيوصل للتفاصيل.",
-  deadlineNote: "مفيش آخر موعد معلن، ولينك التسجيل من الإعلان ولسه مش متأكدين بيوصل فين.",
+  dateNote: "الإعلان اتعلن يوم ٣٠ نوفمبر ٢٠٢٦، ومفيش موعد بدء معلن.",
+  deadlineNote: "مفيش آخر موعد معلن.",
   deadlineNoteTone: "info",
 };
 
