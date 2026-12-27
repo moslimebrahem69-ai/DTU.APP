@@ -114,7 +114,23 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
               </button>
             </div>
 
-            <ul className="mt-1 grid grid-cols-4 gap-1 px-2.5 pb-1 sm:grid-cols-6">
+            {/* بيانات الطالب — كانت في الدرج الجانبي، وبقت من هنا */}
+            <Link
+              to="/settings#edit"
+              onClick={onClose}
+              className="mx-2.5 mt-2 flex items-center gap-2.5 rounded-xl border border-hair bg-canvas px-3 py-2 text-start"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+                <UserRound className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-body font-semibold text-ink">بياناتي</span>
+                <span className="block truncate text-micro text-muted-ink">الفرقة والقسم والسكشن</span>
+              </span>
+              <span className="shrink-0 text-micro font-semibold text-brand">تعديل</span>
+            </Link>
+
+            <ul className="mt-2 grid grid-cols-4 gap-1 px-2.5 pb-1 sm:grid-cols-6">
               {MENU.map(({ to, label, Icon, match }) => {
                 const active = match ? match(pathname) : false;
                 return (
