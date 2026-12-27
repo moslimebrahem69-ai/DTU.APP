@@ -364,9 +364,11 @@ export default async function handler(req, res) {
     if (!groqKey) {
       return res.status(503).json({ ok: false, code: 'no_file_key', message: FAILURE_TEXT.no_file_key });
     }
-    const fileInstruction = fileText
-      ? `${instruction}\n\nالطالب رفع ملف وانت قريت نصه اللي جاي في رسالته، فتقدر تعتمد عليه وتقول إنك قريته.`
-      : instruction;
+    /* سؤال الملف بيتجاوب من الملف بس: الهيستوري بيتمسح، والتعليمات بتقول صريح
+       إن أي ملف أو صورة اتكلمنا عنها قبل كده مش دليل على الملف ده. */
+    const fileInstruction = `${instruction}
+
+المرفق في الرسالة دي هو المصدر الوحيد. أي ملف أو صورة أو كلام عن ملف اتكلمنا عنه قبل كده مش دليل هنا، ومتستخدمش منه أي معلومة أو أسماء أو عناوين. لو المرفق مش فيه الإجابة، قول إنها مش موجودة فيه بدل ما تكملها من بره.`;
     const ask = message || (fileText ? 'لخّص الملف ده وقوللي أهم حاجة فيه بالعربي المصري.' : '');
     const composed = fileText ? `${ask}\n\nنص الملف المرفق:\n${fileText}` : ask;
 
@@ -374,7 +376,7 @@ export default async function handler(req, res) {
       const vision = await callGroqVision({
         apiKey: groqKey,
         instruction: fileInstruction,
-        history,
+        history: [],
         message: composed,
         images,
       });
@@ -384,7 +386,7 @@ export default async function handler(req, res) {
       console.error('[api/chat] vision failed:', vision.error, vision.detail);
       /* الصورة فشلت وعنده سؤال نصي: بنجاوب على النص ونقولها صريح إن الصورة ما اتقريتش */
       if (composed) {
-        const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history, message: composed });
+        const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history: [], message: composed });
         if (!textOnly.error) {
           return res.status(200).json({
             ok: true,
@@ -400,7 +402,7 @@ export default async function handler(req, res) {
         .json({ ok: false, code, message: FAILURE_TEXT[code] || FAILURE_TEXT.file });
     }
 
-    const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history, message: composed });
+    const textOnly = await callGroq({ apiKey: groqKey, instruction: fileInstruction, history: [], message: composed });
     if (textOnly.error) {
       return res
         .status(textOnly.error === 'rate_limited' ? 429 : 502)
@@ -478,6 +480,18 @@ export default async function handler(req, res) {
       chunkNumbers: numbersIn((retrieval.chunks || []).map((c) => `${c.title} ${c.text}`).join(' ')),
       factNumbers: numbersIn(`${UNIVERSITY_FACTS} ${UNIVERSITIES_FACTS} ${APP_FACTS}`),
     };
+    /* تشخيص: أسماء الموديلات المتاحة فعلاً على الحساب (أسماء بس، مفيش أي سر) */
+    if (groqKey) {
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/models', {
+          headers: { Authorization: `Bearer ${groqKey}` },
+        });
+        const data = await res.json().catch(() => null);
+        payload.debug.groqModels = (data?.data || []).map((m) => m.id);
+      } catch {
+        /* التشخيص اختياري، فشله مش بيأثر على الرد */
+      }
+    }
   }
 
   res.status(200).json(payload);
