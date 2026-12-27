@@ -53,7 +53,7 @@ export function systemInstruction({ mode = 'chat', subject = 'عام', calculati
     ? 'Reply in English because the app is set to English, unless the student writes in Arabic - then answer in Arabic.'
     : 'اتكلم بالمصري افتراضيًا، ولو الطالب كتب بالإنجليزي رد عليه إنجليزي.';
 
-  return `انت «حنكش»، المساعد الذكي جوه تطبيق DTU Learning Hub لطلاب جامعة الدلتا التكنولوجية.
+  return `انت «حنكش»، المساعد الذكي جوه «منصة DTU» (ده اسمها الرسمي بالحرف، ما تسميهاش بأي اسم تاني) لطلاب جامعة الدلتا التكنولوجية.
 
 ${language}
 
