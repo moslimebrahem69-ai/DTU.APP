@@ -79,6 +79,12 @@ function pick<T>(arr: T[]): T {
 
 const STORAGE_KEY = 'dtu-hinkish-off';
 const SPRITE_H = 96;
+/* خطوة واحدة = ٣٠ بكسل تقريبًا. سرعة إطار المشي بتتحسب من السرعة الحقيقية
+   عشان رجله ما تتزحلقش على الأرض. */
+const STEP_PX = 30;
+const PACE = 150;      /* بكسل/ثانية في المشي العادي */
+const PACE_IN = 210;   /* وهو داخل من حد الشاشة */
+const PACE_OUT = 190;  /* وهو خارج */
 const HEADER_H = 68;
 const NAV_H = 64;
 
@@ -110,7 +116,9 @@ export function Hinkish() {
   const [pose, setPose] = useState<Pose>('idle');
   const [pos, setPos] = useState<Pos>({ x: 16, y: 0 });
   const [moveMs, setMoveMs] = useState(0);
+  /* 1 = زي ما اتّرسمت (وشها شمال)، -1 = معكوسة (وشها يمين) */
   const [facing, setFacing] = useState<1 | -1>(1);
+  const facingRef = useRef<1 | -1>(1);
   const [visible, setVisible] = useState(false);
   const [text, setText] = useState('');
   const [typing, setTyping] = useState(false);
@@ -118,6 +126,7 @@ export function Hinkish() {
   const [offerFeedback, setOfferFeedback] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [bubbleShift, setBubbleShift] = useState(0);
+  const [tilt, setTilt] = useState(0);
 
   const timers = useRef<number[]>([]);
   const frameTimer = useRef<number | null>(null);
@@ -126,7 +135,8 @@ export function Hinkish() {
   const stopped = useRef(false);
   const spriteRef = useRef<HTMLImageElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean } | null>(null);
+  const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean; lastX: number; lastT: number } | null>(null);
+  const swing = useRef({ angle: 0, target: 0, raf: 0, lastPaint: 0 });
   const size = useRef({ w: 68, h: SPRITE_H });
 
   const later = useCallback((fn: () => void, ms: number) => {
@@ -155,18 +165,6 @@ export function Hinkish() {
     return LINES[index];
   }, []);
 
-  /* نقطة عشوائية في المساحة الآمنة: تحت الهيدر وفوق الشريط السفلي. */
-  const spot = useCallback((): Pos => {
-    const w = size.current.w;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const minX = 8;
-    const maxX = Math.max(minX, vw - w - 8);
-    const minY = HEADER_H + 6;
-    const maxY = Math.max(minY, vh - NAV_H - size.current.h - 10);
-    return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
-  }, []);
-
   /* مكان آمن: كله جوّه الشاشة، وفوق الشريط السفلي. */
   const clampPos = useCallback((p: Pos): Pos => {
     const vw = window.innerWidth;
@@ -177,6 +175,28 @@ export function Hinkish() {
       x: Math.min(Math.max(6, p.x), Math.max(6, vw - w - 6)),
       y: Math.min(Math.max(HEADER_H, p.y), Math.max(HEADER_H, vh - NAV_H - h - 8)),
     };
+  }, []);
+
+  /* نقطة قريبة: مسافة محدودة، عشان الشاشة العريضة ما تبقاش مشوار واحد طويل. */
+  const spotNear = useCallback((): Pos => {
+    const from = posRef.current;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = size.current.w;
+    const h = size.current.h;
+    const legMax = Math.round(Math.min(560, Math.max(220, vw * 0.3)));
+    const minX = 8;
+    const maxX = Math.max(minX, vw - w - 8);
+    const minY = HEADER_H + 6;
+    const maxY = Math.max(minY, vh - NAV_H - h - 10);
+    for (let i = 0; i < 8; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = legMax * (0.45 + Math.random() * 0.55);
+      const x = from.x + Math.cos(angle) * dist;
+      const y = from.y + Math.sin(angle) * dist * 0.7;
+      if (x >= minX && x <= maxX && y >= minY && y <= maxY) return { x, y };
+    }
+    return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
   }, []);
 
   /* حد الشاشة اللي بيطلع أو يدخل منه. */
@@ -191,14 +211,15 @@ export function Hinkish() {
     return { x: vw + 8, y: HEADER_H + Math.random() * Math.max(8, vh - HEADER_H - NAV_H - h) };
   }, []);
 
-  const walkFrames = useCallback(() => {
+  const walkFrames = useCallback((speed: number) => {
     if (frameTimer.current !== null) window.clearInterval(frameTimer.current);
     let frame = 1;
     setPose('walk1');
+    const interval = Math.max(80, Math.min(280, Math.round((STEP_PX / speed) * 1000)));
     frameTimer.current = window.setInterval(() => {
       frame = frame === 1 ? 2 : frame === 2 ? 3 : 1;
       setPose(frame === 1 ? 'walk1' : frame === 2 ? 'walk2' : 'walk3');
-    }, 150);
+    }, interval);
   }, []);
 
   const stopFrames = useCallback(() => {
@@ -212,20 +233,33 @@ export function Hinkish() {
 
   /* مشي لمسافة حقيقية: السرعة ثابتة تقريبًا، فالخطوة القصيرة بتاخد وقت أقل. */
   const walkTo = useCallback(
-    (target: Pos, then: () => void, speed = 95) => {
+    (target: Pos, then: () => void, speed = PACE) => {
       const dx = target.x - posRef.current.x;
       const dy = target.y - posRef.current.y;
       const dist = Math.hypot(dx, dy);
-      const ms = Math.max(500, Math.round((dist / speed) * 1000));
-      if (Math.abs(dx) > 6) setFacing(dx > 0 ? 1 : -1);
-      setMoveMs(ms);
-      setPos(target);
-      posRef.current = target;
-      walkFrames();
-      later(() => {
-        stopFrames();
-        then();
-      }, ms);
+      const ms = Math.max(420, Math.round((dist / speed) * 1000));
+      /* الرسمة وشها ناحية شمال الشاشة، فلو بيمشي يمين بنعكسها.
+         لو الاتجاه اتغيّر، بنلفّه الأول (١٢٠ مللي) وبعدين نبدأ المشي،
+         عشان ما يمشيش بالعكس وهو بيتلف. */
+      const nextFacing: 1 | -1 = dx > 0 ? -1 : 1;
+      const turning = Math.abs(dx) > 6 && nextFacing !== facingRef.current;
+      if (Math.abs(dx) > 6) {
+        facingRef.current = nextFacing;
+        setFacing(nextFacing);
+      }
+      const begin = () => {
+        setMoveMs(ms);
+        setPos(target);
+        posRef.current = target;
+        walkFrames(speed);
+        later(() => {
+          stopFrames();
+          then();
+        }, ms);
+      };
+      /* ١٦٠ مللي = مدة اللف ١٢٠ + هامش، فأول خطوة بتبدأ وهو واقف ومتلفّت */
+      if (turning) later(begin, 160);
+      else begin();
     },
     [later, stopFrames, walkFrames],
   );
@@ -269,14 +303,16 @@ export function Hinkish() {
 
     const start = edgePoint(entry);
     posRef.current = start;
+    setVisible(false);
     setPos(start);
     setMoveMs(0);
     setText('');
     setOfferFeedback(false);
-    setVisible(true);
     setPose('walk1');
 
-    const legs = 2 + (Math.random() < 0.4 ? 1 : 0);
+    const vw = window.innerWidth;
+    const baseLegs = vw >= 1200 ? 3 : vw >= 700 ? 3 : 2;
+    const legs = baseLegs + (Math.random() < 0.35 ? 1 : 0);
 
     const leave = () => {
       setPose('walk1');
@@ -284,7 +320,7 @@ export function Hinkish() {
         setVisible(false);
         setText('');
         later(appearance, 22_000 + Math.random() * 30_000);
-      }, 130);
+      }, PACE_OUT);
     };
 
     const talkAt = (index: number) => {
@@ -301,28 +337,34 @@ export function Hinkish() {
       say(line, () => {
         setPose(Math.random() < 0.5 ? 'celebrate' : 'shrug');
         later(() => {
-          walkTo(spot(), () => talkAt(index + 1));
+          walkTo(spotNear(), () => talkAt(index + 1));
         }, 700);
       }, feedback);
     };
 
     /* الدخول: من برة الشاشة لأول نقطة. */
-    const first = spot();
+    const first = spotNear();
     const dx = first.x - start.x;
     const dy = first.y - start.y;
-    const ms = Math.max(600, Math.round((Math.hypot(dx, dy) / 130) * 1000));
-    if (Math.abs(dx) > 6) setFacing(dx > 0 ? 1 : -1);
+    const ms = Math.max(500, Math.round((Math.hypot(dx, dy) / PACE_IN) * 1000));
+    const nextFacing: 1 | -1 = dx > 0 ? -1 : 1;
+    const turning = Math.abs(dx) > 6 && nextFacing !== facingRef.current;
+    if (Math.abs(dx) > 6) {
+      facingRef.current = nextFacing;
+      setFacing(nextFacing);
+    }
     later(() => {
+      setVisible(true);
       setMoveMs(ms);
       setPos(first);
       posRef.current = first;
-      walkFrames();
+      walkFrames(PACE_IN);
       later(() => {
         stopFrames();
         talkAt(0);
       }, ms);
-    }, 60);
-  }, [edgePoint, later, pickLine, say, spot, stopFrames, walkFrames, walkTo]);
+    }, turning ? 200 : 60);
+  }, [edgePoint, later, pickLine, say, spotNear, stopFrames, walkFrames, walkTo]);
 
   /* على جهاز ضعيف: وضع واحد ثابت ونص، من غير أي حركة */
   const staticAppearance = useCallback(() => {
@@ -409,6 +451,40 @@ export function Hinkish() {
     setBubbleShift(want - (center - bw / 2));
   }, [text, pos.x, tailDown, visible]);
 
+  /* وهو في الإيد: بيتعلّق من نقطة الإمساك، ويتمايل مع سرعة السحب،
+     ويهدى لما السحب يقف. مفيش تبديل بوزات سريع زي الأول. */
+  const swingLoop = useCallback(() => {
+    const s = swing.current;
+    if (s.raf) return;
+    const tick = () => {
+      const st = swing.current;
+      st.angle += (st.target - st.angle) * 0.16;
+      const settled = Math.abs(st.target - st.angle) < 0.25;
+      if (settled && st.target === 0) {
+        st.angle = 0;
+        setTilt(0);
+        st.raf = 0;
+        return;
+      }
+      const now = performance.now();
+      if (now - st.lastPaint > 28) {
+        st.lastPaint = now;
+        setTilt(st.angle);
+      }
+      st.raf = requestAnimationFrame(tick);
+    };
+    s.raf = requestAnimationFrame(tick);
+  }, []);
+
+  const stopSwing = useCallback(() => {
+    const s = swing.current;
+    if (s.raf) cancelAnimationFrame(s.raf);
+    s.raf = 0;
+    s.angle = 0;
+    s.target = 0;
+    setTilt(0);
+  }, []);
+
   /* ── السحب ───────────────────────────────────────────────────────────
      المساحة اللي بتتشال هي الشخصية بس. touch-action: none بتمنع إن
      السحب يتحوّل لسكرول، والـpointer capture بتمنع إن اللمسة توصل للكارت. */
@@ -432,19 +508,21 @@ export function Hinkish() {
         oy: here.y,
         moved: false,
         said: false,
+        lastX: e.clientX - here.x,
+        lastT: performance.now(),
       };
       setMoveMs(0);
       setDragging(true);
       setOfferFeedback(false);
       setText('');
-      setPose('peek');
-      /* دندنة في الإيد: عينه بتلف */
-      frameTimer.current = window.setInterval(() => {
-        setPose((p) => (p === 'peek' ? 'shrug' : 'peek'));
-      }, 260);
+      /* بيتعلّق: إيديه فوق ودماغه مرفوعة، مش بوزة بتتبدل كل ربع ثانية */
+      setPose('celebrate');
+      swing.current.angle = 0;
+      swing.current.target = 0;
+      swingLoop();
       say(pick(PICKUP_LINES), () => {}, false);
     },
-    [clearAll, say, stopFrames],
+    [clearAll, say, stopFrames, swingLoop],
   );
 
   const onPointerMove = useCallback(
@@ -456,14 +534,28 @@ export function Hinkish() {
       posRef.current = next;
       setPos(next);
       setTailDown(next.y > 150);
-      if (Math.abs(next.x - d.ox) > 4) setFacing(next.x > d.ox ? 1 : -1);
+      /* التمايل بيتبع سرعة الإيد: لليمين بيتعلق شماله، ولما تقف بيرجع لوسطه */
+      const now = performance.now();
+      const dt = Math.max(16, now - d.lastT);
+      const vx = ((next.x - d.lastX) / dt) * 1000;
+      d.lastX = next.x;
+      d.lastT = now;
+      swing.current.target = Math.max(-26, Math.min(26, -vx * 0.045));
+      swingLoop();
+      if (Math.abs(next.x - d.ox) > 4) {
+        const f: 1 | -1 = next.x > d.ox ? -1 : 1;
+        if (f !== facingRef.current) {
+          facingRef.current = f;
+          setFacing(f);
+        }
+      }
       if (!d.said && Math.hypot(next.x - d.ox, next.y - d.oy) > 55) {
         d.said = true;
         d.moved = true;
         say(pick(DRAG_LINES), () => {}, false);
       }
     },
-    [say],
+    [say, swingLoop],
   );
 
   const onPointerUp = useCallback(
@@ -478,6 +570,7 @@ export function Hinkish() {
       }
       stopFrames();
       setDragging(false);
+      swing.current.target = 0;
       const landed = clampPos(posRef.current);
       posRef.current = landed;
       setMoveMs(0);
@@ -493,14 +586,14 @@ export function Hinkish() {
       say(line, () => {
         later(() => {
           setPose('idle');
-          walkTo(spot(), () => {
+          walkTo(spotNear(), () => {
             setPose('wave');
             say(pickLine(), () => later(appearance, 9000));
           });
         }, 500);
       }, false);
     },
-    [appearance, clampPos, later, pickLine, say, stopFrames, walkTo, spot],
+    [appearance, clampPos, later, pickLine, say, spotNear, stopFrames, walkTo, swingLoop],
   );
 
   if (!mounted) return null;
@@ -543,8 +636,12 @@ export function Hinkish() {
             height: SPRITE_H,
             pointerEvents: visible ? 'auto' : 'none',
             touchAction: 'none',
-            transform: facing === 1 ? 'scaleX(1)' : 'scaleX(-1)',
+            /* الرسمة وشها شمال، فبنعكسها لما يمشي يمين. الانعكاس بيتحرك
+               في ١٥٠ مللي عشان ما يعملش پوپ. */
+            transform: `rotate(${tilt * facing}deg) scaleX(${facing})`,
+            transition: dragging ? 'none' : 'transform 120ms ease-out',
             filter: dragging ? 'drop-shadow(0 6px 10px rgba(0,0,0,0.18))' : undefined,
+            transformOrigin: dragging ? '50% 12%' : '50% 60%',
           }}
         />
 
