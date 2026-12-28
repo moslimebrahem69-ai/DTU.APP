@@ -85,10 +85,10 @@ export const GlobalSearch: React.FC = () => {
           value={query}
           onChange={handleSearch}
           placeholder="ابحث عن مادة، محاضرة، شيت، أو امتحان..."
-          className="w-full py-3 pr-11 pl-4 text-sm md:text-base text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all placeholder-gray-400"
+          className="w-full py-3 pr-11 pl-4 text-sm md:text-base text-ink bg-card border border-hair rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all placeholder:text-muted-ink"
         />
         <svg
-          className="w-5 h-5 absolute right-4 text-gray-400 pointer-events-none"
+          className="w-5 h-5 absolute right-4 text-muted-ink pointer-events-none"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -104,7 +104,7 @@ export const GlobalSearch: React.FC = () => {
 
       {/* قائمة النتائج السريعة */}
       {query.trim() !== '' && (
-        <div className="absolute z-40 right-4 left-4 mt-2 bg-white rounded-xl border border-gray-100 max-h-80 overflow-y-auto divide-y divide-gray-100">
+        <div className="absolute z-40 right-4 left-4 mt-2 bg-card rounded-xl border border-hair max-h-80 overflow-y-auto divide-y divide-hair">
           {results.length > 0 ? (
             results.map((item, index) => (
               <div
@@ -113,7 +113,7 @@ export const GlobalSearch: React.FC = () => {
                 className="p-3 hover:bg-blue-50/60 transition-colors cursor-pointer group"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-gray-900 text-sm md:text-base group-hover:text-blue-600 transition-colors">
+                  <span className="font-semibold text-ink text-sm md:text-base group-hover:text-brand transition-colors">
                     {item.courseName}
                   </span>
                   <div className="flex items-center gap-2">
@@ -126,7 +126,7 @@ export const GlobalSearch: React.FC = () => {
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       title="فتح في نافذة خارجية"
-                      className="text-gray-400 hover:text-blue-600 p-1"
+                      className="text-muted-ink hover:text-brand p-1"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -134,7 +134,7 @@ export const GlobalSearch: React.FC = () => {
                     </a>
                   </div>
                 </div>
-                <div className="text-xs text-gray-500 mt-1 flex items-center gap-2">
+                <div className="text-xs text-muted-ink mt-1 flex items-center gap-2">
                   <span>{item.yearName}</span>
                   <span>•</span>
                   <span>{item.deptName}</span>
@@ -144,7 +144,7 @@ export const GlobalSearch: React.FC = () => {
               </div>
             ))
           ) : (
-            <div className="p-4 text-center text-sm text-gray-500">
+            <div className="p-4 text-center text-sm text-muted-ink">
               لا توجد نتائج تطابق بحثك "{query}"
             </div>
           )}
@@ -154,10 +154,10 @@ export const GlobalSearch: React.FC = () => {
       {/* In-App Viewer Modal */}
       {selectedMaterial && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 md:p-6 dir-rtl">
-          <div className="bg-white rounded-2xl w-full max-w-6xl h-[88vh] flex flex-col overflow-hidden border border-gray-200">
+          <div className="bg-card rounded-2xl w-full max-w-6xl h-[88vh] flex flex-col overflow-hidden border border-hair">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 bg-gray-50">
-              <h3 className="font-bold text-gray-800 text-sm md:text-base truncate max-w-md">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-hair bg-background">
+              <h3 className="font-bold text-ink text-sm md:text-base truncate max-w-md">
                 {selectedMaterial.name}
               </h3>
 
@@ -166,7 +166,7 @@ export const GlobalSearch: React.FC = () => {
                   href={selectedMaterial.originalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-brand bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
                 >
                   <span>فتح خارجي</span>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -176,7 +176,7 @@ export const GlobalSearch: React.FC = () => {
 
                 <button
                   onClick={() => setSelectedMaterial(null)}
-                  className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-200/60 rounded-lg transition-colors"
+                  className="p-1.5 text-muted-ink hover:text-ink hover:bg-secondary rounded-lg transition-colors"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -186,21 +186,21 @@ export const GlobalSearch: React.FC = () => {
             </div>
 
             {/* Content Frame */}
-            <div className="flex-1 bg-gray-100 relative">
+            <div className="flex-1 bg-secondary relative">
               {iframeError ? (
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gray-50 text-gray-800">
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-background text-ink">
                   <svg className="w-16 h-16 text-amber-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                   </svg>
                   <h4 className="text-lg font-bold mb-2">يتعذر عرض هذا الرابط المباشر هنا</h4>
-                  <p className="text-sm text-gray-600 mb-6 max-w-md">
+                  <p className="text-sm text-muted-ink mb-6 max-w-md">
                     هذا الموقع أو الملف يفرض حماية تمنع تضمينه داخل المودال مباشرة.
                   </p>
                   <a
                     href={selectedMaterial.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all"
+                    className="px-6 py-2.5 bg-brand text-white font-semibold rounded-xl hover:bg-brand/90 transition-all"
                   >
                     فتح في tab جديد
                   </a>

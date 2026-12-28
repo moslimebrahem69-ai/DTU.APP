@@ -50,6 +50,34 @@ function textRectsUnder(rect: DOMRect, self?: Element | null): boolean {
   return false;
 }
 
+/* نفس القياس، بس بيرجّع عدد سطور النص اللي المستطيل بيغطيها — عشان نختار
+   أقل مكان مزاحمة بدل ما نقعد على سطر كامل. */
+function textClashCount(rect: DOMRect): number {
+  if (typeof document === 'undefined') return 0;
+  const root = document.querySelector('main') ?? document.body;
+  if (!root) return 0;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let node: Node | null = walker.nextNode();
+  let guard = 0;
+  let count = 0;
+  while (node && guard < 3000) {
+    guard += 1;
+    const raw = node.textContent;
+    if (raw && raw.trim()) {
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (r.width > 1 && r.height > 1 &&
+          r.right > rect.left + 2 && r.left < rect.right - 2 &&
+          r.bottom > rect.top + 2 && r.top < rect.bottom - 2) {
+        count += 1;
+      }
+    }
+    node = walker.nextNode();
+  }
+  return count;
+}
+
 type Angle = 'front' | 'q34' | 'side' | 'back';
 type Special = 'wave' | 'point' | 'shrug' | 'celebrate' | 'sleep' | 'held' | 'peek';
 type Pose =
@@ -301,6 +329,14 @@ export function Hinkish() {
   }, []);
 
   /* نقطة قريبة: مسافة محدودة، عشان الشاشة العريضة ما تبقاش مشوار واحد طويل. */
+  /* مكان واقف مش فوق كلام مكتوب. بنقيس جسمه الحقيقي من الصورة نفسها
+     (عرضها بيطلع من النسبة، مش ثابت) + المساحة اللي بابله بياخدها فوقه. */
+  const isFreeSpot = useCallback((x: number, y: number): boolean => {
+    const w = spriteRef.current?.offsetWidth || size.current.w;
+    const h = spriteRef.current?.offsetHeight || size.current.h;
+    return !textRectsUnder(new DOMRect(x - 12, y - 52, w + 24, h + 52));
+  }, []);
+
   const spotNear = useCallback((): Pos => {
     const from = posRef.current;
     const vw = window.innerWidth;
@@ -314,8 +350,7 @@ export function Hinkish() {
     const maxY = Math.max(minY, vh - NAV_H - h - 10);
     /* مش واقف على كلام: النقطة اللي جسمه هيغطي فيها نص بنرفضها ونجرب غيرها،
        فما ينتهيش بيه الأمر واقف فوق سطر أو عنوان. */
-    /* المساحة المحجوزة بتشمل البابل اللي فوق دماغه، مش جسمه بس. */
-    const free = (x: number, y: number) => !textRectsUnder(new DOMRect(x - 12, y - 52, w + 24, h + 52));
+    const free = (x: number, y: number) => isFreeSpot(x, y);
     for (let i = 0; i < 14; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const dist = legMax * (0.45 + Math.random() * 0.55);
@@ -329,7 +364,7 @@ export function Hinkish() {
       if (free(x, y)) return { x, y };
     }
     return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
-  }, []);
+  }, [isFreeSpot]);
 
   /* حد الشاشة اللي بيطلع أو يدخل منه. */
   const edgePoint = useCallback((side: 'bottom' | 'top' | 'left' | 'right'): Pos => {
@@ -644,9 +679,26 @@ export function Hinkish() {
       return;
     }
     const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const h = spriteRef.current?.offsetHeight || size.current.h;
+    const w = spriteRef.current?.offsetWidth || size.current.w;
+    /* الركن الشمال تحت على الموبايل واقع على «تركيز اليوم» وسطور الجدول.
+       بندوّر على أول مكان فاضي من النص (يمين وشمال، من تحت لفوق)، ولو
+       الصفحة كلها مليانة كلام بنسيب مكانه فاضي بدل ما نقعد على سطر. */
+    let spot: Pos | null = null;
+    let bestScore = Number.POSITIVE_INFINITY;
+    for (let y = vh - NAV_H - h - 12; y >= HEADER_H + 6; y -= 20) {
+      for (const x of [16, Math.max(16, vw - w - 16)]) {
+        const score = textClashCount(new DOMRect(x - 12, y - 52, w + 24, h + 52));
+        if (score === 0) { spot = { x, y }; bestScore = 0; break; }
+        if (score < bestScore) { bestScore = score; spot = { x, y }; }
+      }
+      if (bestScore === 0) break;
+    }
+    if (!spot) spot = { x: 16, y: vh - NAV_H - h - 14 };
     show('front_idle' as Pose);
-    setPos({ x: 16, y: vh - NAV_H - size.current.h - 14 });
-    posRef.current = { x: 16, y: vh - NAV_H - size.current.h - 14 };
+    setPos(spot);
+    posRef.current = spot;
     setMoveMs(0);
     setVisible(true);
     setTailDown(true);
@@ -657,7 +709,7 @@ export function Hinkish() {
       setVisible(false);
       later(staticAppearance, 70_000);
     }, 8000);
-  }, [later, pickLine]);
+  }, [isFreeSpot, later, pickLine]);
 
   useEffect(() => {
     if (reducedMotion()) return;
