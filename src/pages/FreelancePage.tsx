@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowUpLeft, Banknote, Clock, GraduationCap, Megaphone, UserRound } from 'lucide-react';
+import { ArrowUpLeft, Banknote, Clock, GraduationCap, Megaphone, UserRound, Sparkles } from 'lucide-react';
 import { openSmartLink } from '../utils/urlHelper';
 import { PlatformList } from './freelance/PlatformList';
 
@@ -16,6 +16,81 @@ const MARKETING = [
   { name: 'Google Digital Garage', url: 'https://learndigital.withgoogle.com/digitalgarage', what: 'نفس المحتوى بالإنجليزي مع مسارات أوسع في الإعلانات والتحليلات، مفيد لو هتشتغل لعميل أجنبي.' },
 ];
 
+
+/* ── فرص تأهيل للعمل الحر ────────────────────────────────────────────
+   البرامج اللي بتأهّل للشغل الحر (مش منصات)، والقيم هنا هي المعلنة بالحرف:
+   اللي مش معلن زي مكان الورش مش مكتوب، مش مخمّن. */
+const ITIDA_GIGS = {
+  name: 'مبادرة ITIDA Gigs — الدورة الثانية (برنامج التأهيل للعمل الحر)',
+  provider:
+    'هيئة تنمية صناعة تكنولوجيا المعلومات (إيتيدا) — وزارة الاتصالات وتكنولوجيا المعلومات، بالتعاون مع Sprints',
+  description:
+    'برنامج مجاني ٣ شهور بيأهلك للعمل الحر على المنصات العالمية. بيبدأ من أساسيات العمل الحر وإزاي تحضّر عرضك وتقدّمه، وبيشتغل على الذكاء الاصطناعي التوليدي في شغلك، بندوات مباشرة أونلاين وورش عمل حضورية في مراكز إبداع مصر الرقمية ومتابعة أسبوعية مع خبراء لحد ما تنفّذ أول مشروع مدفوع. في الآخر بتاخد شهادة إتمام وبطاقة Freelancer ID.',
+  status: 'التسجيل مفتوح',
+  deadline: 'مفتوح — مفيش آخر ميعاد معلن',
+  duration: '٣ شهور — ١٢ ندوة أونلاين + ٦ ورش حضورية',
+  fee: 'مجاني بالكامل',
+  url: 'https://sprints.ai/en-us/itida-gigs/apply',
+  terms: [
+    'إنجليزي B1 على الأقل',
+    'اختبار تقني متوسط، أو شهادة من برنامج تقني لوزارة الاتصالات أو إيتيدا أو ITI أو NTI',
+    'دخل من العمل الحر أقل من ١٢٠٠ دولار في آخر سنة',
+    'اللي اتقبل في دورة سابقة مش بيتقبل تاني',
+  ],
+};
+
+function OpportunityCard() {
+  const o = ITIDA_GIGS;
+  return (
+    <article className="rounded-2xl border border-hair bg-card p-3.5">
+      <h3 className="text-body font-bold leading-snug text-ink">{o.name}</h3>
+      <p className="mt-1 text-micro leading-relaxed text-muted-ink">{o.provider}</p>
+      <p className="mt-2 text-body-sm leading-relaxed text-sub">{o.description}</p>
+
+      <dl className="mt-2.5 space-y-1.5 rounded-xl bg-canvas px-2.5 py-2">
+        <div className="flex items-baseline justify-between gap-2">
+          <dt className="text-micro text-muted-ink">الحالة</dt>
+          <dd className="text-micro font-semibold text-emerald-600 dark:text-emerald-400">{o.status}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <dt className="text-micro text-muted-ink">آخر ميعاد</dt>
+          <dd className="text-micro font-semibold text-ink">{o.deadline}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <dt className="text-micro text-muted-ink">المدة</dt>
+          <dd className="text-micro font-semibold text-ink">{o.duration}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <dt className="text-micro text-muted-ink">الرسوم</dt>
+          <dd className="text-micro font-semibold text-ink">{o.fee}</dd>
+        </div>
+      </dl>
+
+      <div className="mt-2.5">
+        <p className="text-micro font-semibold text-ink">شروط القبول</p>
+        <ul className="mt-1 space-y-1">
+          {o.terms.map((term) => (
+            <li key={term} className="flex items-start gap-1.5 text-micro leading-relaxed text-sub">
+              <span aria-hidden="true" className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-brand" />
+              <span>{term}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a
+        href={o.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-brand px-3 text-body-sm font-semibold text-brand-ink transition-opacity hover:opacity-90"
+      >
+        <ArrowUpLeft className="h-3.5 w-3.5" />
+        قدّم من هنا
+      </a>
+    </article>
+  );
+}
+
 export function FreelancePage() {
   const { t } = useTranslation();
 
@@ -27,6 +102,14 @@ export function FreelancePage() {
           شغل بمهارة عندك بالفعل أو تقدر تتعلمها في أسابيع، وإزاي توفقه مع الكلية.
         </p>
       </header>
+
+      <section className="mb-4">
+        <div className="mb-2 flex items-center gap-1.5">
+          <Sparkles className="h-4 w-4 text-brand" />
+          <h2 className="text-title font-bold text-ink">فرص تأهيل للعمل الحر</h2>
+        </div>
+        <OpportunityCard />
+      </section>
 
       <PlatformList />
 
