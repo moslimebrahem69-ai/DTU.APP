@@ -16,7 +16,7 @@ export const learningPlatformCategories = {
     icon: 'Globe'
   },
   general_international: {
-    name: 'منصات عالمية وشهادات acadimic',
+    name: 'منصات عالمية وشهادات معتمدة',
     icon: 'GraduationCap'
   },
   mech_fundamentals: {
