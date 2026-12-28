@@ -615,11 +615,15 @@
   border-radius: 50%;
   background: var(--dir-lime);
 }
-/* ب: المونو للأرقام واللاتيني بس، مش للنص العربي */
-[data-direction='b'] .text-micro { font-family: var(--dir-font); letter-spacing: 0; }
+/* ب: المونو للأرقام واللاتيني بس، مش للنص العربي.
+   المونو مش بيشكّل الحروف العربية (الماتريال بتطلع «الما تريل»)، فكل نص
+   عربي — حتى عناوين شبكة الأدوات — بيرجع لخط عربي سليم. */
+[data-direction='b'] .text-micro,
+[data-direction='b'] .dock-tile span,
+[data-direction='b'] .dir-counter span { font-family: var(--dir-font); letter-spacing: 0; }
 [data-direction='b'] .tnum,
 [data-direction='b'] .dir-count-n,
-[data-direction='b'] .dir-count-t { font-family: var(--dir-mono); }
+[data-direction='b'] .dir-count-t { font-family: var(--dir-mono); font-variant-numeric: tabular-nums; }
 [data-direction='b'] .dir-hero h1 { font-family: var(--dir-font); }
 
 /* ── إصلاح الموبايل: القوس على الديسكتوب بس، وعلى الموبايل حواف عادية ── */
@@ -639,3 +643,234 @@
 @media (min-width: 1024px) {
   [data-direction='a'] .dir-hero { padding-inline: 3.2rem !important; }
 }
+
+/* ── عدّاد «أقرب امتحان»: بلوك مستقل فمفيش تصادم مع العنوان أو التاريخ ── */
+.dir-counter {
+  min-width: 3.15rem;
+  padding: 0.4rem 0.55rem 0.45rem;
+  border-radius: calc(var(--dir-radius, 1rem) * 0.5);
+  background: var(--accent-tint);
+}
+[data-direction='a'] .dir-counter { border: 1px solid #E7DCC4; background: #F7F2E8; }
+[data-direction='a'][data-theme='dark'] .dir-counter { border-color: #26332C; background: #0F1A15; }
+[data-direction='b'] .dir-counter { border: 1px solid var(--accent-hair); background: #FFFFFF; }
+[data-direction='b'][data-theme='dark'] .dir-counter { background: #0C1226; }
+[data-direction='c'] .dir-counter { border: 1px solid #E3E3EA; background: #F2F2F6; }
+[data-direction='c'][data-theme='dark'] .dir-counter { border-color: #2A2A30; background: #111114; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   د) «مدار» — كحلي فخم + ذهبي واحد، والهوية من شكل الأيقونة نفسها:
+   حلقة مدار ونقطة ذهبية عليها. مفيش ديكور زيادة عن كده.
+   ═══════════════════════════════════════════════════════════════════════ */
+[data-direction='d'] {
+  --ink: #0A1730;
+  --ink-2: #38455F;
+  --muted-ink: #7A839A;
+  --hairline: #E4DDCB;
+  --canvas: #F5F2EA;
+  --brand: #0E2247;
+  --brand-ink: #FBF7EC;
+  --accent-tint: #F0EADA;
+  --accent-hair: #DDD1AE;
+  --track: #EDE7D8;
+
+  --background: 44 27% 94%;
+  --foreground: 219 64% 12%;
+  --card: 45 100% 98%;
+  --card-foreground: 219 64% 12%;
+  --popover: 45 100% 98%;
+  --popover-foreground: 219 64% 12%;
+  --primary: 220 66% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 43 32% 89%;
+  --secondary-foreground: 219 64% 12%;
+  --muted: 43 32% 89%;
+  --muted-foreground: 224 14% 54%;
+  --accent: 44 44% 90%;
+  --accent-foreground: 219 64% 12%;
+  --border: 43 27% 85%;
+  --input: 43 27% 85%;
+  --ring: 220 66% 17%;
+
+  --dir-font: 'Noto Kufi Arabic', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --dir-radius: 1.1rem;
+  --dir-gold: #C6A03C;
+  --dir-gold-soft: #E3C87F;
+  --dir-navy: #0A1730;
+}
+[data-direction='d'][data-theme='dark'] {
+  --ink: #F4EFE1;
+  --ink-2: #C3C9D6;
+  --muted-ink: #8A93A6;
+  --hairline: #1E2A44;
+  --canvas: #070F20;
+  --brand: #D9B44A;
+  --brand-ink: #0A1730;
+  --accent-tint: #101B33;
+  --accent-hair: #26314C;
+  --track: #131E36;
+
+  --background: 220 64% 8%;
+  --foreground: 44 43% 92%;
+  --card: 219 60% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 219 60% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 42 65% 57%;
+  --primary-foreground: 219 64% 12%;
+  --secondary: 219 47% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 219 47% 14%;
+  --muted-foreground: 222 12% 60%;
+  --accent: 219 45% 16%;
+  --accent-foreground: 44 43% 92%;
+  --border: 219 39% 19%;
+  --input: 219 39% 19%;
+  --ring: 42 65% 57%;
+}
+
+/* الهيرو كحلي في الوضعين: بقعة الكحلي هي التوقيع */
+[data-direction='d'] .dir-hero {
+  background:
+    radial-gradient(130% 130% at 88% -25%, #1B3A6E 0%, transparent 52%),
+    linear-gradient(165deg, #10224A 0%, #081227 100%);
+  color: #F4EFE1;
+  border: 1px solid #22314F;
+  box-shadow: inset 0 1px 0 rgba(198, 160, 60, 0.22), 0 20px 44px -32px rgba(6, 13, 30, 0.95);
+}
+[data-direction='d'][data-theme='dark'] {
+  --canvas: #050B18;
+}
+/* حلقة المدار: دايرة رفيعة ذهبية بتخرج من الحد، ونقطة ذهبية عليها */
+[data-direction='d'] .dir-hero::before {
+  content: '';
+  position: absolute;
+  left: -212px;
+  top: -232px;
+  width: 342px;
+  height: 342px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 160, 60, 0.42);
+  z-index: 0;
+}
+[data-direction='d'] .dir-hero::after {
+  content: '';
+  position: absolute;
+  left: 103px;
+  top: 21px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dir-gold);
+  box-shadow: 0 0 0 4px rgba(198, 160, 60, 0.16);
+  z-index: 0;
+}
+[data-direction='d'] .dir-hero > * {
+  position: relative;
+  z-index: 1;
+}
+[data-direction='d'] .dir-hero h1 {
+  color: #FBF8F0;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+[data-direction='d'] .dir-hero .dir-date {
+  color: #C7CEDD;
+  letter-spacing: 0.02em;
+}
+[data-direction='d'] .dir-hero .dir-hero-sub {
+  color: #9FAAC2;
+}
+[data-direction='d'] .dir-hero .dir-badge {
+  background: rgba(198, 160, 60, 0.14);
+  color: #EBD59B;
+  border: 1px solid rgba(198, 160, 60, 0.34);
+  border-radius: 999px;
+}
+[data-direction='d'] .dir-count-n {
+  color: var(--dir-gold-soft);
+  font-size: 3rem;
+  font-weight: 800;
+}
+[data-direction='d'] .dir-count-l,
+[data-direction='d'] .dir-count-t {
+  color: #B9C2D4;
+}
+
+/* المدار في الهيرو بس: مفيش دايرة تانية جنب الرقم */
+[data-direction='d'] .dir-mark {
+  display: none;
+}
+
+/* الكروت: عاجي/كحلي، خط شعرة، وحد ذهبي خفيف من فوق */
+[data-direction='d'] .rounded-2xl.bg-card,
+[data-direction='d'] section.rounded-2xl {
+  border-radius: var(--dir-radius);
+  border-color: #E4DDCB;
+  box-shadow: 0 1px 0 #fff inset, 0 10px 26px -24px rgba(10, 23, 48, 0.55);
+}
+[data-direction='d'][data-theme='dark'] .rounded-2xl.bg-card,
+[data-direction='d'][data-theme='dark'] section.rounded-2xl {
+  border-color: #1E2A44;
+  box-shadow: inset 0 1px 0 rgba(198, 160, 60, 0.12), 0 12px 28px -26px rgba(0, 0, 0, 0.9);
+}
+
+/* الأيقونات: دايرة بحد ذهبي — نفس منطق المدار */
+[data-direction='d'] .dock-tile > svg {
+  width: 20px;
+  height: 20px;
+  padding: 10px;
+  border-radius: 50%;
+  background: #FBF7EC;
+  color: #0E2247;
+  border: 1px solid #DFD2AE;
+}
+[data-direction='d'][data-theme='dark'] .dock-tile > svg {
+  background: #0E1A33;
+  color: var(--dir-gold-soft);
+  border-color: #2B3A5C;
+}
+
+/* الأزرار */
+[data-direction='d'] .bg-brand {
+  border-radius: 0.7rem;
+  font-weight: 700;
+}
+
+/* علامة العنوان: نقطة ذهبية بحلقة */
+[data-direction='d'] h2.text-micro::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dir-gold);
+  box-shadow: 0 0 0 3px rgba(198, 160, 60, 0.16);
+}
+
+@media (max-width: 1023px) {
+  [data-direction='d'] .dir-hero::before {
+    left: -168px;
+    top: -186px;
+    width: 274px;
+    height: 274px;
+  }
+  [data-direction='d'] .dir-hero::after {
+    left: 82px;
+    top: 15px;
+    width: 8px;
+    height: 8px;
+  }
+  [data-direction='d'] .dir-hero h1 { font-size: 1.35rem !important; }
+}
+[data-direction='d'] .dir-counter { border: 1px solid #E4DDCB; background: #FBF7EC; }
+[data-direction='d'][data-theme='dark'] .dir-counter { border-color: #26314C; background: #101B33; }
+
+/* ── شبكة الأدوات: في الغامق كانت بتاخد سطح رمادي محايد (hsl(220 15% 12%))
+   بدل توكن الكارت بتاع الاتجاه، فالكروت بتبان رمادية وسط هوية كحلية أو
+   خضرا أو سودة. كل اتجاه بياخد كارت الاتجاه، والهوفر يفتحه درجة. ── */
+[data-direction][data-theme='dark'] .dock-tile {
+  --dock-surface: hsl(var(--card));
+}
+[data-direction='a'][data-theme='dark'] .dock-tile:hover { --dock-surface: #172A23; }
+[data-direction='b'][data-theme='dark'] .dock-tile:hover { --dock-surface: #0D1530; }
+[data-direction='c'][data-theme='dark'] .dock-tile:hover { --dock-surface: #17171C; }
+[data-direction='d'][data-theme='dark'] .dock-tile:hover { --dock-surface: #12224A; }

@@ -333,21 +333,23 @@ export function Home() {
           <button
             type="button"
             onClick={() => navigate(nextExam.route || '/exams')}
-            className="mt-2 flex w-full items-end gap-3 text-start cursor-pointer"
+            className="mt-2 flex w-full items-center gap-3 text-start cursor-pointer"
           >
             {nextExam.n === 0 ? (
-              <span className="shrink-0 text-title font-bold leading-none text-brand">النهاردة</span>
+              <span className="dir-counter shrink-0 text-title font-bold leading-none text-brand">النهاردة</span>
             ) : (
-              <span className="flex shrink-0 items-baseline gap-1">
-                <CountUp value={nextExam.n} className="tnum text-display font-bold leading-none text-ink" />
-                <span className="text-body-sm text-sub">يوم</span>
+              /* العدّاد في بلوك لوحده: الرقم فوقه «يوم» تحته، فمفيش سطر
+                 بيتزاحم معاه ولا عنوان طويل بيلمسه مهما طال. */
+              <span className="dir-counter flex shrink-0 flex-col items-center justify-center">
+                <CountUp value={nextExam.n} className="tnum text-[1.75rem] font-bold leading-none text-ink sm:text-[2.05rem]" />
+                <span className="mt-1 text-[10px] font-semibold leading-none text-sub">يوم</span>
               </span>
             )}
             <span className="min-w-0 flex-1">
               <span className="block line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</span>
               <span className="mt-0.5 block text-body-sm text-muted-ink">{examDateLabel}</span>
             </span>
-            <span className="hidden shrink-0 items-center gap-0.5 pb-0.5 text-micro font-semibold text-brand min-[360px]:flex">
+            <span className="hidden shrink-0 items-center gap-0.5 text-micro font-semibold text-brand min-[360px]:flex">
               راجع
               <ArrowLeft className="h-3 w-3" />
             </span>

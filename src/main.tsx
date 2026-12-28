@@ -10,9 +10,9 @@ import './directions.css';
 // ديبلوي جديد شال chunk قديم؟ ريفريش واحد بدل ما التنقل يقع.
 installPreloadGuard();
 
-/* اتجاه بصري للمراجعة بس: ?dir=a|b|c — من غير ما يغيّر أي حاجة تانية. */
+/* اتجاه بصري للمراجعة بس: ?dir=a|b|c|d — من غير ما يغيّر أي حاجة تانية. */
 const dir = new URLSearchParams(window.location.search).get('dir');
-if (dir === 'a' || dir === 'b' || dir === 'c') {
+if (dir === 'a' || dir === 'b' || dir === 'c' || dir === 'd') {
   document.documentElement.setAttribute('data-direction', dir);
 }
 
