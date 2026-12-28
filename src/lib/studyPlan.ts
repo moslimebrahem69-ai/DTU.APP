@@ -111,6 +111,11 @@ export function dayNumber(key: string): number {
   return parseDay(key).getDate();
 }
 
+/** رقم اليوم بأرقام عربية، زي باقي التطبيق. */
+export function dayNumberAr(key: string): string {
+  return dayNumber(key).toLocaleString('ar-EG');
+}
+
 const MONTHS = [
   'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
@@ -126,14 +131,14 @@ export function dayLabel(key: string, today: string = dayKey()): string {
   if (diff === 0) return 'النهاردة';
   if (diff === 1) return 'بكرة';
   if (diff === -1) return 'امبارح';
-  return `${dayName(key)} ${dayNumber(key)} ${monthName(key)}`;
+  return `${dayName(key)} ${dayNumberAr(key)} ${monthName(key)}`;
 }
 
 export function weekRangeLabel(key: string = dayKey()): string {
   const days = weekDays(key);
   const first = days[0];
   const last = days[6];
-  return `${dayNumber(first)} - ${dayNumber(last)} ${monthName(last)}`;
+  return `${dayNumberAr(first)} – ${dayNumberAr(last)} ${monthName(last)}`;
 }
 
 /* ── المواد ────────────────────────────────────────────────────────── */

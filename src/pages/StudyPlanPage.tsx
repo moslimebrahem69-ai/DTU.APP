@@ -41,6 +41,7 @@ import {
   upcomingExams,
   weekDays,
   weekRangeLabel,
+  dayNumberAr,
   type DraftTask,
   type PlanState,
   type PlanTask,
@@ -323,7 +324,7 @@ export function StudyPlanPage() {
                         active ? ON_BRAND : isToday ? 'text-brand' : 'text-ink'
                       }`}
                     >
-                      {dayNumber(day)}
+                      {dayNumberAr(day)}
                     </span>
                     <span className="flex h-1.5 items-center gap-[3px]">
                       {dayTasks.length === 0 ? (
@@ -602,7 +603,7 @@ export function StudyPlanPage() {
                       }`}
                     >
                       <span className="text-[9px] font-semibold leading-none">{dayName(day, true)}</span>
-                      <span className="mt-0.5 text-body font-bold leading-none tnum">{dayNumber(day)}</span>
+                      <span className="mt-0.5 text-body font-bold leading-none tnum">{dayNumberAr(day)}</span>
                     </div>
                     <button
                       type="button"
@@ -807,7 +808,11 @@ function TemplateCard({
       <span className="mt-0.5 block text-[10px] leading-snug text-muted-ink md:text-micro">{empty ? 'مفيش حاجة تتحط' : note}</span>
       {!empty && (
         <span className="mt-1.5 inline-flex w-fit items-center rounded-full bg-canvas px-1.5 py-0.5 text-[10px] font-semibold text-sub tnum md:px-2 md:text-micro">
-          {count} مهمة
+          {count === 1
+            ? 'مهمة واحدة'
+            : count === 2
+              ? 'مهمتين'
+              : `${count.toLocaleString('ar-EG')} مهام`}
         </span>
       )}
     </button>
@@ -837,7 +842,7 @@ function WeekStrip({ days, exams, today }: { days: string[]; exams: UpcomingExam
                 {dayName(day).replace(/^ال/, '')}
               </div>
               <div className={`mt-0.5 text-label font-bold tnum ${isToday ? 'text-brand' : 'text-ink'}`}>
-                {dayNumber(day)}
+                {dayNumberAr(day)}
               </div>
               <div className="mt-1 flex h-1.5 items-center justify-center">
                 {hasExam && <i className="h-1.5 w-1.5 rounded-full bg-brand" />}

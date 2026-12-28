@@ -144,7 +144,7 @@ function PromptCard({ prompt }: { prompt: Prompt }) {
           <p className="mt-0.5 text-label text-muted-ink">{prompt.what}</p>
         </div>
         <span className="shrink-0 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-micro font-semibold text-brand">
-          {filled} / {prompt.fields.length}
+          {filled.toLocaleString('ar-EG')} / {prompt.fields.length.toLocaleString('ar-EG')}
         </span>
       </div>
 

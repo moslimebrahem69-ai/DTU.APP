@@ -219,7 +219,7 @@ function extractStoragePath(publicUrl: string): string | null {
 
 export function AdminDashboard() {
   const [session, setSession] = useState<Session | null>(null);
-  const [email, setEmail] = useState("mos55@dtu.app");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -1112,9 +1112,9 @@ export function AdminDashboard() {
               <Lock className="w-10 h-10" />
             </div>
           </div>
-          <h2 className="text-2xl font-black text-center mb-2">نظام إدارة المنصة ERP</h2>
+          <h2 className="text-2xl font-black text-center mb-2">نظام إدارة المنصة</h2>
           <p className="text-center text-muted-foreground text-sm mb-8">
-            تسجيل دخول مدير منصة DTU Hub
+            تسجيل دخول مدير منصة DTU
           </p>
 
           {message && (
