@@ -1175,7 +1175,7 @@ export function AdminDashboard() {
               <Database className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-black">نظام إدارة المنصة المتكامل (DTU ERP)</h1>
+              <h1 className="text-xl font-black">نظام إدارة المنصة</h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 الأدمن: <span className="font-mono text-primary">{session.user.email}</span>
               </p>

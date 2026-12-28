@@ -16,6 +16,7 @@ import {
   Inbox,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { fillSeries } from '../../lib/seriesFill';
 
 /* ── التحليلات ───────────────────────────────────────────────────────────
    شاشة واحدة لكل اللي التطبيق بيسجله، ومحكومة بفترة واحدة. الفترة والتجميع
@@ -536,7 +537,17 @@ export function AnalyticsAdmin() {
     if (preset) setGroup(preset.group);
   }
 
-  const series = useMemo(() => report?.series ?? [], [report]);
+  /* الفترات اللي مفيها أحداث بترجع ناقصة من السيرفر، فبنكمّلها بأصفار عشان
+     «٧ أيام» ترسم ٧ نقط مش نقطتين. */
+  const series = useMemo(
+    () =>
+      fillSeries(
+        report?.series ?? [],
+        windowFor(range).from,
+        ((report?.group as GroupKey) ?? group)
+      ),
+    [report, range, group]
+  );
   const visibleSeries = showAll ? series : series.slice(Math.max(0, series.length - SERIES_PREVIEW));
 
   const install = useMemo(() => {

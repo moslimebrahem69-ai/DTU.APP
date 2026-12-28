@@ -3,7 +3,11 @@ import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { OfflineNotifier } from './components/Common/OfflineNotifier';
+import { installPreloadGuard } from './lib/preloadGuard';
 import './index.css';
+
+// ديبلوي جديد شال chunk قديم؟ ريفريش واحد بدل ما التنقل يقع.
+installPreloadGuard();
 
 // Optimize React rendering
 const rootElement = document.getElementById('root')!;
