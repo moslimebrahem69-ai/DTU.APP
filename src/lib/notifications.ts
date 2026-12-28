@@ -227,7 +227,7 @@ export async function showPlatformNotification(
   const notifOptions: NotificationOptions = {
     body,
     icon: '/icons/icon-192.png',
-    badge: '/icons/badge-96.png',
+    badge: '/icons/badge-mono-96.png',
     dir: 'rtl',
     lang: 'ar',
     tag: options?.id ? `dtu-ann-${options.id}` : `dtu-ann-${Date.now()}`,

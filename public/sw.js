@@ -68,7 +68,7 @@ self.addEventListener('message', (event) => {
     self.registration.showNotification('DTU Study Timer', {
       body: event.data.message,
       icon: '/icons/icon-192.png',
-      badge: '/icons/icon-72.png',
+      badge: '/icons/badge-mono-72.png',
       tag: 'timer',
       requireInteraction: true,
       data: { url: '/timer', kind: 'timer' },
@@ -89,7 +89,7 @@ self.addEventListener('message', (event) => {
     self.registration.showNotification(event.data.title || 'تنبيه جديد من DTU Hub', {
       body: event.data.message || '',
       icon: '/icons/icon-192.png',
-      badge: '/icons/icon-72.png',
+      badge: '/icons/badge-mono-72.png',
       dir: 'rtl',
       lang: 'ar',
       tag: `dtu-ann-${event.data.id || Date.now()}`,
@@ -112,7 +112,7 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(payload.title || 'تنبيه جديد من DTU Hub', {
       body: payload.body || '',
       icon: '/icons/icon-192.png',
-      badge: '/icons/icon-72.png',
+      badge: '/icons/badge-mono-72.png',
       dir: 'rtl',
       lang: 'ar',
       tag: `dtu-push-${Date.now()}`,

@@ -138,7 +138,7 @@ export function useTimer() {
       new Notification('DTU Study Timer', {
         body: message,
         icon: '/icons/icon-192.png',
-        badge: '/icons/icon-192.png',
+        badge: '/icons/badge-mono-96.png',
       });
     }
   }, []);
