@@ -13,11 +13,15 @@
 
 create extension if not exists pg_cron;
 
+-- الجدول هنا هو سجل أسئلة حنكش: موجود فعلاً وفيه صفوف، والوظيفة بتشتغل بصلاحية
+-- المالك فبتتخطى RLS (يعني قفل الجدول في gap-log-rls.sql مش بيأثر عليها).
+-- أول ما جدول الفرص (opportunities) يتعمل، ينقل السطر ده عليه:
+--   $$select count(*) from public.opportunities;$$
 -- نفس الاسم بيستبدل الوظيفة القديمة بدل ما يعمل نسخة تانية.
 select cron.schedule(
   'dtu-keepalive',
   '0 4 * * *',
-  $$select count(*) from public.trainings;$$
+  $$select count(*) from public.hanaksh_gap_log;$$
 );
 
 -- للتأكد إنها اتسجلت وشغالة:
