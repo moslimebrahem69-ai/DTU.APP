@@ -32,6 +32,34 @@ const DEPI_ROUND6: Training = {
   deadlineNoteTone: 'open',
 };
 
+/* مبادرة شباب مصر الرقمية — المعهد القومي للاتصالات (NTI). القيم المعلنة
+   بالحرف؛ مفيش تاريخ بدء ولا آخر ميعاد معلن. */
+const NTI_DIGITAL_YOUTH: Training = {
+  id: 'seed-nti-digital-youth',
+  title: 'مبادرة شباب مصر الرقمية — برامج تطوير المهارات',
+  description:
+    'برامج تدريب مسائية في ٨ مجالات تقنية: الشبكات والأمن السيبراني والمحاكاة الافتراضية، الأنظمة المدمجة والذكاء الاصطناعي وإنترنت الأشياء، الحوسبة السحابية، تكنولوجيا المعلومات، الألياف الضوئية، الاتصالات اللاسلكية وشبكات الجيل الخامس، والتطوير المهني. كل وحدة ١٢ ساعة أسبوعياً، والوحدات ٦٠ و٧٢ و١٢٠ ساعة، بمحتوى عملي من إعداد المعهد مع شركات القطاع.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: null,
+  application_url: 'https://www.nti.sci.eg/dey/catev.php',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-28T01:50:00.000Z',
+  provider: 'المعهد القومي للاتصالات (NTI) — وزارة الاتصالات وتكنولوجيا المعلومات',
+  duration: 'وحدات من ٦٠ و٧٢ و١٢٠ ساعة — ١٢ ساعة أسبوعياً',
+  mode: 'مسائي — أونلاين جلسات مباشرة تفاعلية، أو حضوري في فروع المعهد ومراكز إبداع مصر الرقمية في المحافظات',
+  certificate: 'شهادة من المعهد القومي للاتصالات بعد كل وحدة + شهادات أكاديمية من شركات عالمية',
+  eligibility: 'مصري، طالب في السنة النهائية أو خريج بمؤهل مناسب، اجتياز اختبار القبول، حضور ٧٥٪ على الأقل',
+  fee: 'مجاني بالكامل — تمويل ١٠٠٪ لتكاليف التدريب',
+  free: true,
+  deadlineNote: 'التسجيل مفتوح — المقاعد محدودة',
+  deadlineNoteTone: 'open',
+};
+
 const BUE_WINTER: Training = {
       id: 'seed-bue-winter-project-management',
       title: 'تدريب شتوي في إدارة المشروعات الهندسية',
@@ -429,4 +457,4 @@ const BUE_AI_WINTER: Training = {
   deadlineNoteTone: 'open',
 };
 
-export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, DEPI_ROUND6, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
+export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, DEPI_ROUND6, NTI_DIGITAL_YOUTH, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
