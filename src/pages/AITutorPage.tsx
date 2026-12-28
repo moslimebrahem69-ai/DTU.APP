@@ -516,7 +516,7 @@ export function AITutorPage() {
   return (
     <div
       dir="rtl"
-      className="-mx-4 flex h-[calc(100dvh-8.5rem-env(safe-area-inset-bottom))] flex-col gap-2 sm:mx-auto sm:w-full sm:max-w-3xl sm:gap-2.5 md:h-[calc(100dvh-7.5rem)] lg:max-w-4xl"
+      className="-mx-4 flex h-[calc(100dvh-8.5rem-env(safe-area-inset-bottom))] flex-col gap-2 sm:mx-auto sm:w-full sm:max-w-2xl sm:gap-2.5 md:h-[calc(100dvh-7.5rem)] lg:max-w-3xl"
     >
       {/* Header */}
       <motion.div
@@ -590,7 +590,7 @@ export function AITutorPage() {
               {/* Message Bubble */}
               <div
                 className={`group relative min-w-0 px-3.5 py-3 sm:p-4 rounded-3xl space-y-1 text-sm leading-relaxed ${
-                  msg.sender === 'ai' ? 'flex-1' : 'max-w-[85%]'
+                  msg.sender === 'ai' ? 'max-w-[88%]' : 'max-w-[85%]'
                 } ${
                   msg.sender === 'user'
                     ? 'bg-primary text-primary-foreground rounded-tl-none font-medium whitespace-pre-wrap'
