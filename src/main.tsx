@@ -5,9 +5,16 @@ import { registerSW } from 'virtual:pwa-register';
 import { OfflineNotifier } from './components/Common/OfflineNotifier';
 import { installPreloadGuard } from './lib/preloadGuard';
 import './index.css';
+import './directions.css';
 
 // ديبلوي جديد شال chunk قديم؟ ريفريش واحد بدل ما التنقل يقع.
 installPreloadGuard();
+
+/* اتجاه بصري للمراجعة بس: ?dir=a|b|c — من غير ما يغيّر أي حاجة تانية. */
+const dir = new URLSearchParams(window.location.search).get('dir');
+if (dir === 'a' || dir === 'b' || dir === 'c') {
+  document.documentElement.setAttribute('data-direction', dir);
+}
 
 // Optimize React rendering
 const rootElement = document.getElementById('root')!;

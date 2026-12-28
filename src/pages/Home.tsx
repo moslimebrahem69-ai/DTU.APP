@@ -255,20 +255,41 @@ export function Home() {
 
   return (
     <>
-    <Stagger name="home" className="space-y-8 pb-32 sm:pb-0">
-      {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
-      <header className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <h1 className="text-title font-bold text-ink">
+    <Stagger name="home" className="mx-auto w-full max-w-[1080px] space-y-8 pb-32 sm:pb-0">
+      {/* ── الهيرو: أول حاجة المستخدم بيشوفها، وبتوقيع كل اتجاه ─────── */}
+      <section className="dir-hero">
+        <div className="dir-hero-main">
+          <h1>
             {greeting}
             {studentFirstName ? `، ${studentFirstName}` : ''}
           </h1>
-          <p className="mt-0.5 text-body-sm text-muted-ink">{todayLabel}</p>
-          {progressLine && (
-            <p className="mt-1 text-micro font-medium text-muted-ink">{progressLine}</p>
-          )}
+          <p className="dir-date">{todayLabel}</p>
+          {progressLine && <p className="dir-hero-sub">{progressLine}</p>}
+          <div className="dir-hero-foot">
+            {nextExam ? (
+              <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
+                {nextExam.n === 0 ? 'امتحان النهاردة' : `فاضل ${nextExam.n} يوم`}
+                <span className="opacity-70">· {nextExam.name}</span>
+              </span>
+            ) : (
+              <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
+                مفيش امتحان مسجّل
+              </span>
+            )}
+          </div>
         </div>
-      </header>
+
+        <div className="dir-hero-side">
+          <span className="dir-mark" aria-hidden="true" />
+          <div className="dir-count">
+            <span className="dir-count-n tnum">{plan.items.length || 0}</span>
+            <span className="dir-count-l">
+              {plan.items.length ? 'حصة النهاردة' : 'مفيش حصص النهاردة'}
+            </span>
+            {plan.items[0] && <span className="dir-count-t tnum" dir="ltr">{plan.items[0].time}</span>}
+          </div>
+        </div>
+      </section>
 
       {/* ── أول فتح: سطر إرشاد بدل صفحة فاضية ─────────────────── */}
       {showHint && (
