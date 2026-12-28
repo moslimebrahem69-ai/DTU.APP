@@ -1,232 +1,10 @@
-/* ═══════════════════════════════════════════════════════════════════════
-   ثلاثة اتجاهات بصرية — مقترحات للمراجعة، مش منشورة.
-   كل اتجاه بيغيّر: نظام اللون (فاتح + غامق)، عنصر التوقيع، معالجة الكروت
-   والأيقونات، والخط والتدرج الطباعي. مفيش صور ولا خطوط ويب: كله CSS.
-   التبديل: ?dir=a|b|c  (والتيم من dtu-theme زي ما هو).
-   ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── أ) «قوس» ──────────────────────────────────────────────────────────
-   رملي دافي، أخضر حبر، والقوس هو التوقيع: حواف علوية مدوّرة زي عقد باب.
-   فخامة هادية، ورقية، مش لامعة. */
-[data-direction='a'] {
-  --ink: #14231E;
-  --ink-2: #3B4C45;
-  --muted-ink: #78857E;
-  --hairline: #E3DACA;
-  --canvas: #F7F2E8;
-  --brand: #0E4B3F;
-  --brand-ink: #FFFCF4;
-  --accent-tint: #EDF2EC;
-  --accent-hair: #D3E1D7;
-  --track: #EFE6D6;
-
-  --background: 38 43% 94%;
-  --foreground: 160 27% 11%;
-  --card: 40 50% 98%;
-  --card-foreground: 160 27% 11%;
-  --popover: 40 50% 98%;
-  --popover-foreground: 160 27% 11%;
-  --primary: 162 69% 17%;
-  --primary-foreground: 40 50% 98%;
-  --secondary: 38 30% 91%;
-  --secondary-foreground: 160 27% 11%;
-  --muted: 38 30% 91%;
-  --muted-foreground: 155 8% 50%;
-  --accent: 140 20% 92%;
-  --accent-foreground: 160 27% 11%;
-  --border: 38 30% 85%;
-  --input: 38 30% 85%;
-  --ring: 162 69% 17%;
-
-  --dir-font: 'Noto Kufi Arabic', 'Cairo', 'Segoe UI', system-ui, sans-serif;
-  --dir-radius: 1.5rem;
-  --dir-arch: 999px;
-}
-[data-direction='a'][data-theme='dark'] {
-  --ink: #F4EFE4;
-  --ink-2: #C6CCC7;
-  --muted-ink: #8C968F;
-  --hairline: #24312B;
-  --canvas: #0B1411;
-  --brand: #7EDCB8;
-  --brand-ink: #06110D;
-  --accent-tint: #14231D;
-  --accent-hair: #234034;
-  --track: #16211C;
-
-  --background: 160 30% 6%;
-  --foreground: 40 40% 94%;
-  --card: 160 24% 9%;
-  --card-foreground: 40 40% 94%;
-  --popover: 160 24% 9%;
-  --popover-foreground: 40 40% 94%;
-  --primary: 158 57% 68%;
-  --primary-foreground: 160 30% 6%;
-  --secondary: 160 16% 14%;
-  --secondary-foreground: 40 40% 94%;
-  --muted: 160 16% 14%;
-  --muted-foreground: 150 8% 58%;
-  --accent: 160 20% 15%;
-  --accent-foreground: 40 40% 94%;
-  --border: 160 16% 18%;
-  --input: 160 16% 18%;
-  --ring: 158 57% 68%;
-}
-
-/* ── ب) «مخطط» ─────────────────────────────────────────────────────────
-   أزرق هندسي على ورق أبيض، شبكة خفيفة في الخلفية، وعلامات زوايا على
-   الكروت. توقيعه: الشبكة والزوايا — إحساس ورقة رسم هندسي. */
-[data-direction='b'] {
-  --ink: #0A1024;
-  --ink-2: #3A4460;
-  --muted-ink: #737E99;
-  --hairline: #DFE3EE;
-  --canvas: #F4F6FB;
-  --brand: #1B3DF5;
-  --brand-ink: #FFFFFF;
-  --accent-tint: #E8ECFF;
-  --accent-hair: #C9D2FF;
-  --track: #E9ECF4;
-
-  --background: 222 40% 97%;
-  --foreground: 228 55% 9%;
-  --card: 0 0% 100%;
-  --card-foreground: 228 55% 9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 228 55% 9%;
-  --primary: 232 91% 53%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 224 35% 95%;
-  --secondary-foreground: 228 55% 9%;
-  --muted: 224 35% 95%;
-  --muted-foreground: 224 20% 52%;
-  --accent: 228 100% 96%;
-  --accent-foreground: 228 55% 9%;
-  --border: 224 32% 90%;
-  --input: 224 32% 90%;
-  --ring: 232 91% 53%;
-
-  --dir-font: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
-  --dir-mono: ui-monospace, 'SF Mono', 'Roboto Mono', monospace;
-  --dir-radius: 0.5rem;
-}
-[data-direction='b'][data-theme='dark'] {
-  --ink: #EEF1FA;
-  --ink-2: #B9C1D8;
-  --muted-ink: #7C87A3;
-  --hairline: #1E2540;
-  --canvas: #070B18;
-  --brand: #7C93FF;
-  --brand-ink: #05091A;
-  --accent-tint: #121A33;
-  --accent-hair: #23305A;
-  --track: #141B31;
-
-  --background: 228 55% 5%;
-  --foreground: 224 45% 96%;
-  --card: 228 45% 8%;
-  --card-foreground: 224 45% 96%;
-  --popover: 228 45% 8%;
-  --popover-foreground: 224 45% 96%;
-  --primary: 228 100% 74%;
-  --primary-foreground: 228 55% 5%;
-  --secondary: 228 30% 14%;
-  --secondary-foreground: 224 45% 96%;
-  --muted: 228 30% 14%;
-  --muted-foreground: 224 20% 60%;
-  --accent: 228 40% 16%;
-  --accent-foreground: 224 45% 96%;
-  --border: 228 30% 18%;
-  --input: 228 30% 18%;
-  --ring: 228 100% 74%;
-}
-
-/* ── ج) «نيون» ─────────────────────────────────────────────────────────
-   أسود حبر + ليموني حاد. توقيعه: حد متدرج بيتوهج حوالين الكروت والأرقام
-   الكبيرة. جريء، ليلي، طاقة عالية. */
-[data-direction='c'] {
-  --ink: #0D0D0F;
-  --ink-2: #41434B;
-  --muted-ink: #7C7F8A;
-  --hairline: #E4E4E9;
-  --canvas: #F6F6F8;
-  --brand: #101014;
-  --brand-ink: #F4FF7A;
-  --accent-tint: #F1F5DA;
-  --accent-hair: #E0E8B0;
-  --track: #EBEBEF;
-
-  --background: 240 9% 97%;
-  --foreground: 240 8% 5%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 8% 5%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 8% 5%;
-  --primary: 240 8% 7%;
-  --primary-foreground: 68 100% 74%;
-  --secondary: 240 6% 94%;
-  --secondary-foreground: 240 8% 5%;
-  --muted: 240 6% 94%;
-  --muted-foreground: 240 5% 48%;
-  --accent: 68 70% 92%;
-  --accent-foreground: 240 8% 5%;
-  --border: 240 6% 89%;
-  --input: 240 6% 89%;
-  --ring: 240 8% 7%;
-
-  --dir-font: 'Noto Kufi Arabic', system-ui, sans-serif;
-  --dir-radius: 1.25rem;
-  --dir-lime: #D9F94A;
-}
-[data-direction='c'][data-theme='dark'] {
-  --ink: #F5F5F7;
-  --ink-2: #B6B8C2;
-  --muted-ink: #7E8290;
-  --hairline: #232329;
-  --canvas: #08080A;
-  --brand: #D9F94A;
-  --brand-ink: #0A0A0C;
-  --accent-tint: #1B1F10;
-  --accent-hair: #39421D;
-  --track: #17171C;
-
-  --background: 240 8% 4%;
-  --foreground: 240 9% 96%;
-  --card: 240 7% 7%;
-  --card-foreground: 240 9% 96%;
-  --popover: 240 7% 7%;
-  --popover-foreground: 240 9% 96%;
-  --primary: 68 93% 63%;
-  --primary-foreground: 240 8% 5%;
-  --secondary: 240 6% 13%;
-  --secondary-foreground: 240 9% 96%;
-  --muted: 240 6% 13%;
-  --muted-foreground: 240 5% 58%;
-  --accent: 68 40% 16%;
-  --accent-foreground: 240 9% 96%;
-  --border: 240 6% 17%;
-  --input: 240 6% 17%;
-  --ring: 68 93% 63%;
-}
 
 /* ── الخط: كل اتجاه بستاك مختلف من خطوط النظام (مفيش تحميل) ─────────── */
 [data-direction] body,
 [data-direction] button,
 [data-direction] input {
   font-family: var(--dir-font, system-ui, sans-serif);
-}
-[data-direction='b'] .dir-eyebrow,
-[data-direction='b'] .dock-tile span,
-[data-direction='b'] .text-micro {
-  font-family: var(--dir-mono);
-  letter-spacing: 0.02em;
-}
-[data-direction='a'] .text-title {
-  letter-spacing: -0.01em;
-}
-[data-direction='c'] .text-title {
-  letter-spacing: -0.03em;
-  font-weight: 900;
 }
 
 /* ── الهيرو: التوقيع البصري لكل اتجاه ───────────────────────────────── */
@@ -257,153 +35,6 @@
   flex-wrap: wrap;
 }
 
-/* أ) قوس: قمة مدوّرة، ورقة دافية، خط رفيع ذهبي */
-[data-direction='a'] .dir-hero {
-  background:
-    radial-gradient(120% 90% at 100% 0%, #E9DFC9 0%, transparent 60%),
-    linear-gradient(180deg, #FBF6EC 0%, #F3EADA 100%);
-  border: 1px solid #E1D5C0;
-  border-radius: 999px 999px var(--dir-radius) var(--dir-radius);
-  padding-top: 1.6rem;
-  color: #14231E;
-  box-shadow: 0 1px 0 #fff inset, 0 10px 24px -18px rgba(20, 35, 30, 0.5);
-}
-[data-direction='a'][data-theme='dark'] .dir-hero {
-  background:
-    radial-gradient(120% 90% at 100% 0%, #1C332A 0%, transparent 60%),
-    linear-gradient(180deg, #0F1C17 0%, #0A1310 100%);
-  border-color: #23352C;
-  color: #F4EFE4;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-}
-[data-direction='a'] .dir-hero::after {
-  content: '';
-  position: absolute;
-  inset-inline: 22%;
-  top: 0.55rem;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #C8A96A, transparent);
-  opacity: 0.7;
-}
-[data-direction='a'] .dir-hero-mark {
-  display: none;
-}
-
-/* ب) مخطط: شبكة هندسية + علامات زوايا + شريط قياس */
-[data-direction='b'] .dir-hero {
-  background-color: #fff;
-  background-image:
-    linear-gradient(to right, rgba(27, 61, 245, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(27, 61, 245, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  border: 1px solid #D7DDF3;
-  border-radius: 0.6rem;
-  color: #0A1024;
-}
-[data-direction='b'][data-theme='dark'] .dir-hero {
-  background-color: #0B1226;
-  background-image:
-    linear-gradient(to right, rgba(124, 147, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(124, 147, 255, 0.1) 1px, transparent 1px);
-  border-color: #1E2748;
-  color: #EEF1FA;
-}
-[data-direction='b'] .dir-hero::before,
-[data-direction='b'] .dir-hero::after {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--brand);
-}
-[data-direction='b'] .dir-hero::before {
-  top: 6px;
-  inset-inline-start: 6px;
-  border-right: 0;
-  border-bottom: 0;
-}
-[data-direction='b'] .dir-hero::after {
-  bottom: 6px;
-  inset-inline-end: 6px;
-  border-left: 0;
-  border-top: 0;
-}
-[data-direction='b'] .dir-hero h1 {
-  font-family: var(--dir-mono);
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-}
-
-/* ج) نيون: حد متدرج بيتوهج، رقم كبير، أسود وليموني */
-[data-direction='c'] .dir-hero {
-  background: #0A0A0C;
-  color: #F5F5F7;
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  box-shadow: 0 0 0 1px rgba(217, 249, 74, 0.35), 0 18px 40px -26px rgba(217, 249, 74, 0.55);
-  border-radius: var(--dir-radius);
-}
-[data-direction='c'][data-theme='light'] .dir-hero {
-  background: #0A0A0C;
-}
-[data-direction='c'] .dir-hero h1 {
-  color: #FFFFFF;
-}
-[data-direction='c'] .dir-hero .dir-date {
-  color: #C9CDD4;
-}
-[data-direction='c'] .dir-hero::before {
-  content: '';
-  position: absolute;
-  inset: -40% -10% auto auto;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(217, 249, 74, 0.35), transparent 65%);
-  filter: blur(6px);
-  z-index: -1;
-}
-[data-direction='c'] .dir-hero .dir-badge {
-  background: var(--dir-lime);
-  color: #0A0A0C;
-  font-weight: 800;
-}
-
-/* ── الكروت: كل اتجاه بمعالجة مختلفة ────────────────────────────────── */
-[data-direction='a'] .rounded-2xl.bg-card,
-[data-direction='a'] section.rounded-2xl {
-  border-color: #E3DACA;
-  border-radius: 1.35rem;
-  box-shadow: 0 1px 0 #fff inset, 0 8px 20px -18px rgba(20, 35, 30, 0.45);
-}
-[data-direction='a'][data-theme='dark'] .rounded-2xl.bg-card,
-[data-direction='a'][data-theme='dark'] section.rounded-2xl {
-  border-color: #23352C;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-}
-
-[data-direction='b'] .rounded-2xl.bg-card,
-[data-direction='b'] section.rounded-2xl {
-  border-radius: 0.6rem;
-  border-color: #D7DDF3;
-  box-shadow: 0 1px 2px rgba(10, 16, 36, 0.04);
-}
-[data-direction='b'][data-theme='dark'] .rounded-2xl.bg-card,
-[data-direction='b'][data-theme='dark'] section.rounded-2xl {
-  border-color: #1E2748;
-}
-
-[data-direction='c'] .rounded-2xl.bg-card,
-[data-direction='c'] section.rounded-2xl {
-  border-radius: var(--dir-radius);
-  border-color: #E6E6EC;
-  box-shadow: 0 1px 0 #fff inset, 0 10px 24px -22px rgba(0, 0, 0, 0.6);
-}
-[data-direction='c'][data-theme='dark'] .rounded-2xl.bg-card,
-[data-direction='c'][data-theme='dark'] section.rounded-2xl {
-  border-color: #26262E;
-  box-shadow: 0 0 0 1px rgba(217, 249, 74, 0.06), 0 10px 26px -24px rgba(217, 249, 74, 0.5);
-}
-
 /* ── الأيقونات: معالجة موحّدة لكل اتجاه بدل أيقونة خط عادية ─────────── */
 .dock-tile > svg {
   box-sizing: content-box;
@@ -413,73 +44,6 @@
   transform: scale(0.94);
 }
 
-/* أ) قوس: شريحة بشكل قوس */
-[data-direction='a'] .dock-tile > svg {
-  width: 20px;
-  height: 20px;
-  padding: 9px 11px 7px;
-  background: #EDF2EC;
-  color: #0E4B3F;
-  border: 1px solid #D3E1D7;
-  border-radius: 999px 999px 14px 14px;
-}
-[data-direction='a'][data-theme='dark'] .dock-tile > svg {
-  background: #14231D;
-  color: #7EDCB8;
-  border-color: #234034;
-}
-
-/* ب) مخطط: مربع تقني بحد وعلامة زاوية */
-[data-direction='b'] .dock-tile > svg {
-  width: 20px;
-  height: 20px;
-  padding: 8px;
-  background: #F2F5FF;
-  color: #1B3DF5;
-  border: 1.5px solid #C9D2FF;
-  border-radius: 4px;
-  stroke-width: 2.2;
-}
-[data-direction='b'][data-theme='dark'] .dock-tile > svg {
-  background: #101A38;
-  color: #7C93FF;
-  border-color: #23305A;
-}
-
-/* ج) نيون: مربع متدرج بيتوهج */
-[data-direction='c'] .dock-tile > svg {
-  width: 20px;
-  height: 20px;
-  padding: 9px;
-  background: #101014;
-  color: #D9F94A;
-  border: 1px solid #26262E;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px -10px rgba(217, 249, 74, 0.8);
-}
-[data-direction='c'][data-theme='dark'] .dock-tile > svg {
-  background: #14140F;
-  color: #D9F94A;
-  border-color: #2E3318;
-}
-[data-direction='c'][data-theme='light'] .dock-tile > svg {
-  background: #F1F5DA;
-  color: #101014;
-  border-color: #E0E8B0;
-}
-
-/* ── أزرار البراند: كل اتجاه بحسّه ──────────────────────────────────── */
-[data-direction='a'] .bg-brand {
-  border-radius: 999px;
-}
-[data-direction='b'] .bg-brand {
-  border-radius: 4px;
-}
-[data-direction='c'] .bg-brand {
-  border-radius: 14px;
-  font-weight: 800;
-}
-
 /* ── علامة التوقيع في الهيرو ─────────────────────────────────────────── */
 .dir-mark {
   display: block;
@@ -487,37 +51,6 @@
   width: 46px;
   height: 46px;
   opacity: 0.9;
-}
-/* أ) قوس صغير: عقد باب */
-[data-direction='a'] .dir-mark {
-  border: 1.5px solid #C8A96A;
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  position: relative;
-}
-[data-direction='a'] .dir-mark::after {
-  content: '';
-  position: absolute;
-  inset-inline: 30%;
-  bottom: 0;
-  height: 1.5px;
-  background: #C8A96A;
-}
-/* ب) علامة تصويب هندسية */
-[data-direction='b'] .dir-mark {
-  background:
-    linear-gradient(var(--brand), var(--brand)) center/1.5px 100% no-repeat,
-    linear-gradient(var(--brand), var(--brand)) center/100% 1.5px no-repeat;
-  border: 1.5px solid var(--brand);
-  border-radius: 50%;
-  opacity: 0.5;
-}
-/* ج) شبكة نقط ليموني */
-[data-direction='c'] .dir-mark {
-  background-image: radial-gradient(var(--dir-lime) 1.6px, transparent 1.7px);
-  background-size: 11px 11px;
-  border-radius: 10px;
-  opacity: 0.85;
 }
 
 /* ── الهيرو: عمودين على الديسكتوب، عمود واحد على الموبايل ───────────── */
@@ -567,21 +100,12 @@
   font-weight: 800;
   opacity: 0.85;
 }
-[data-direction='a'] .dir-count-n { font-size: 3rem; color: #0E4B3F; }
-[data-direction='a'][data-theme='dark'] .dir-count-n { color: #7EDCB8; }
-[data-direction='b'] .dir-count-n { font-family: var(--dir-mono); font-size: 2.8rem; color: #1B3DF5; }
-[data-direction='b'][data-theme='dark'] .dir-count-n { color: #7C93FF; }
-[data-direction='c'] .dir-count-n { font-size: 3.2rem; color: var(--dir-lime); }
-[data-direction='c'][data-theme='light'] .dir-count-n { color: #101014; }
 
 /* ── صقل: أيقونات أكبر، عناوين بتوقيع، وترتيب الهيرو ─────────────────── */
 .dock-tile > svg {
   width: 24px !important;
   height: 24px !important;
 }
-[data-direction='a'] .dock-tile > svg { padding: 11px 13px 9px !important; }
-[data-direction='b'] .dock-tile > svg { padding: 10px !important; }
-[data-direction='c'] .dock-tile > svg { padding: 11px !important; }
 @media (min-width: 1024px) {
   .dock-tile { padding-top: 1.15rem !important; padding-bottom: 1.15rem !important; }
   .dir-hero h1 { font-size: 1.85rem; }
@@ -589,59 +113,15 @@
 .dir-hero-side { flex-direction: column; gap: 0.55rem; }
 .dir-mark { width: 58px; height: 58px; }
 
-/* عنوان القسم: توقيع صغير قبل النص */
-[data-direction='a'] h2.text-micro::before,
-[data-direction='b'] h2.text-micro::before,
-[data-direction='c'] h2.text-micro::before {
-  content: '';
-  display: inline-block;
-  margin-inline-end: 0.45rem;
-  vertical-align: middle;
-}
-[data-direction='a'] h2.text-micro::before {
-  width: 14px;
-  height: 1.5px;
-  background: #C8A96A;
-}
-[data-direction='b'] h2.text-micro::before {
-  width: 7px;
-  height: 7px;
-  border: 1.5px solid var(--brand);
-  transform: rotate(45deg);
-}
-[data-direction='c'] h2.text-micro::before {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--dir-lime);
-}
-/* ب: المونو للأرقام واللاتيني بس، مش للنص العربي.
-   المونو مش بيشكّل الحروف العربية (الماتريال بتطلع «الما تريل»)، فكل نص
-   عربي — حتى عناوين شبكة الأدوات — بيرجع لخط عربي سليم. */
-[data-direction='b'] .text-micro,
-[data-direction='b'] .dock-tile span,
-[data-direction='b'] .dir-counter span { font-family: var(--dir-font); letter-spacing: 0; }
-[data-direction='b'] .tnum,
-[data-direction='b'] .dir-count-n,
-[data-direction='b'] .dir-count-t { font-family: var(--dir-mono); font-variant-numeric: tabular-nums; }
-[data-direction='b'] .dir-hero h1 { font-family: var(--dir-font); }
-
 /* ── إصلاح الموبايل: القوس على الديسكتوب بس، وعلى الموبايل حواف عادية ── */
 @media (max-width: 1023px) {
-  [data-direction='a'] .dir-hero {
-    border-radius: var(--dir-radius) !important;
-    padding: 1.1rem 1.15rem 1.15rem !important;
-  }
-  [data-direction='a'] .dir-hero::after {
-    inset-inline: 18% !important;
-    top: 0 !important;
-    height: 2px !important;
-  }
+
+
   .dir-hero h1 { font-size: 1.3rem !important; }
   .dir-hero { padding: 1rem 1.05rem 1.1rem !important; }
 }
 @media (min-width: 1024px) {
-  [data-direction='a'] .dir-hero { padding-inline: 3.2rem !important; }
+
 }
 
 /* ── عدّاد «أقرب امتحان»: بلوك مستقل فمفيش تصادم مع العنوان أو التاريخ ── */
@@ -651,12 +131,6 @@
   border-radius: calc(var(--dir-radius, 1rem) * 0.5);
   background: var(--accent-tint);
 }
-[data-direction='a'] .dir-counter { border: 1px solid #E7DCC4; background: #F7F2E8; }
-[data-direction='a'][data-theme='dark'] .dir-counter { border-color: #26332C; background: #0F1A15; }
-[data-direction='b'] .dir-counter { border: 1px solid var(--accent-hair); background: #FFFFFF; }
-[data-direction='b'][data-theme='dark'] .dir-counter { background: #0C1226; }
-[data-direction='c'] .dir-counter { border: 1px solid #E3E3EA; background: #F2F2F6; }
-[data-direction='c'][data-theme='dark'] .dir-counter { border-color: #2A2A30; background: #111114; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    د) «مدار» — كحلي فخم + ذهبي واحد، والهوية من شكل الأيقونة نفسها:
@@ -870,7 +344,4 @@
 [data-direction][data-theme='dark'] .dock-tile {
   --dock-surface: hsl(var(--card));
 }
-[data-direction='a'][data-theme='dark'] .dock-tile:hover { --dock-surface: #172A23; }
-[data-direction='b'][data-theme='dark'] .dock-tile:hover { --dock-surface: #0D1530; }
-[data-direction='c'][data-theme='dark'] .dock-tile:hover { --dock-surface: #17171C; }
 [data-direction='d'][data-theme='dark'] .dock-tile:hover { --dock-surface: #12224A; }

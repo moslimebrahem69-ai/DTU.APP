@@ -17,6 +17,9 @@ export interface FinalExam {
   /** الفرقة والقسم اللي الامتحان بتاعهم — الرئيسية بتعرض بس امتحانات الطالب. */
   yearId?: string;
   deptId?: string;
+  /** معرّف المادة في collegeData. الربط بالاسم بيتكسر (النيومانيك/النيوماتيك)،
+      فالمعرّف هو اللي بيوصل كارت الامتحان بمواد المادة نفسها. */
+  courseId?: string;
 }
 
 const FINAL_TIME = { start: '10:00', end: '15:00', halls: '3–6' } as const;
@@ -24,6 +27,7 @@ const FINAL_TIME = { start: '10:00', end: '15:00', halls: '3–6' } as const;
 export const FINALS_PLAN: FinalExam[] = [
   {
     id: 'plc-final',
+    courseId: 'plc',
     course: 'PLC — التحكم المنطقي المبرمج',
     date: '2026-12-30',
     ...FINAL_TIME,
@@ -33,6 +37,7 @@ export const FINALS_PLAN: FinalExam[] = [
   },
   {
     id: 'pneumatics-final',
+    courseId: 'pneumatics-hydraulics',
     course: 'تطبيقات النيومانيك والهيدروليك',
     date: '2027-01-03',
     ...FINAL_TIME,
@@ -42,6 +47,7 @@ export const FINALS_PLAN: FinalExam[] = [
   },
   {
     id: 'pc-control-final',
+    courseId: 'pc-control-basics',
     course: 'أساسيات التحكم بالحاسبات (PC)',
     date: '2027-01-06',
     ...FINAL_TIME,
@@ -51,6 +57,7 @@ export const FINALS_PLAN: FinalExam[] = [
   },
   {
     id: 'material-selection-final',
+    courseId: 'material-selection',
     course: 'إختيار المواد',
     date: '2027-01-10',
     ...FINAL_TIME,
@@ -60,6 +67,7 @@ export const FINALS_PLAN: FinalExam[] = [
   },
   {
     id: 'mechatronics-programming-final',
+    courseId: 'matlab-mechatronics',
     course: 'برمجة لتطبيقات الميكاترونيكس (Matlab)',
     date: '2027-01-13',
     ...FINAL_TIME,

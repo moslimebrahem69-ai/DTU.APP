@@ -20,6 +20,36 @@ import { playLine, stopLine, type LineHandle } from '../../lib/hinkishVoice';
    - reduced motion: ما بيظهرش أصلاً. موبايل ضعيف: وضع واحد ثابت ونص.
    - الصور بتتحمّل بعد أول رسم، ومفيش حاجة على المسار الحرج. */
 
+/* كل مستطيلات النص الظاهرة في الصفحة، من غير اللي جوه البابل نفسه.
+   Range.getBoundingClientRect بيدي مكان النص الحقيقي — أدق من قياس العنصر
+   اللي حواليه، ومابيتأثرش بالحشو ولا بالمساحات الفاضية. */
+function textRectsUnder(rect: DOMRect, self?: Element | null): boolean {
+  if (typeof document === 'undefined') return false;
+  const root = document.querySelector('main') ?? document.body;
+  if (!root) return false;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let node: Node | null = walker.nextNode();
+  let guard = 0;
+  while (node && guard < 3000) {
+    guard += 1;
+    const raw = node.textContent;
+    if (raw && raw.trim() && !(self && self.contains(node))) {
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (
+        r.width > 1 && r.height > 1 &&
+        r.right > rect.left + 2 && r.left < rect.right - 2 &&
+        r.bottom > rect.top + 2 && r.top < rect.bottom - 2
+      ) {
+        return true;
+      }
+    }
+    node = walker.nextNode();
+  }
+  return false;
+}
+
 type Angle = 'front' | 'q34' | 'side' | 'back';
 type Special = 'wave' | 'point' | 'shrug' | 'celebrate' | 'sleep' | 'held' | 'peek';
 type Pose =
@@ -197,6 +227,11 @@ export function Hinkish() {
   const [offerFeedback, setOfferFeedback] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [bubbleShift, setBubbleShift] = useState(0);
+  /* البابل بيتخفي لما يبقى فوقه كلام مكتوب: كارت شفاف فوق نص = النص بيتغطى،
+     وده مش مقبول في أي مكان في الصفحة. بنقيس مكانه كل مرة يتغيّر ونقارنه
+     بمستطيلات النص الحقيقية اللي تحته. */
+  const [overText, setOverText] = useState(false);
+  const overKey = useRef('');
   const [tilt, setTilt] = useState(0);
   /* الصوت: 'off' ساكت، 'speaking' بيتكلم، 'listening' بيسمع، 'thinking' بيستنى الرد */
   const [voice, setVoice] = useState<'off' | 'speaking' | 'listening' | 'thinking'>('off');
@@ -277,12 +312,21 @@ export function Hinkish() {
     const maxX = Math.max(minX, vw - w - 8);
     const minY = HEADER_H + 6;
     const maxY = Math.max(minY, vh - NAV_H - h - 10);
-    for (let i = 0; i < 8; i += 1) {
+    /* مش واقف على كلام: النقطة اللي جسمه هيغطي فيها نص بنرفضها ونجرب غيرها،
+       فما ينتهيش بيه الأمر واقف فوق سطر أو عنوان. */
+    /* المساحة المحجوزة بتشمل البابل اللي فوق دماغه، مش جسمه بس. */
+    const free = (x: number, y: number) => !textRectsUnder(new DOMRect(x - 12, y - 52, w + 24, h + 52));
+    for (let i = 0; i < 14; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const dist = legMax * (0.45 + Math.random() * 0.55);
       const x = from.x + Math.cos(angle) * dist;
       const y = from.y + Math.sin(angle) * dist * 0.7;
-      if (x >= minX && x <= maxX && y >= minY && y <= maxY) return { x, y };
+      if (x >= minX && x <= maxX && y >= minY && y <= maxY && free(x, y)) return { x, y };
+    }
+    for (let i = 0; i < 6; i += 1) {
+      const x = minX + Math.random() * (maxX - minX);
+      const y = minY + Math.random() * (maxY - minY);
+      if (free(x, y)) return { x, y };
     }
     return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
   }, []);
@@ -688,7 +732,16 @@ export function Hinkish() {
     const center = pos.x + size.current.w / 2;
     const want = Math.min(Math.max(8, center - bw / 2), Math.max(8, window.innerWidth - bw - 8));
     setBubbleShift(want - (center - bw / 2));
-  }, [text, pos.x, tailDown, visible]);
+
+    /* فوق كلام مكتوب؟ البابل بيتشال بدل ما يغطيه. بنقيس بس لما مكانه
+       أو مقاسه يتغيّر فعلاً، عشان الكتابة حرف حرف ماتعملش مسح للصفحة كلها. */
+    const r = el.getBoundingClientRect();
+    const key = `${Math.round(r.left)}:${Math.round(r.top)}:${Math.round(r.width)}:${Math.round(r.height)}`;
+    if (key !== overKey.current) {
+      overKey.current = key;
+      setOverText(r.width > 1 ? textRectsUnder(r, el) : false);
+    }
+  }, [text, pos.x, pos.y, tailDown, visible]);
 
   /* وهو في الإيد: بيتعلّق من نقطة الإمساك، ويتمايل مع سرعة السحب،
      ويهدى لما السحب يقف. مفيش تبديل بوزات سريع زي الأول. */
@@ -967,7 +1020,7 @@ export function Hinkish() {
           <div
             ref={bubbleRef}
             dir="rtl"
-            className={`absolute left-1/2 z-10 w-max max-w-[150px] rounded-xl border border-hair bg-card px-2 py-1.5 text-center text-[11px] font-semibold leading-snug text-ink shadow-sm sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px] ${
+            className={`absolute left-1/2 z-10 w-max max-w-[150px] rounded-xl border border-hair bg-card px-2 py-1.5 text-center text-[11px] font-semibold leading-snug text-ink shadow-sm sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px] ${overText ? 'invisible' : ''} ${
               tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
             style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}

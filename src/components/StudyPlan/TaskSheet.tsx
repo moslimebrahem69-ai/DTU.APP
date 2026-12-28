@@ -55,7 +55,7 @@ export function TaskSheet({ date, task, subjects, onSave, onDelete, onClose }: T
   const chip = (active: boolean) =>
     `h-8 shrink-0 rounded-lg border px-2.5 text-label font-semibold transition-colors cursor-pointer ${
       active
-      ? 'border-brand bg-brand text-white dark:text-[#14121F]'
+      ? 'border-brand bg-brand text-white dark:text-brand-ink'
       : 'border-hair bg-background text-sub'
     }`;
 
@@ -187,7 +187,7 @@ export function TaskSheet({ date, task, subjects, onSave, onDelete, onClose }: T
             <button
               type="submit"
               disabled={!title.trim()}
-              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-body font-semibold text-white disabled:opacity-40 dark:text-[#14121F] cursor-pointer"
+              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-body font-semibold text-white disabled:opacity-40 dark:text-brand-ink cursor-pointer"
             >
               <Check className="h-4 w-4" />
               {task ? 'حفظ التعديل' : 'أضف المهمة'}

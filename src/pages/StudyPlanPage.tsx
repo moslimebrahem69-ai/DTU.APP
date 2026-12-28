@@ -51,10 +51,10 @@ import {
 type Tab = 'day' | 'week' | 'progress';
 
 /** في الوضع الليلي البراند فاتح، فالنص اللي فوقه بيبقى غامق زي --brand-ink. */
-const ON_BRAND = 'text-white dark:text-[#14121F]';
-const ON_BRAND_SOFT = 'text-white/80 dark:text-[#14121F]/70';
-const DOT_ON_BRAND = 'bg-white dark:bg-[#14121F]';
-const DOT_ON_BRAND_SOFT = 'bg-white/40 dark:bg-[#14121F]/40';
+const ON_BRAND = 'text-white dark:text-brand-ink';
+const ON_BRAND_SOFT = 'text-white/80 dark:text-brand-ink/70';
+const DOT_ON_BRAND = 'bg-white dark:bg-brand-ink';
+const DOT_ON_BRAND_SOFT = 'bg-white/40 dark:bg-brand-ink/40';
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'day', label: 'النهاردة' },

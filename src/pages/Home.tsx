@@ -26,7 +26,7 @@ import { todayFocusMinutes } from '../lib/focusLog';
 import { allSubjectsFor } from '../lib/subjectScope';
 import { useOpenedSubjects } from '../lib/subjectProgress';
 import { Stagger } from '../components/Common/Stagger';
-import { CountUp } from '../components/Common/CountUp';
+
 
 interface HomeTool {
   id: string;
@@ -46,6 +46,15 @@ const tools: HomeTool[] = [
   { id: 'projects', title: 'مشروعي', icon: FolderKanban, route: '/projects' },
   { id: 'directory', title: 'الدليل', icon: Store, route: '/directory' },
 ];
+
+/* أنواع مواد المادة بلغة الطالب، للشرايب اللي على كارت الامتحان. */
+const MATERIAL_LABEL: Record<string, string> = {
+  lectures: 'محاضرات',
+  sections: 'سكاشن',
+  sheets: 'شيتات',
+  exams: 'امتحانات سابقة',
+  notes: 'ملخصات',
+};
 
 const DAY_LABEL: Record<string, string> = {
   Monday: 'الأثنين',
@@ -168,6 +177,8 @@ export function Home() {
       name: e.course,
       date: e.date,
       hall: e.hall,
+      halls: e.halls,
+      courseId: e.courseId,
       route: e.route,
       n: daysLeft(e.date, today),
     }));
@@ -176,6 +187,8 @@ export function Home() {
       name: e.name,
       date: e.date,
       hall: undefined as string | undefined,
+      halls: undefined as string | undefined,
+      courseId: undefined as string | undefined,
       route: '/exams',
       n: daysLeft(e.date, today),
     }));
@@ -242,8 +255,35 @@ export function Home() {
       day: 'numeric',
       month: 'long',
     });
-    return nextExam.hall ? `${label} · ${nextExam.hall}` : label;
+    if (nextExam.hall) return `${label} · ${nextExam.hall}`;
+    /* أرقام القاعات عربية زي باقي أرقام الصفحة، مش 3-6 لاتينية في نص عربي. */
+    if (nextExam.halls) {
+      const ar = nextExam.halls.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+      return `${label} · قاعات ${ar}`;
+    }
+    return label;
   }, [nextExam]);
+
+  /* مواد المادة اللي عليها الامتحان — من الكتالوج المحقّق، مش من الاسم. */
+  const examCourse = useMemo(() => {
+    const id = nextExam?.courseId;
+    if (!id) return null;
+    return allSubjectsFor(profile?.yearId, profile?.deptId).find((course) => course.id === id) ?? null;
+  }, [nextExam?.courseId, profile?.yearId, profile?.deptId]);
+
+  const examMaterials = useMemo(() => {
+    if (!examCourse) return [];
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const mat of examCourse.materials) {
+      const label = MATERIAL_LABEL[mat.type];
+      if (!label || seen.has(label)) continue;
+      seen.add(label);
+      out.push(label);
+      if (out.length === 4) break;
+    }
+    return out;
+  }, [examCourse]);
 
   useEffect(() => {
     const onVisible = () => {
@@ -268,7 +308,7 @@ export function Home() {
           <div className="dir-hero-foot">
             {nextExam ? (
               <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
-                {nextExam.n === 0 ? 'امتحان النهاردة' : `فاضل ${nextExam.n} يوم`}
+                {nextExam.n === 0 ? 'امتحان النهاردة' : `فاضل ${nextExam.n.toLocaleString('ar-EG')} يوم`}
                 <span className="opacity-70">· {nextExam.name}</span>
               </span>
             ) : (
@@ -330,29 +370,37 @@ export function Home() {
         </div>
 
         {nextExam ? (
+          /* الكارت ده مش تكرار للبانر: البانر بيقول «فاضل كام يوم»، والكارت
+             بيقول المادة نفسها — ميعادها وقاعتها وموادها اللي تراجعها. */
           <button
             type="button"
-            onClick={() => navigate(nextExam.route || '/exams')}
-            className="mt-2 flex w-full items-center gap-3 text-start cursor-pointer"
+            onClick={() =>
+              examCourse ? navigate(`/college#course-${examCourse.id}`) : navigate(nextExam.route || '/exams')
+            }
+            className="mt-2 w-full text-start cursor-pointer"
           >
-            {nextExam.n === 0 ? (
-              <span className="dir-counter shrink-0 text-title font-bold leading-none text-brand">النهاردة</span>
-            ) : (
-              /* العدّاد في بلوك لوحده: الرقم فوقه «يوم» تحته، فمفيش سطر
-                 بيتزاحم معاه ولا عنوان طويل بيلمسه مهما طال. */
-              <span className="dir-counter flex shrink-0 flex-col items-center justify-center">
-                <CountUp value={nextExam.n} className="tnum text-[1.75rem] font-bold leading-none text-ink sm:text-[2.05rem]" />
-                <span className="mt-1 text-[10px] font-semibold leading-none text-sub">يوم</span>
+            <span className="flex items-start gap-2">
+              <span className="min-w-0 flex-1">
+                <span className="block line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</span>
+                <span className="mt-0.5 block text-body-sm text-muted-ink">{examDateLabel}</span>
+              </span>
+              <span className="hidden shrink-0 items-center gap-0.5 pt-0.5 text-micro font-semibold text-brand min-[360px]:flex">
+                {examCourse ? 'افتح المادة' : 'راجع'}
+                <ArrowLeft className="h-3 w-3" />
+              </span>
+            </span>
+            {examMaterials.length > 0 && (
+              <span className="mt-2 flex flex-wrap gap-1.5">
+                {examMaterials.map((label) => (
+                  <span
+                    key={label}
+                    className="rounded-full border border-hair bg-background px-2 py-0.5 text-[10px] font-semibold text-muted-ink"
+                  >
+                    {label}
+                  </span>
+                ))}
               </span>
             )}
-            <span className="min-w-0 flex-1">
-              <span className="block line-clamp-2 text-body font-bold leading-snug text-ink">{nextExam.name}</span>
-              <span className="mt-0.5 block text-body-sm text-muted-ink">{examDateLabel}</span>
-            </span>
-            <span className="hidden shrink-0 items-center gap-0.5 text-micro font-semibold text-brand min-[360px]:flex">
-              راجع
-              <ArrowLeft className="h-3 w-3" />
-            </span>
           </button>
         ) : (
           <div className="mt-2 flex items-center gap-3">
@@ -444,13 +492,15 @@ export function Home() {
           </button>
     </div>
 
-        <Stagger name="dock" className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-5">
+        {/* ٨ أدوات = شبكة متوازنة في الاتجاهين: ٤×٢ على الشاشة الكبيرة،
+            ٢×٤ على الموبايل. مفيش خانة فاضية في آخر صف. */}
+        <Stagger name="dock" className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {tools.map((tool) => (
             <button
               key={tool.id}
               type="button"
               onClick={() => navigate(tool.route)}
-              className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint lg:py-8 cursor-pointer"
+              className="dock-tile flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint lg:py-6 cursor-pointer"
             >
               <tool.icon className="h-[18px] w-[18px] text-brand" />
               <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">
@@ -458,15 +508,24 @@ export function Home() {
               </span>
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => navigate('/ai-tutor')}
-            className="dock-tile hanaksh-glow flex flex-col items-center justify-center gap-2 rounded-2xl bg-card px-1 py-4 active:bg-brand-tint lg:py-8 cursor-pointer"
-          >
-            <MessageSquare className="h-[18px] w-[18px] text-brand" />
-            <span className="w-full truncate text-center text-micro font-semibold leading-tight text-ink">اسأل حنكش</span>
-          </button>
         </Stagger>
+
+        {/* حنكش مش أداة من الأدوات: سطر كامل لوحده تحت الشبكة، فما بيكسرش
+            توازنها، وبياخد لون الثيم بدل البنفسجي اللي كان شارد عنها. */}
+        <button
+          type="button"
+          onClick={() => navigate('/ai-tutor')}
+          className="hanaksh-glow mt-2 flex w-full items-center gap-3 rounded-2xl bg-card px-3.5 py-3 text-start active:bg-brand-tint cursor-pointer"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-hair bg-background">
+            <MessageSquare className="h-4 w-4 text-brand" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-body-sm font-bold leading-tight text-ink">اسأل حنكش</span>
+            <span className="mt-0.5 block text-micro leading-tight text-muted-ink">سؤال في أي مادة، أو صورة من المحاضرة</span>
+          </span>
+          <ArrowLeft className="h-4 w-4 shrink-0 text-brand" />
+        </button>
       </section>
     </Stagger>
       <Hinkish />
