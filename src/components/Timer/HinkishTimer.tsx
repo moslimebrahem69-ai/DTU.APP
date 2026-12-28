@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { playLine } from '../../lib/hinkishVoice';
 
 /* ── حنكش على التايمر ──────────────────────────────────────────────────
    قعدة هادية في الشريط الفاضي تحت كارت المؤقت: مابيغطيش الأرقام ولا
@@ -59,6 +60,12 @@ export function HinkishTimer() {
   const say = useCallback((line: string, ms = 4200) => {
     setText(line);
     later(() => setText(''), ms);
+    /* بينطق بس لو الصوت اتفعّل من زرار حنكش في الرئيسية، وبس لو الجملة مسجّلة */
+    try {
+      if (localStorage.getItem('dtu-hinkish-voice') === '1') playLine(line);
+    } catch {
+      /* التخزين مقفول: نص وبس */
+    }
   }, [later]);
 
   /* الشريط الفاضي تحت الكارت: على الشمال أو اليمين، ومابيتحركش لأعلى منه */

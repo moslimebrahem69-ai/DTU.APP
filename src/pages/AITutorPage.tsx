@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check,
   Paperclip, FileText, X, RotateCcw, ChevronDown, Flag,
-  Mic, Square, Volume2
+  Mic, Square
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { reportWrongAnswer } from '../lib/analytics';
@@ -12,8 +12,8 @@ import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
 import { useTheme } from '../contexts/ThemeContext';
 import {
-  createRecognizer, speechRecognitionAvailable, speechSynthesisAvailable,
-  speak, stopSpeaking, type Recognizer, type SpeakHandle
+  createRecognizer, speechRecognitionAvailable,
+  type Recognizer
 } from '../lib/voice';
 
 interface Attachment {
@@ -122,13 +122,10 @@ export function AITutorPage() {
   const [voiceMode, setVoiceMode] = useState(false);
   const [voiceState, setVoiceState] = useState<'idle' | 'listening' | 'thinking' | 'speaking'>('idle');
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const recognizerRef = useRef<Recognizer | null>(null);
-  const speakRef = useRef<SpeakHandle | null>(null);
   const awaitingVoiceReply = useRef(false);
   const voiceModeRef = useRef(false);
   const sttAvailable = speechRecognitionAvailable();
-  const ttsAvailable = speechSynthesisAvailable();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -369,41 +366,17 @@ export function AITutorPage() {
 
   const startVoiceTurnRef = useRef<() => void>(() => {});
 
-  const speakMessage = useCallback((id: string, text: string, thenListen: boolean) => {
-    stopSpeaking();
-    setSpeakingId(id);
-    speakRef.current = speak(text, {
-      onStart: () => setVoiceState('speaking'),
-      onEnd: () => {
-        speakRef.current = null;
-        setSpeakingId(null);
-        setVoiceState('idle');
-        /* بنستنى شوية قبل ما نفتح المايك تاني: آخر صوت من السماعة ممكن
-           يتسجل على إنه كلام الطالب ويرجع يبعته تاني. */
-        if (thenListen && voiceModeRef.current) {
-          window.setTimeout(() => {
-            if (voiceModeRef.current) startVoiceTurnRef.current();
-          }, 700);
-        }
-      },
-      onError: (reason) => {
-        speakRef.current = null;
-        setSpeakingId(null);
-        setVoiceState('idle');
-        if (reason === 'no-arabic-voice') {
-          // مفيش صوت عربي على الجهاز: بنسيب النص ونقولها، مش بنقرا بلكنة غلط
-          setVoiceNote('مفيش صوت عربي متسطب على الجهاز — الرد مكتوب قدامك.');
-          setVoiceMode(false);
-          return;
-        }
-        if (thenListen && voiceModeRef.current) startVoiceTurnRef.current();
-      }
-    });
+  /* الرد بيتقرا كنص بس. وضع الصوت بيكمّل يسمعك بعد ما الرد يظهر. */
+  const speakMessage = useCallback((_id: string, _text: string, thenListen: boolean) => {
+    if (thenListen && voiceModeRef.current) {
+      window.setTimeout(() => {
+        if (voiceModeRef.current) startVoiceTurnRef.current();
+      }, 700);
+    }
   }, []);
 
   const startVoiceTurn = useCallback(() => {
     if (!sttAvailable || recognizerRef.current) return;
-    stopSpeaking();
     setVoiceNote(null);
     setVoiceState('listening');
     const rec = createRecognizer({
@@ -453,11 +426,7 @@ export function AITutorPage() {
   const stopVoice = useCallback(() => {
     recognizerRef.current?.abort();
     recognizerRef.current = null;
-    speakRef.current?.cancel();
-    speakRef.current = null;
-    stopSpeaking();
     awaitingVoiceReply.current = false;
-    setSpeakingId(null);
     setVoiceState('idle');
     setVoiceNote(null);
     setVoiceMode(false);
@@ -469,24 +438,20 @@ export function AITutorPage() {
     startVoiceTurn();
   };
 
-  /* الرد الجديد في وضع الصوت: بيتقرا لوحده، وبعد ما يخلص بيسمعك تاني */
+  /* الرد الجديد في وضع الصوت: بيتكتب، وبعدها بيفتح المايك تاني.
+     مفيش نطق — صوت الجهاز مش بيتشحن. */
   useEffect(() => {
     if (!voiceMode || isLoading || !awaitingVoiceReply.current) return;
     const last = messages[messages.length - 1];
     if (!last || last.sender !== 'ai') return;
     awaitingVoiceReply.current = false;
-    if (!ttsAvailable) {
-      setVoiceNote('مفيش صوت على الجهاز — الرد مكتوب قدامك.');
-      return;
-    }
     speakMessage(last.id, last.text, true);
-  }, [messages, isLoading, voiceMode, speakMessage, ttsAvailable]);
+  }, [messages, isLoading, voiceMode, speakMessage]);
 
   /* قفل الصفحة بيوقف المايك والكلام */
   useEffect(() => () => {
     recognizerRef.current?.abort();
     recognizerRef.current = null;
-    stopSpeaking();
   }, []);
 
   /* إعادة السؤال اللي فشل: بنشيل فقاعة الخطأ وبنعيد نفس السؤال، من غير ما يكتبه تاني */
@@ -659,24 +624,6 @@ export function AITutorPage() {
                   <span className="font-mono">{msg.time}</span>
                   {msg.sender === 'ai' && msg.text && (
                     <div className="flex items-center gap-1">
-                      {ttsAvailable && !msg.error && (
-                        <button
-                          onClick={() => {
-                            if (speakingId === msg.id) {
-                              speakRef.current?.cancel();
-                              setSpeakingId(null);
-                              return;
-                            }
-                            speakMessage(msg.id, msg.text, false);
-                          }}
-                          className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
-                          title={speakingId === msg.id ? 'وقف القراءة' : 'اسمع الرد'}
-                          aria-label={speakingId === msg.id ? 'وقف القراءة' : 'اسمع الرد'}
-                        >
-                          {speakingId === msg.id ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
-                          <span>{speakingId === msg.id ? 'وقف' : 'اسمع'}</span>
-                        </button>
-                      )}
                       {msg.error && (
                         <button
                           onClick={() => handleRetry(msg.id)}
@@ -793,10 +740,6 @@ export function AITutorPage() {
                   recognizerRef.current = null;
                   setVoiceState('idle');
                   setVoiceNote('وقفت السمع.');
-                } else if (voiceState === 'speaking') {
-                  speakRef.current?.cancel();
-                  setSpeakingId(null);
-                  setVoiceState('idle');
                 } else {
                   startVoiceTurn();
                 }

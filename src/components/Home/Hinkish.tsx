@@ -2,9 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { X, Volume2, VolumeX } from 'lucide-react';
 import {
-  createRecognizer, speechRecognitionAvailable, speak, stopSpeaking, speakableText,
-  type Recognizer, type SpeakHandle
+  createRecognizer, speechRecognitionAvailable, speakableText,
+  type Recognizer
 } from '../../lib/voice';
+import { playLine, stopLine, type LineHandle } from '../../lib/hinkishVoice';
 
 /* ── حنكش: شخصية التطبيق ────────────────────────────────────────────────
    بيمشي حر في الصفحة كلها: فوق الكروت، يقف على كارت، يعدّي الصفحة،
@@ -209,7 +210,7 @@ export function Hinkish() {
   });
   const voiceOnRef = useRef(false);
   const voiceRef = useRef<'off' | 'speaking' | 'listening' | 'thinking'>('off');
-  const speakRef = useRef<SpeakHandle | null>(null);
+  const speakRef = useRef<LineHandle | null>(null);
   const recRef = useRef<Recognizer | null>(null);
 
   const timers = useRef<number[]>([]);
@@ -435,13 +436,21 @@ export function Hinkish() {
     recRef.current = null;
     speakRef.current?.cancel();
     speakRef.current = null;
-    stopSpeaking();
+    stopLine();
     setVoiceState('off');
   }, [setVoiceState]);
 
+  /* بينطق من التسجيلات اللي في التطبيق. مفيش صوت جهاز خالص:
+     الجملة اللي ملهاش تسجيل بتظهر نص في البابل وبس. */
   const sayAloud = useCallback((line: string, then?: () => void) => {
-    const handle = speak(line, {
+    const handle = playLine(line, {
       onEnd: () => {
+        speakRef.current = null;
+        setVoiceState('off');
+        then?.();
+      },
+      onError: () => {
+        /* اتقفل الأوتوبلاي أو الملف مش موجود: نص وبس، من غير أي صوت بديل */
         speakRef.current = null;
         setVoiceState('off');
         then?.();
@@ -450,7 +459,6 @@ export function Hinkish() {
     speakRef.current = handle;
     if (handle) setVoiceState('speaking');
     else {
-      // مفيش صوت عربي متسطب (أو مفيش دعم): بنسكت ونكمّل بالنص
       setVoiceState('off');
       then?.();
     }
@@ -461,7 +469,7 @@ export function Hinkish() {
       setVoiceState('off');
       return;
     }
-    stopSpeaking();
+    stopLine();
     speakRef.current = null;
     setText('سامعك… اتكلم');
     setTyping(false);
