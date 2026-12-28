@@ -324,5 +324,6 @@ begin
       order by asked desc
   $v$;
 
-  execute 'grant select on public.hanaksh_questions_top, public.hanaksh_gap_only, public.hanaksh_gap_topics to anon, authenticated';
+  -- مفيش grant للـanon/authenticated هنا: الـviews دي فيها نص أسئلة الطلبة،
+  -- والقراءة بقت من الـSQL Editor بس. شوف docs/sql/gap-log-rls.sql.
 end $$;
