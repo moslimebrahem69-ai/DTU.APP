@@ -406,4 +406,30 @@ const EGYPT_AI_IOT: Training = {
   deadlineNoteTone: "open",
 };
 
-export const SEED_TRAININGS: Training[] = [EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
+
+/* البرنامج الشتوي لكلية التعليم المستمر بالجامعة البريطانية — القيم زي ما
+   هي معلنة بالحرف، واللي مش معلن مكتوب «مش معلنة» بدل خانة فاضية. */
+const BUE_AI_WINTER: Training = {
+  id: 'seed-bue-ai-winter-2027',
+  title: 'البرنامج التدريبي الشتوي في أساسيات وتطبيقات الذكاء الاصطناعي',
+  description:
+    'برنامج تدريبي شتوي في أساسيات الذكاء الاصطناعي وتطبيقاته، بشهادة من كلية التعليم المستمر بالجامعة البريطانية في مصر. التقديم أونلاين، وبعد القبول بتوصلك تفاصيل التدريب وطريقة الاشتراك.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'مش معلنة',
+  application_url: 'https://reg.mdxl.xyz/f/33',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-28T01:35:00.000Z',
+  provider:
+    'كلية التعليم المستمر — الجامعة البريطانية في مصر، بالتعاون مع منصة إيمباكت للعلوم والتكنولوجيا',
+  duration: 'مش معلنة',
+  fee: 'مش معلنة',
+  deadlineNote: 'مفتوح — مفيش آخر ميعاد معلن',
+  deadlineNoteTone: 'open',
+};
+
+export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
