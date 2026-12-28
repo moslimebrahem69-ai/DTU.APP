@@ -193,3 +193,35 @@ export function startAnalytics() {
     if (document.visibilityState === 'hidden') void flush();
   });
 }
+
+/**
+ * الطالب قال إن رد حنكش غلط. بيتسجل في سجل الأخطاء نفسه اللي بتراجعه
+ * من لوحة الأدمن: السؤال، الرد، والمادة. مفيش أي حاجة بتتبعت لخدمة تانية،
+ * ومفيش أي بيانات شخصية: نفس معرّف الزائر العشوائي اللي القياس بيستخدمه.
+ */
+export async function reportWrongAnswer(input: {
+  question: string;
+  answer: string;
+  subject: string;
+}): Promise<boolean> {
+  try {
+    const { error } = await supabase.from('app_events').insert({
+      kind: 'error',
+      path: '/ai-tutor',
+      visitor_id: visitorId(),
+      session_id: sessionId(),
+      w: typeof window !== 'undefined' ? window.innerWidth : null,
+      h: typeof window !== 'undefined' ? window.innerHeight : null,
+      standalone: isStandalone(),
+      meta: {
+        type: 'wrong_answer',
+        subject: String(input.subject || '').slice(0, 60),
+        question: String(input.question || '').slice(0, 800),
+        answer: String(input.answer || '').slice(0, 1200),
+      },
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}

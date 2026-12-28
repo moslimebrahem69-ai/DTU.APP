@@ -83,7 +83,7 @@ function ohmsLaw(prompt: string): EngineeringCalculation | null {
 }
 
 export function calculateEngineeringProblem(prompt: string) { return hydraulicForce(prompt) || ohmsLaw(prompt) || undefined; }
-function unavailable() { return `مش قادر أوصل لسيرفر الذكاء الاصطناعي دلوقتي 😅 تأكد من إضافة VITE_GROQ_API_KEY في إعدادات البيئة.`; }
+function unavailable() { return `مش قادر أوصل للمساعد دلوقتي 😅 جرب تاني بعد شوية.`; }
 
 interface ChatEndpointResponse {
  ok?: boolean;
@@ -133,7 +133,7 @@ async function askGroqDirect(userPrompt: string, history: ChatMessage[], mode: A
  });
 
  const data = await response.json().catch(() => null);
- if (!response.ok) return { ok: false, text: `${unavailable()}${data?.error?.message ? ` (${data.error.message})` : ''}` };
+ if (!response.ok) return { ok: false, text: unavailable() };
  const text = data?.choices?.[0]?.message?.content?.trim();
  return text ? { ok: true, text } : { ok: false, text: 'ما رجّعش إجابة المرة دي. جرّب تاني يا صاحبي.' };
 }
@@ -167,7 +167,7 @@ export async function askDTUAssistant(userPrompt: string, history: ChatMessage[]
   if (!DIRECT_GROQ_KEY) {
    return {
     ok: false,
-    text: 'المساعد محتاج يتظبط على السيرفر: GEMINI_API_KEY في إعدادات Vercel. (أو VITE_GROQ_API_KEY للتشغيل المحلي)',
+    text: 'المساعد لسه مش متظبط. جرب تاني بعد شوية.',
     calculation,
    };
   }

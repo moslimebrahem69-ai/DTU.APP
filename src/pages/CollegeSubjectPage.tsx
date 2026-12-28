@@ -12,8 +12,10 @@ import {
   StickyNote,
   FolderOpen,
   Layers,
+  Share2,
 } from 'lucide-react';
 import { subjectSetFor } from '../lib/subjectScope';
+import { markSubjectOpened } from '../lib/subjectProgress';
 import { Button } from '../components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../contexts/ThemeContext';
@@ -125,6 +127,8 @@ export function CollegeSubjectPage() {
      نفسها ونعلّم عليها لحظة، بدل ما الشيب يفتح الصفحة من أولها. */
   useEffect(() => {
     if (!hash.startsWith('#course-')) return;
+    /* المادة دي اتفتحت فعلًا: بتتسجل على الجهاز عشان سطر التقدّم في الرئيسية. */
+    markSubjectOpened(hash.slice('#course-'.length));
     const el = document.getElementById(hash.slice(1));
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -166,6 +170,29 @@ export function CollegeSubjectPage() {
     );
     const total = files.length + exams.length;
 
+    /* مشاركة المادة: أيقونة صغيرة. لو المتصفح فيه Web Share بنستخدمه،
+       وإلا واتساب برسالة قصيرة زي ما طالب بيبعتها لزميله. */
+    const shareCourse = async () => {
+      const id = (course.id as string) || (course.name as string);
+      const name = course.name as string;
+      const url = `${window.location.origin}/college/${yearId}/${deptId}#course-${id}`;
+      const text = `ماتريال ${name} كلها هنا`;
+      const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
+      if (typeof nav.share === 'function') {
+        try {
+          await nav.share({ title: name, text, url });
+        } catch {
+          /* الطالب قفل نافذة المشاركة: مفيش حاجة تتعمل */
+        }
+        return;
+      }
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    };
+
     return (
       <motion.div
         id={`course-${(course.id as string) || (course.name as string)}`}
@@ -177,9 +204,20 @@ export function CollegeSubjectPage() {
       >
         {/* عمود اسم المادة */}
         <div className="flex items-start justify-between gap-2 lg:block lg:pt-0.5">
-          <h3 className="text-[13.5px] font-bold leading-snug text-ink">
-            {course.name as string}
-          </h3>
+          <div className="flex min-w-0 items-start gap-1.5">
+            <h3 className="text-[13.5px] font-bold leading-snug text-ink">
+              {course.name as string}
+            </h3>
+            <button
+              type="button"
+              onClick={() => void shareCourse()}
+              aria-label={`شارك مادة ${course.name as string}`}
+              title="شارك المادة"
+              className="mt-0.5 shrink-0 rounded-lg p-1.5 text-muted-ink transition-colors hover:bg-accent/60 hover:text-brand cursor-pointer"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
           {total > 0 && (
             <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
               {countLabel(total)}

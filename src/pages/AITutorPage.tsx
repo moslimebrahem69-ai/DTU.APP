@@ -2,8 +2,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check,
-  Paperclip, FileText, X, RotateCcw, ChevronDown
+  Paperclip, FileText, X, RotateCcw, ChevronDown, Flag
 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { reportWrongAnswer } from '../lib/analytics';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
@@ -105,12 +107,33 @@ export function AITutorPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [pending, setPending] = useState<Attachment[]>([]);
+  /* ردود الطالب عليها «الرد ده غلط؟»: اتسجلت ولا الإرسال ما كملش */
+  const [reported, setReported] = useState<Record<string, 'sent' | 'failed'>>({});
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   /* المحادثة المعروضة هي بتاعة المادة المختارة. لو أول مرة، بنفتحها برسالة الترحيب. */
   const messages = threads[subject] ?? [welcomeMessage(subject)];
+
+  /* جاي من الرئيسية بسؤال جاهز؟ بنحطه في خانة الكتابة وبنشيله من الرابط
+     عشان لو عمل refresh ما يتكررش. */
+  useEffect(() => {
+    const preset = searchParams.get('q');
+    if (!preset) return;
+    const wanted = searchParams.get('subject');
+    if (wanted && (SUBJECTS as string[]).includes(wanted)) {
+      setSubject(wanted as EngineeringSubject);
+    }
+    setInput(preset);
+    const next = new URLSearchParams(searchParams);
+    next.delete('q');
+    next.delete('subject');
+    setSearchParams(next, { replace: true });
+    // مرة واحدة عند الفتح: الرابط بيتنضّف بعدها فمش هيتنفذ تاني
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     setThreads((prev) => (prev[subject] ? prev : { ...prev, [subject]: [welcomeMessage(subject)] }));
@@ -354,6 +377,16 @@ export function AITutorPage() {
     setIsLoading(false);
   };
 
+  /* «الرد ده غلط؟»: بيسجّل السؤال والرد والمادة في سجل الأخطاء، وبيقول
+     للطالب سطر واحد بس إنه اتسجل. مفيش أي خدمة خارجية ومفيش نافذة. */
+  const handleWrongAnswer = async (messageId: string, answerText: string, index: number) => {
+    if (reported[messageId]) return;
+    const question =
+      [...messages.slice(0, index)].reverse().find((m) => m.sender === 'user')?.text ?? '';
+    const ok = await reportWrongAnswer({ question, answer: answerText, subject });
+    setReported((prev) => ({ ...prev, [messageId]: ok ? 'sent' : 'failed' }));
+  };
+
   const handleCopyText = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
@@ -421,7 +454,7 @@ export function AITutorPage() {
       >
         {/* Messages Scroll Area */}
         <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-6">
-          {messages.map((msg) => (
+          {messages.map((msg, msgIndex) => (
             <div
               key={msg.id}
               data-msg={msg.id}
@@ -493,6 +526,32 @@ export function AITutorPage() {
                         {copiedId === msg.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                         <span>{copiedId === msg.id ? 'تم النسخ' : 'نسخ'}</span>
                       </button>
+                      {!msg.error && !msg.id.startsWith('welcome-') && (
+                        <button
+                          onClick={() => void handleWrongAnswer(msg.id, msg.text, msgIndex)}
+                          disabled={Boolean(reported[msg.id])}
+                          className={`flex min-h-[32px] items-center gap-1 px-1 transition-colors ${
+                            reported[msg.id]
+                              ? 'text-muted-foreground'
+                              : 'hover:text-primary cursor-pointer'
+                          }`}
+                          title="بلّغ إن الرد غلط"
+                          aria-label="بلّغ إن الرد غلط"
+                        >
+                          {reported[msg.id] === 'sent' ? (
+                            <Check className="h-3 w-3 text-emerald-500" />
+                          ) : (
+                            <Flag className="h-3 w-3" />
+                          )}
+                          <span>
+                            {reported[msg.id] === 'sent'
+                              ? 'اتسجل، هنراجعه'
+                              : reported[msg.id] === 'failed'
+                                ? 'مقدرناش نسجله'
+                                : 'الرد ده غلط؟'}
+                          </span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>

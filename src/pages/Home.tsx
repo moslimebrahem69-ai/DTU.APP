@@ -23,6 +23,8 @@ import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes } from '../lib/focusLog';
+import { allSubjectsFor } from '../lib/subjectScope';
+import { useOpenedSubjects } from '../lib/subjectProgress';
 import { Stagger } from '../components/Common/Stagger';
 import { CountUp } from '../components/Common/CountUp';
 
@@ -112,6 +114,24 @@ function slotCount(n: number): string {
   return `${num} محاضرة`;
 }
 
+/* أول فتح: هل الطالب جرب حنكش قبل كده؟ بنقرا المحادثات المحفوظة
+   على الجهاز نفسه، من غير أي طلب للسيرفر. */
+const HINT_KEY = 'dtu-hanaksh-hint-v1';
+
+function askedHanakshBefore(): boolean {
+  try {
+    if (localStorage.getItem(HINT_KEY) === '1') return true;
+    const raw = localStorage.getItem('dtu-chat-threads-v1');
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as Record<string, Array<{ sender?: string }>>;
+    return Object.values(parsed).some(
+      (list) => Array.isArray(list) && list.some((m) => m?.sender === 'user')
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
  * الرئيسية: أربع بلوكات بس — الترحيب، الامتحان، النهاردة، الدوك.
  * مفيش إعلانات ولا جدول أسبوع هنا: صفحة الجدول وصفحة التنبيهات هما اللي بيشيلوهم.
@@ -125,6 +145,9 @@ export function Home() {
      على طول بدل ما يستنى reload. */
   const [examsVersion, setExamsVersion] = useState(0);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
+  /* إرشاد أول فتح: سطر واحد واختيارين، وبيختفي أول ما الطالب
+     يسأل حنكش أو يلمس واحد منهم. */
+  const [showHint, setShowHint] = useState<boolean>(() => !askedHanakshBefore());
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) return Notification.permission;
     return 'default';
@@ -179,6 +202,38 @@ export function Home() {
     []
   );
 
+  /* سطر التقدّم: كام مادة من مواد فرقته وقسمه اتفتحت فعلاً. */
+  const openedSubjects = useOpenedSubjects();
+  const subjectsTotal = useMemo(
+    () => allSubjectsFor(profile?.yearId, profile?.deptId).length,
+    [profile?.yearId, profile?.deptId]
+  );
+  const subjectsOpened = useMemo(() => {
+    if (!subjectsTotal) return 0;
+    const opened = new Set(openedSubjects);
+    return allSubjectsFor(profile?.yearId, profile?.deptId).filter((course) => opened.has(course.id)).length;
+  }, [openedSubjects, profile?.yearId, profile?.deptId, subjectsTotal]);
+
+  const progressLine = useMemo(() => {
+    if (!subjectsTotal) return '';
+    const total = subjectsTotal.toLocaleString('ar-EG');
+    const done = subjectsOpened.toLocaleString('ar-EG');
+    if (subjectsOpened === 0) return `لسه مفتحتش ولا مادة من ${total}`;
+    if (subjectsOpened === subjectsTotal) return `فتحت كل المواد · ${total} من ${total}`;
+    return `فتحت ${done} من ${total} مواد`;
+  }, [subjectsOpened, subjectsTotal]);
+
+  /* الاختيارات بتفتح حنكش والسؤال مكتوب جاهز في الخانة، مش بتبعته لوحده. */
+  const askHanaksh = (prompt: string) => {
+    try {
+      localStorage.setItem(HINT_KEY, '1');
+    } catch {
+      /* التخزين مقفول: الإرشاد يختفي في الجلسة بس */
+    }
+    setShowHint(false);
+    navigate(`/ai-tutor?q=${encodeURIComponent(prompt)}`);
+  };
+
   const examDateLabel = useMemo(() => {
     if (!nextExam) return '';
     const [y, m, d] = nextExam.date.split('-').map(Number);
@@ -209,8 +264,36 @@ export function Home() {
             {studentFirstName ? `، ${studentFirstName}` : ''}
           </h1>
           <p className="mt-0.5 text-body-sm text-muted-ink">{todayLabel}</p>
+          {progressLine && (
+            <p className="mt-1 text-micro font-medium text-muted-ink">{progressLine}</p>
+          )}
         </div>
       </header>
+
+      {/* ── أول فتح: سطر إرشاد بدل صفحة فاضية ─────────────────── */}
+      {showHint && (
+        <section className="rounded-2xl border border-hair bg-card px-4 py-3.5">
+          <p className="text-body-sm leading-relaxed text-ink">
+            تقدر تسأل حنكش في أي مادة، أو ترفع صورة أو PDF من المحاضرة وهو يقراها.
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => askHanaksh('اشرحلي موضوع في مادة من موادّي، خطوة خطوة')}
+              className="rounded-xl bg-brand-tint px-3 py-2 text-micro font-semibold text-brand cursor-pointer"
+            >
+              اشرحلي موضوع
+            </button>
+            <button
+              type="button"
+              onClick={() => askHanaksh('اعملي ٥ أسئلة قصيرة على محاضرة في مادتي، وصححلي إجاباتي')}
+              className="rounded-xl bg-brand-tint px-3 py-2 text-micro font-semibold text-brand cursor-pointer"
+            >
+              اختبرني في مادة
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* ── الهيرو: أقرب امتحان. السطح الوحيد اللي بيرتفع في الصفحة ── */}
       <section className="rounded-2xl border border-brand-hair bg-card px-4 py-3.5">

@@ -274,46 +274,50 @@ export function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const filteredResults = useMemo(() => {
+  /* بحث واحد: مواد وماتريال الطالب في قسم، وصفحات وأدوات التطبيق في قسم تاني.
+     الترتيب بيخلي المادة/الملف فوق لأنه اللي الطالب بيدوّر عليه أكتر. */
+  const searchGroups = useMemo(() => {
     const rawQuery = searchQuery.trim();
-
-    if (!rawQuery) {
-      return STATIC_SEARCH_ITEMS.slice(0, 9).map((item) => ({
-        ...item,
-        isExternal: false,
-      }));
-    }
-
     const normalizedQuery = normalizeArabicText(rawQuery);
 
-    const matchedStaticItems = STATIC_SEARCH_ITEMS.filter((item) => {
-      const title = normalizeArabicText(item.title);
-      const category = normalizeArabicText(item.category);
-      const keywords = normalizeArabicText(item.keywords || "");
-      return (
-        title.includes(normalizedQuery) ||
-        category.includes(normalizedQuery) ||
-        keywords.includes(normalizedQuery)
-      );
-    }).map((item) => ({
-      ...item,
-      isExternal: false,
-    }));
+    const materialRows = rawQuery
+      ? globalSearch(rawQuery, {
+          yearId: profile?.yearId,
+          deptId: profile?.deptId,
+        }).map((res, index) => ({
+          id: `college-res-${index}`,
+          /* اسم المادة هو اللي بيميّز النتيجة، فبياخد السطر الأول؛ والملف
+             اللي اتلقى (شيت/محاضرة/امتحان) والترم تحتيه. */
+          title: res.courseName,
+          category: `${res.materialName} · ${res.semesterName}`,
+          path: res.materialUrl,
+          icon: res.materialType === 'drive' ? FileText : BookOpen,
+          isExternal: true,
+        }))
+      : [];
 
-    const collegeCourseResults = globalSearch(rawQuery, {
-      yearId: profile?.yearId,
-      deptId: profile?.deptId,
-    }).map((res, index) => ({
-      id: `college-res-${index}`,
-      title: `${res.courseName} - ${res.materialName}`,
-      category: `${res.yearName} (${res.deptName}) • ${res.semesterName}`,
-      path: res.materialUrl,
-      icon: res.materialType === "drive" ? FileText : BookOpen,
-      isExternal: true,
-    }));
+    const pageItems = rawQuery
+      ? STATIC_SEARCH_ITEMS.filter((item) => {
+          const title = normalizeArabicText(item.title);
+          const category = normalizeArabicText(item.category);
+          const keywords = normalizeArabicText(item.keywords || '');
+          return (
+            title.includes(normalizedQuery) ||
+            category.includes(normalizedQuery) ||
+            keywords.includes(normalizedQuery)
+          );
+        })
+      : STATIC_SEARCH_ITEMS.slice(0, 9);
 
-    return [...collegeCourseResults, ...matchedStaticItems];
-  }, [searchQuery]);
+    const pageRows = pageItems.map((item) => ({ ...item, isExternal: false }));
+
+    return [
+      { key: 'materials', label: 'ماتريال وملفات', rows: materialRows },
+      { key: 'pages', label: 'صفحات وأدوات', rows: pageRows },
+    ].filter((group) => group.rows.length > 0);
+  }, [searchQuery, profile?.yearId, profile?.deptId]);
+
+  const resultCount = searchGroups.reduce((sum, group) => sum + group.rows.length, 0);
 
   const handleSelectResult = (path: string, isExternal: boolean) => {
     if (
@@ -723,7 +727,7 @@ export function Header() {
 
               <div className="p-3 m-3 rounded-2xl bg-accent/30 border border-border/40 text-center flex items-center justify-between">
                 <p className="text-[11px] text-muted-foreground font-medium">
-                  DTU Learning © 2026
+                  DTU © 2026
                 </p>
                 <ThemeToggle />
               </div>
@@ -758,7 +762,7 @@ export function Header() {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="ابحث عن مادة، فرقة دراسية، أداة AI، اختبار..."
+                  placeholder="ابحث في المواد والماتريال والصفحات..."
                   className="w-full bg-transparent px-3 py-3.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
                 />
                 <button
@@ -769,50 +773,60 @@ export function Header() {
                 </button>
               </div>
 
-              <div className="max-h-80 overflow-y-auto p-2 space-y-1">
-                {filteredResults.length > 0 ? (
-                  filteredResults.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() =>
-                          handleSelectResult(item.path, item.isExternal)
-                        }
-                        className="w-full flex items-center justify-between p-2.5 rounded-xl text-right hover:bg-accent/60 transition-colors group cursor-pointer"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <div className="min-w-0 text-right">
-                            <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
-                              {item.title}
-                            </div>
-                            <div className="text-[10px] text-muted-foreground truncate">
-                              {item.category}
-                            </div>
-                          </div>
+              <div className="max-h-80 overflow-y-auto p-2">
+                {resultCount > 0 ? (
+                  <div className="space-y-1">
+                    {searchGroups.map((group) => (
+                      <div key={group.key}>
+                        <div className="px-2 pb-1 pt-1.5 text-[10px] font-semibold text-muted-foreground">
+                          {group.label}
                         </div>
+                        <div className="space-y-1">
+                          {group.rows.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <button
+                                key={item.id}
+                                onClick={() => handleSelectResult(item.path, item.isExternal)}
+                                className="flex w-full items-center justify-between rounded-xl p-2.5 text-right transition-colors hover:bg-accent/60 group cursor-pointer"
+                              >
+                                <div className="flex min-w-0 items-center gap-3">
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <Icon className="h-4 w-4" />
+                                  </div>
+                                  <div className="min-w-0 text-right">
+                                    <div className="truncate text-xs font-bold text-foreground transition-colors group-hover:text-primary sm:text-sm">
+                                      {item.title}
+                                    </div>
+                                    <div className="truncate text-[10px] text-muted-foreground">
+                                      {item.category}
+                                    </div>
+                                  </div>
+                                </div>
 
-                        <div className="flex items-center gap-1 text-[10px] text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                          <span>
-                            {item.isExternal ? "فتح الرابط" : "انتقال"}
-                          </span>
-                          {item.isExternal ? (
-                            <ExternalLink className="h-3 w-3" />
-                          ) : (
-                            <ArrowLeft className="h-3 w-3 rtl:rotate-0" />
-                          )}
+                                <div className="flex shrink-0 items-center gap-1 text-[10px] font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                                  <span>{item.isExternal ? 'فتح الرابط' : 'انتقال'}</span>
+                                  {item.isExternal ? (
+                                    <ExternalLink className="h-3 w-3" />
+                                  ) : (
+                                    <ArrowLeft className="h-3 w-3 rtl:rotate-0" />
+                                  )}
+                                </div>
+                              </button>
+                            );
+                          })}
                         </div>
-                      </button>
-                    );
-                  })
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   <div className="p-8 text-center text-xs text-muted-foreground">
-                    لم نجد أي نتائج تطابق "{searchQuery}"
+                    مفيش حاجة اسمها "{searchQuery}" في المواد ولا الماتريال ولا الصفحات
                   </div>
                 )}
+                <p className="px-2 pb-1 pt-2 text-center text-[10px] text-muted-foreground">
+                  البحث بيغطي المواد والماتريال وصفحات التطبيق
+                </p>
               </div>
             </motion.div>
           </div>
