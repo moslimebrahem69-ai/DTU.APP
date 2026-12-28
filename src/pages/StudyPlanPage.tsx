@@ -48,6 +48,9 @@ import {
   type UpcomingExam,
 } from '../lib/studyPlan';
 
+/** أرقام عربية زي باقي التطبيق. */
+const ar = (n: number) => n.toLocaleString('ar-EG');
+
 type Tab = 'day' | 'week' | 'progress';
 
 /** في الوضع الليلي البراند فاتح، فالنص اللي فوقه بيبقى غامق زي --brand-ink. */
@@ -213,7 +216,7 @@ export function StudyPlanPage() {
 
   const applyExamPrep = (exam: UpcomingExam) => {
     const drafts = examPrepDrafts(exam, subjects, plan.tasks, today);
-    applyDrafts(drafts, `خطة استعداد ${exam.daysLeft} يوم اتظبطت`);
+    applyDrafts(drafts, `خطة استعداد ${ar(exam.daysLeft)} يوم اتظبطت`);
     setTab('day');
   };
 
@@ -253,7 +256,7 @@ export function StudyPlanPage() {
         {streak > 0 && (
           <span className="flex h-8 shrink-0 items-center gap-1 rounded-full border border-hair bg-card px-2.5 text-label font-semibold text-ink">
             <Flame className="h-3.5 w-3.5 text-brand" />
-            <span className="tnum">{streak}</span>
+            <span className="tnum">{ar(streak)}</span>
             <span className="text-muted-ink">{streak === 1 ? 'يوم' : 'أيام'}</span>
           </span>
         )}
@@ -402,12 +405,12 @@ export function StudyPlanPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-label font-semibold text-ink">{exam.course}</span>
                     <span className="block text-[10px] text-muted-ink">
-                      {dayName(exam.date)} {dayNumber(exam.date)} {monthName(exam.date)}
+                      {dayName(exam.date)} {dayNumberAr(exam.date)} {monthName(exam.date)}
                       {exam.start ? ` · ${examTimeLabel(exam)}` : ''}
                     </span>
                   </span>
                   <span className="shrink-0 text-center">
-                    <span className="block text-body font-bold leading-none text-brand tnum">{exam.daysLeft}</span>
+                    <span className="block text-body font-bold leading-none text-brand tnum">{ar(exam.daysLeft)}</span>
                     <span className="block text-[9px] text-muted-ink">يوم</span>
                   </span>
                   <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-muted-ink" />
@@ -425,15 +428,15 @@ export function StudyPlanPage() {
                 <Ring percent={todayPercent} />
                 <div className="min-w-0 flex-1">
                   <div className="text-micro text-muted-ink">
-                    {dayName(today)} {dayNumber(today)} {monthName(today)}
+                    {dayName(today)} {dayNumberAr(today)} {monthName(today)}
                   </div>
                   <div className="mt-0.5 text-title font-bold text-ink">
                     {todayTasks.length === 0 ? (
                       'مفيش مهام للنهاردة'
                     ) : (
                       <>
-                        خلصت <span className="tnum">{doneToday}</span> من{' '}
-                        <span className="tnum">{todayTasks.length}</span> مهام
+                        خلصت <span className="tnum">{ar(doneToday)}</span> من{' '}
+                        <span className="tnum">{ar(todayTasks.length)}</span> مهام
                       </>
                     )}
                   </div>
@@ -442,9 +445,9 @@ export function StudyPlanPage() {
                       <span>ضيف مهمة واحدة وابدأ</span>
                     ) : (
                       <>
-                        <span className="tnum">{plannedToday} دقيقة مخططة</span>
+                        <span className="tnum">{ar(plannedToday)} دقيقة مخططة</span>
                         <span aria-hidden>·</span>
-                        <span className="tnum">{doneMinutesToday} دقيقة خلصت</span>
+                        <span className="tnum">{ar(doneMinutesToday)} دقيقة خلصت</span>
                       </>
                     )}
                   </div>
@@ -481,7 +484,7 @@ export function StudyPlanPage() {
                 <span className="flex items-center gap-1.5 text-label font-semibold text-ink">
                   <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                   متأخر
-                  <span className="tnum text-muted-ink">({overdue.length})</span>
+                  <span className="tnum text-muted-ink">({ar(overdue.length)})</span>
                 </span>
                 <button
                   type="button"
@@ -528,13 +531,13 @@ export function StudyPlanPage() {
                 <div className="text-label font-semibold text-ink">
                   {dayLabel(selectedDay, today)}
                   <span className="ms-1.5 font-normal text-muted-ink tnum">
-                    {dayNumber(selectedDay)} {monthName(selectedDay)}
+                    {dayNumberAr(selectedDay)} {monthName(selectedDay)}
                   </span>
                 </div>
                 <div className="mt-0.5 text-micro text-muted-ink">
                   {selectedTasks.length === 0
                     ? 'مفيش مهام'
-                    : `${selectedTasks.length} مهام · ${minutesOf(selectedTasks)} دقيقة`}
+                    : `${ar(selectedTasks.length)} مهام · ${ar(minutesOf(selectedTasks))} دقيقة`}
                 </div>
               </div>
               <button
@@ -731,7 +734,7 @@ function Ring({ percent }: { percent: number }) {
           style={{ transition: 'stroke-dashoffset 0.5s ease' }}
         />
       </svg>
-      <span className="absolute text-label font-bold text-ink tnum">{percent}%</span>
+      <span className="absolute text-label font-bold text-ink tnum">{ar(percent)}%</span>
     </div>
   );
 }
@@ -773,8 +776,8 @@ function TaskRow({
           <span aria-hidden>·</span>
           <span>{KIND_LABEL[task.kind]}</span>
           <span aria-hidden>·</span>
-          <span className="tnum">{task.minutes} د</span>
-          {task.moved ? <span className="text-destructive">· اتأجلت {task.moved}×</span> : null}
+          <span className="tnum">{ar(task.minutes)} د</span>
+          {task.moved ? <span className="text-destructive">· اتأجلت {ar(task.moved)}×</span> : null}
         </div>
       </button>
       <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-[#B3B8C4]" />
@@ -878,13 +881,13 @@ function ExamCard({ exam, onPrep }: { exam: UpcomingExam; onPrep: () => void }) 
           </span>
           <div className="mt-1 line-clamp-2 text-body font-bold leading-snug text-ink">{exam.course}</div>
           <div className="mt-0.5 text-micro text-sub">
-            {dayName(exam.date)} {dayNumber(exam.date)} {monthName(exam.date)}
+            {dayName(exam.date)} {dayNumberAr(exam.date)} {monthName(exam.date)}
             {exam.start ? ` · ${examTimeLabel(exam)}` : ''}
-            {exam.halls ? ` · قاعات ${exam.halls.split('–').join(' إلى ')}` : exam.hall ? ` · ${exam.hall}` : ''}
+            {exam.halls ? ` · قاعات ${exam.halls.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])}` : exam.hall ? ` · ${exam.hall}` : ''}
           </div>
         </div>
         <div className="shrink-0 text-center">
-          <div className="text-[26px] font-bold leading-none text-brand tnum">{exam.daysLeft}</div>
+          <div className="text-[26px] font-bold leading-none text-brand tnum">{ar(exam.daysLeft)}</div>
           <div className="mt-0.5 text-[9px] font-semibold text-sub">
             {exam.daysLeft === 0 ? 'النهاردة' : exam.daysLeft === 1 ? 'بكرة' : 'يوم'}
           </div>
@@ -976,8 +979,8 @@ function WeeklyTargetCard({
         <div>
           <h2 className="text-label font-semibold text-ink">هدف الأسبوع</h2>
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="text-[22px] font-bold leading-none text-ink tnum">{done}</span>
-            <span className="text-body-sm text-sub">من {target} مهام</span>
+            <span className="text-[22px] font-bold leading-none text-ink tnum">{ar(done)}</span>
+            <span className="text-body-sm text-sub">من {ar(target)} مهام</span>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -1003,8 +1006,8 @@ function WeeklyTargetCard({
         <div className="h-full rounded-full bg-brand" style={{ width: `${percent}%`, transition: 'width 0.4s ease' }} />
       </div>
       <div className="mt-1.5 flex items-center justify-between text-micro text-muted-ink">
-        <span className="tnum">{planned} مهمة مخططة · {minutes} دقيقة</span>
-        <span className="tnum font-semibold text-brand">{percent}%</span>
+        <span className="tnum">{ar(planned)} مهمة مخططة · {ar(minutes)} دقيقة</span>
+        <span className="tnum font-semibold text-brand">{ar(percent)}%</span>
       </div>
     </section>
   );
@@ -1055,15 +1058,15 @@ function ProgressView({
   return (
     <>
       <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        <StatTile icon={<TrendingUp className="h-3.5 w-3.5" />} label="خطة الأسبوع" value={`${weekPercent}%`} hint={`${weekDone} من ${weekTasks.length} مهام`} />
-        <StatTile icon={<Timer className="h-3.5 w-3.5" />} label="دقايق خلصت" value={`${weekMinutesDone}`} hint="دقيقة هذا الأسبوع" />
-        <StatTile icon={<Flame className="h-3.5 w-3.5" />} label="سلسلة الأيام" value={`${streak}`} hint={streak === 1 ? 'يوم متصل' : 'أيام متصلة'} />
-        <StatTile icon={<ListChecks className="h-3.5 w-3.5" />} label="أطول سلسلة" value={`${bestStreak}`} hint="أحسن أداء ليك" />
+        <StatTile icon={<TrendingUp className="h-3.5 w-3.5" />} label="خطة الأسبوع" value={`${ar(weekPercent)}%`} hint={`${ar(weekDone)} من ${ar(weekTasks.length)} مهام`} />
+        <StatTile icon={<Timer className="h-3.5 w-3.5" />} label="دقايق خلصت" value={`${ar(weekMinutesDone)}`} hint="دقيقة هذا الأسبوع" />
+        <StatTile icon={<Flame className="h-3.5 w-3.5" />} label="سلسلة الأيام" value={`${ar(streak)}`} hint={streak === 1 ? 'يوم متصل' : 'أيام متصلة'} />
+        <StatTile icon={<ListChecks className="h-3.5 w-3.5" />} label="أطول سلسلة" value={`${ar(bestStreak)}`} hint="أحسن أداء ليك" />
       </div>
 
       <section className="rounded-2xl border border-hair bg-card p-3.5">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-label font-semibold text-ink">آخر 14 يوم</h2>
+          <h2 className="text-label font-semibold text-ink">آخر ١٤ يوم</h2>
           <span className="text-micro text-muted-ink">دقايق مذاكرة اتقفلت</span>
         </div>
         <div className="mt-2.5 flex h-16 items-end gap-1">
@@ -1077,7 +1080,7 @@ function ProgressView({
           ))}
         </div>
         <div className="mt-1 flex justify-between text-[9px] text-muted-ink">
-          <span>{dayNumber(last14[0])} {monthName(last14[0])}</span>
+          <span>{dayNumberAr(last14[0])} {monthName(last14[0])}</span>
           <span>النهاردة</span>
         </div>
       </section>
@@ -1165,7 +1168,7 @@ function TargetRow({ label, value, onBump }: { label: string; value: number; onB
         >
           <Minus className="h-3.5 w-3.5" />
         </button>
-        <span className="w-6 text-center text-body font-bold text-ink tnum">{value}</span>
+        <span className="w-6 text-center text-body font-bold text-ink tnum">{ar(value)}</span>
         <button
           type="button"
           onClick={() => onBump(1)}

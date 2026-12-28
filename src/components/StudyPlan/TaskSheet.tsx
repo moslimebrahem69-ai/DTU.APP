@@ -150,7 +150,7 @@ export function TaskSheet({ date, task, subjects, onSave, onDelete, onClose }: T
                   onClick={() => setMinutes(option)}
                   className={`${chip(minutes === option)} tnum`}
                 >
-                  {option} د
+                  {option.toLocaleString('ar-EG')} د
                 </button>
               ))}
             </div>
