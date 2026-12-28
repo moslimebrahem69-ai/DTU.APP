@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FolderOpen, AlertCircle } from 'lucide-react';
+import { FolderOpen, AlertCircle, Download, Check } from 'lucide-react';
 import { FileRow } from '../Materials/FileRow';
 import { MaterialViewer } from '../Materials/MaterialViewer';
 import {
@@ -11,6 +11,7 @@ import {
   saveMaterial,
 } from '../../lib/materialCache';
 import { downloadMaterial } from '../../lib/download';
+import { batchSave, sizeLabel, type BatchFile } from '../../lib/batchSave';
 import { cachedSize, driveDownloadUrl, fileSize, fileSizes } from '../../lib/driveFile';
 
 /** أسماء الماتريال اللي مش عايزينها تظهر: القديم ومحاضرات السنة اللي فاتت. */
@@ -66,13 +67,21 @@ function writeCachedList(folderId: string, body: FolderBody) {
  * بيقروا بايتات الملف من رابط التحميل المباشر في درايف (CORS مفتوح)، مش من
  * صفحة العرض.
  */
-export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
+export function DriveFolderFiles({
+  folderUrl,
+  onFiles,
+}: {
+  folderUrl: string;
+  onFiles?: (files: BatchFile[]) => void;
+}) {
   const [data, setData] = useState<FolderBody | null>(null);
   const [saved, setSaved] = useState<Record<string, boolean>>({});
   const [saving, setSaving] = useState<Record<string, number>>({});
   const [sizes, setSizes] = useState<Record<string, number>>({});
   const [viewer, setViewer] = useState<{ id: string; name: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  type Bulk = { phase: 'idle' | 'confirm' | 'running' | 'done'; done: number; total: number; failed: BatchFile[] };
+  const [bulk, setBulk] = useState<Record<string, Bulk>>({});
 
   useEffect(() => {
     const id = folderIdFromUrl(folderUrl);
@@ -155,6 +164,38 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
     const timer = window.setTimeout(() => setToast(null), 4500);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    if (!onFiles || !data) return;
+    const all: BatchFile[] = [];
+    for (const entry of data.entries) {
+      if (entry.kind === 'file' && !hidden(entry.name)) all.push({ id: entry.id, name: entry.name });
+      for (const child of entry.entries || []) {
+        if (child.kind === 'file' && !hidden(child.name)) all.push({ id: child.id, name: child.name });
+      }
+    }
+    onFiles(all);
+  }, [data, onFiles]);
+
+  const setBulkPhase = (id: string, patch: Partial<Bulk>) =>
+    setBulk((prev) => ({ ...prev, [id]: { ...(prev[id] || { phase: 'idle', done: 0, total: 0, failed: [] }), ...patch } }));
+
+  const runGroup = useCallback(async (groupId: string, files: BatchFile[]) => {
+    setBulkPhase(groupId, { phase: 'running', done: 0, total: files.length, failed: [] });
+    const res = await batchSave(files, (done, total) => setBulkPhase(groupId, { done, total }));
+    const failedIds = new Set(res.failed.map((f) => f.id));
+    setSaved((prev) => {
+      const next = { ...prev };
+      for (const f of files) if (!failedIds.has(f.id)) next[f.id] = true;
+      return next;
+    });
+    setBulkPhase(groupId, { phase: 'done', done: files.length - res.failed.length, total: files.length, failed: res.failed });
+    setToast(
+      res.failed.length
+        ? `اتحفظ ${res.saved + res.skipped} من ${files.length}، و${res.failed.length} فشلوا.`
+        : `اتحفظ ${files.length} ملف. بيفتحوا من غير نت.`,
+    );
+  }, []);
 
   const toggleSave = useCallback(
     async (id: string, name: string) => {
@@ -245,13 +286,66 @@ export function DriveFolderFiles({ folderUrl }: { folderUrl: string }) {
       {visible.map((group) => (
         <div key={group.id}>
           <div className="mb-1.5 flex items-center gap-1.5">
-            <FolderOpen className="h-3 w-3 text-muted-ink" />
-            <span className="text-[10px] font-semibold text-muted-ink">{group.name}</span>
+            <FolderOpen className="h-3 w-3 shrink-0 text-muted-ink" />
+            <span className="min-w-0 flex-1 truncate text-[10px] font-semibold text-muted-ink">{group.name}</span>
             {!group.failed && (
-              <span className="text-[11.5px] font-bold tabular-nums text-muted-ink/80">
+              <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-muted-ink/80">
                 {group.files.length.toLocaleString('ar-EG')}
               </span>
             )}
+            {!group.failed && (() => {
+              const files: BatchFile[] = group.files.map((f) => ({ id: f.id, name: f.name }));
+              const state = bulk[group.id]?.phase ?? 'idle';
+              const bytes = group.files.reduce((sum, f) => sum + (sizes[f.id] || 0), 0);
+              const allSaved = group.files.length > 0 && group.files.every((f) => saved[f.id] === true);
+              const size = sizeLabel(bytes);
+              if (state === 'running') {
+                const done = bulk[group.id]?.done ?? 0;
+                return <span className="shrink-0 text-[10px] font-semibold tabular-nums text-brand">جارٍ {done.toLocaleString('ar-EG')}/{group.files.length.toLocaleString('ar-EG')}</span>;
+              }
+              if (allSaved && state !== 'confirm') {
+                return (
+                  <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <Check className="h-3 w-3" />
+                    محفوظ
+                  </span>
+                );
+              }
+              const failed = bulk[group.id]?.failed ?? [];
+              if (state === 'done' && failed.length > 0) {
+                return (
+                  <button
+                    type="button"
+                    onClick={() => void runGroup(group.id, failed)}
+                    className="shrink-0 rounded-md px-1 py-0.5 text-[10px] font-semibold text-amber-600 underline-offset-2 hover:underline dark:text-amber-400 cursor-pointer"
+                  >
+                    فشل {failed.length.toLocaleString('ar-EG')} · جرّب تاني
+                  </button>
+                );
+              }
+              const confirming = state === 'confirm';
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirming) void runGroup(group.id, files);
+                    else {
+                      setBulkPhase(group.id, { phase: 'confirm', total: group.files.length });
+                      window.setTimeout(() => {
+                        setBulk((prev) => (prev[group.id]?.phase === 'confirm' ? { ...prev, [group.id]: { ...prev[group.id], phase: 'idle' } } : prev));
+                      }, 5000);
+                    }
+                  }}
+                  className={`flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
+                    confirming ? 'border-brand bg-brand-tint text-brand' : 'border-hair text-sub hover:border-brand/40 hover:text-brand'
+                  }`}
+                  aria-label={`نزّل ${group.name} (${group.files.length} ملف)`}
+                >
+                  <Download className="h-3 w-3" />
+                  {confirming ? `${size || `${group.files.length.toLocaleString('ar-EG')} ملف`} — تنزّل؟` : 'تنزيل'}
+                </button>
+              );
+            })()}
           </div>
           {group.failed ? (
             <div className="flex items-center gap-1.5 rounded-lg border border-hair bg-transparent px-2.5 py-1.5 text-[11px] text-muted-ink">

@@ -158,6 +158,12 @@ export function useTimer() {
     setIsRunning(true);
     setIsPaused(false);
 
+    try {
+      window.dispatchEvent(new CustomEvent('dtu-timer-start'));
+    } catch {
+      /* مش مشكلة */
+    }
+
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission();
     }
@@ -209,6 +215,12 @@ export function useTimer() {
           setIsRunning(false);
           setIsPaused(false);
           playSound({ loop: true });
+          /* حنكش على التايمر بيسمع الحدثين دول: بدأ / خلص */
+          try {
+            window.dispatchEvent(new CustomEvent('dtu-timer-finish'));
+          } catch {
+            /* مش مشكلة */
+          }
           if (stopTimerRef.current !== null) window.clearTimeout(stopTimerRef.current);
           stopTimerRef.current = window.setTimeout(() => {
             if (audioRef.current) {
@@ -257,6 +269,11 @@ export function useTimer() {
     stopSound();
     setIsRunning(false);
     setIsPaused(false);
+    try {
+      window.dispatchEvent(new CustomEvent('dtu-timer-reset'));
+    } catch {
+      /* مش مشكلة */
+    }
     const total = calculateTotalSeconds(settings, currentSession);
     setTimeLeft(total);
     if (workerRef.current) {

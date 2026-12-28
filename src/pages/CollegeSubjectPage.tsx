@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useCallback, useRef, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { openInNewTab } from '../utils/urlHelper';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +13,14 @@ import {
   FolderOpen,
   Layers,
   Share2,
+  Download,
+  Check,
 } from 'lucide-react';
 import { subjectSetFor } from '../lib/subjectScope';
 import { markSubjectOpened } from '../lib/subjectProgress';
+import { batchSave, sizeLabel, type BatchFile } from '../lib/batchSave';
+import { fileSizes, driveDownloadUrl } from '../lib/driveFile';
+import { isSaved } from '../lib/materialCache';
 import { Button } from '../components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../contexts/ThemeContext';
@@ -51,6 +56,106 @@ function PracticeCard() {
         <ExternalLink className="h-3.5 w-3.5" />
       </span>
     </a>
+  );
+}
+
+/* تنزيل مادة كاملة: بيجمع ملفات كل فولدراتها، وبيقول المقاس قبل ما يبدأ،
+   وبيسيب اللي محفوظ زي ما هو. زر صغير في سطر اسم المادة، مش كارت. */
+function SubjectDownload({ files }: { files: BatchFile[] }) {
+  const [sizes, setSizes] = useState<Record<string, number>>({});
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const [phase, setPhase] = useState<'idle' | 'confirm' | 'running' | 'done'>('idle');
+  const [done, setDone] = useState(0);
+  const [failed, setFailed] = useState<BatchFile[]>([]);
+
+  const ids = files.map((f) => f.id).join(',');
+
+  useEffect(() => {
+    if (!files.length) return;
+    let alive = true;
+    void fileSizes(files.map((f) => f.id)).then((map) => {
+      if (alive) setSizes(map);
+    });
+    void Promise.all(
+      files.map(async (f) => [f.id, await isSaved(driveDownloadUrl(f.id))] as const),
+    ).then((pairs) => {
+      if (alive) setSaved(Object.fromEntries(pairs));
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids]);
+
+  const bytes = files.reduce((sum, f) => sum + (sizes[f.id] || 0), 0);
+  const allSaved = files.length > 0 && files.every((f) => saved[f.id] === true);
+  const size = sizeLabel(bytes);
+
+  const run = async (list: BatchFile[]) => {
+    setPhase('running');
+    setDone(0);
+    setFailed([]);
+    const res = await batchSave(list, (d) => setDone(d));
+    const failedIds = new Set(res.failed.map((f) => f.id));
+    setSaved((prev) => {
+      const next = { ...prev };
+      for (const f of list) if (!failedIds.has(f.id)) next[f.id] = true;
+      return next;
+    });
+    setFailed(res.failed);
+    setPhase('done');
+  };
+
+  if (!files.length) return null;
+
+  if (phase === 'running') {
+    return (
+      <span className="shrink-0 text-[10px] font-semibold tabular-nums text-brand">
+        جارٍ {done.toLocaleString('ar-EG')}/{files.length.toLocaleString('ar-EG')}
+      </span>
+    );
+  }
+
+  if (allSaved && phase !== 'confirm') {
+    return (
+      <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+        <Check className="h-3 w-3" />
+        محفوظ
+      </span>
+    );
+  }
+
+  if (phase === 'done' && failed.length > 0) {
+    return (
+      <button
+        type="button"
+        onClick={() => void run(failed)}
+        className="shrink-0 rounded-md px-1 py-0.5 text-[10px] font-semibold text-amber-600 hover:underline dark:text-amber-400 cursor-pointer"
+      >
+        فشل {failed.length.toLocaleString('ar-EG')} · جرّب تاني
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (phase === 'confirm') void run(files);
+        else {
+          setPhase('confirm');
+          window.setTimeout(() => setPhase((p) => (p === 'confirm' ? 'idle' : p)), 5000);
+        }
+      }}
+      className={`flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
+        phase === 'confirm' ? 'border-brand bg-brand-tint text-brand' : 'border-hair text-sub hover:border-brand/40 hover:text-brand'
+      }`}
+      aria-label={`نزّل كل ملفات المادة (${files.length} ملف)`}
+      title="نزّل كل ملفات المادة"
+    >
+      <Download className="h-3 w-3" />
+      {phase === 'confirm' ? `${size || `${files.length.toLocaleString('ar-EG')} ملف`} — تنزّل؟` : 'المادة'}
+    </button>
   );
 }
 
@@ -141,6 +246,16 @@ export function CollegeSubjectPage() {
   const { t } = useTranslation();
   const { animationsEnabled } = useTheme();
 
+  const filesRef = useRef<Record<string, BatchFile[]>>({});
+  const [, setFilesVersion] = useState(0);
+  const registerFiles = useCallback((courseKey: string, files: BatchFile[]) => {
+    const prev = filesRef.current[courseKey] || [];
+    const same = prev.length === files.length && prev.every((f, i) => f.id === files[i].id);
+    if (same) return;
+    filesRef.current = { ...filesRef.current, [courseKey]: files };
+    setFilesVersion((v) => v + 1);
+  }, []);
+
   /* المواد بتيجي من السجل المتحقق: فرقة أو قسم مالوش مجموعة = مفيش مواد. */
   const courses = subjectSetFor(yearId, deptId)?.semesters ?? null;
 
@@ -169,6 +284,7 @@ export function CollegeSubjectPage() {
       (course.materials as MaterialRow[]) || []
     );
     const total = files.length + exams.length;
+    const courseKey = (course.id as string) || (course.name as string);
 
     /* مشاركة المادة: أيقونة صغيرة. لو المتصفح فيه Web Share بنستخدمه،
        وإلا واتساب برسالة قصيرة زي ما طالب بيبعتها لزميله. */
@@ -217,6 +333,9 @@ export function CollegeSubjectPage() {
             >
               <Share2 className="h-3.5 w-3.5" />
             </button>
+            <span className="mt-0.5 shrink-0">
+              <SubjectDownload files={filesRef.current[courseKey] ?? []} />
+            </span>
           </div>
           {total > 0 && (
             <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
@@ -247,7 +366,11 @@ export function CollegeSubjectPage() {
               {files
                 .filter((material) => /\/folders\//.test(material.url || ''))
                 .map((material, i) => (
-                  <DriveFolderFiles key={`f-${i}`} folderUrl={material.url} />
+                  <DriveFolderFiles
+                    key={`f-${i}`}
+                    folderUrl={material.url}
+                    onFiles={(list) => registerFiles(courseKey, [...(filesRef.current[courseKey] || []).filter((f) => !list.some((n) => n.id === f.id)), ...list])}
+                  />
                 ))}
             </div>
           )}
@@ -271,7 +394,11 @@ export function CollegeSubjectPage() {
               {exams
                 .filter((material) => /\/folders\//.test(material.url || ''))
                 .map((material, i) => (
-                  <DriveFolderFiles key={i} folderUrl={material.url} />
+                  <DriveFolderFiles
+                    key={i}
+                    folderUrl={material.url}
+                    onFiles={(list) => registerFiles(courseKey, [...(filesRef.current[courseKey] || []).filter((f) => !list.some((n) => n.id === f.id)), ...list])}
+                  />
                 ))}
             </div>
           )}
