@@ -44,7 +44,9 @@ export function speechRecognitionAvailable(): boolean {
 }
 
 export function speechSynthesisAvailable(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  if (typeof window === 'undefined') return false;
+  const synth = (window as unknown as { speechSynthesis?: { speak?: unknown } }).speechSynthesis;
+  return Boolean(synth) && typeof synth?.speak === 'function';
 }
 
 export type Recognizer = { stop: () => void; abort: () => void };

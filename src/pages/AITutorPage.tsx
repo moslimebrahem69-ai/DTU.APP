@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   Sparkles, Send, User, Loader2, Code, BookOpen, Calendar, Cpu, Wrench, Trash2, Copy, Check,
-  Paperclip, FileText, X, RotateCcw, ChevronDown, Flag
+  Paperclip, FileText, X, RotateCcw, ChevronDown, Flag,
+  Mic, Square, Volume2
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { reportWrongAnswer } from '../lib/analytics';
@@ -10,6 +11,10 @@ import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
 import { useTheme } from '../contexts/ThemeContext';
+import {
+  createRecognizer, speechRecognitionAvailable, speechSynthesisAvailable,
+  speak, stopSpeaking, type Recognizer, type SpeakHandle
+} from '../lib/voice';
 
 interface Attachment {
   id: string;
@@ -110,6 +115,20 @@ export function AITutorPage() {
   /* ردود الطالب عليها «الرد ده غلط؟»: اتسجلت ولا الإرسال ما كملش */
   const [reported, setReported] = useState<Record<string, 'sent' | 'failed'>>({});
   const [searchParams, setSearchParams] = useSearchParams();
+
+  /* وضع الصوت: بيتشغّل بزرار المايك بس — مفيش صوت بيبدأ لوحده.
+     دوس، اتكلم، الكلام بيتبعت لوحده، والرد بيتقرا بصوت عالي وبعدين يسمعك تاني.
+     الكتابة والإرسال زي ما هما في الشريط العادي. */
+  const [voiceMode, setVoiceMode] = useState(false);
+  const [voiceState, setVoiceState] = useState<'idle' | 'listening' | 'thinking' | 'speaking'>('idle');
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const recognizerRef = useRef<Recognizer | null>(null);
+  const speakRef = useRef<SpeakHandle | null>(null);
+  const awaitingVoiceReply = useRef(false);
+  const voiceModeRef = useRef(false);
+  const sttAvailable = speechRecognitionAvailable();
+  const ttsAvailable = speechSynthesisAvailable();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -338,6 +357,138 @@ export function AITutorPage() {
     setIsLoading(false);
   };
 
+  /* ── الصوت ──────────────────────────────────────────────────────────── */
+
+  const sendRef = useRef(handleSend);
+  useEffect(() => {
+    sendRef.current = handleSend;
+  });
+  useEffect(() => {
+    voiceModeRef.current = voiceMode;
+  }, [voiceMode]);
+
+  const startVoiceTurnRef = useRef<() => void>(() => {});
+
+  const speakMessage = useCallback((id: string, text: string, thenListen: boolean) => {
+    stopSpeaking();
+    setSpeakingId(id);
+    speakRef.current = speak(text, {
+      onStart: () => setVoiceState('speaking'),
+      onEnd: () => {
+        speakRef.current = null;
+        setSpeakingId(null);
+        setVoiceState('idle');
+        /* بنستنى شوية قبل ما نفتح المايك تاني: آخر صوت من السماعة ممكن
+           يتسجل على إنه كلام الطالب ويرجع يبعته تاني. */
+        if (thenListen && voiceModeRef.current) {
+          window.setTimeout(() => {
+            if (voiceModeRef.current) startVoiceTurnRef.current();
+          }, 700);
+        }
+      },
+      onError: (reason) => {
+        speakRef.current = null;
+        setSpeakingId(null);
+        setVoiceState('idle');
+        if (reason === 'no-arabic-voice') {
+          // مفيش صوت عربي على الجهاز: بنسيب النص ونقولها، مش بنقرا بلكنة غلط
+          setVoiceNote('مفيش صوت عربي متسطب على الجهاز — الرد مكتوب قدامك.');
+          setVoiceMode(false);
+          return;
+        }
+        if (thenListen && voiceModeRef.current) startVoiceTurnRef.current();
+      }
+    });
+  }, []);
+
+  const startVoiceTurn = useCallback(() => {
+    if (!sttAvailable || recognizerRef.current) return;
+    stopSpeaking();
+    setVoiceNote(null);
+    setVoiceState('listening');
+    const rec = createRecognizer({
+      lang: 'ar-EG',
+      onFinal: (text) => {
+        recognizerRef.current = null;
+        if (!text) {
+          setVoiceState('idle');
+          setVoiceNote('مسمعتش حاجة — دوس المايك تاني.');
+          return;
+        }
+        awaitingVoiceReply.current = true;
+        setVoiceState('thinking');
+        void sendRef.current(text);
+      },
+      onError: (code) => {
+        recognizerRef.current = null;
+        setVoiceState('idle');
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          setVoiceNote('محتاج إذن الميكروفون من إعدادات المتصفح.');
+          setVoiceMode(false);
+        } else if (code === 'no-speech') {
+          setVoiceNote('مسمعتش حاجة — دوس المايك تاني.');
+        } else if (code === 'network') {
+          setVoiceNote('تحويل الكلام محتاج نت، والنت مش واصل دلوقتي.');
+        } else {
+          setVoiceNote('المايك مش شغال دلوقتي — اكتب سؤالك.');
+        }
+      },
+      onEnd: () => {
+        recognizerRef.current = null;
+        setVoiceState((current) => (current === 'listening' ? 'idle' : current));
+      }
+    });
+    if (!rec) {
+      setVoiceState('idle');
+      setVoiceNote('المتصفح ده مش بيدعم الكلام — اكتب سؤالك عادي.');
+      return;
+    }
+    recognizerRef.current = rec;
+  }, [sttAvailable]);
+
+  useEffect(() => {
+    startVoiceTurnRef.current = startVoiceTurn;
+  }, [startVoiceTurn]);
+
+  const stopVoice = useCallback(() => {
+    recognizerRef.current?.abort();
+    recognizerRef.current = null;
+    speakRef.current?.cancel();
+    speakRef.current = null;
+    stopSpeaking();
+    awaitingVoiceReply.current = false;
+    setSpeakingId(null);
+    setVoiceState('idle');
+    setVoiceNote(null);
+    setVoiceMode(false);
+  }, []);
+
+  const startVoiceMode = () => {
+    if (!sttAvailable) return;
+    setVoiceMode(true);
+    startVoiceTurn();
+  };
+
+  /* الرد الجديد في وضع الصوت: بيتقرا لوحده، وبعد ما يخلص بيسمعك تاني */
+  useEffect(() => {
+    if (!voiceMode || isLoading || !awaitingVoiceReply.current) return;
+    const last = messages[messages.length - 1];
+    if (!last || last.sender !== 'ai') return;
+    awaitingVoiceReply.current = false;
+    if (!ttsAvailable) {
+      setVoiceNote('مفيش صوت على الجهاز — الرد مكتوب قدامك.');
+      return;
+    }
+    speakMessage(last.id, last.text, true);
+  }, [messages, isLoading, voiceMode, speakMessage, ttsAvailable]);
+
+  /* قفل الصفحة بيوقف المايك والكلام */
+  useEffect(() => () => {
+    recognizerRef.current?.abort();
+    recognizerRef.current = null;
+    stopSpeaking();
+  }, []);
+
   /* إعادة السؤال اللي فشل: بنشيل فقاعة الخطأ وبنعيد نفس السؤال، من غير ما يكتبه تاني */
   const handleRetry = async (failedId: string) => {
     if (isLoading) return;
@@ -508,6 +659,24 @@ export function AITutorPage() {
                   <span className="font-mono">{msg.time}</span>
                   {msg.sender === 'ai' && msg.text && (
                     <div className="flex items-center gap-1">
+                      {ttsAvailable && !msg.error && (
+                        <button
+                          onClick={() => {
+                            if (speakingId === msg.id) {
+                              speakRef.current?.cancel();
+                              setSpeakingId(null);
+                              return;
+                            }
+                            speakMessage(msg.id, msg.text, false);
+                          }}
+                          className="hover:text-primary transition-colors cursor-pointer flex min-h-[32px] items-center gap-1 px-1"
+                          title={speakingId === msg.id ? 'وقف القراءة' : 'اسمع الرد'}
+                          aria-label={speakingId === msg.id ? 'وقف القراءة' : 'اسمع الرد'}
+                        >
+                          {speakingId === msg.id ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
+                          <span>{speakingId === msg.id ? 'وقف' : 'اسمع'}</span>
+                        </button>
+                      )}
                       {msg.error && (
                         <button
                           onClick={() => handleRetry(msg.id)}
@@ -614,8 +783,65 @@ export function AITutorPage() {
           </div>
         )}
 
+        {/* شريط وضع الصوت: كلام بس — مفيش إرسال، والمكتوب لسه موجود فوق */}
+        {voiceMode && (
+          <div className="flex shrink-0 items-center gap-3 border-t border-border/60 bg-card p-3 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+            <button
+              onClick={() => {
+                if (voiceState === 'listening') {
+                  recognizerRef.current?.stop();
+                  recognizerRef.current = null;
+                  setVoiceState('idle');
+                  setVoiceNote('وقفت السمع.');
+                } else if (voiceState === 'speaking') {
+                  speakRef.current?.cancel();
+                  setSpeakingId(null);
+                  setVoiceState('idle');
+                } else {
+                  startVoiceTurn();
+                }
+              }}
+              aria-label={voiceState === 'listening' ? 'وقف السمع' : 'اتكلم'}
+              className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-colors ${
+                voiceState === 'listening'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'border border-primary/30 bg-primary/10 text-primary'
+              }`}
+            >
+              {voiceState === 'listening' && (
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" />
+              )}
+              {voiceState === 'listening' ? <Square className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-ink">
+                {voiceState === 'listening'
+                  ? 'سامعك… اتكلم واقفل لما تخلص'
+                  : voiceState === 'thinking'
+                    ? 'حنكش بيفكر…'
+                    : voiceState === 'speaking'
+                      ? 'حنكش بيرد…'
+                      : 'دوس المايك واتكلم'}
+              </p>
+              {voiceNote ? (
+                <p className="mt-0.5 text-[11px] leading-relaxed text-amber-600 dark:text-amber-400">{voiceNote}</p>
+              ) : (
+                <p className="mt-0.5 text-[11px] text-muted-foreground">كلامك بيتبعت لوحده، والرد بيتقرا بصوت عالي.</p>
+              )}
+            </div>
+
+            <button
+              onClick={stopVoice}
+              className="shrink-0 rounded-xl border border-border px-3 py-2 text-[11px] font-bold text-muted-foreground hover:text-ink cursor-pointer"
+            >
+              اقفل واكتب
+            </button>
+          </div>
+        )}
+
         {/* Input Bar */}
-        <div className="flex shrink-0 items-center gap-2 border-t border-border/60 bg-card p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:p-4">
+        <div className={`${voiceMode ? 'hidden' : 'flex'} shrink-0 items-center gap-2 border-t border-border/60 bg-card p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:p-4`}>
           <input
             ref={fileRef}
             type="file"
@@ -643,6 +869,17 @@ export function AITutorPage() {
             aria-label="اكتب سؤالك"
             className="h-11 min-w-0 flex-1 rounded-2xl border border-border bg-background px-4 text-base text-foreground shadow-inner transition-all focus:outline-none focus:ring-2 focus:ring-primary/50"
           />
+          {sttAvailable && (
+            <button
+              onClick={startVoiceMode}
+              disabled={isLoading}
+              aria-label="اتكلم مع حنكش بالصوت"
+              title="اتكلم مع حنكش بالصوت"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary transition-colors hover:bg-primary/20 disabled:opacity-50 cursor-pointer"
+            >
+              <Mic className="h-5 w-5" />
+            </button>
+          )}
           <button
             onClick={() => handleSend()}
             disabled={isLoading || (!input.trim() && pending.length === 0)}
