@@ -10,7 +10,11 @@
 
 alter table public.hanaksh_gap_log enable row level security;
 
-revoke all on public.hanaksh_gap_log from anon, authenticated;
+-- بنسيب صلاحية القراءة ممنوحة وبنعتمد على RLS نفسها: من غير أي policy، القراءة
+-- بترجع صفر صفوف ومش بترجع خطأ صلاحيات. ده مقصود: دالة public.app_report
+-- (اللي لوحة الأدمن بتنادي عليها) بتقرا الجدول ده جواها، ولو سحبنا الصلاحية
+-- الدالة كلها بتفشل ويقع باقي تقرير اللوحة معاها.
+grant select on public.hanaksh_gap_log to anon, authenticated;
 revoke all on sequence public.hanaksh_gap_log_id_seq from anon, authenticated;
 
 -- الكتابة: الدالة بس، ودي اللي التطبيق بينادي عليها فعلاً.
@@ -43,5 +47,5 @@ end $$;
 
 -- للتأكيد بعد التشغيل:
 -- ١) من التطبيق: اسأل حنكش سؤال، لازم صف جديد يظهر في الجدول (من الـSQL Editor هنا).
--- ٢) من المتصفح بمفتاح anon: القراءة المباشرة بترجع [] أو خطأ صلاحيات، مش الصفوف.
+-- ٢) من المتصفح بمفتاح anon: القراءة المباشرة بترجع [] (صفر صفوف)، مش الصفوف.
 --    select count(*) from public.hanaksh_gap_log;   -- من هنا شغال عادي (postgres بيتخطى RLS)
