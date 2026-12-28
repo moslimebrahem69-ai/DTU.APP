@@ -1101,7 +1101,7 @@ export function Hinkish() {
             /* على الموبايل بابل صغير جوّه الكارت نفسه: ١٠٨px أقصى عرض ونص
                ٩.٥px، عشان يقف في العمود الفاضي جنب جسم حنكش من غير ما يغطي
                سطر التاريخ. ومابيتخفيش على التليفون — ده الجهاز الأساسي. */
-            className={`absolute left-1/2 z-10 w-max rounded-xl border border-hair bg-card text-center font-semibold text-ink shadow-sm ${
+            className={`absolute left-1/2 z-10 w-max whitespace-normal break-words rounded-xl border border-hair bg-card text-center font-semibold text-ink shadow-sm ${
               narrow ? 'max-w-[108px] px-1.5 py-1 text-[9.5px] leading-tight' : 'max-w-[150px] px-2 py-1.5 text-[11px] leading-snug sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px]'
             } ${overText && !narrow ? 'invisible' : ''} ${
               tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
