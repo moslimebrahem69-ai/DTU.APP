@@ -5,6 +5,33 @@ import type { Training } from '../lib/trainings';
    عليه. الفايدة إن التدريب يظهر للطلبة من غير ما حد يفتح لوحة الأدمن.
    starts_at فاضي معناها: مفيش موعد بدء معلن، والكارت بيقول كده صريح. */
 
+/* رواد مصر الرقمية (DEPI) — الدورة السادسة. القيم المعلنة بالحرف:
+   مفيش تاريخ بدء ولا آخر ميعاد معلن، فمفيش حاجة مخترعة هنا. */
+const DEPI_ROUND6: Training = {
+  id: 'seed-depi-round6',
+  title: 'مبادرة رواد مصر الرقمية (DEPI) — الدورة السادسة',
+  description:
+    'منحة تدريبية مجانية بالكامل لطلبة وخريجي الجامعات والمعاهد العليا المصرية، فيها ٢٦ مسار وظيفي في ٦ مجالات: تطوير البرمجيات، الذكاء الاصطناعي وعلوم البيانات، تحليل البيانات، البنية التحتية والأمن السيبراني، التسويق الرقمي والفنون، وإدارة الأعمال وERP. التدريب بالإنجليزي بنظام هجين: جلستين أونلاين وجلسة حضورية كل أسبوعين في مركز محافظتك. وشهادة إتمام معتمدة من وزارة الاتصالات بعد استيفاء الحضور ومتطلبات المسار.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: null,
+  application_url: 'https://www.depi.gov.eg/login',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-28T01:45:00.000Z',
+  provider: 'وزارة الاتصالات وتكنولوجيا المعلومات — مبادرة رواد مصر الرقمية',
+  duration: '١٤ أسبوع دراسي — ٣ جلسات أسبوعياً (٩ ساعات مجدولة + ٣ ساعات تمارين ومشاريع)',
+  mode: 'هجين — جلستين أونلاين وجلسة حضورية كل أسبوعين في مركز محافظتك',
+  certificate: 'شهادة إتمام معتمدة من وزارة الاتصالات بعد استيفاء الحضور ومتطلبات المسار',
+  fee: 'مجاني بالكامل',
+  free: true,
+  deadlineNote: 'التسجيل مفتوح — القبول بأولوية التسجيل والأماكن محدودة',
+  deadlineNoteTone: 'open',
+};
+
 const BUE_WINTER: Training = {
       id: 'seed-bue-winter-project-management',
       title: 'تدريب شتوي في إدارة المشروعات الهندسية',
@@ -402,4 +429,4 @@ const BUE_AI_WINTER: Training = {
   deadlineNoteTone: 'open',
 };
 
-export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
+export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, DEPI_ROUND6, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
