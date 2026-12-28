@@ -691,7 +691,9 @@ export function Hinkish() {
     let bestScore = Number.POSITIVE_INFINITY;
     for (let y = vh - NAV_H - h - 12; y >= HEADER_H + 6; y -= 20) {
       for (const x of [16, Math.max(16, vw - w - 16)]) {
-        const score = textClashCount(new DOMRect(x - 12, y - 52, w + 24, h + 52));
+        /* البابل ممكن يقف فوق الجسم أو تحته، فبنحسب الاتنين في المزاحمة
+           عشان نختار مكان فيه مساحة كفاية للبابل كمان مش للجسم بس. */
+        const score = textClashCount(new DOMRect(x - 12, y - 52, w + 24, h + 104));
         if (score === 0) { spot = { x, y }; bestScore = 0; break; }
         if (score < bestScore) { bestScore = score; spot = { x, y }; }
       }
@@ -703,7 +705,8 @@ export function Hinkish() {
     posRef.current = spot;
     setMoveMs(0);
     setVisible(true);
-    setTailDown(true);
+    /* قريب من أول الشاشة؟ البابل بيتقلب تحت الجسم، مش فوقه برة الشاشة. */
+    setTailDown(spot.y > 220);
     setText(pickLine());
     setOfferFeedback(false);
     later(() => {
@@ -1092,7 +1095,12 @@ export function Hinkish() {
           <div
             ref={bubbleRef}
             dir="rtl"
-            className={`absolute left-1/2 z-10 w-max max-w-[150px] rounded-xl border border-hair bg-card px-2 py-1.5 text-center text-[11px] font-semibold leading-snug text-ink shadow-sm sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px] ${overText ? 'invisible' : ''} ${
+            /* على الموبايل بابل صغير جوّه الكارت نفسه: ١٠٨px أقصى عرض ونص
+               ٩.٥px، عشان يقف في العمود الفاضي جنب جسم حنكش من غير ما يغطي
+               سطر التاريخ. ومابيتخفيش على التليفون — ده الجهاز الأساسي. */
+            className={`absolute left-1/2 z-10 w-max rounded-xl border border-hair bg-card text-center font-semibold text-ink shadow-sm ${
+              narrow ? 'max-w-[108px] px-1.5 py-1 text-[9.5px] leading-tight' : 'max-w-[150px] px-2 py-1.5 text-[11px] leading-snug sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px]'
+            } ${overText && !narrow ? 'invisible' : ''} ${
               tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
             style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}

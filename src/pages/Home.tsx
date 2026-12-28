@@ -322,7 +322,7 @@ export function Home() {
         <div className="dir-hero-side">
           <span className="dir-mark" aria-hidden="true" />
           <div className="dir-count">
-            <span className="dir-count-n tnum">{plan.items.length || 0}</span>
+            <span className="dir-count-n tnum">{(plan.items.length || 0).toLocaleString('ar-EG')}</span>
             <span className="dir-count-l">
               {plan.items.length ? 'حصة النهاردة' : 'مفيش حصص النهاردة'}
             </span>
