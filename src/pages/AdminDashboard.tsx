@@ -283,7 +283,7 @@ export function AdminDashboard() {
         type: "error",
         text: error.message.includes("push_outbox")
           ? "جدول الإشعارات لسه مش موجود. شغّل docs/sql/push.sql في Supabase الأول."
-          : "مقدرتش أبعت: " + error.message,
+          : "مش قادر أبعت الإشعار دلوقتي. جرّب تاني.",
       });
       return;
     }
@@ -402,7 +402,8 @@ export function AdminDashboard() {
         setAnnouncements(mappedAnns);
       }
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل تحميل البيانات.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل تحميل البيانات.";
       setMessage({ type: "error", text: errorMsg });
     } finally {
       setFetchingData(false);
@@ -696,7 +697,8 @@ export function AdminDashboard() {
       setSelectedFile(null);
       setActiveTab("manage_materials");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "حدث خطأ أثناء الرفع.";
+      console.error("[admin]", err);
+      const errorMsg = "حدث خطأ أثناء الرفع.";
       showNotification("error", errorMsg);
     } finally {
       setLoading(false);
@@ -786,7 +788,8 @@ export function AdminDashboard() {
       }));
       setShowExamForm(false);
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "حدث خطأ أثناء نشر الاختبار.";
+      console.error("[admin]", err);
+      const errorMsg = "حدث خطأ أثناء نشر الاختبار.";
       showNotification("error", errorMsg);
     } finally {
       setLoading(false);
@@ -845,7 +848,8 @@ export function AdminDashboard() {
         action_label: "",
       });
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل نشر التنبيه.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل نشر التنبيه.";
       showNotification("error", errorMsg);
     } finally {
       setLoading(false);
@@ -870,7 +874,8 @@ export function AdminDashboard() {
         nextState ? "تم تفعيل ظهور التنبيه للطلاب." : "تم إخفاء التنبيه من الرئيسية."
       );
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "تعذر تغيير حالة التنبيه.";
+      console.error("[admin]", err);
+      const errorMsg = "تعذر تغيير حالة التنبيه.";
       showNotification("error", errorMsg);
     }
   };
@@ -902,7 +907,8 @@ export function AdminDashboard() {
       setEditingAnnouncement(null);
       showNotification("success", "تم تحديث التنبيه بنجاح.");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل حفظ التعديلات.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل حفظ التعديلات.";
       showNotification("error", errorMsg);
     } finally {
       setSavingEdit(false);
@@ -921,7 +927,8 @@ export function AdminDashboard() {
       setAnnouncements((prev) => prev.filter((a) => a.id !== item.id));
       showNotification("success", "تم حذف التنبيه.");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل حذف التنبيه.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل حذف التنبيه.";
       showNotification("error", errorMsg);
     } finally {
       setDeletingId(null);
@@ -980,7 +987,8 @@ export function AdminDashboard() {
       }
       setAdminReplyText("");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل إرسال الرد.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل إرسال الرد.";
       showNotification("error", errorMsg);
     } finally {
       setSendingAdminReply(false);
@@ -1006,7 +1014,8 @@ export function AdminDashboard() {
         )
       );
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل حذف التعليق.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل حذف التعليق.";
       showNotification("error", errorMsg);
     }
   };
@@ -1023,7 +1032,8 @@ export function AdminDashboard() {
       setExams((prev) => prev.filter((ex) => ex.id !== exam.id));
       showNotification("success", "تم حذف الاختبار بنجاح.");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "حدث خطأ أثناء حذف الاختبار.";
+      console.error("[admin]", err);
+      const errorMsg = "حدث خطأ أثناء حذف الاختبار.";
       showNotification("error", errorMsg);
     } finally {
       setDeletingId(null);
@@ -1047,7 +1057,8 @@ export function AdminDashboard() {
       setMaterials((prev) => prev.filter((m) => m.id !== item.id));
       showNotification("success", "تم حذف الماتريال نهائياً من النظام.");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "حدث خطأ أثناء الحذف.";
+      console.error("[admin]", err);
+      const errorMsg = "حدث خطأ أثناء الحذف.";
       showNotification("error", errorMsg);
     } finally {
       setDeletingId(null);
@@ -1081,7 +1092,8 @@ export function AdminDashboard() {
       setEditingItem(null);
       showNotification("success", "تم حفظ التعديلات بنجاح.");
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : "فشل حفظ التعديلات.";
+      console.error("[admin]", err);
+      const errorMsg = "فشل حفظ التعديلات.";
       showNotification("error", errorMsg);
     } finally {
       setSavingEdit(false);
@@ -1237,10 +1249,16 @@ export function AdminDashboard() {
             </div>
 
             <div className="sm:ms-auto min-w-0">
-              {presence.status === "error" ? (
+              {presence.status === "error" || presence.status === "empty" ? (
                 <div className="text-[11px] leading-relaxed">
-                  <p className="font-bold text-amber-500">تعذّر قراءة العدّاد</p>
-                  <p className="text-muted-foreground/80 font-mono break-all">{presence.message}</p>
+                  <p className="font-bold text-amber-500">
+                    {presence.status === "empty" ? "مفيش بيانات لسه" : "تعذّر قراءة العدّاد"}
+                  </p>
+                  <p className="text-muted-foreground/80">
+                    {presence.status === "empty"
+                      ? "العدّاد بيبان أول ما حد يفتح التطبيق."
+                      : "جرّب تحديث الصفحة بعد شوية."}
+                  </p>
                 </div>
               ) : (
                 <p className="text-[11px] text-muted-foreground/80 leading-relaxed">

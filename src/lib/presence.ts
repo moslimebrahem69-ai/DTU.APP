@@ -83,7 +83,8 @@ export interface PresenceStats {
 export type PresenceState =
   | { status: "loading" }
   | { status: "ok"; stats: PresenceStats }
-  | { status: "error"; message: string };
+  | { status: "empty" }
+  | { status: "error" };
 
 /**
  * أرقام العدّاد للأدمن بس، بتتحدث كل 20 ثانية.
@@ -102,12 +103,14 @@ export function usePresenceState(enabled: boolean) {
         const { data, error } = await supabase.rpc("presence_stats");
         if (!alive) return;
         if (error) {
-          setState({ status: "error", message: error.message || "read failed" });
+          console.error("[presence]", error.message);
+          setState({ status: "error" });
           return;
         }
         const row = Array.isArray(data) ? data[0] : data;
         if (!row) {
-          setState({ status: "error", message: "no rows returned" });
+          // قرأ بنجاح ومفيش صف: دي حالة «لسه مفيش بيانات»، مش خطأ.
+          setState({ status: "empty" });
           return;
         }
         setState({
@@ -116,10 +119,8 @@ export function usePresenceState(enabled: boolean) {
         });
       } catch (err) {
         if (!alive) return;
-        setState({
-          status: "error",
-          message: err instanceof Error ? err.message : String(err),
-        });
+        console.error("[presence]", err);
+        setState({ status: "error" });
       }
     };
 
