@@ -27,7 +27,7 @@ export function ProfileGate() {
             <Bot className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-title font-bold text-ink">منصة DTU</div>
+            <div className="text-title font-bold text-ink">DTU</div>
             <div className="text-micro text-muted-ink">منصتك الهندسية المتكاملة</div>
           </div>
         </div>

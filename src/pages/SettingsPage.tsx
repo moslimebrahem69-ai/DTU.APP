@@ -33,7 +33,7 @@ export function SettingsPage() {
       localStorage.removeItem(PUSH_OFF_KEY);
       setPushOff(false);
       void showPlatformNotification(
-        'إشعارات منصة DTU شغالة ✅',
+        'إشعارات DTU شغالة ✅',
         'هيوصلك أي تدريب أو إعلان أو ماتريال جديد على طول.'
       );
     }

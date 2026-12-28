@@ -1126,7 +1126,7 @@ export function AdminDashboard() {
           </div>
           <h2 className="text-2xl font-black text-center mb-2">نظام إدارة المنصة</h2>
           <p className="text-center text-muted-foreground text-sm mb-8">
-            تسجيل دخول مدير منصة DTU
+            تسجيل دخول مدير DTU
           </p>
 
           {message && (

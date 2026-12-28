@@ -454,7 +454,7 @@ export function Header() {
                 <Bot className="h-[18px] w-[18px]" />
               </div>
               <h1 className="text-title font-bold text-ink tracking-tight">
-                منصة DTU
+                DTU
               </h1>
             </motion.div>
 

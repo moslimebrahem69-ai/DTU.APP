@@ -211,7 +211,7 @@ export function UpdatesPage() {
     const permission = await subscribeToPushNotifications(selectedYearFilter);
     setNotifPermission(permission);
     if (permission === 'granted') {
-      void showPlatformNotification('تم تفعيل إشعارات منصة DTU ✅', 'هتوصلك التنبيهات والتدريبات الجديدة على تليفونك.');
+      void showPlatformNotification('تم تفعيل إشعارات DTU ✅', 'هتوصلك التنبيهات والتدريبات الجديدة على تليفونك.');
     }
   };
 

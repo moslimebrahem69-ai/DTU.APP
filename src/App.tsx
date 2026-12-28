@@ -72,7 +72,7 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
 
         <div className="text-center space-y-1">
           <h1 className="text-head font-bold tracking-tight text-ink">
-            منصة DTU
+            DTU
           </h1>
           <p className="text-xs text-muted-foreground font-medium">جاري تجهيز منصتك الهندسية...</p>
         </div>

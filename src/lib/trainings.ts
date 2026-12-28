@@ -245,7 +245,7 @@ export function buildIcs(t: Training): string {
     `DTSTART:${start}`,
     `DTEND:${end}`,
     `SUMMARY:${escapeIcs(t.title)}`,
-    `DESCRIPTION:${escapeIcs(`${kind} من منصة DTU${t.description ? `\n\n${t.description}` : ''}`)}`,
+    `DESCRIPTION:${escapeIcs(`${kind} من DTU${t.description ? `\n\n${t.description}` : ''}`)}`,
     `LOCATION:${escapeIcs(t.location || '')}`,
     ...(t.application_url ? [`URL:${t.application_url}`] : []),
     'BEGIN:VALARM',

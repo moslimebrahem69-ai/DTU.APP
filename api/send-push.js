@@ -140,7 +140,7 @@ export default async function handler(req, res) {
 
   const targets = Array.isArray(claim.targets) ? claim.targets : [];
   const notification = JSON.stringify({
-    title: claim.title || 'منصة DTU',
+    title: claim.title || 'DTU',
     body: claim.body || '',
     url: claim.url || '/',
     type: claim.type || 'announcement',

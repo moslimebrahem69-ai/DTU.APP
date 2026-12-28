@@ -51,7 +51,7 @@ async function saveSubscription(subscription) {
 
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'منصة DTU',
+    title: 'DTU',
     body: 'في حاجة جديدة على المنصة',
     url: '/',
     tag: 'dtu-general',
