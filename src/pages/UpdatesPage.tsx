@@ -449,7 +449,7 @@ export function UpdatesPage() {
 
                   {isOpen && (
                     <div className="space-y-2.5 pb-3">
-                      <p className="text-body-sm leading-relaxed text-sub">{item.message}</p>
+                      <p className="whitespace-pre-line text-body-sm leading-relaxed text-sub">{item.message}</p>
 
                       <div className="flex flex-wrap items-center gap-1.5">
                         {item.action_url && (

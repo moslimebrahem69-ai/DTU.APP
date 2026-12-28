@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   ChevronDown,
   FileCheck,
+  FolderOpen,
   CheckSquare,
   Calendar,
   Shield,
@@ -98,6 +99,14 @@ const STATIC_SEARCH_ITEMS = [
     path: "/exams",
     icon: FileCheck,
     keywords: "امتحانات كويزات اختبارات كويز ميدترم فاينل quiz test",
+  },
+  {
+    id: "p-10",
+    title: "ملفات الكورسات",
+    category: "قسم",
+    path: "/files",
+    icon: FolderOpen,
+    keywords: "ملفات pdf تحميل امتحان تجريبي ورقة تلخيص نوتس",
   },
   {
     id: "p-9",
@@ -368,6 +377,12 @@ export function Header() {
       label: "الاختبارات",
       icon: FileCheck,
       desc: "امتحانات تفاعلية واختبارات AI",
+    },
+    {
+      path: "/files",
+      label: "الملفات",
+      icon: FolderOpen,
+      desc: "ملفات الكورسات: امتحانات تجريبية وورق تلخيص",
     },
     {
       path: "/study-plan",

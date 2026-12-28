@@ -14,9 +14,13 @@ import {
   X,
   Loader2,
   Eye,
+  Download,
+  FileText,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EXAMS_DATA, ExamItem } from "../../data/examsData";
+import { QUIZZES } from "../../data/quizzes";
+import { COURSE_FILES, formatFileSize } from "../../data/courseFiles";
 import { isDriveUrl, openInNewTab } from "../../utils/urlHelper";
 import {
   collegeData,
@@ -46,7 +50,8 @@ interface DynamicExamRow {
 }
 
 interface UnifiedExamItem extends ExamItem {
-  sourceType: "html" | "link";
+  sourceType: "html" | "link" | "quiz";
+  quizId?: string;
   htmlCode?: string | null;
   viewsCount?: number;
   isDynamic?: boolean;
@@ -256,9 +261,34 @@ export function CourseExamsPage() {
     }));
   }, [courseId]);
 
+  /* الكويزات التفاعلية بتتعرض ككروت في نفس القايمة، بنفس شكل كروت
+     الاختبارات التانية: نفس البادجات ونفس عدد الأسئلة والدقايق. */
+  const quizExams: UnifiedExamItem[] = useMemo(() => {
+    const aliases = COURSE_ID_ALIASES[courseId || ""] || [];
+    if (!aliases.includes("plc")) return [];
+    return QUIZZES.map((quiz) => ({
+      id: quiz.id,
+      title: quiz.title,
+      description: quiz.subtitle,
+      type: "quiz",
+      url: "",
+      questionCount: quiz.questions.length,
+      durationMinutes: quiz.questions.length,
+      isAiGenerated: true,
+      sourceType: "quiz",
+      quizId: quiz.id,
+    }));
+  }, [courseId]);
+
+  const courseFiles = useMemo(() => {
+    const aliases = COURSE_ID_ALIASES[courseId || ""] || [];
+    if (!aliases.includes("plc")) return [];
+    return COURSE_FILES;
+  }, [courseId]);
+
   const allExams = useMemo(() => {
-    return [...dynamicExams, ...staticExams];
-  }, [dynamicExams, staticExams]);
+    return [...quizExams, ...dynamicExams, ...staticExams];
+  }, [quizExams, dynamicExams, staticExams]);
 
   return (
     <div className="pt-20 pb-12 px-4 max-w-5xl mx-auto" dir="rtl">
@@ -306,7 +336,7 @@ export function CourseExamsPage() {
                     {exam.type === "quiz" && "كويز سريع"}
                   </span>
 
-                  {exam.sourceType === "html" && (
+                  {(exam.sourceType === "html" || exam.sourceType === "quiz") && (
                     <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold">
                       <Code2 className="w-3 h-3" />
                       اختبار تفاعلي مدمج
@@ -348,7 +378,16 @@ export function CourseExamsPage() {
                 </div>
               </div>
 
-              {exam.sourceType === "html" && exam.htmlCode ? (
+              {exam.sourceType === "quiz" ? (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/exams/quiz/${exam.quizId}`)}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
+                >
+                  <span>بدء الاختبار الآن</span>
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                </button>
+              ) : exam.sourceType === "html" && exam.htmlCode ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -384,6 +423,50 @@ export function CourseExamsPage() {
           <p className="text-xs text-muted-foreground">
             جاري إعداد امتحانات هذه المادة قريباً.
           </p>
+        </div>
+      )}
+
+      {courseFiles.length > 0 && (
+        <div className="mt-8">
+          <h2 className="text-sm font-bold text-foreground mb-3">
+            ملفات المادة — تحميل مباشر
+          </h2>
+          <div className="space-y-3">
+            {courseFiles.map((file) => (
+              <div
+                key={file.id}
+                className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-primary/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary">
+                      ملف PDF
+                    </span>
+                    <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold">
+                      <FileText className="w-3 h-3" />
+                      تحميل مباشر
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-sm sm:text-base text-foreground">{file.title}</h3>
+                  <p className="text-xs text-muted-foreground">{file.note}</p>
+                  <div className="flex items-center gap-4 text-[11px] text-muted-foreground pt-1 flex-wrap">
+                    <span className="flex items-center gap-1">
+                      <FileText className="w-3.5 h-3.5" />
+                      {formatFileSize(file.sizeBytes)}
+                    </span>
+                  </div>
+                </div>
+                <a
+                  href={file.url}
+                  download
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0"
+                >
+                  <span>تحميل الملف</span>
+                  <Download className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

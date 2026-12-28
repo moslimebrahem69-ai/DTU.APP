@@ -1,0 +1,40 @@
+/* ── الكويزات التفاعلية: الشكل اللي بيتقرا منه المشغّل ──────────────────────
+   كل سؤال اختيار من متعدد بمفتاح واحد، والشرح بالمصري بيظهر بعد الإجابة بس.
+   الأسئلة اللي أصلها صورة (رموز الـ ladder والدواير المنطقية) ليها visual،
+   وبتترسم SVG جوه التطبيق بدل ما تتحمّل صورة. */
+
+export type MathNode =
+  | { k: 't'; s: string }
+  | { k: 'bar'; c: MathNode }
+  | { k: 'row'; c: MathNode[] };
+
+export type QuizVisual =
+  | 'no-contact'
+  | 'nc-contact'
+  | 'coil'
+  | 'logic-circuit'
+  | 'ladder-flow'
+  | 'scan-cycle';
+
+export type QuizQuestion = {
+  id: string;
+  /* نص السؤال بالعربي، والمصطلحات التقنية بالإنجليزي زي ما هي */
+  prompt: string;
+  /* نص السؤال الأصلي زي ما جه في الفورم */
+  promptEn: string;
+  visual?: QuizVisual;
+  options: string[];
+  /* للاختيارات اللي أصلها صورة معادلة (سؤال الدايرة المنطقية) */
+  mathOptions?: MathNode[];
+  correct: number;
+  explanation: string;
+};
+
+export type Quiz = {
+  id: string;
+  title: string;
+  subtitle: string;
+  course: string;
+  source: string;
+  questions: QuizQuestion[];
+};

@@ -21,6 +21,8 @@ import { collegeData, Year, Department, Course } from "../../data/collegeData";
 import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
+import { QuizList } from "../../components/Quiz/QuizList";
+import { ReviewFiles } from "../../components/Quiz/ReviewFiles";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -291,6 +293,10 @@ export function ExamsPage() {
           )}
         </motion.div>
       )}
+      {/* الكويزات التفاعلية وملفات المراجعة فوق: دول اللي الطالب بيدخل عشانهم */}
+      <QuizList />
+      <ReviewFiles />
+
       <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
     </div>
   );

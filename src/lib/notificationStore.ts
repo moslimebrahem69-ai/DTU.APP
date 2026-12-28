@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NOTIFICATIONS_FEED } from '../data/notificationsFeed';
 import { currentScope, fetchDriveMaterials } from './driveFeed';
+import { supabase } from './supabase';
 
 export type NotificationType = 'training' | 'course' | 'update' | 'material';
 
@@ -44,7 +45,17 @@ function writeIds(ids: string[]) {
 export async function fetchNotifications(): Promise<AppNotification[]> {
   const read = new Set(readIds());
 
-  const [materials] = await Promise.all([fetchDriveMaterials(currentScope())]);
+  /* إعلانات الأدمن: هي المصدر الحقيقي للجرس. أي إعلان بيتنشر من اللوحة بيظهر
+     هنا كإشعار غير مقروء، فالجرس بيرنّ من غير ما نعمل ديبلوي. */
+  const [materials, announcements] = await Promise.all([
+    fetchDriveMaterials(currentScope()),
+    supabase
+      .from('announcements')
+      .select('id, title, message, action_url, created_at')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(30),
+  ]);
 
   const drive: AppNotification[] = materials.map((item) => ({
     id: item.id,
@@ -61,7 +72,20 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
     read_at: read.has(n.id) ? 'read' : null,
   }));
 
-  return [...drive, ...staticFeed].sort(
+  const fromAdmin: AppNotification[] = (announcements.data ?? []).map((row) => {
+    const ann = row as { id: string; title: string; message: string | null; action_url: string | null; created_at: string };
+    return {
+      id: `ann-${ann.id}`,
+      type: 'update',
+      title: ann.title,
+      body: ann.message,
+      link: ann.action_url || '/updates',
+      created_at: ann.created_at,
+      read_at: read.has(`ann-${ann.id}`) ? 'read' : null,
+    };
+  });
+
+  return [...fromAdmin, ...drive, ...staticFeed].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 }

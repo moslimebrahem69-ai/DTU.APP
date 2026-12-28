@@ -1,0 +1,167 @@
+import type { Quiz, MathNode } from './types';
+
+/* ── كويز ١: «PLC Quiz» ─────────────────────────────────────────────────────
+   عشرة أسئلة من فورم Google اللي الطالب عمله بالفعل (درجته ٧/١٠).
+   مفتاح الإجابة هو اللي الفورم علّمه صح — مش اختياراته الغلط في التلات
+   أسئلة اللي خسرها. سؤالين كانوا صور (رموز ladder)، والدايرة المنطقية كانت
+   صورة كمان: الرموز بتترسم SVG هنا، والاختيارات اللي أصلها صورة معادلة
+   بتترسم بنفس شكل الشرطة اللي فوقها. */
+
+const opt2Q10: MathNode = {
+  k: 'bar',
+  c: {
+    k: 'row',
+    c: [
+      { k: 'bar', c: { k: 't', s: 'A+BC' } },
+      { k: 't', s: ' + ' },
+      { k: 'bar', c: { k: 'row', c: [{ k: 't', s: 'A' }, { k: 'bar', c: { k: 't', s: 'B' } }] } },
+    ],
+  },
+};
+
+export const PLC_QUIZ_1: Quiz = {
+  id: 'plc-quiz-1',
+  title: 'كويز PLC الأول',
+  subtitle: 'عشرة أسئلة على أساسيات الـ PLC والـ ladder',
+  course: 'المتحكم المنطقي المبرمج (PLC)',
+  source: 'نفس أسئلة الفورم اللي حليتها (٧/١٠)',
+  questions: [
+    {
+      id: 'q1',
+      prompt: 'إيه المكوّنات الأساسية في الـ PLC؟',
+      promptEn: 'What are the main components of a PLC?',
+      options: [
+        'CPU, memory, and input/output modules',
+        'Sensors, actuators, and control valves',
+        'Motors, gears, and bearings',
+        'Pneumatics, hydraulics, and electronics',
+      ],
+      correct: 0,
+      explanation:
+        'الـ PLC تلات حاجات أساسية: وحدة المعالجة CPU اللي بتنفّذ البرنامج، والذاكرة اللي شايلة البرنامج والبيانات، ووحدات الدخل والخرج I/O اللي بتستقبل إشارات الحساسات وبتوصّل الأوامر للمشغلات. الحساسات والمشغلات نفسها بتبقى متوصّلة على الـ I/O، مش جزء من الـ PLC.',
+    },
+    {
+      id: 'q2',
+      prompt: 'إيه مزايا الـ PLC؟',
+      promptEn: 'The advantages of PLC are',
+      options: ['Easy maintenance', 'Reliable', 'Rugged', 'All of the above'],
+      correct: 3,
+      explanation:
+        'التلاتة صح مع بعض. الصيانة سهلة لأنك بتغيّر موديول أو تعدّل البرنامج بدل ما تفك أسلاك، والموثوقية عالية لأن مفيش أجزاء متحركة زي الريليهات، والجهاز نفسه مصمم يتحمّل غبار وحرارة واهتزاز في المصنع. عشان كده الإجابة «كل ما سبق».',
+    },
+    {
+      id: 'q3',
+      prompt: 'إيه اللي بيتوصّل على دخل الـ PLC؟',
+      promptEn: '………… are connected to the PLC input',
+      options: ['Indication Lamps', 'Sensors', 'Both a and b', 'None of the above'],
+      correct: 1,
+      explanation:
+        'الدخل بياخد الإشارة من الحساسات Sensors لأنها هي اللي بتحس بالمتغيّر: وجود جسم، ضغط، مستوى، حرارة. لمبات البيان Indication Lamps بتتحط على الخرج عشان تبيّن حالة المخرج، مش على الدخل.',
+    },
+    {
+      id: 'q4',
+      prompt: 'في مخرج الترانزستور، إيه اللي ممكن يتوصّل على وحدة الخرج؟',
+      promptEn: 'For output transistor, ………… can be connected to the output module',
+      options: ['only AC loads', 'only DC loads'],
+      correct: 1,
+      explanation:
+        'مخرج الترانزستور بيشتغل على DC بس، لأنه بيوصل ويقطع تيار مستمر. لو الحمل AC بتستخدم مخرج ريلاي أو ترياك. عشان كده الإجابة «أحمال DC بس».',
+    },
+    {
+      id: 'q5',
+      prompt: 'في توصيلة ...........، الطرف المشترك Common في المداخل بيتوصّل بالطرف الموجب للتغذية.',
+      promptEn: 'In ………… connection, the inputs common terminal is connected to the positive terminal of the supply',
+      options: ['Sink', 'Source'],
+      correct: 1,
+      explanation:
+        'في المحاضرة: لو الكومون بتاع الدخل على الموجب، دي توصيلة Source. خد بالك إن بعض المراجع الأجنبية بتعكس الاسم، فامشي في الامتحان على تعريف المحاضرة: الكومون على الموجب = Source، والكومون على السالب = Sink. إجابتك في الفورم كانت Sink، وعشان كده السؤال ده ضاع.',
+    },
+    {
+      id: 'q6',
+      prompt: 'في الـ PLC من النوع Modular، كل أجزاء الـ PLC بتبقى في نفس العلبة. صح ولا غلط؟',
+      promptEn: 'In modular type PLC, all parts of PLC are in the same package',
+      options: ['True', 'False'],
+      correct: 1,
+      explanation:
+        'غلط. الوصف ده للـ Compact PLC اللي كل حاجة فيه في جسم واحد. الـ Modular بيتقسم موديولات منفصلة (باور، CPU، دخل وخرج) بتتركب على راك، وبتزيد وتقلّ حسب الشغل.',
+    },
+    {
+      id: 'q7',
+      prompt: 'الـ PLC بيتبرمج بإيه؟',
+      promptEn: 'The PLC can be programmed with',
+      options: ['Ladder logic', 'C++', 'Java', 'None of the above'],
+      correct: 0,
+      explanation:
+        'اللغة الأساسية هي Ladder logic، ومعاها في معيار IEC 61131-3 خمس لغات: LD و FBD و ST و IL و SFC. C++ و Java لغات برمجة عامة، مش لغات برمجة PLC.',
+    },
+    {
+      id: 'q8',
+      prompt: 'الرمز ده في مخطط الـ ladder معناه إيه؟',
+      promptEn: 'This symbol in a ladder logic diagram',
+      visual: 'no-contact',
+      options: [
+        'is a normally open contact',
+        'is a normally closed contact',
+        'represents a capacitor',
+        'is always at logic 1',
+      ],
+      correct: 0,
+      explanation:
+        'ده مالمس مفتوح Normally Open: خطين متوازيين بينهم فراغ. بيمرّر التيار ويقفل الدايرة لما المتغيّر بتاعه يبقى TRUE، وبيفضل مفتوح والتيار واقف لما يبقى FALSE. المالمس المقفول NC بيبان عليه شرطة قطرية.',
+    },
+    {
+      id: 'q9',
+      prompt: 'والرمز ده معناه إيه؟',
+      promptEn: 'This symbol in a ladder logic diagram',
+      visual: 'coil',
+      options: ['Normally open contact', 'Imaginary output coil', 'Latch', 'Sensing device'],
+      correct: 1,
+      explanation:
+        'الأقواس ( ) هي الـ coil: بتحط نتيجة الشرط في المخرج أو في بت داخلي. الـ Latch مش رمز لوحده، هو توصيلة: مالمس NO من الخرج بيتوازى مع زرار التشغيل عشان يفضل الكويل مغذّى بعد ما تسيب الزرار.',
+    },
+    {
+      id: 'q10',
+      prompt: 'المعادلة المنطقية للدايرة دي إيه؟',
+      promptEn: 'The boolean equation of this logic circuit is',
+      visual: 'logic-circuit',
+      options: ['1', '2', '3', '4'],
+      mathOptions: [
+        {
+          k: 'bar',
+          c: {
+            k: 'row',
+            c: [
+              { k: 't', s: '(A+BC).' },
+              { k: 'bar', c: { k: 't', s: '(A+B)' } },
+            ],
+          },
+        },
+        opt2Q10,
+        {
+          k: 'bar',
+          c: {
+            k: 'row',
+            c: [
+              { k: 't', s: 'A(' },
+              { k: 'bar', c: { k: 't', s: 'BC' } },
+              { k: 't', s: '+AB)' },
+            ],
+          },
+        },
+        {
+          k: 'bar',
+          c: {
+            k: 'row',
+            c: [
+              { k: 'bar', c: { k: 't', s: 'A+BC' } },
+              { k: 't', s: ' + AB' },
+            ],
+          },
+        },
+      ],
+      correct: 1,
+      explanation:
+        'اقرا الدايرة من الآخر للاول. البوابة اللي فوق NOR، مدخلها A ومخرج بوابة AND اللي هو B·C، فمخرجها (A+BC)̄. تحت: بوابة NOT واخدة B، وبوابة NAND واخدة A و B̄، فمخرجها (A·B̄)̄. البوابة الأخيرة NOR بتحط الاتنين دول، فـ Q = [(A+BC)̄ + (A·B̄)̄]̄. وبقانون دي مورجان (x̄ + ȳ)̄ = x·y، يعني Q = (A+BC)·(A·B̄) = A·B̄. وده بالظبط الاختيار التاني: (A+BC)̄ + (A·B̄)̄ اللي فوقهم شرطة. الاختيارات التانية فيها (A+B) أو A·B مكان (A·B̄)، فمش طالعة من الدايرة.',
+    },
+  ],
+};
