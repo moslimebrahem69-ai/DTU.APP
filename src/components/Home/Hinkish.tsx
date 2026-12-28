@@ -223,7 +223,7 @@ export function Hinkish() {
   /* على الموبايل البابل بيتحط جنب حنكش مش فوقه: فوقه بيغطي كارت من شبكة
      الأدوات. على الشاشات الكبيرة بيفضل فوق دماغه زي ما هو. */
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
-  const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean; lastX: number; lastT: number } | null>(null);
+  const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean; saidDrag: boolean; lastX: number; lastT: number } | null>(null);
   const swing = useRef({ angle: 0, target: 0, raf: 0, lastPaint: 0 });
   const size = useRef({ w: 68, h: SPRITE_H });
 
@@ -464,6 +464,12 @@ export function Hinkish() {
     }
   }, [setVoiceState]);
 
+  /* نفس الجملة: كتابة في البابل + صوت لو الصوت مفعّل وفيه تسجيل ليها. */
+  const sayLine = useCallback((line: string, then?: () => void, feedback = false) => {
+    say(line, then ?? (() => {}), feedback);
+    if (voiceOnRef.current) sayAloud(line);
+  }, [say, sayAloud]);
+
   const listenOnce = useCallback(() => {
     if (!speechRecognitionAvailable()) {
       setVoiceState('off');
@@ -499,8 +505,7 @@ export function Hinkish() {
               return;
             }
             const short = reply.length > 220 ? `${reply.slice(0, 220)}…` : reply;
-            say(short, () => {}, false);
-            sayAloud(short);
+            sayLine(short);
           } catch {
             setVoiceState('off');
             setText('النت مش ساعدني دلوقتي');
@@ -572,7 +577,7 @@ export function Hinkish() {
       const special: Pose | null = Math.random() < 0.5 ? null : Math.random() < 0.5 ? 'wave' : 'point';
       show(special ?? (`${angleRef.current}_idle` as Pose));
       setTailDown(posRef.current.y > 140);
-      say(line, () => {
+      sayLine(line, () => {
         show(Math.random() < 0.5 ? 'celebrate' : 'shrug');
         later(() => {
           walkTo(spotNear(), () => talkAt(index + 1));
@@ -774,6 +779,7 @@ export function Hinkish() {
         oy: here.y,
         moved: false,
         said: false,
+        saidDrag: false,
         lastX: e.clientX - here.x,
         lastT: performance.now(),
       };
@@ -787,7 +793,7 @@ export function Hinkish() {
       swing.current.angle = 0;
       swing.current.target = 0;
       swingLoop();
-      say(pick(PICKUP_LINES), () => {}, false);
+      /* مفيش كلام هنا: اللمسة العادية مش شيل. الكلام بيبدأ لما يتشال فعلاً. */
     },
     [clearAll, say, stopFrames, swingLoop],
   );
@@ -816,10 +822,14 @@ export function Hinkish() {
           setFacing(f);
         }
       }
-      if (!d.said && Math.hypot(next.x - d.ox, next.y - d.oy) > 55) {
+      const dist = Math.hypot(next.x - d.ox, next.y - d.oy);
+      if (!d.said && dist > 55) {
         d.said = true;
         d.moved = true;
-        say(pick(DRAG_LINES), () => {}, false);
+        sayLine(pick(PICKUP_LINES));
+      } else if (d.said && !d.saidDrag && dist > 170) {
+        d.saidDrag = true;
+        sayLine(pick(DRAG_LINES));
       }
     },
     [say, swingLoop],
@@ -862,12 +872,12 @@ export function Hinkish() {
           : landed.y > vh - NAV_H - size.current.h - 40
             ? 'على الزراير؟ لأ شكراً، أنا أنزل تحت'
             : pick(DROP_LINES);
-      say(line, () => {
+      sayLine(line, () => {
         later(() => {
           show(`${angleRef.current}_idle` as Pose);
           walkTo(spotNear(), () => {
             show('wave');
-            say(pickLine(), () => later(appearance, 9000));
+            sayLine(pickLine(), () => later(appearance, 9000));
           });
         }, 500);
       }, false);
@@ -933,14 +943,15 @@ export function Hinkish() {
             onClick={() => {
               const next = !voiceOn;
               setVoiceOn(next);
+              /* فورًا مش مستنيين الإيفكت: الصوت بيتشغّل في نفس اللمسة */
+              voiceOnRef.current = next;
               if (!next) {
                 hushVoice();
                 setText('');
                 return;
               }
               const hello = 'أهلاً، أنا حنكش. بقيت بكلمك بصوتي';
-              say(hello, () => {}, false);
-              sayAloud(hello);
+              sayLine(hello);
             }}
             aria-label={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
             title={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
