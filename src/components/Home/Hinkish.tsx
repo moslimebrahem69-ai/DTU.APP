@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { X, Volume2, VolumeX } from 'lucide-react';
+import {
+  createRecognizer, speechRecognitionAvailable, speak, stopSpeaking, speakableText,
+  type Recognizer, type SpeakHandle
+} from '../../lib/voice';
 
 /* ── حنكش: شخصية التطبيق ────────────────────────────────────────────────
    بيمشي حر في الصفحة كلها: فوق الكروت، يقف على كارت، يعدّي الصفحة،
@@ -193,6 +197,20 @@ export function Hinkish() {
   const [dragging, setDragging] = useState(false);
   const [bubbleShift, setBubbleShift] = useState(0);
   const [tilt, setTilt] = useState(0);
+  /* الصوت: 'off' ساكت، 'speaking' بيتكلم، 'listening' بيسمع، 'thinking' بيستنى الرد */
+  const [voice, setVoice] = useState<'off' | 'speaking' | 'listening' | 'thinking'>('off');
+  /* الصوت اختياري ومقفول افتراضيًا: التطبيق ما بيفاجئش حد بصوت وهو بيفتحه. */
+  const [voiceOn, setVoiceOn] = useState(() => {
+    try {
+      return localStorage.getItem('dtu-hinkish-voice') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const voiceOnRef = useRef(false);
+  const voiceRef = useRef<'off' | 'speaking' | 'listening' | 'thinking'>('off');
+  const speakRef = useRef<SpeakHandle | null>(null);
+  const recRef = useRef<Recognizer | null>(null);
 
   const timers = useRef<number[]>([]);
   const frameTimer = useRef<number | null>(null);
@@ -394,6 +412,115 @@ export function Hinkish() {
     [later],
   );
 
+  /* ── الصوت: لمسة = بيتكلم، لمسة تانية = بيسمعك ───────────────────────
+     كله من المتصفح: speechSynthesis للنطق وSpeechRecognition للسمع. لو الجهاز
+     مفيهوش صوت عربي أو المتصفح مش بيدعم، البابل هو اللي بيقول الجملة وبس —
+     مفيش رسالة خطأ ولا زرار ميت. */
+  useEffect(() => {
+    voiceOnRef.current = voiceOn;
+    try {
+      localStorage.setItem('dtu-hinkish-voice', voiceOn ? '1' : '0');
+    } catch {
+      /* التخزين مقفول: الاختيار بيفضل للجلسة بس */
+    }
+  }, [voiceOn]);
+
+  const setVoiceState = useCallback((next: 'off' | 'speaking' | 'listening' | 'thinking') => {
+    voiceRef.current = next;
+    setVoice(next);
+  }, []);
+
+  const hushVoice = useCallback(() => {
+    recRef.current?.abort();
+    recRef.current = null;
+    speakRef.current?.cancel();
+    speakRef.current = null;
+    stopSpeaking();
+    setVoiceState('off');
+  }, [setVoiceState]);
+
+  const sayAloud = useCallback((line: string, then?: () => void) => {
+    const handle = speak(line, {
+      onEnd: () => {
+        speakRef.current = null;
+        setVoiceState('off');
+        then?.();
+      }
+    });
+    speakRef.current = handle;
+    if (handle) setVoiceState('speaking');
+    else {
+      // مفيش صوت عربي متسطب (أو مفيش دعم): بنسكت ونكمّل بالنص
+      setVoiceState('off');
+      then?.();
+    }
+  }, [setVoiceState]);
+
+  const listenOnce = useCallback(() => {
+    if (!speechRecognitionAvailable()) {
+      setVoiceState('off');
+      return;
+    }
+    stopSpeaking();
+    speakRef.current = null;
+    setText('سامعك… اتكلم');
+    setTyping(false);
+    setOfferFeedback(false);
+    setVoiceState('listening');
+
+    const rec = createRecognizer({
+      lang: 'ar-EG',
+      onFinal: (heard) => {
+        recRef.current = null;
+        if (!heard) {
+          setVoiceState('off');
+          setText('');
+          return;
+        }
+        setVoiceState('thinking');
+        setText('ثانية…');
+        void (async () => {
+          try {
+            // بنحمّل خدمة الأسئلة وقت الحاجة بس، عشان الصفحة الرئيسية تفضل خفيفة
+            const { askDTUAssistant } = await import('../../services/aiService');
+            const res = await askDTUAssistant(heard, [], 'chat', 'عام');
+            const reply = speakableText(res.text || '');
+            if (!reply) {
+              setVoiceState('off');
+              setText('مش قادر أرد دلوقتي');
+              return;
+            }
+            const short = reply.length > 220 ? `${reply.slice(0, 220)}…` : reply;
+            say(short, () => {}, false);
+            sayAloud(short);
+          } catch {
+            setVoiceState('off');
+            setText('النت مش ساعدني دلوقتي');
+          }
+        })();
+      },
+      onError: () => {
+        recRef.current = null;
+        setVoiceState('off');
+        setText('');
+      },
+      onEnd: () => {
+        recRef.current = null;
+        if (voiceRef.current === 'listening') {
+          setVoiceState('off');
+          setText('');
+        }
+      }
+    });
+
+    if (!rec) {
+      setVoiceState('off');
+      setText('');
+      return;
+    }
+    recRef.current = rec;
+  }, [say, sayAloud, setVoiceState]);
+
   /* ظهور كامل: يدخل من حد، يمشي لنقطة، يقول، يمشي لنقطة تانية، ويطلع. */
   const appearance = useCallback(() => {
     if (stopped.current || busy() || document.hidden) {
@@ -587,6 +714,38 @@ export function Hinkish() {
   /* ── السحب ───────────────────────────────────────────────────────────
      المساحة اللي بتتشال هي الشخصية بس. touch-action: none بتمنع إن
      السحب يتحوّل لسكرول، والـpointer capture بتمنع إن اللمسة توصل للكارت. */
+  /* لمسة واحدة على حنكش:
+     - ساكت → بيقول جملة بصوته (والبابل بيكتبها زي ما هو).
+     - بيتكلم → بيسكت ويسمعك.
+     - بيسمع → بيسكت.
+     السحب زي ما هو: أي حركة أكتر من ٥٥ بكسل بتبقى سحب مش لمسة. */
+  const handleTap = useCallback(() => {
+    if (!voiceOnRef.current) {
+      /* الصوت مقفول: البابل بس، زي ما كان */
+      clearAll();
+      say(pickLine(), () => {}, false);
+      return;
+    }
+    if (voiceRef.current === 'speaking') {
+      hushVoice();
+      listenOnce();
+      return;
+    }
+    if (voiceRef.current !== 'off') {
+      hushVoice();
+      setText('');
+      return;
+    }
+    clearAll();
+    const line = pickLine();
+    say(line, () => {}, false);
+    sayAloud(line, () => {
+      later(() => {
+        if (!stopped.current) appearance();
+      }, 9000);
+    });
+  }, [appearance, clearAll, hushVoice, later, listenOnce, pickLine, say, sayAloud]);
+
   const onPointerDown = useCallback(
     (e: React.PointerEvent<HTMLImageElement>) => {
       if (stopped.current) return;
@@ -671,6 +830,18 @@ export function Hinkish() {
       stopFrames();
       setDragging(false);
       swing.current.target = 0;
+
+      /* مسافة أقل من ٥٥ بكسل = لمسة، مش سحب: بنرجّعه مكانه وبنشغّل الصوت */
+      if (!d.moved) {
+        const stayed = clampPos(posRef.current);
+        posRef.current = stayed;
+        setMoveMs(0);
+        setPos(stayed);
+        show(`${angleRef.current}_idle` as Pose);
+        handleTap();
+        return;
+      }
+
       const landed = clampPos(posRef.current);
       posRef.current = landed;
       setMoveMs(0);
@@ -693,7 +864,7 @@ export function Hinkish() {
         }, 500);
       }, false);
     },
-    [appearance, clampPos, later, pickLine, say, spotNear, stopFrames, walkTo, swingLoop],
+    [appearance, clampPos, handleTap, later, pickLine, say, show, spotNear, stopFrames, walkTo, swingLoop],
   );
 
   if (!mounted) return null;
@@ -739,6 +910,8 @@ export function Hinkish() {
             height: SPRITE_H,
             pointerEvents: visible ? 'auto' : 'none',
             touchAction: 'none',
+            /* بيتكلم: نُطّة خفيفة مع الصوت، مش صورة ساكتة */
+            animation: voice === 'speaking' ? 'hinkish-talk 360ms ease-in-out infinite' : undefined,
             /* الرسمة وشها شمال، فبنعكسها لما يمشي يمين. الانعكاس بيتحرك
                في ١٥٠ مللي عشان ما يعملش پوپ. */
             transform: `rotate(${tilt * facing}deg) scaleX(${facing})`,
@@ -747,6 +920,31 @@ export function Hinkish() {
             transformOrigin: dragging ? '50% 12%' : '50% 60%',
           }}
         />
+
+        {visible && (
+          <button
+            type="button"
+            onClick={() => {
+              const next = !voiceOn;
+              setVoiceOn(next);
+              if (!next) {
+                hushVoice();
+                setText('');
+                return;
+              }
+              const hello = 'أهلاً، أنا حنكش. بقيت بكلمك بصوتي';
+              say(hello, () => {}, false);
+              sayAloud(hello);
+            }}
+            aria-label={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
+            title={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
+            className={`pointer-events-auto absolute -left-2 -top-2 grid h-6 w-6 place-items-center rounded-full border shadow-sm ${
+              voiceOn ? 'border-brand bg-brand text-white' : 'border-hair bg-card text-muted-ink'
+            }`}
+          >
+            {voiceOn ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
+          </button>
+        )}
 
         {visible && text && (
           <div
@@ -776,6 +974,13 @@ export function Hinkish() {
             />
             <span>{text}</span>
             {typing && <span className="ms-0.5 inline-block h-3 w-[2px] animate-pulse bg-ink align-middle" />}
+            {voice === 'listening' && (
+              <span className="ms-1 inline-flex items-center gap-0.5 align-middle">
+                <span className="h-1 w-1 animate-pulse rounded-full bg-brand" />
+                <span className="h-1 w-1 animate-pulse rounded-full bg-brand [animation-delay:150ms]" />
+                <span className="h-1 w-1 animate-pulse rounded-full bg-brand [animation-delay:300ms]" />
+              </span>
+            )}
             {offerFeedback && !typing && (
               <button
                 type="button"

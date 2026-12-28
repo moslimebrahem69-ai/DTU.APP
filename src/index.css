@@ -989,3 +989,10 @@ body, html {
 }
 
 
+
+/* حنكش بيتكلم: نُطّة خفيفة مع الكلام. على `translate` مش `transform`
+   عشان ما نلغيش انعكاس الرسمة اللي على الصورة نفسها. */
+@keyframes hinkish-talk {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2.5px; }
+}
