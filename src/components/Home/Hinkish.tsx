@@ -871,8 +871,6 @@ export function Hinkish() {
 
   /* portal على body: عشان يطلع فوق الهيدر والشريط السفلي وقت السحب،
      ومن غير ما يدخل جوّه أي stacking context بتاع الصفحة. */
-  /* البابل جنبه من الناحية اللي فيها مساحة: لو هو في نص الشمال، البابل يمينه */
-  const sideLeft = narrow && pos.x + size.current.w / 2 > window.innerWidth / 2;
 
   return createPortal(
     <div
@@ -938,7 +936,7 @@ export function Hinkish() {
             }}
             aria-label={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
             title={voiceOn ? 'اقفل صوت حنكش' : 'شغّل صوت حنكش'}
-            className={`pointer-events-auto absolute -left-2 -top-2 grid h-6 w-6 place-items-center rounded-full border shadow-sm ${
+            className={`pointer-events-auto absolute bottom-0 right-0 grid h-5 w-5 place-items-center rounded-full border shadow-sm ${
               voiceOn ? 'border-brand bg-brand text-white' : 'border-hair bg-card text-muted-ink'
             }`}
           >
@@ -950,27 +948,19 @@ export function Hinkish() {
           <div
             ref={bubbleRef}
             dir="rtl"
-            className={`absolute z-10 w-max max-w-[190px] rounded-xl border border-hair bg-card px-2.5 py-1.5 text-center text-[11.5px] font-semibold leading-snug text-ink shadow-sm ${
-              narrow
-                ? sideLeft
-                  ? 'right-full top-1/2 me-2'
-                  : 'left-full top-1/2 ms-2'
-                : `left-1/2 ${tailDown ? 'bottom-full mb-2' : 'top-full mt-2'}`
+            className={`absolute left-1/2 z-10 w-max max-w-[150px] rounded-xl border border-hair bg-card px-2 py-1.5 text-center text-[11px] font-semibold leading-snug text-ink shadow-sm sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px] ${
+              tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
-            style={{ transform: narrow ? 'translateY(-50%)' : `translateX(calc(-50% + ${bubbleShift}px))` }}
+            style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}
           >
             {/* الذيل بيشاور على دماغه */}
             <span
               className={`absolute h-2 w-2 rotate-45 border-hair bg-card ${
-                narrow
-                  ? sideLeft
-                    ? '-right-1 top-1/2 -translate-y-1/2 border-r border-t'
-                    : '-left-1 top-1/2 -translate-y-1/2 border-b border-l'
-                  : tailDown
-                    ? '-bottom-1 -translate-x-1/2 border-b border-r'
-                    : '-top-1 -translate-x-1/2 border-l border-t'
+                tailDown
+                  ? '-bottom-1 -translate-x-1/2 border-b border-r'
+                  : '-top-1 -translate-x-1/2 border-l border-t'
               }`}
-              style={narrow ? { top: '50%' } : { left: `calc(50% - ${bubbleShift}px)` }}
+              style={{ left: `calc(50% - ${bubbleShift}px)` }}
             />
             <span>{text}</span>
             {typing && <span className="ms-0.5 inline-block h-3 w-[2px] animate-pulse bg-ink align-middle" />}
