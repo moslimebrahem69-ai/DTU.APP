@@ -795,6 +795,21 @@ export function Hinkish() {
       overKey.current = key;
       setOverText(r.width > 1 ? textRectsUnder(r, el) : false);
     }
+
+    /* الخط العربي بيتحمّل بعد أول رسم، فسطر الكارت بيتمدد شمال بعد كده
+       والبابل يبقى فوقه من غير ما حد يقيس تاني. بنعيد القياس بعد ما
+       الخطوط تجهز، وكمان بعد ٦٠٠ مللي للأمان. */
+    let alive = true;
+    const remeasure = () => {
+      if (!alive) return;
+      const box = el.getBoundingClientRect();
+      if (box.width > 1) setOverText(textRectsUnder(box, el));
+    };
+    const t = setTimeout(remeasure, 600);
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(remeasure).catch(() => {});
+    }
+    return () => { alive = false; clearTimeout(t); };
   }, [text, pos.x, pos.y, tailDown, visible]);
 
   /* وهو في الإيد: بيتعلّق من نقطة الإمساك، ويتمايل مع سرعة السحب،
