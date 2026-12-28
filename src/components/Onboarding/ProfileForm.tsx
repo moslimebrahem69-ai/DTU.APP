@@ -73,7 +73,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
           value={fullName}
           onChange={(event) => setFullName(event.target.value)}
           onBlur={() => setTouchedName(true)}
-          placeholder="محمد أحمد علي"
+          placeholder="اكتب اسمك الثلاثي"
           autoComplete="name"
           className={`h-11 w-full rounded-xl border bg-card px-3 text-body text-ink placeholder:text-muted-ink focus:outline-none ${
             nameError ? 'border-destructive' : 'border-hair focus:border-brand'

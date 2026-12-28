@@ -5,7 +5,7 @@ const resources = {
   ar: {
     translation: {
       // Header
-      developer: "محمد إبراهيم",
+      developer: "مسلم إبراهيم",
       
       // Navigation
       home: "الرئيسية",
@@ -145,7 +145,7 @@ const resources = {
   en: {
     translation: {
       // Header
-      developer: "Mohamed Ibrahim",
+      developer: "Moslim Ebrahim",
       
       // Navigation
       home: "Home",

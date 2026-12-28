@@ -242,16 +242,12 @@ export function CollegeSubjectPage() {
                 ))}
               </div>
               {/* كل فولدر درايف بيفتح ملفاته تحت اسمه، والرابط فوق زي ما هو */}
+              {/* ملفات الفولدر نفسه: القايمة بتيجي من الفولدر وبتحمل اسمه وعدده
+                  جواها، فمفيش عنوان تاني فوقها بيكرر اسم الشيب. */}
               {files
                 .filter((material) => /\/folders\//.test(material.url || ''))
                 .map((material, i) => (
-                  <div key={i} className="mt-2">
-                    <div className="mb-1 flex items-center gap-1.5">
-                      <FolderOpen className="h-3 w-3 text-muted-ink" />
-                      <span className="text-[10px] font-semibold text-muted-ink">{material.name}</span>
-                    </div>
-                    <DriveFolderFiles folderUrl={material.url} />
-                  </div>
+                  <DriveFolderFiles key={`f-${i}`} folderUrl={material.url} />
                 ))}
             </div>
           )}

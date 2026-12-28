@@ -201,6 +201,9 @@ export function Hinkish() {
   const stopped = useRef(false);
   const spriteRef = useRef<HTMLImageElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
+  /* على الموبايل البابل بيتحط جنب حنكش مش فوقه: فوقه بيغطي كارت من شبكة
+     الأدوات. على الشاشات الكبيرة بيفضل فوق دماغه زي ما هو. */
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
   const dragRef = useRef<{ dx: number; dy: number; ox: number; oy: number; moved: boolean; said: boolean; lastX: number; lastT: number } | null>(null);
   const swing = useRef({ angle: 0, target: 0, raf: 0, lastPaint: 0 });
   const size = useRef({ w: 68, h: SPRITE_H });
@@ -526,6 +529,12 @@ export function Hinkish() {
     }
   }, [clearAll]);
 
+  useEffect(() => {
+    const onResize = () => setNarrow(window.innerWidth < 640);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const openFeedback = useCallback(() => {
     window.dispatchEvent(new CustomEvent('dtu-feedback'));
   }, []);
@@ -691,6 +700,9 @@ export function Hinkish() {
 
   /* portal على body: عشان يطلع فوق الهيدر والشريط السفلي وقت السحب،
      ومن غير ما يدخل جوّه أي stacking context بتاع الصفحة. */
+  /* البابل جنبه من الناحية اللي فيها مساحة: لو هو في نص الشمال، البابل يمينه */
+  const sideLeft = narrow && pos.x + size.current.w / 2 > window.innerWidth / 2;
+
   return createPortal(
     <div
       aria-hidden="true"
@@ -740,17 +752,27 @@ export function Hinkish() {
           <div
             ref={bubbleRef}
             dir="rtl"
-            className={`absolute left-1/2 z-10 w-max max-w-[190px] rounded-xl border border-hair bg-card px-2.5 py-1.5 text-center text-[11.5px] font-semibold leading-snug text-ink shadow-sm ${
-              tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
+            className={`absolute z-10 w-max max-w-[190px] rounded-xl border border-hair bg-card px-2.5 py-1.5 text-center text-[11.5px] font-semibold leading-snug text-ink shadow-sm ${
+              narrow
+                ? sideLeft
+                  ? 'right-full top-1/2 me-2'
+                  : 'left-full top-1/2 ms-2'
+                : `left-1/2 ${tailDown ? 'bottom-full mb-2' : 'top-full mt-2'}`
             }`}
-            style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}
+            style={{ transform: narrow ? 'translateY(-50%)' : `translateX(calc(-50% + ${bubbleShift}px))` }}
           >
             {/* الذيل بيشاور على دماغه */}
             <span
-              className={`absolute h-2 w-2 -translate-x-1/2 rotate-45 border-hair bg-card ${
-                tailDown ? '-bottom-1 border-b border-r' : '-top-1 border-l border-t'
+              className={`absolute h-2 w-2 rotate-45 border-hair bg-card ${
+                narrow
+                  ? sideLeft
+                    ? '-right-1 top-1/2 -translate-y-1/2 border-r border-t'
+                    : '-left-1 top-1/2 -translate-y-1/2 border-b border-l'
+                  : tailDown
+                    ? '-bottom-1 -translate-x-1/2 border-b border-r'
+                    : '-top-1 -translate-x-1/2 border-l border-t'
               }`}
-              style={{ left: `calc(50% - ${bubbleShift}px)` }}
+              style={narrow ? { top: '50%' } : { left: `calc(50% - ${bubbleShift}px)` }}
             />
             <span>{text}</span>
             {typing && <span className="ms-0.5 inline-block h-3 w-[2px] animate-pulse bg-ink align-middle" />}

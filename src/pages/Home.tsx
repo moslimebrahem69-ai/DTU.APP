@@ -255,7 +255,7 @@ export function Home() {
 
   return (
     <>
-    <Stagger name="home" className="space-y-8 pb-0">
+    <Stagger name="home" className="space-y-8 pb-32 sm:pb-0">
       {/* ── الترحيب: نص على الخلفية، من غير كارت ─────────────────── */}
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
