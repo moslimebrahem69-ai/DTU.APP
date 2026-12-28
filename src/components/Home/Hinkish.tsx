@@ -787,7 +787,10 @@ export function Hinkish() {
     if (!el) return;
     const bw = el.offsetWidth;
     const center = pos.x + size.current.w / 2;
-    const want = Math.min(Math.max(8, center - bw / 2), Math.max(8, window.innerWidth - bw - 8));
+    /* زرار الإخفاء بيقعد ٨px برة حد البابل الشمال، فلو البابل لزق في
+       حرف الشاشة الزرار بيتقص. على الموبايل بنسيب ٢٢px من الشمال. */
+    const pad = narrow ? 22 : 8;
+    const want = Math.min(Math.max(pad, center - bw / 2), Math.max(pad, window.innerWidth - bw - 8));
     setBubbleShift(want - (center - bw / 2));
 
     /* فوق كلام مكتوب؟ البابل بيتشال بدل ما يغطيه. بنقيس بس لما مكانه
