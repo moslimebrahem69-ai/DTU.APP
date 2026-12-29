@@ -764,16 +764,13 @@ export function Hinkish() {
     };
   }, [appearance, staticAppearance, later, clearAll]);
 
+  /* علامة الإخفاء بتقفله للجلسة دي بس. القفل الدايم بقى من الإعدادات،
+     عشان اللي يدوس ✕ بالغلط ما يلاقيش حنكش اختفى للأبد ومفيش طريقة ترجّعه. */
   const dismiss = useCallback(() => {
     stopped.current = true;
     clearAll();
     setVisible(false);
     setText('');
-    try {
-      localStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      /* مش مشكلة */
-    }
   }, [clearAll]);
 
   useEffect(() => {
