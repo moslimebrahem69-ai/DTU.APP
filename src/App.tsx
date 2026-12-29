@@ -12,6 +12,7 @@ import { PageSkeleton } from './components/Common/Skeleton';
 import { supabase } from './lib/supabase';
 import { ensureSession } from './lib/courseProgress';
 import { usePresenceHeartbeat } from './lib/presence';
+import { useInstallTracking } from './lib/installs';
 import { showPlatformNotification, subscribeToPushNotifications } from './lib/notifications';
 import './lib/i18n';
 
@@ -91,6 +92,8 @@ function AppLoader({ onLoaded }: { onLoaded: () => void }) {
 function AppContent() {
   const { profile } = useStudentProfile();
   usePresenceHeartbeat();
+  // عدّاد التثبيت: حدث appinstalled + أي زيارة في وضع standalone
+  useInstallTracking(profile);
   const [appIsReady, setAppIsReady] = useState(() => {
     return sessionStorage.getItem('dtu_loaded') === 'true';
   });

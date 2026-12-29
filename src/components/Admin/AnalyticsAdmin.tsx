@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { fillSeries } from '../../lib/seriesFill';
+import { InstallStatsCard } from './InstallStatsCard';
 
 /* ── التحليلات ───────────────────────────────────────────────────────────
    شاشة واحدة لكل اللي التطبيق بيسجله، ومحكومة بفترة واحدة. الفترة والتجميع
@@ -737,6 +738,9 @@ export function AnalyticsAdmin() {
           ))}
         </div>
       ) : null}
+
+      {/* عدّاد التثبيت: الرقم اللي بيجاوب «كام طالب مثبّت التطبيق» */}
+      <InstallStatsCard />
 
       <div className="grid items-start gap-3 lg:grid-cols-2">
         <Card
