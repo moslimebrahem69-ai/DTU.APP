@@ -11,7 +11,10 @@ import { collegeData } from '../../data/collegeData';
    والمتصفحات اللي بتثبت من متجر أو بتمنع حدث التثبيت مش محسوبة.
    عشان كده جنبه «نشطين» من سجل الزيارات نفسه، وده مش مبني على التثبيت. */
 
-const nf = new Intl.NumberFormat('ar-EG');
+/* الأرقام هنا لاتينية عن قصد: الرقم العربي-الهندي في الخط ده بيتقري غلط على
+   الشاشة (١ بتطلع شرطة، و٦ و٧ بيتلخبطوا)، والرقم الكبير لازم يتقري في لمحة.
+   وباقي لوحة الإدارة بتعرض أرقامها لاتيني برضه، فده متسق معاها. */
+const nf = new Intl.NumberFormat('en-US');
 
 type InstallStats = {
   total: number;
@@ -132,14 +135,14 @@ export function InstallStatsCard() {
           <div className="flex items-end justify-between gap-3">
             <div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[2rem] font-bold leading-none tabular-nums text-ink">
+                <span className="text-[2rem] font-extrabold leading-none tabular-nums tracking-tight text-ink">
                   {nf.format(Number(stats.total ?? 0))}
                 </span>
                 <span className="text-micro text-muted-ink">طالب</span>
               </div>
               <p className="mt-1 text-micro text-muted-ink">
                 {stats.since
-                  ? `من ${new Date(stats.since).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })}`
+                  ? `من ${new Date(stats.since).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' })}`
                   : 'لسه مفيش تثبيت متسجل'}
               </p>
             </div>
@@ -154,11 +157,11 @@ export function InstallStatsCard() {
               <div className="text-body-sm font-bold tabular-nums text-ink">{nf.format(Number(stats.today ?? 0))}</div>
             </div>
             <div className="rounded-xl border border-hair/70 px-2.5 py-1.5">
-              <div className="text-micro text-muted-ink">٧ أيام</div>
+              <div className="text-micro text-muted-ink">7 أيام</div>
               <div className="text-body-sm font-bold tabular-nums text-ink">{nf.format(Number(stats.new_7d ?? 0))}</div>
             </div>
             <div className="rounded-xl border border-hair/70 px-2.5 py-1.5">
-              <div className="text-micro text-muted-ink">٣٠ يوم</div>
+              <div className="text-micro text-muted-ink">30 يوم</div>
               <div className="text-body-sm font-bold tabular-nums text-ink">{nf.format(Number(stats.new_30d ?? 0))}</div>
             </div>
           </div>
@@ -193,12 +196,12 @@ export function InstallStatsCard() {
           {stats.active ? (
             <div className="flex items-baseline justify-between gap-2 border-t border-hair/60 pt-2">
               <span className="text-micro text-ink">نشطين فعلاً</span>
-              <span className="text-micro font-semibold tabular-nums text-ink">
-                {nf.format(Number(stats.active.today ?? 0))}
-                <span className="ms-1 font-normal text-muted-ink">النهارده</span>
-                <span className="mx-1.5 text-hair">|</span>
-                {nf.format(Number(stats.active.week ?? 0))}
-                <span className="ms-1 font-normal text-muted-ink">خلال الأسبوع</span>
+              <span className="flex items-baseline gap-1.5 text-micro text-ink">
+                <span className="font-bold tabular-nums">{nf.format(Number(stats.active.today ?? 0))}</span>
+                <span className="font-normal text-muted-ink">النهارده</span>
+                <span className="text-hair">|</span>
+                <span className="font-bold tabular-nums">{nf.format(Number(stats.active.week ?? 0))}</span>
+                <span className="font-normal text-muted-ink">خلال الأسبوع</span>
               </span>
             </div>
           ) : null}
