@@ -1,11 +1,11 @@
-/* ── ملفات الكورسات اللي بتنزل من التطبيق ──────────────────────────────────
-   الملفات نفسها في public/files، فبتتخدم من نفس الدومين وبتشتغل من غير
-   أي صلاحية درايف. إضافة ملف جديد: حط الـ PDF في public/files وزوّد سطر هنا. */
+/* ── ملفات الامتحانات والمراجعة ────────────────────────────────────────────
+   دي أوراق امتحانات ومراجعة، مش ملفات كورسات، فمكانها قسم الاختبارات.
+   الملفات نفسها في public/files، فبتتخدم من نفس الدومين وبتتفتح جوه التطبيق
+   من غير أي صلاحية درايف. إضافة ملف جديد: حط الـ PDF في public/files وزوّد سطر هنا. */
 
-export type CourseFile = {
+export type ExamFile = {
   id: string;
   title: string;
-  course: string;
   kind: 'pdf';
   url: string;
   sizeBytes: number;
@@ -13,11 +13,10 @@ export type CourseFile = {
   note: string;
 };
 
-export const COURSE_FILES: CourseFile[] = [
+export const EXAM_FILES: ExamFile[] = [
   {
     id: 'plc-mock-final',
     title: 'امتحان تجريبي — PLC فاينل (٦٠ درجة) + نموذج الإجابة',
-    course: 'المتحكم المنطقي المبرمج (PLC)',
     kind: 'pdf',
     url: '/files/plc-mock-final-exam.pdf',
     sizeBytes: 948361,
@@ -27,7 +26,6 @@ export const COURSE_FILES: CourseFile[] = [
   {
     id: 'plc-revision-sheet',
     title: 'ورقة تلخيص — Logic Gates و Ladder',
-    course: 'المتحكم المنطقي المبرمج (PLC)',
     kind: 'pdf',
     url: '/files/plc-revision-sheet.pdf',
     sizeBytes: 858001,
@@ -37,7 +35,6 @@ export const COURSE_FILES: CourseFile[] = [
   {
     id: 'plc-quiz-1-solution',
     title: 'كويز PLC — بالحل (١٠ أسئلة)',
-    course: 'المتحكم المنطقي المبرمج (PLC)',
     kind: 'pdf',
     url: '/files/plc-quiz-1-solution.pdf',
     sizeBytes: 231263,
