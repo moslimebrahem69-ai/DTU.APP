@@ -101,6 +101,17 @@ function profileTargets(): { year: string; department: string } {
   return { year: localStorage.getItem('dtu-student-year') || 'all', department: 'all' };
 }
 
+const PUSH_OFF_KEY = 'dtu-push-off';
+
+/** بيمسح صف الاشتراك القديم من قاعدة البيانات. من غير كده الصف الميت بيفضل
+ *  محسوب في العدد اللي الأدمن بيشوفه، وكل إرسال بيرجع فاشل عليه. */
+async function forgetSubscription(endpoint: string | null | undefined): Promise<void> {
+  if (!endpoint) return;
+  const supabase = await getSupabase();
+  const { error } = await supabase.rpc('delete_push_subscription', { p_endpoint: endpoint });
+  if (error) console.warn('push: deleting the old subscription row failed', error.message);
+}
+
 async function saveSubscription(sub: PushSubscription, year: string, department: string): Promise<void> {
   const supabase = await getSupabase();
   const json = sub.toJSON();
@@ -163,7 +174,9 @@ export async function subscribeToPushNotifications(
 
     // اشتراك قديم بمفتاح قديم = ميت. بنلغيه ونسجّل واحد جديد.
     if (subscription && !sameKey(subscription.options?.applicationServerKey, VAPID_PUBLIC_KEY)) {
+      const oldEndpoint = subscription.endpoint;
       await subscription.unsubscribe();
+      await forgetSubscription(oldEndpoint);
       subscription = null;
     }
 
@@ -185,6 +198,73 @@ export async function subscribeToPushNotifications(
   }
 
   return permission;
+}
+
+/**
+ * تجديد اشتراك الجهاز من غير أي ضغطة من الطالب. بيتنادى مرة كل فتح
+ * للتطبيق، ومش بيطلب إذن أبداً: لو الإذن مش موجود بيرجع من غير ما يعمل حاجة
+ * (الطلب لازم يجي من إيماءة مستخدم، ومش بنحاول نلف حول القاعدة دي).
+ *
+ * بيعالج حالتين:
+ *   · اشتراك على الجهاز بمفتاح VAPID قديم → بيتلغى وبيتعمل واحد جديد،
+ *     والصف القديم بيتمسح من الجدول عشان ما يفضلش محسوب في العدد.
+ *   · إذن موجود ومفيش اشتراك (المتصفح مسحه، أو الطالب مسح بيانات الموقع)
+ *     → بيتسجل من جديد.
+ * اشتراك سليم مفتاحه مش مقروء من المتصفح بيتساب زي ما هو، لأن إعادة
+ * التسجيل كل فتح بتعمل صفوف ميتة جديدة (وده اللي بيخلي عدد الأجهزة غلط).
+ */
+export async function refreshPushSubscription(): Promise<
+  'renewed' | 'ok' | 'skipped' | 'failed'
+> {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return 'skipped';
+  if (pushStatus().state !== 'granted') return 'skipped';
+  if (localStorage.getItem(PUSH_OFF_KEY) === '1') return 'skipped';
+
+  let registration: ServiceWorkerRegistration;
+  try {
+    registration = await navigator.serviceWorker.ready;
+  } catch {
+    return 'failed';
+  }
+
+  const targets = profileTargets();
+
+  try {
+    let subscription = await registration.pushManager.getSubscription();
+
+    if (subscription) {
+      const key = subscription.options?.applicationServerKey;
+      /* null = المتصفح مش بيقول المفتاح. في الحالة دي منقدرش نقرر إنه ميت،
+         وإعادة التسجيل كل فتح بتخلق صف جديد وتسيب القديم. فبنسيبه. */
+      if (key && !sameKey(key, VAPID_PUBLIC_KEY)) {
+        const oldEndpoint = subscription.endpoint;
+        await subscription.unsubscribe();
+        await forgetSubscription(oldEndpoint);
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          // الكاست هنا بس عشان نوع Uint8Array في تعريفات المتصفح؛ القيمة نفسها
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) as BufferSource,
+        });
+        await saveSubscription(subscription, targets.year, targets.department);
+        return 'renewed';
+      }
+
+      await saveSubscription(subscription, targets.year, targets.department);
+      return 'ok';
+    }
+
+    subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) as BufferSource,
+    });
+    await saveSubscription(subscription, targets.year, targets.department);
+    return 'renewed';
+  } catch (err) {
+    // المتصفح رفض من غير إيماءة: مفيش حاجة نقدر نعملها من هنا، والزرار في
+    // الإعدادات هو الطريق. مش بنزعّق للطالب ومش بنعيد المحاولة في حلقة.
+    console.warn('push: auto refresh failed', err);
+    return 'failed';
+  }
 }
 
 /** بيلغي الاشتراك على الجهاز وبيشيل الصف من قاعدة البيانات. */
