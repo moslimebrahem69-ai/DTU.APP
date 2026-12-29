@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 import { VAPID_PUBLIC_KEY } from './vapid';
 
 /* ── إشعارات الويب (Web Push) ─────────────────────────────────────────────
@@ -102,6 +102,7 @@ function profileTargets(): { year: string; department: string } {
 }
 
 async function saveSubscription(sub: PushSubscription, year: string, department: string): Promise<void> {
+  const supabase = await getSupabase();
   const json = sub.toJSON();
   const endpoint = json.endpoint;
   const p256dh = json.keys?.p256dh;
@@ -188,6 +189,7 @@ export async function subscribeToPushNotifications(
 
 /** بيلغي الاشتراك على الجهاز وبيشيل الصف من قاعدة البيانات. */
 export async function unsubscribeFromPushNotifications(): Promise<void> {
+  const supabase = await getSupabase();
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
   try {
     const registration = await navigator.serviceWorker.ready;

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { NOTIFICATIONS_FEED } from '../data/notificationsFeed';
 import { currentScope, fetchDriveMaterials } from './driveFeed';
 import { KIND_LABELS, fetchActiveTrainings } from './trainings';
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 
 export type NotificationType = 'training' | 'course' | 'update' | 'material';
 
@@ -71,6 +71,7 @@ function writeIds(ids: string[]) {
 }
 
 export async function fetchNotifications(): Promise<AppNotification[]> {
+  const supabase = await getSupabase();
   const read = new Set(readIds());
 
   /* إعلانات الأدمن: هي المصدر الحقيقي للجرس. أي إعلان بيتنشر من اللوحة بيظهر

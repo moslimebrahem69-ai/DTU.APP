@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { supabase } from "./supabase";
+import { getSupabase } from "./supabaseLazy";
 
 /**
  * عدّاد الحضور المجهول.
@@ -40,10 +40,12 @@ function sessionId(): string {
 
 function ping(sid: string) {
   if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
-  void supabase.rpc("presence_ping", { p_sid: sid }).then(
-    () => undefined,
-    () => undefined
-  );
+  void getSupabase()
+    .then((supabase) => supabase.rpc("presence_ping", { p_sid: sid }))
+    .then(
+      () => undefined,
+      () => undefined
+    );
 }
 
 function startHeartbeat() {
@@ -100,6 +102,7 @@ export function usePresenceState(enabled: boolean) {
 
     const load = async () => {
       try {
+        const supabase = await getSupabase();
         const { data, error } = await supabase.rpc("presence_stats");
         if (!alive) return;
         if (error) {

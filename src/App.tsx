@@ -9,7 +9,7 @@ import { StudentProfileProvider, useStudentProfile } from './contexts/StudentPro
 import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
 import { PageSkeleton } from './components/Common/Skeleton';
-import { supabase } from './lib/supabase';
+import { getSupabase } from './lib/supabaseLazy';
 import { ensureSession } from './lib/courseProgress';
 import { usePresenceHeartbeat } from './lib/presence';
 import { useInstallTracking } from './lib/installs';
@@ -130,33 +130,46 @@ function AppContent() {
       void subscribeToPushNotifications();
     }
 
-    const channel = supabase
-      .channel('global-announcements-notifications')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'announcements' },
-        (payload) => {
-          const newAnn = payload.new as {
-            id?: string;
-            title?: string;
-            message?: string;
-            action_url?: string | null;
-            is_active?: boolean;
-          };
+    /* قناة الإعلانات الحيّة: بتتفتح بعد ما الصفحة ترسم. الـSDK بيتحمّل
+       لوحده، فمفيش سبب يخلي أول رسم يستناه. */
+    let channel: { unsubscribe?: () => void } | null = null;
+    let cancelled = false;
 
-          if (newAnn && newAnn.is_active !== false && newAnn.title) {
-            void showPlatformNotification(
-              `📢 ${newAnn.title}`,
-              newAnn.message || '',
-              { url: newAnn.action_url, id: newAnn.id }
-            );
+    void getSupabase().then((supabase) => {
+      if (cancelled) return;
+      channel = supabase
+        .channel('global-announcements-notifications')
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'announcements' },
+          (payload) => {
+            const newAnn = payload.new as {
+              id?: string;
+              title?: string;
+              message?: string;
+              action_url?: string | null;
+              is_active?: boolean;
+            };
+
+            if (newAnn && newAnn.is_active !== false && newAnn.title) {
+              void showPlatformNotification(
+                `📢 ${newAnn.title}`,
+                newAnn.message || '',
+                { url: newAnn.action_url, id: newAnn.id }
+              );
+            }
           }
-        }
-      )
-      .subscribe();
+        )
+        .subscribe();
+    });
 
     return () => {
-      void supabase.removeChannel(channel);
+      cancelled = true;
+      const active = channel;
+      channel = null;
+      if (active) {
+        void getSupabase().then((supabase) => supabase.removeChannel(active as never));
+      }
     };
   }, []);
 

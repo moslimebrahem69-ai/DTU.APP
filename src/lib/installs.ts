@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 import { ensureSession } from './courseProgress';
 import type { StudentProfile } from './studentProfile';
 
@@ -102,6 +102,7 @@ export async function recordInstall(
   }
 
   try {
+    const supabase = await getSupabase();
     const key = await deviceKey();
     const { error } = await supabase.rpc('record_app_install', {
       p_key: key,

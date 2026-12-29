@@ -1,7 +1,8 @@
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 
 export async function trackMaterialView(materialId: string): Promise<void> {
   try {
+    const supabase = await getSupabase();
     const storageKey = 'dtu-viewed-materials';
     const raw = localStorage.getItem(storageKey);
     const viewedIds: string[] = raw ? (JSON.parse(raw) as string[]) : [];

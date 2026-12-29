@@ -1,5 +1,5 @@
-import { Hinkish } from '../components/Home/Hinkish';
-import { useEffect, useMemo, useState } from 'react';
+const Hinkish = lazy(() => import('../components/Home/Hinkish').then((m) => ({ default: m.Hinkish })));
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Youtube,
@@ -528,7 +528,9 @@ export function Home() {
         </button>
       </section>
     </Stagger>
-      <Hinkish />
+      <Suspense fallback={null}>
+        <Hinkish />
+      </Suspense>
     </>
   );
 }

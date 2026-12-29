@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 
 /**
  * تقدّم الطالب في الكورسات.
@@ -103,6 +103,7 @@ let sessionAttempt: Promise<string | null> | null = null;
  * زي ما هي، ومحاولة تانية بتحصل مع أول علامة جديدة.
  */
 export async function ensureSession(): Promise<string | null> {
+  const supabase = await getSupabase();
   try {
     const { data } = await supabase.auth.getSession();
     const existing = data.session?.user.id;
@@ -131,6 +132,7 @@ export async function ensureSession(): Promise<string | null> {
 async function pushAll() {
   const userId = await ensureSession();
   if (!userId) return;
+  const supabase = await getSupabase();
   const rows = Object.entries(state).map(([course_id, lessons_done]) => ({ user_id: userId, course_id, lessons_done }));
   if (!rows.length) return;
   try {
@@ -144,6 +146,7 @@ async function pushAll() {
 export async function pullProgress() {
   const userId = await ensureSession();
   if (!userId) return;
+  const supabase = await getSupabase();
   try {
     const { data, error } = await supabase.from('course_progress').select('course_id, lessons_done');
     if (error || !data) return;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Star, X, Check } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { getSupabase } from '../../lib/supabaseLazy';
 import { useStudentProfile } from '../../contexts/StudentProfileContext';
 
 /* تقييم داخل التطبيق: بيظهر بعد ما الطالب يكون استخدم التطبيق فعلاً كام مرة
@@ -81,6 +81,7 @@ export function RatingPrompt() {
     if (!stars || busy) return;
     setBusy(true);
     setFailed(false);
+    const supabase = await getSupabase();
     const { error } = await supabase.from('app_feedback').insert({
       rating: stars,
       message: note.trim() || 'تقييم من داخل التطبيق',

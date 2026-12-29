@@ -1,5 +1,4 @@
-import { supabase } from './supabase';
-import { SEED_TRAININGS } from '../data/trainingsSeed';
+import { getSupabase } from './supabaseLazy';
 import { clockLabel, isMidnight } from './clock';
 
 /* ── التدريبات والإيفنتس: النوع والقراءة والتواريخ ─────────────────────────
@@ -101,6 +100,9 @@ function looksMissing(message: string, code?: string): boolean {
 
 /** الصفوف الظاهرة للطلاب: المفعّلة بس، مرتبة بالأقرب أولاً. */
 export async function fetchActiveTrainings(): Promise<FetchResult> {
+  const supabase = await getSupabase();
+  /* البذرة (~٣٩ كيلو) في ملف لوحده: بتتحمّل مع النداء ده، مش مع أول رسم. */
+  const { SEED_TRAININGS } = await import('../data/trainingsSeed');
   const { data, error } = await supabase
     .from('trainings')
     .select('*')

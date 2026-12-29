@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 
 /* ── قياس الاستخدام ──────────────────────────────────────────────────────
    كل حاجة هنا best-effort: بتتجمّع في الطابور، بتتبعت على دفعات، وأي خطأ
@@ -115,6 +115,7 @@ function enqueue(event: QueuedEvent) {
 export async function flush(): Promise<void> {
   if (flushing || queue.length === 0) return;
   flushing = true;
+  const supabase = await getSupabase();
   const batch = queue.splice(0, MAX_BATCH);
   const vid = visitorId();
   const sid = sessionId();
@@ -205,6 +206,7 @@ export async function reportWrongAnswer(input: {
   subject: string;
 }): Promise<boolean> {
   try {
+    const supabase = await getSupabase();
     const { error } = await supabase.from('app_events').insert({
       kind: 'error',
       path: '/ai-tutor',

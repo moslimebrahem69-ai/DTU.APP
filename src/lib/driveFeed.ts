@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from './supabase';
+import { getSupabase } from './supabaseLazy';
 import { loadProfile } from './studentProfile';
 import { MATERIAL_FOLDER_INDEX, foldersForScope } from '../data/materialFolders';
 
@@ -40,6 +40,7 @@ export async function fetchDriveMaterials(scope: {
   const folders = foldersForScope(scope);
   if (!folders.length) return [];
 
+  const supabase = await getSupabase();
   const { data, error } = await supabase.rpc('drive_feed', {
     p_folders: folders.map((folder) => folder.folderId),
     p_limit: LIMIT,
