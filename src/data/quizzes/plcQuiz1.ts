@@ -22,8 +22,11 @@ const opt2Q10: MathNode = {
 export const PLC_QUIZ_1: Quiz = {
   id: 'plc-quiz-1',
   title: 'كويز PLC الأول',
+  titleEn: 'PLC Quiz 1',
   subtitle: 'عشرة أسئلة على أساسيات الـ PLC والـ ladder',
+  subtitleEn: 'Ten questions on PLC basics and ladder logic',
   course: 'المتحكم المنطقي المبرمج (PLC)',
+  courseEn: 'Programmable Logic Controller (PLC)',
   source: 'نفس أسئلة الفورم اللي حليتها (٧/١٠)',
   questions: [
     {
@@ -39,6 +42,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 0,
       explanation:
         'الـ PLC تلات حاجات أساسية: وحدة المعالجة CPU اللي بتنفّذ البرنامج، والذاكرة اللي شايلة البرنامج والبيانات، ووحدات الدخل والخرج I/O اللي بتستقبل إشارات الحساسات وبتوصّل الأوامر للمشغلات. الحساسات والمشغلات نفسها بتبقى متوصّلة على الـ I/O، مش جزء من الـ PLC.',
+      explanationEn:
+        'A PLC has three core parts: the CPU that runs the program, memory that holds the program and data, and the I/O modules that read sensors and drive actuators. Sensors and actuators are wired to the I/O, they are not part of the PLC itself.',
     },
     {
       id: 'q2',
@@ -48,6 +53,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 3,
       explanation:
         'التلاتة صح مع بعض. الصيانة سهلة لأنك بتغيّر موديول أو تعدّل البرنامج بدل ما تفك أسلاك، والموثوقية عالية لأن مفيش أجزاء متحركة زي الريليهات، والجهاز نفسه مصمم يتحمّل غبار وحرارة واهتزاز في المصنع. عشان كده الإجابة «كل ما سبق».',
+      explanationEn:
+        'All three. Maintenance is easy because you swap a module or edit the program instead of rewiring, reliability is high because there are no moving contacts like relays, and the unit is built to survive dust, heat and vibration on a factory floor.',
     },
     {
       id: 'q3',
@@ -57,6 +64,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'الدخل بياخد الإشارة من الحساسات Sensors لأنها هي اللي بتحس بالمتغيّر: وجود جسم، ضغط، مستوى، حرارة. لمبات البيان Indication Lamps بتتحط على الخرج عشان تبيّن حالة المخرج، مش على الدخل.',
+      explanationEn:
+        'The input takes its signal from sensors, because they are what senses the variable: presence, pressure, level or temperature. Indication lamps sit on the output side to show an output state, not on the input.',
     },
     {
       id: 'q4',
@@ -66,6 +75,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'مخرج الترانزستور بيشتغل على DC بس، لأنه بيوصل ويقطع تيار مستمر. لو الحمل AC بتستخدم مخرج ريلاي أو ترياك. عشان كده الإجابة «أحمال DC بس».',
+      explanationEn:
+        'A transistor output switches DC only, so it drives DC loads such as solenoids, DC lamps and solid-state relays. AC loads need a triac or a relay output instead.',
     },
     {
       id: 'q5',
@@ -75,6 +86,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'في المحاضرة: لو الكومون بتاع الدخل على الموجب، دي توصيلة Source. خد بالك إن بعض المراجع الأجنبية بتعكس الاسم، فامشي في الامتحان على تعريف المحاضرة: الكومون على الموجب = Source، والكومون على السالب = Sink. إجابتك في الفورم كانت Sink، وعشان كده السؤال ده ضاع.',
+      explanationEn:
+        'When the common terminal of the inputs is tied to the positive side of the supply, the inputs are sourcing: the module supplies the positive voltage and the sensor switches the return path down to 0V. Sinking is the opposite, with the common tied to 0V.',
     },
     {
       id: 'q6',
@@ -84,6 +97,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'غلط. الوصف ده للـ Compact PLC اللي كل حاجة فيه في جسم واحد. الـ Modular بيتقسم موديولات منفصلة (باور، CPU، دخل وخرج) بتتركب على راك، وبتزيد وتقلّ حسب الشغل.',
+      explanationEn:
+        'False. In a modular PLC each part is its own plug-in module on a rack: power supply, CPU, input modules and output modules. All parts in one package is the compact or brick type.',
     },
     {
       id: 'q7',
@@ -93,6 +108,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 0,
       explanation:
         'اللغة الأساسية هي Ladder logic، ومعاها في معيار IEC 61131-3 خمس لغات: LD و FBD و ST و IL و SFC. C++ و Java لغات برمجة عامة، مش لغات برمجة PLC.',
+      explanationEn:
+        'The PLC is programmed in ladder logic, among other languages such as FBD, ST, IL and SFC. C++ and Java are general-purpose languages, not PLC languages.',
     },
     {
       id: 'q8',
@@ -108,6 +125,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 0,
       explanation:
         'ده مالمس مفتوح Normally Open: خطين متوازيين بينهم فراغ. بيمرّر التيار ويقفل الدايرة لما المتغيّر بتاعه يبقى TRUE، وبيفضل مفتوح والتيار واقف لما يبقى FALSE. المالمس المقفول NC بيبان عليه شرطة قطرية.',
+      explanationEn:
+        'This is a normally open contact: two parallel lines with a gap between them. It passes logic when its operand is TRUE and stays open when the operand is FALSE. A normally closed contact carries a diagonal slash.',
     },
     {
       id: 'q9',
@@ -118,6 +137,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'الأقواس ( ) هي الـ coil: بتحط نتيجة الشرط في المخرج أو في بت داخلي. الـ Latch مش رمز لوحده، هو توصيلة: مالمس NO من الخرج بيتوازى مع زرار التشغيل عشان يفضل الكويل مغذّى بعد ما تسيب الزرار.',
+      explanationEn:
+        'The parentheses are the coil: it writes the result of the rung to an output or to an internal bit. A latch is not a symbol but a wiring pattern, an NO contact of the output placed in parallel with the start button, so the coil stays energised after the button is released.',
     },
     {
       id: 'q10',
@@ -162,6 +183,8 @@ export const PLC_QUIZ_1: Quiz = {
       correct: 1,
       explanation:
         'اقرا الدايرة من الآخر للاول. البوابة اللي فوق NOR، مدخلها A ومخرج بوابة AND اللي هو B·C، فمخرجها (A+BC)̄. تحت: بوابة NOT واخدة B، وبوابة NAND واخدة A و B̄، فمخرجها (A·B̄)̄. البوابة الأخيرة NOR بتحط الاتنين دول، فـ Q = [(A+BC)̄ + (A·B̄)̄]̄. وبقانون دي مورجان (x̄ + ȳ)̄ = x·y، يعني Q = (A+BC)·(A·B̄) = A·B̄. وده بالظبط الاختيار التاني: (A+BC)̄ + (A·B̄)̄ اللي فوقهم شرطة. الاختيارات التانية فيها (A+B) أو A·B مكان (A·B̄)، فمش طالعة من الدايرة.',
+      explanationEn:
+        'Read the circuit from the output backwards. The top gate is a NOR taking A and the output of an AND of B and C, so its output is the complement of (A+BC). Below, a NOT on B and a NAND taking A and the complement of B give the complement of (A.B bar). The final NOR combines both, so Q is the complement of the sum of those two. By De Morgan that equals (A+BC) times (A.B bar), which is A.B bar. That is the second choice. The others put (A+B) or A.B where (A.B bar) belongs, so they do not come from the circuit.',
     },
   ],
 };

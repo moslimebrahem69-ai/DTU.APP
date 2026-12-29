@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ListChecks, Trophy } from 'lucide-react';
+import { BarChart3, ChevronLeft, ListChecks, Trophy } from 'lucide-react';
 import { QUIZZES } from '../../data/quizzes';
 import { getBest, formatPercent } from '../../lib/quizProgress';
 
@@ -16,7 +16,14 @@ export function QuizList() {
           <ListChecks className="h-4 w-4 text-brand" />
           <h2 className="text-title font-bold text-ink">كويزات تفاعلية</h2>
         </div>
-        <span className="text-micro text-muted-ink">سؤال سؤال، وتصحيح فوري</span>
+        <button
+          type="button"
+          onClick={() => navigate('/exams/progress')}
+          className="flex items-center gap-1 rounded-lg border border-hair bg-card px-2 py-1 text-micro font-semibold text-sub cursor-pointer"
+        >
+          <BarChart3 className="h-3 w-3" />
+          لوحة تقدمي
+        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

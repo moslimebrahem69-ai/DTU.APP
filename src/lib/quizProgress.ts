@@ -26,6 +26,11 @@ export function getBest(quizId: string): BestScore | null {
   return read()[quizId] ?? null;
 }
 
+/* كل النتايج المحفوظة مرة واحدة، للوحة التقدم */
+export function getAllBest(): Store {
+  return read();
+}
+
 /* بترجّع أفضل نتيجة بعد المحاولة دي، وبتفضل الأعلى دايماً. */
 export function saveAttempt(quizId: string, score: number, total: number): BestScore {
   const store = read();

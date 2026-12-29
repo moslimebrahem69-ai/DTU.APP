@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Languages,
   Lightbulb,
   RotateCcw,
   Trophy,
@@ -16,23 +17,47 @@ import { QuizVisualFigure } from '../../components/Quiz/QuizVisual';
 import { MathExpr } from '../../components/Quiz/MathExpr';
 import { getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
 
-const ar = (n: number) => n.toLocaleString('ar-EG');
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+/* لغة الكويز: الإنجليزي هو الأساس (الورقة إنجليزي)، والعربي طبقة اختيارية
+   بتظهر لما الطالب يدوس «ترجمة». الاختيار بيفضل محفوظ على الجهاز. */
+const LANG_KEY = 'dtu-quiz-lang-v1';
+type Lang = 'en' | 'ar';
+
+function readLang(): Lang {
+  try {
+    return localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 export function QuizPlayerPage() {
   const { quizId } = useParams<{ quizId: string }>();
   const navigate = useNavigate();
   const quiz = findQuiz(quizId);
 
+  const [lang, setLang] = useState<Lang>(readLang);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [finished, setFinished] = useState(false);
   const [best, setBest] = useState<BestScore | null>(() => (quiz ? getBest(quiz.id) : null));
   const savedRef = useRef(false);
 
+  const ar = lang === 'ar';
+  const n = (v: number) => (ar ? v.toLocaleString('ar-EG') : String(v));
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [index, finished]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      /* وضع خاص: اللغة تفضل في الذاكرة */
+    }
+  }, [lang]);
 
   const total = quiz?.questions.length ?? 0;
   const score = useMemo(() => {
@@ -40,20 +65,62 @@ export function QuizPlayerPage() {
     return quiz.questions.reduce((sum, q, i) => (answers[i] === q.correct ? sum + 1 : sum), 0);
   }, [answers, quiz]);
 
+  const t = ar
+    ? {
+        back: 'رجوع',
+        counter: (i: number) => `سؤال ${n(i)} من ${n(total)}`,
+        next: 'السؤال اللي بعده',
+        seeScore: 'شوف نتيجتك',
+        pick: 'اختار إجابة عشان تشوف التصحيح والشرح',
+        correct: 'صح',
+        wrong: (letter: string) => `غلط، الصح ${letter}`,
+        yourScore: (title: string) => `نتيجتك في ${title}`,
+        marks: (got: number, all: number) => `الدرجة ${n(got)} من ${n(all)}`,
+        best: (s: number, tt: number, attempts: number) => `أحسن نتيجة ليك: ${n(s)} من ${n(tt)} · ${n(attempts)} محاولة`,
+        bestNow: ' · دي أحسن محاولة لحد دلوقتي',
+        tryAgain: 'جرّب تاني',
+        backToExams: 'رجع للاختبارات',
+        notFound: 'الكويز ده مش موجود.',
+        langButton: 'English',
+        langAria: 'اقفل الترجمة العربية',
+      }
+    : {
+        back: 'Back',
+        counter: (i: number) => `Question ${n(i)} of ${n(total)}`,
+        next: 'Next question',
+        seeScore: 'See your score',
+        pick: 'Pick an answer to see the correction and the explanation',
+        correct: 'Correct',
+        wrong: (letter: string) => `Wrong, the answer is ${letter}`,
+        yourScore: (title: string) => `Your score on ${title}`,
+        marks: (got: number, all: number) => `${n(got)} of ${n(all)} marks`,
+        best: (s: number, tt: number, attempts: number) =>
+          `Best so far: ${n(s)} of ${n(tt)} · ${n(attempts)} ${attempts === 1 ? 'attempt' : 'attempts'}`,
+        bestNow: ' · this is your best attempt',
+        tryAgain: 'Try again',
+        backToExams: 'Back to exams',
+        notFound: 'That quiz does not exist.',
+        langButton: 'ترجمة',
+        langAria: 'Show the Arabic translation',
+      };
+
   if (!quiz) {
     return (
       <div className="mx-auto w-full max-w-[560px] py-10 text-center" dir="rtl">
-        <p className="text-body font-semibold text-ink">الكويز ده مش موجود.</p>
+        <p className="text-body font-semibold text-ink">{t.notFound}</p>
         <button
           type="button"
           onClick={() => navigate('/exams')}
           className="mt-3 rounded-xl border border-hair bg-card px-3 py-2 text-label font-semibold text-ink"
         >
-          ارجع لقسم الاختبارات
+          {ar ? 'ارجع لقسم الاختبارات' : 'Back to the exams section'}
         </button>
       </div>
     );
   }
+
+  const title = ar ? quiz.title : (quiz.titleEn ?? quiz.title);
+  const course = ar ? quiz.course : (quiz.courseEn ?? quiz.course);
 
   const question = quiz.questions[index];
   const picked = answers[index];
@@ -61,6 +128,9 @@ export function QuizPlayerPage() {
   const isRight = answered && picked === question.correct;
   const answeredCount = Object.keys(answers).length;
   const progress = finished ? 100 : Math.round((answeredCount / total) * 100);
+  const marksPerQuestion = quiz.marksPerQuestion ?? 0;
+
+  const explanation = ar ? question.explanation : (question.explanationEn ?? question.explanation);
 
   const finish = () => {
     if (!savedRef.current) {
@@ -79,11 +149,31 @@ export function QuizPlayerPage() {
 
   const verdict = () => {
     const pct = Math.round((score / total) * 100);
-    if (pct === 100) return 'كامل من غير غلطة. المادة دي بقت في جيبك.';
-    if (pct >= 80) return 'مستوى قوي. راجع الأسئلة اللي غلطت فيها بس وخلاص.';
-    if (pct >= 50) return 'نص الطريق. افتح الأسئلة اللي غلطت فيها، اقرا الشرح اللي تحت كل واحدة، وبعدين جرّب تاني.';
-    return 'محتاج لفة تانية على الأساسيات. اقرا ورقة التلخيص وجرّب تاني، الأسئلة هي هي.';
+    if (ar) {
+      if (pct === 100) return 'كامل من غير غلطة. المادة دي بقت في جيبك.';
+      if (pct >= 80) return 'مستوى قوي. راجع الأسئلة اللي غلطت فيها بس وخلاص.';
+      if (pct >= 50) return 'نص الطريق. افتح الأسئلة اللي غلطت فيها، اقرا الشرح اللي تحت كل واحدة، وبعدين جرّب تاني.';
+      return 'محتاج لفة تانية على الأساسيات. اقرا الشرح وجرّب تاني، الأسئلة هي هي.';
+    }
+    if (pct === 100) return 'Perfect run. Not a single miss.';
+    if (pct >= 80) return 'Strong. Just review the ones you missed.';
+    if (pct >= 50) return 'Halfway. Open the ones you got wrong, read the explanation under each, then try again.';
+    return 'Another pass on the basics. Read the explanations and try again, the questions stay the same.';
   };
+
+  const langButton = (
+    <button
+      type="button"
+      onClick={() => setLang(ar ? 'en' : 'ar')}
+      aria-label={t.langAria}
+      className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-micro font-bold cursor-pointer ${
+        ar ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'
+      }`}
+    >
+      <Languages className="h-3.5 w-3.5" />
+      {t.langButton}
+    </button>
+  );
 
   /* ── شاشة النتيجة ─────────────────────────────────────────────────────── */
   if (finished) {
@@ -91,23 +181,26 @@ export function QuizPlayerPage() {
     return (
       <div className="mx-auto w-full max-w-[560px] pb-10" dir="rtl">
         <div className="rounded-2xl border border-hair bg-card p-5 text-center">
+          <div className="mb-2 flex justify-end">{langButton}</div>
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-tint text-brand">
             <Trophy className="h-6 w-6" />
           </span>
-          <p className="mt-3 text-micro font-semibold text-muted-ink">نتيجتك في {quiz.title}</p>
+          <p dir={ar ? 'rtl' : 'ltr'} className="mt-3 text-micro font-semibold text-muted-ink">
+            {t.yourScore(title)}
+          </p>
           <div dir="ltr" className="mt-1 flex items-baseline justify-center gap-1.5">
-            <span className="text-display font-bold leading-none text-ink tnum">{ar(score)}</span>
+            <span className="text-display font-bold leading-none text-ink tnum">{n(score)}</span>
             <span className="text-title font-semibold text-muted-ink">/</span>
-            <span className="text-title font-semibold text-muted-ink tnum">{ar(total)}</span>
+            <span className="text-title font-semibold text-muted-ink tnum">{n(total)}</span>
           </div>
           <div dir="ltr" className="mt-1 flex items-baseline justify-center text-title font-semibold text-brand">
-            <span className="tnum">{ar(pct)}</span>
-            <span>٪</span>
+            <span className="tnum">{n(pct)}</span>
+            <span>{ar ? '٪' : '%'}</span>
           </div>
 
-          {quiz.marksPerQuestion ? (
-            <p className="mt-1 text-micro font-semibold text-muted-ink tnum">
-              الدرجة {ar(score * quiz.marksPerQuestion)} من {ar(total * quiz.marksPerQuestion)}
+          {marksPerQuestion ? (
+            <p dir="ltr" className="mt-1 text-micro font-semibold text-muted-ink tnum">
+              {t.marks(score * marksPerQuestion, total * marksPerQuestion)}
             </p>
           ) : null}
 
@@ -118,7 +211,9 @@ export function QuizPlayerPage() {
             />
           </div>
 
-          <p className="mt-3 text-label leading-relaxed text-sub">{verdict()}</p>
+          <p dir={ar ? 'rtl' : 'ltr'} className="mt-3 text-label leading-relaxed text-sub">
+            {verdict()}
+          </p>
 
           <div className="mt-3 flex items-center justify-center gap-1.5">
             {quiz.questions.map((q, i) => {
@@ -126,7 +221,7 @@ export function QuizPlayerPage() {
               return (
                 <span
                   key={q.id}
-                  title={`سؤال ${ar(i + 1)}`}
+                  title={ar ? `سؤال ${n(i + 1)}` : `Question ${n(i + 1)}`}
                   className={`grid h-6 w-6 place-items-center rounded-lg border text-[10px] font-bold ${
                     right
                       ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
@@ -140,14 +235,14 @@ export function QuizPlayerPage() {
           </div>
 
           {best && (
-            <p className="mt-3 rounded-xl border border-hair bg-canvas px-3 py-2 text-micro text-muted-ink">
-              أحسن نتيجة ليك:{' '}
+            <p
+              dir={ar ? 'rtl' : 'ltr'}
+              className="mt-3 rounded-xl border border-hair bg-canvas px-3 py-2 text-micro text-muted-ink"
+            >
               <span className="font-bold text-ink tnum">
-                {ar(best.score)} من {ar(best.total)}
+                {t.best(best.score, best.total, best.attempts)}
               </span>
-              {' · '}
-              {ar(best.attempts)} محاولة
-              {best.score === score && best.attempts > 1 ? ' · دي أحسن محاولة لحد دلوقتي' : ''}
+              {best.score === score && best.attempts > 1 ? t.bestNow : ''}
             </p>
           )}
 
@@ -155,18 +250,20 @@ export function QuizPlayerPage() {
             <button
               type="button"
               onClick={restart}
+              dir={ar ? 'rtl' : 'ltr'}
               className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-label font-bold text-brand-ink cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
-              جرّب تاني
+              {t.tryAgain}
             </button>
             <button
               type="button"
               onClick={() => navigate('/exams')}
+              dir={ar ? 'rtl' : 'ltr'}
               className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-hair bg-card text-label font-semibold text-ink cursor-pointer"
             >
-              <ArrowRight className="h-4 w-4" />
-              رجع للاختبارات
+              <ArrowRight className={`h-4 w-4 ${ar ? '' : 'rotate-180'}`} />
+              {t.backToExams}
             </button>
           </div>
         </div>
@@ -177,29 +274,32 @@ export function QuizPlayerPage() {
   /* ── شاشة السؤال ──────────────────────────────────────────────────────── */
   return (
     <div className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
-      <div className="mb-3 flex items-center gap-2">
+      <div className="mb-2 flex items-center gap-2">
         <button
           type="button"
           onClick={() => navigate('/exams')}
           className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hair bg-card text-sub cursor-pointer"
-          aria-label="رجوع"
+          aria-label={t.back}
         >
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className={`h-4 w-4 ${ar ? '' : 'rotate-180'}`} />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-label font-bold text-ink">{quiz.title}</p>
-          <p className="text-micro text-muted-ink">{quiz.course}</p>
+          <p className="truncate text-label font-bold text-ink">{title}</p>
+          <p className="truncate text-micro text-muted-ink">{course}</p>
         </div>
-        <span className="shrink-0 rounded-lg border border-brand-hair bg-brand-tint px-2 py-1 text-micro font-bold text-brand tnum">
-          سؤال {ar(index + 1)} من {ar(total)}
-        </span>
+        {langButton}
       </div>
 
-      <div className="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-track">
-        <div
-          className="h-full rounded-full bg-brand transition-[width] duration-300"
-          style={{ width: `${progress}%` }}
-        />
+      <div className="mb-3 flex items-center gap-2">
+        <span className="shrink-0 rounded-lg border border-brand-hair bg-brand-tint px-2 py-1 text-micro font-bold text-brand tnum">
+          {t.counter(index + 1)}
+        </span>
+        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track">
+          <div
+            className="h-full rounded-full bg-brand transition-[width] duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
       <motion.div
@@ -209,10 +309,14 @@ export function QuizPlayerPage() {
         transition={{ duration: 0.18 }}
         className="rounded-2xl border border-hair bg-card p-4"
       >
-        <p className="text-body font-bold leading-relaxed text-ink">{question.prompt}</p>
-        <p dir="ltr" className="mt-1 text-start text-micro leading-relaxed text-muted-ink">
+        {/* السؤال بالإنجليزي وبالخط العريض دايماً: دي ورقة إنجليزي.
+            العربي طبقة تحت، وبيظهر بس لما «ترجمة» تتفتح. */}
+        <p dir="ltr" className="text-start text-body font-bold leading-relaxed text-ink">
           {question.promptEn}
         </p>
+        {ar && (
+          <p className="mt-1.5 text-body-sm leading-relaxed text-muted-ink">{question.prompt}</p>
+        )}
 
         {question.visual && <QuizVisualFigure kind={question.visual} />}
 
@@ -273,19 +377,23 @@ export function QuizPlayerPage() {
               isRight ? 'border-emerald-500/40 bg-emerald-500/8' : 'border-rose-500/40 bg-rose-500/8'
             }`}
           >
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5" dir={ar ? 'rtl' : 'ltr'}>
               {isRight ? (
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               ) : (
                 <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
               )}
-              <p className={`text-label font-bold ${isRight ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>
-                {isRight ? 'صح' : `غلط — الصح ${LETTERS[question.correct]}`}
+              <p
+                className={`text-label font-bold ${
+                  isRight ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
+                }`}
+              >
+                {isRight ? t.correct : t.wrong(LETTERS[question.correct])}
               </p>
             </div>
-            <div className="mt-2 flex items-start gap-1.5">
+            <div className="mt-2 flex items-start gap-1.5" dir={ar ? 'rtl' : 'ltr'}>
               <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
-              <p className="text-body-sm leading-relaxed text-sub">{question.explanation}</p>
+              <p className="text-start text-body-sm leading-relaxed text-sub">{explanation}</p>
             </div>
           </div>
         )}
@@ -300,8 +408,8 @@ export function QuizPlayerPage() {
               onClick={() => setIndex((i) => Math.min(i + 1, total - 1))}
               className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-label font-bold text-brand-ink cursor-pointer"
             >
-              السؤال اللي بعده
-              <ArrowRight className="h-4 w-4 rotate-180" />
+              {t.next}
+              <ArrowRight className={`h-4 w-4 ${ar ? 'rotate-180' : ''}`} />
             </button>
           )}
           {answered && index === total - 1 && (
@@ -311,12 +419,12 @@ export function QuizPlayerPage() {
               className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-label font-bold text-brand-ink cursor-pointer"
             >
               <Trophy className="h-4 w-4" />
-              شوف نتيجتك
+              {t.seeScore}
             </button>
           )}
           {!answered && (
             <p className="h-11 flex-1 rounded-xl border border-dashed border-hair bg-canvas px-3 text-center text-micro leading-[2.75rem] text-muted-ink">
-              اختار إجابة عشان تشوف التصحيح والشرح
+              {t.pick}
             </p>
           )}
         </div>

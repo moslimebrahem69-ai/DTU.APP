@@ -28,6 +28,9 @@ export type QuizQuestion = {
   mathOptions?: MathNode[];
   correct: number;
   explanation: string;
+  /* نفس الشرح بالإنجليزي: ده اللي بيظهر في وضع الإنجليزي (الأساس)،
+     والعربي بيظهر لما الطالب يفتح «ترجمة». */
+  explanationEn?: string;
 };
 
 export type Quiz = {
@@ -36,6 +39,10 @@ export type Quiz = {
   subtitle: string;
   course: string;
   source: string;
+  /* نفس العنوان والكورس بالإنجليزي، لوضع الإنجليزي في المشغّل */
+  titleEn?: string;
+  subtitleEn?: string;
+  courseEn?: string;
   /* درجة كل سؤال، للكويزات اللي أصلها ورقة امتحان بدرجات (الميد ٢٠ درجة) */
   marksPerQuestion?: number;
   questions: QuizQuestion[];

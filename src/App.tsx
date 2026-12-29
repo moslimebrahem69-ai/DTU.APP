@@ -41,6 +41,7 @@ const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ defaul
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
 const FilesPage = lazy(() => import('./pages/FilesPage').then(m => ({ default: m.FilesPage })));
 const QuizPlayerPage = lazy(() => import('./pages/Quiz/QuizPlayerPage').then(m => ({ default: m.QuizPlayerPage })));
+const QuizProgressPage = lazy(() => import('./pages/Quiz/QuizProgressPage').then(m => ({ default: m.QuizProgressPage })));
 
 // مكون شاشة التحميل
 function AppLoader({ onLoaded }: { onLoaded: () => void }) {
@@ -195,6 +196,8 @@ function AppContent() {
               <Route path="/exams/:deptId/:yearId/:semesterId/:courseId" element={<CourseExamsPage />} />
               {/* كويز تفاعلي: سؤال سؤال لحد شاشة النتيجة */}
               <Route path="/exams/quiz/:quizId" element={<QuizPlayerPage />} />
+              {/* لوحة تقدمي: كل كويز وكل امتحان ونتيجتك فيهم */}
+              <Route path="/exams/progress" element={<QuizProgressPage />} />
               <Route path="/files" element={<FilesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
