@@ -87,21 +87,42 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/';
+
+  /* الرابط ممكن يكون برّه المنصة (ماتريال على Drive مثلاً). client.navigate
+     بيتبني لجوه المنصة بس، فلو الرابط خارجي بنفتحه في تاب جديد بدل ما الضغطة
+     تروح على الفاضي. */
+  const raw = (event.notification.data && event.notification.data.url) || '/';
+  let targetUrl = self.location.origin + '/';
+  try {
+    targetUrl = new URL(raw, self.location.origin).href;
+  } catch {
+    targetUrl = self.location.origin + '/';
+  }
+  const sameOrigin = new URL(targetUrl).origin === self.location.origin;
 
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    (async () => {
+      if (!sameOrigin) {
+        if (self.clients.openWindow) await self.clients.openWindow(targetUrl);
+        return;
+      }
+
+      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clientList) {
         if ('focus' in client) {
-          client.navigate(targetUrl);
+          if ('navigate' in client) {
+            try {
+              await client.navigate(targetUrl);
+            } catch {
+              // التاب اتحرك في مكانه؛ التركيز لوحده كفاية
+            }
+          }
           return client.focus();
         }
       }
-      if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
-      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
       return undefined;
-    })
+    })()
   );
 });
 
