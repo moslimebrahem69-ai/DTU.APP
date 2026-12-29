@@ -457,4 +457,98 @@ const BUE_AI_WINTER: Training = {
   deadlineNoteTone: 'open',
 };
 
-export const SEED_TRAININGS: Training[] = [BUE_AI_WINTER, DEPI_ROUND6, NTI_DIGITAL_YOUTH, EGYPT_AI_IOT, OBour, BUE_WINTER, ...RESEARCHED];
+/* كريتيفا هب المنوفية — برنامجين أونلاين، الرسوم مدفوعة ومش معلنة في الإعلان.
+   المواعيد والمحتوى من إعلان الجهة، ولينك التقديم فورم الجهة نفسه. */
+const CREATIVA_AI_VIDEO: Training = {
+  id: 'seed-creativa-ai-video-2027',
+  title: 'تدريب AI Video Generation & Creative Production (Round 2) من كريتيفا هب المنوفية',
+  description:
+    'تدريب أونلاين على إنتاج الفيديو بالذكاء الاصطناعي، من الفكرة والسيناريو وتقسيم المشاهد، لتصميم الصور والشخصيات والحفاظ على تفاصيلها، وتحويل الصور الثابتة لمشاهد متحركة، والتحكم في حركة الكاميرا والتفاصيل السينمائية، والتعليق الصوتي والمؤثرات والموسيقى بالـAI، والمونتاج على CapCut. وفي الآخر مشروع شخصي بفيديو من 30 لـ60 ثانية.',
+  kind: 'training',
+  starts_at: '2027-01-06T19:30:00+02:00',
+  ends_at: '2027-02-01T00:00:00+02:00',
+  location: 'أونلاين',
+  application_url: 'https://forms.gle/Q7UZLBSn6SC5ZmLi9',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-29T14:05:00.000Z',
+  provider: 'كريتيفا هب المنوفية (Creativa Hub Menofia)',
+  duration: '11 سيشن أونلاين: 7 سيشنز فيديو بالـAI و4 سيشنز فريلانس',
+  mode: 'أونلاين',
+  eligibility:
+    'صناع المحتوى والسوشيال ميديا، والمسوقين، ومصممي الجرافيك ومحرري الفيديو، والفريلانسرز، ورواد الأعمال، وأي حد مهتم بصناعة المحتوى بالـAI.',
+  fee: 'تدريب مدفوع. الرسوم مش معلنة في الإعلان، وبتتأكد من الجهة قبل الدفع.',
+  dateNote:
+    'سيشنز الفيديو بالـAI: أيام 6 و10 و11 و17 و18 و24 و25 يناير من 7:30 لـ10:30 بالليل. سيشنز الفريلانس: أيام 27 و28 و30 و31 يناير من 6:30 لـ10:00 بالليل.',
+  deadlineNote: 'التقديم مفتوح على فورم الجهة، ومفيش آخر ميعاد معلن.',
+  deadlineNoteTone: 'open',
+};
+
+const CREATIVA_CYBER_SECURITY: Training = {
+  id: 'seed-creativa-cyber-security-2027',
+  title: 'تدريب Cyber Security مع مسار Freelancing من كريتيفا هب المنوفية',
+  description:
+    'تدريب أونلاين في الأمن السيبراني: أساسيات الأمن والشبكات، ولينكس ونظم التشغيل، وتحليل الشبكات وتقييم الثغرات، والاختراق الأخلاقي واختبار الاختراق، وأمن تطبيقات الويب وOWASP Top 10، ومركز عمليات الأمن والاستجابة للحوادث، مع لابز عملية ومشروع نهائي يتحط على GitHub والبورتفوليو. وبعده مسار فريلانس في تحديد الخدمات ومنصات العمل الحر وتجهيز البورتفوليو والتقديم على المشاريع والتعامل مع العملاء.',
+  kind: 'training',
+  starts_at: '2027-01-08T18:30:00+02:00',
+  ends_at: '2027-01-25T00:00:00+02:00',
+  location: 'أونلاين',
+  application_url: 'https://forms.gle/BsYGkJUMw4CFbJ85A',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-29T14:06:00.000Z',
+  provider: 'كريتيفا هب المنوفية (Creativa Hub Menofia)',
+  duration: '14 سيشن أونلاين: 10 سيشنز أمن سيبراني و4 سيشنز فريلانس',
+  mode: 'أونلاين',
+  fee: 'تدريب مدفوع. الرسوم مش معلنة في الإعلان، وبتتأكد من الجهة قبل الدفع.',
+  dateNote:
+    'سيشنز الأمن السيبراني: أيام 8 و9 و10 و11 و12 و15 و16 و17 و18 و19 يناير. سيشنز الفريلانس: أيام 21 و22 و23 و24 يناير. كلها من 6:30 لـ10:00 بالليل.',
+  deadlineNote: 'التقديم مفتوح على فورم الجهة، ومفيش آخر ميعاد معلن.',
+  deadlineNoteTone: 'open',
+};
+
+/* منحة Sprints مع مايكروسوفت: مجانية بالكامل، آخر ميعاد 31 ديسمبر 2026.
+   القيم من صفحة المنحة الرسمية، واللي مش مذكور عليها مش مكتوب هنا. */
+const MICROSOFT_SPRINTS_SCHOLARSHIP: Training = {
+  id: 'seed-microsoft-sprints-launchpad-2027',
+  title: 'منحة Microsoft × Sprints Career Launchpad',
+  description:
+    'منحة ممولة بالكامل من Sprints بالتعاون مع مايكروسوفت، أونلاين وبدراسة ذاتية، في 7 مسارات: AI & Machine Learning، وDigital Marketing، وUI & UX، وFull-stack، وMobile App Development، وProduct Management، وData Analysis. تلات مستويات: SprintUP حوالي 40 ساعة في 3 إلى 4 أسابيع، وEmployability Programs من 150 لـ200 ساعة في 8 إلى 12 أسبوع، وMasterclasses حوالي 60 ساعة في 3 إلى 4 أسابيع. مفيش رسوم في أي مرحلة، ومش مطلوب خبرة سابقة، والشهادة من مايكروسوفت وSprints بعد استكمال متطلبات البرنامج.',
+  kind: 'course',
+  starts_at: null,
+  ends_at: null,
+  location: 'أونلاين',
+  application_url: 'https://sprints.ai/en-us/futurepass',
+  deadline: '2026-12-31T00:00:00+02:00',
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2026-12-29T14:07:00.000Z',
+  provider: 'Sprints بالتعاون مع Microsoft',
+  duration: 'من 3 أسابيع لـ12 أسبوع حسب المستوى والمسار',
+  mode: 'أونلاين، دراسة ذاتية',
+  eligibility: 'مفتوحة للمبتدئين من غير خبرة سابقة. التقديم أونلاين، والقبول بعد مراجعة الطلبات.',
+  certificate: 'شهادة من Microsoft وSprints بعد استكمال متطلبات البرنامج',
+  fee: 'مجاني بالكامل، مفيش رسوم في أي مرحلة',
+  free: true,
+  dateNote: 'التسجيل مفتوح دلوقتي، والدراسة بتبدأ بعد القبول وبتمشي على وتيرتك.',
+  deadlineNote: 'التقديم بيقفل 31 ديسمبر 2026، والمقاعد محدودة، والتقديم مش معناه قبول.',
+  deadlineNoteTone: 'info',
+};
+
+export const SEED_TRAININGS: Training[] = [
+  BUE_AI_WINTER,
+  DEPI_ROUND6,
+  NTI_DIGITAL_YOUTH,
+  EGYPT_AI_IOT,
+  OBour,
+  BUE_WINTER,
+  ...RESEARCHED,
+  CREATIVA_AI_VIDEO,
+  CREATIVA_CYBER_SECURITY,
+  MICROSOFT_SPRINTS_SCHOLARSHIP,
+];
