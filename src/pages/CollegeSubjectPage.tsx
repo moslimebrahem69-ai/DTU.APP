@@ -15,6 +15,7 @@ import {
   Share2,
   Download,
   Check,
+  ChevronDown,
 } from 'lucide-react';
 import { subjectSetFor } from '../lib/subjectScope';
 import { markSubjectOpened } from '../lib/subjectProgress';
@@ -193,9 +194,12 @@ function splitMaterials(materials: MaterialRow[] = []) {
 function Pill({
   material,
   tone = 'brand',
+  compact = false,
 }: {
   material: MaterialRow;
   tone?: 'brand' | 'amber' | 'muted';
+  /** شرط صغير في سطر الروابط بدل مربع واخد عرض العمود. */
+  compact?: boolean;
 }) {
   const Icon = materialIcons[material.type] || FileText;
   const tones = {
@@ -211,7 +215,9 @@ function Pill({
     <button
       type="button"
       onClick={() => openInNewTab(material.url)}
-      className={`group inline-flex w-full items-center gap-1.5 rounded-lg border px-2.5 tap-44 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${tones[tone]}`}
+      className={`group inline-flex items-center gap-1.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
+        compact ? 'max-w-full px-2 py-1 text-[11px]' : 'w-full px-2.5 tap-44 py-1.5 text-[11.5px]'
+      } ${tones[tone]}`}
     >
       <Icon
         className={`h-3.5 w-3.5 shrink-0 ${
@@ -233,7 +239,9 @@ export function CollegeSubjectPage() {
   useEffect(() => {
     if (!hash.startsWith('#course-')) return;
     /* المادة دي اتفتحت فعلًا: بتتسجل على الجهاز عشان سطر التقدّم في الرئيسية. */
-    markSubjectOpened(hash.slice('#course-'.length));
+    const courseKey = hash.slice('#course-'.length);
+    markSubjectOpened(courseKey);
+    setOpenCourses((prev) => ({ ...prev, [courseKey]: true }));
     const el = document.getElementById(hash.slice(1));
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -248,6 +256,12 @@ export function CollegeSubjectPage() {
 
   const filesRef = useRef<Record<string, BatchFile[]>>({});
   const [, setFilesVersion] = useState(0);
+  /* المواد مفتوحة ولا مقفولة: مفيش مادة مفتوحة افتراضيًا، وصفحة القسم
+     بتبان كفهرس قصير. المادة اللي جاية من الهوم بـ#course-… بتتفتح لوحدها. */
+  const [openCourses, setOpenCourses] = useState<Record<string, boolean>>({});
+  const toggleCourse = useCallback((key: string) => {
+    setOpenCourses((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
   const registerFiles = useCallback((courseKey: string, files: BatchFile[]) => {
     const prev = filesRef.current[courseKey] || [];
     const same = prev.length === files.length && prev.every((f, i) => f.id === files[i].id);
@@ -276,15 +290,17 @@ export function CollegeSubjectPage() {
   const yearOrdinal =
     yearId === 'year1' ? 'الأولى' : yearId === 'year2' ? 'الثانية' : 'الثالثة';
 
-  /** صف المادة: عمود ثابت لاسم المادة وعدّاد الروابط، وعمود تاني للروابط
-   *  بيبدأ من نفس النقطة في كل صف. الموبايل كارت مستقل، والديسكتوب صف داخل لوحة واحدة. */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  /** صف المادة: سطر واحد — الاسم بحجم أكبر، وعدد الروابط، وسهم. الملفات
+   *  والروابط بتنزل تحت السطر لما الطالب يفتح المادة. قبل كده كانت كل مادة
+   *  بتفتح كل فولدراتها وملفاتها جوّه الصفحة، فالصفحة بقت ألاف البكسلات
+   *  والطالب بيسكرول من غير ما يعرف هو فين. */
   const renderCourseRow = (course: Record<string, unknown>, index: number, currentSemester: string) => {
     const { files, exams, old } = splitMaterials(
       (course.materials as MaterialRow[]) || []
     );
     const total = files.length + exams.length;
     const courseKey = (course.id as string) || (course.name as string);
+    const open = openCourses[courseKey] === true;
 
     /* مشاركة المادة: أيقونة صغيرة. لو المتصفح فيه Web Share بنستخدمه،
        وإلا واتساب برسالة قصيرة زي ما طالب بيبعتها لزميله. */
@@ -311,107 +327,124 @@ export function CollegeSubjectPage() {
 
     return (
       <motion.div
-        id={`course-${(course.id as string) || (course.name as string)}`}
-        key={(course.id as string) || (course.name as string)}
+        id={`course-${courseKey}`}
+        key={courseKey}
         initial={animationsEnabled ? { y: 12, opacity: 0 } : {}}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: animationsEnabled ? Math.min(index, 8) * 0.03 : 0 }}
-        className="rounded-2xl border border-hair bg-card p-3.5 transition-colors lg:grid lg:first:border-t-0 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-6 lg:rounded-none lg:border-0 lg:border-t lg:border-hair lg:bg-transparent lg:p-0 lg:px-4 lg:py-3.5 lg:hover:bg-accent/20"
+        className="border-t border-hair first:border-t-0"
       >
-        {/* عمود اسم المادة */}
-        <div className="flex items-start justify-between gap-2 lg:block lg:pt-0.5">
-          <div className="flex min-w-0 items-start gap-1.5">
-            <h3 className="text-[13.5px] font-bold leading-snug text-ink">
-              {course.name as string}
-            </h3>
-            <button
-              type="button"
-              onClick={() => void shareCourse()}
-              aria-label={`شارك مادة ${course.name as string}`}
-              title="شارك المادة"
-              className="mt-0.5 shrink-0 rounded-lg p-1.5 text-muted-ink transition-colors hover:bg-accent/60 hover:text-brand cursor-pointer"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-            </button>
-            <span className="mt-0.5 shrink-0">
-              <SubjectDownload files={filesRef.current[courseKey] ?? []} />
-            </span>
-          </div>
+        {/* سطر المادة: الاسم هو الزرار. مفيش فراغ جانبي بيتساب فاضي. */}
+        <button
+          type="button"
+          onClick={() => toggleCourse(courseKey)}
+          aria-expanded={open}
+          className="flex w-full cursor-pointer items-center gap-2 px-2.5 py-2 text-start transition-colors hover:bg-accent/30 lg:px-4 lg:py-2.5"
+        >
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-muted-ink transition-transform ${open ? 'rotate-180' : ''}`}
+          />
+          <span className="min-w-0 flex-1 truncate text-[15px] font-bold leading-snug text-ink lg:text-[16px]">
+            {course.name as string}
+          </span>
           {total > 0 && (
-            <span className="mt-0.5 shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub lg:mt-1.5 lg:inline-block">
+            <span className="shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub">
               {countLabel(total)}
             </span>
           )}
-        </div>
+        </button>
 
-        {/* عمود الروابط */}
-        <div className="mt-2.5 space-y-2.5 lg:mt-0">
-          {files.length > 0 && (
-            <div>
-              <div className="mb-1.5 flex items-center gap-1.5">
-                <FolderOpen className="h-3 w-3 text-muted-ink" />
-                <span className="text-[10px] font-semibold text-muted-ink">الملفات</span>
-                <span className="text-[11.5px] font-bold tabular-nums text-muted-ink/80">
-                  {files.length.toLocaleString('ar-EG')}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {files.map((material, i) => (
-                  <Pill key={i} material={material} />
-                ))}
-              </div>
-              {/* كل فولدر درايف بيفتح ملفاته تحت اسمه، والرابط فوق زي ما هو */}
-              {/* ملفات الفولدر نفسه: القايمة بتيجي من الفولدر وبتحمل اسمه وعدده
-                  جواها، فمفيش عنوان تاني فوقها بيكرر اسم الشيب. */}
-              {files
-                .filter((material) => /\/folders\//.test(material.url || ''))
-                .map((material, i) => (
-                  <DriveFolderFiles
-                    key={`f-${i}`}
-                    folderUrl={material.url}
-                    onFiles={(list) => registerFiles(courseKey, [...(filesRef.current[courseKey] || []).filter((f) => !list.some((n) => n.id === f.id)), ...list])}
-                  />
-                ))}
-            </div>
-          )}
+        {/* الجسم: ملفات المادة وروابطها. بيتحمّل من الأول عشان تنزيل المادة
+            كاملة يبقى شغال من غير ما الطالب يفتح كل مادة، لكنه مخفي ولما
+            تفتح بيتعرض مدمج: روابط كشرايط، ومجموعة واحدة من الملفات. */}
+        <div
+          className={
+            open
+              ? 'block border-t border-hair/60 bg-accent/15 px-2.5 pb-2.5 pt-2 lg:px-4 lg:pb-3'
+              : 'hidden'
+          }
+        >
+          <div className="flex flex-wrap items-center gap-1">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            {files.length > 0 && (
+              <span className="inline-flex items-center gap-1 pe-0.5 text-[10px] font-semibold text-muted-ink">
+                <FolderOpen className="h-3 w-3" />
+                الملفات
+              </span>
+            )}
+            {files.map((material, i) => (
+              <Pill key={i} material={material} compact />
+            ))}
+            {exams.length > 0 && (
+              <span className="inline-flex items-center gap-1 pe-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                <FileCheck2 className="h-3 w-3" />
+                الامتحانات
+              </span>
+            )}
+            {exams.map((material, i) => (
+              <Pill key={`e-${i}`} material={material} tone="amber" compact />
+            ))}
 
-          {exams.length > 0 && (
-            <div>
-              <div className="mb-1.5 flex items-center gap-1.5">
-                <FileCheck2 className="h-3 w-3 text-amber-600 dark:text-amber-400" />
-                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400">
-                  الامتحانات السابقة
-                </span>
-                <span className="text-[11.5px] font-bold tabular-nums text-amber-700/80 dark:text-amber-400/80">
-                  {exams.length.toLocaleString('ar-EG')}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {exams.map((material, i) => (
-                  <Pill key={i} material={material} tone="amber" />
-                ))}
-              </div>
-              {exams
-                .filter((material) => /\/folders\//.test(material.url || ''))
-                .map((material, i) => (
-                  <DriveFolderFiles
-                    key={i}
-                    folderUrl={material.url}
-                    onFiles={(list) => registerFiles(courseKey, [...(filesRef.current[courseKey] || []).filter((f) => !list.some((n) => n.id === f.id)), ...list])}
-                  />
-                ))}
             </div>
-          )}
+            <div className="flex w-full shrink-0 items-center justify-end gap-0.5 sm:w-auto sm:ms-auto sm:justify-start">
+              <button
+                type="button"
+                onClick={() => void shareCourse()}
+                aria-label={`شارك مادة ${course.name as string}`}
+                title="شارك المادة"
+                className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-muted-ink transition-colors hover:bg-accent/60 hover:text-brand"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+              </button>
+              <SubjectDownload files={filesRef.current[courseKey] ?? []} />
+            </div>
+          </div>
+
+          {/* كل فولدر درايف بيفتح ملفاته تحت اسمه، والرابط فوق زي ما هو.
+              ملفات الفولدر نفسه بتيجي من الفولدر وبتحمل اسمه وعدده. */}
+          {files
+            .filter((material) => /\/folders\//.test(material.url || ''))
+            .map((material, i) => (
+              <DriveFolderFiles
+                key={`f-${i}`}
+                folderUrl={material.url}
+                onFiles={(list) =>
+                  registerFiles(courseKey, [
+                    ...(filesRef.current[courseKey] || []).filter(
+                      (f) => !list.some((n) => n.id === f.id)
+                    ),
+                    ...list,
+                  ])
+                }
+              />
+            ))}
+
+          {exams
+            .filter((material) => /\/folders\//.test(material.url || ''))
+            .map((material, i) => (
+              <DriveFolderFiles
+                key={`x-${i}`}
+                folderUrl={material.url}
+                onFiles={(list) =>
+                  registerFiles(courseKey, [
+                    ...(filesRef.current[courseKey] || []).filter(
+                      (f) => !list.some((n) => n.id === f.id)
+                    ),
+                    ...list,
+                  ])
+                }
+              />
+            ))}
 
           {old.length > 0 && (
-            <details className="group/old">
+            <details className="group/old mt-1.5">
               <summary className="flex w-fit cursor-pointer list-none items-center gap-1 text-[11px] font-semibold text-sub hover:text-ink">
                 <span className="transition-transform group-open/old:rotate-90">›</span>
                 نسخ قديمة ({old.length.toLocaleString('ar-EG')})
               </summary>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              <div className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-3">
                 {old.map((material, i) => (
-                  <Pill key={i} material={material} tone="muted" />
+                  <Pill key={i} material={material} tone="muted" compact />
                 ))}
               </div>
             </details>
@@ -463,7 +496,7 @@ export function CollegeSubjectPage() {
         </TabsList>
 
         <TabsContent value="semester1">
-          <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
+          <div className="overflow-hidden rounded-2xl border border-hair bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {(courses.semester1 as unknown as Record<string, unknown>[]).map((course, index) =>
               renderCourseRow(course, index, 'first')
@@ -472,7 +505,7 @@ export function CollegeSubjectPage() {
         </TabsContent>
 
         <TabsContent value="semester2">
-          <div className="space-y-2.5 lg:space-y-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-hair lg:bg-card">
+          <div className="overflow-hidden rounded-2xl border border-hair bg-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {(courses.semester2 as unknown as Record<string, unknown>[]).map((course, index) =>
               renderCourseRow(course, index, 'second')

@@ -1,10 +1,13 @@
-import { BookOpen, Bookmark, BookmarkCheck, Download, FileText, Loader2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Download, FileText, Loader2 } from 'lucide-react';
 import { formatBytes } from '../../lib/materialCache';
 
 /**
- * صف ملف واحد في قايمة الماتريال: الاسم والحجم وحالة الحفظ، وتحتهم
- * افتح / نزّل / احفظ للمذاكرة. نفس الصف بيتستخدم في ملفات درايف والملفات
- * المرفوعة، عشان الطالب يلاقي نفس الأزرار على كل ملف مهما كان مصدره.
+ * صف ملف واحد في قايمة الماتريال: الاسم والحجم وحالة الحفظ، وعلى اليمين
+ * نزّل واحفظ. الصف كله بيتفتح في العارض — الاسم أكبر إجراء في الصف، فمش
+ * محتاج زرار «افتح» تالت واخد عرض على حساب الاسم.
+ *
+ * نفس الصف بيتستخدم في ملفات درايف والملفات المرفوعة، عشان الطالب يلاقي
+ * نفس الشكل على كل ملف مهما كان مصدره.
  */
 export function FileRow({
   name,
@@ -24,74 +27,63 @@ export function FileRow({
   onToggleSave: () => void;
 }) {
   const saving = progress !== undefined;
-  const action =
-    'inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors';
+
+  /* الأيقونات ٣٦px على الموبايل (مساحة إصبع) و٢٨px على الديسكتوب. */
+  const iconAction =
+    'grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sub transition-colors hover:bg-accent hover:text-brand cursor-pointer sm:h-7 sm:w-7';
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-hair bg-card px-2.5 py-1.5 sm:flex-row sm:items-center sm:gap-3">
-      <div className="flex min-w-0 flex-1 items-center gap-2">
+    <div className="flex items-center gap-0.5 rounded-lg border border-hair bg-card pe-0.5 ps-2 transition-colors hover:border-brand/40">
+      <button
+        type="button"
+        onClick={onOpen}
+        title={`افتح ${name}`}
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1.5 text-start"
+      >
         <FileText className="h-3.5 w-3.5 shrink-0 text-brand" />
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="min-w-0 truncate text-[12px] font-semibold text-ink" dir="auto">
-            {name}
+        <span
+          className="min-w-0 flex-1 truncate text-[13px] font-bold leading-tight text-ink"
+          dir="auto"
+        >
+          {name}
+        </span>
+        {size > 0 && (
+          <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-ink">
+            {formatBytes(size)}
           </span>
-          {size > 0 && (
-            <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-muted-ink">
-              {formatBytes(size)}
-            </span>
-          )}
-        </div>
-      </div>
+        )}
+      </button>
 
-      <div className="flex shrink-0 items-center justify-start gap-1 sm:flex-none" dir="rtl">
-        <button
-          type="button"
-          onClick={onOpen}
-          className={`${action} border-hair text-sub hover:border-brand/40 hover:text-brand`}
-        >
-          افتح
-          <BookOpen className="h-3.5 w-3.5" />
-        </button>
-        <button
-          type="button"
-          onClick={onDownload}
-          className={`${action} border-hair text-sub hover:border-brand/40 hover:text-brand`}
-        >
-          نزّل
-          <Download className="h-3.5 w-3.5" />
-        </button>
-        {/* الحفظ على الجهاز مش تنزيل: علامة مرجعية ونص واضح، والحالات
-            التلاتة شكلها مختلف — مش محفوظ، بيتحفظ، محفوظ. */}
-        <button
-          type="button"
-          onClick={onToggleSave}
-          title={saved ? 'امسح النسخة المحفوظة من الجهاز' : 'احفظه جوه التطبيق للمذاكرة من غير نت'}
-          aria-label={saved ? 'امسح النسخة المحفوظة' : 'احفظه للمذاكرة من غير نت'}
-          aria-pressed={saved}
-          className={`${action} min-w-[4.25rem] justify-center ${
-            saved
-              ? 'border-emerald-500/35 bg-emerald-500/12 font-bold text-emerald-700 dark:text-emerald-400'
-              : 'border-hair text-sub hover:border-brand/40 hover:text-brand'
-          }`}
-        >
-          {saving ? (
-            <>
-              بيتحفظ
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            </>
-          ) : saved ? (
-            <>
-              محفوظ
-              <BookmarkCheck className="h-3.5 w-3.5 fill-current" />
-            </>
-          ) : (
-            <>
-              احفظ
-              <Bookmark className="h-3.5 w-3.5" />
-            </>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onDownload}
+        title="نزّل الملف على الجهاز"
+        aria-label={`نزّل ${name}`}
+        className={iconAction}
+      >
+        <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+      </button>
+
+      {/* الحفظ على الجهاز مش تنزيل: علامة مرجعية والحالات التلاتة شكلها
+          مختلف — مش محفوظ، بيتحفظ، محفوظ. */}
+      <button
+        type="button"
+        onClick={onToggleSave}
+        title={saved ? 'امسح النسخة المحفوظة من الجهاز' : 'احفظه جوه التطبيق للمذاكرة من غير نت'}
+        aria-label={saved ? `امسح النسخة المحفوظة من ${name}` : `احفظ ${name} للمذاكرة من غير نت`}
+        aria-pressed={saved}
+        className={`${iconAction} ${
+          saved ? 'text-emerald-600 dark:text-emerald-400' : ''
+        }`}
+      >
+        {saving ? (
+          <Loader2 className="h-4 w-4 animate-spin sm:h-3.5 sm:w-3.5" />
+        ) : saved ? (
+          <BookmarkCheck className="h-4 w-4 fill-current sm:h-3.5 sm:w-3.5" />
+        ) : (
+          <Bookmark className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+        )}
+      </button>
     </div>
   );
 }
