@@ -13,7 +13,8 @@ import { firstName } from '../../lib/studentProfile';
 const SEEN_KEY = 'dtu-page-guide-seen';
 const HINKISH_OFF_KEY = 'dtu-hinkish-off';
 const SHOW_AFTER_MS = 1400;
-const AUTO_HIDE_MS = 14000;
+/* بيشرح ويمشي: البابل بيقعد قد ما يتقرا وخلاص، مش بيفضل على الصفحة. */
+const AUTO_HIDE_MS = 9000;
 
 function readSeen(): string[] {
   try {
