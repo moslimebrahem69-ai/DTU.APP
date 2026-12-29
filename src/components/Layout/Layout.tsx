@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { BottomNav } from './BottomNav';
 import { RatingPrompt, trackAppOpen } from '../Feedback/RatingPrompt';
+import { PageGuide } from './PageGuide';
 import { startAnalytics, trackView } from '../../lib/analytics';
 
 interface LayoutProps {
@@ -40,6 +41,8 @@ export function Layout({ children }: LayoutProps) {
       {/* الشريط السفلي: ثابت فوق المحتوى، وبمساحة أمان تحت للـ iPhone */}
       <BottomNav />
       <RatingPrompt />
+      {/* حنكش بيشرح الصفحة اللي الطالب واقف عليها، أول مرة بس */}
+      <PageGuide />
 
       {/* The floating tutor button is gone: the tutor is a row on the home screen. */}
     </div>
