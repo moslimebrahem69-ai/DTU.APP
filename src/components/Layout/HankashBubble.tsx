@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { hankashVoiceOn, speakHankash, stopHankashSpeech } from '../../lib/hankashSpeak';
 
 /* بابل حنكش الموحّد: صورة + عنوان + كلام + زرار اختياري.
    مش مودال: ثابت فوق الشريط السفلي، والصفحة شغالة وراه عادي. */
@@ -14,6 +15,28 @@ interface HankashBubbleProps {
 }
 
 export function HankashBubble({ title, lines, shown, onClose, action, footer }: HankashBubbleProps) {
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const spokenKey = useRef('');
+
+  /* كل ما البابل يظهر أو كلامه يتغيّر: حنكش بينطقه بصوت عالي.
+     لو مفيش صوت عربي على الجهاز، بنقولهاله مكتوبة بدل ما نسكت. */
+  useEffect(() => {
+    if (!shown) {
+      stopHankashSpeech();
+      return;
+    }
+    const key = lines.join(' | ');
+    if (!key || spokenKey.current === key) return;
+    spokenKey.current = key;
+    if (!hankashVoiceOn()) return;
+    void speakHankash(key).then((result) => {
+      setVoiceNote(result === 'spoken' ? null : 'الصوت مش شغال على الجهاز ده — الكلام مكتوب قدامك.');
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, lines.join('|')]);
+
+  useEffect(() => () => stopHankashSpeech(), []);
+
   return (
     <div
       dir="rtl"
@@ -43,6 +66,7 @@ export function HankashBubble({ title, lines, shown, onClose, action, footer }: 
                 </p>
               ))}
             </div>
+            {voiceNote && <p className="mt-1 text-[10px] leading-relaxed text-muted-ink">{voiceNote}</p>}
             {(action || footer) && (
               <div className="mt-2 flex items-center gap-1.5">
                 {action && (

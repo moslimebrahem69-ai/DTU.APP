@@ -5,8 +5,9 @@ import {
   createRecognizer, speechRecognitionAvailable, speakableText,
   type Recognizer
 } from '../../lib/voice';
-import { playLine, stopLine, type LineHandle } from '../../lib/hinkishVoice';
+import { hasLine, playLine, stopLine, type LineHandle } from '../../lib/hinkishVoice';
 import { SALAH_LINE, markSalah, salahDue } from '../../lib/salah';
+import { speakHankash, stopHankashSpeech } from '../../lib/hankashSpeak';
 
 /* ── حنكش: شخصية التطبيق ────────────────────────────────────────────────
    بيمشي حر في الصفحة كلها: فوق الكروت، يقف على كارت، يعدّي الصفحة،
@@ -273,7 +274,8 @@ export function Hinkish() {
   /* الصوت اختياري ومقفول افتراضيًا: التطبيق ما بيفاجئش حد بصوت وهو بيفتحه. */
   const [voiceOn, setVoiceOn] = useState(() => {
     try {
-      return localStorage.getItem('dtu-hinkish-voice') === '1';
+      /* الصوت شغال افتراضيًا: '0' بس هي اللي بتقفله من زرار السماعة. */
+      return localStorage.getItem('dtu-hinkish-voice') !== '0';
     } catch {
       return false;
     }
@@ -523,12 +525,23 @@ export function Hinkish() {
     speakRef.current?.cancel();
     speakRef.current = null;
     stopLine();
+    stopHankashSpeech();
     setVoiceState('off');
   }, [setVoiceState]);
 
   /* بينطق من التسجيلات اللي في التطبيق. مفيش صوت جهاز خالص:
      الجملة اللي ملهاش تسجيل بتظهر نص في البابل وبس. */
   const sayAloud = useCallback((line: string, then?: () => void) => {
+    /* مفيش تسجيل للجملة؟ بننطقها بصوت الجهاز بدل ما تفضل نص بدون صوت. */
+    if (!hasLine(line)) {
+      setVoiceState('speaking');
+      speakRef.current = null;
+      void speakHankash(line, () => {
+        setVoiceState('off');
+        then?.();
+      });
+      return;
+    }
     const handle = playLine(line, {
       onEnd: () => {
         speakRef.current = null;
