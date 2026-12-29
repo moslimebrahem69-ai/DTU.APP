@@ -191,11 +191,18 @@ export function speak(text: string, callbacks: SpeakCallbacks = {}): SpeakHandle
   const synth = window.speechSynthesis;
   synth.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(clean.slice(0, 3000));
-  utterance.voice = voice;
-  utterance.lang = voice.lang;
-  utterance.rate = 1.03;
-  utterance.pitch = 1;
+  let utterance: SpeechSynthesisUtterance;
+  try {
+    utterance = new SpeechSynthesisUtterance(clean.slice(0, 3000));
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = 1.03;
+    utterance.pitch = 1;
+  } catch {
+    /* المتصفح رافض الصوت ده: بنقولها فشل بدل ما نرمي */
+    callbacks.onError?.('error');
+    return null;
+  }
 
   let ended = false;
   const finish = (reason?: string) => {

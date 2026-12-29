@@ -32,12 +32,18 @@ export async function speakHankash(text: string, onDone?: () => void): Promise<S
     onDone?.();
     return 'no-voice';
   }
-  const handle = speak(clean, { onEnd: onDone, onError: () => onDone?.() });
-  if (!handle) {
+  try {
+    const handle = speak(clean, { onEnd: onDone, onError: () => onDone?.() });
+    if (!handle) {
+      onDone?.();
+      return 'no-voice';
+    }
+    return 'spoken';
+  } catch {
+    /* أي عطل في النطق بيتقال للطالب، مش بيسكت */
     onDone?.();
     return 'no-voice';
   }
-  return 'spoken';
 }
 
 export function stopHankashSpeech(): void {
