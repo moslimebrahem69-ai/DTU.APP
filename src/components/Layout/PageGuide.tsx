@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { guideFor, type PageGuide as Guide } from '../../lib/pageGuide';
 import { useStudentProfile } from '../../contexts/StudentProfileContext';
 import { firstName } from '../../lib/studentProfile';
+import { tourDone } from '../../lib/tour';
 
 /* حنكش بيشرح الصفحة اللي الطالب واقف عليها، أول مرة بس.
    - مش مودال: بابل تحت فوق الشريط، الصفحة شغالة وراه عادي.
@@ -71,6 +72,8 @@ export function PageGuide() {
     setShown(false);
 
     if (pathname === '/' || hinkishHidden()) return;
+    /* لسه فيه جولة أول مرة؟ ما نزحمهوش بشرح صفحة في نفس الوقت */
+    if (!tourDone(profile?.savedAt)) return;
     const next = guideFor(pathname);
     if (!next) return;
     if (readSeen().includes(pathname)) return;
@@ -87,7 +90,7 @@ export function PageGuide() {
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
       if (removeTimer.current) window.clearTimeout(removeTimer.current);
     };
-  }, [pathname]);
+  }, [pathname, profile?.savedAt]);
 
   if (!guide) return null;
 

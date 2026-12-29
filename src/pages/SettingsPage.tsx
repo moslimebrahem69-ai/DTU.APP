@@ -5,6 +5,7 @@ import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { ProfileForm } from '../components/Onboarding/ProfileForm';
 import { describeProfile } from '../lib/studentProfile';
+import { PRAYER_CITIES, cityById } from '../lib/prayerTimes';
 import {
   pushStatus,
   showPlatformNotification,
@@ -15,6 +16,7 @@ import {
 
 const PUSH_OFF_KEY = 'dtu-push-off';
 const HINKISH_OFF_KEY = 'dtu-hinkish-off';
+const PRAYER_CITY_KEY = 'dtu-prayer-city';
 const HINKISH_HIDE_MS = 30 * 60 * 1000;
 
 /** حنكش مخفي لحد امتى؟ صفر يعني ظاهر. القيمة القديمة "1" بتتعتبر خلصت. */
@@ -42,6 +44,7 @@ export function SettingsPage() {
   /* حنكش: الإخفاء مؤقت (نص ساعة) وبيتخزن كوقت، فالسطر ده بيقوله امتى يرجع
      وبيقدّر يرجّعه على طول. */
   const [hinkishUntil, setHinkishUntil] = useState(readHinkishUntil);
+  const [prayerCity, setPrayerCity] = useState(() => cityById(localStorage.getItem(PRAYER_CITY_KEY)).id);
 
   const enablePush = async () => {
     setPushBusy(true);
@@ -80,6 +83,15 @@ export function SettingsPage() {
     setHinkishUntil(next);
     if (!next) navigate('/');
   };
+  const changePrayerCity = (id: string) => {
+    setPrayerCity(id);
+    try {
+      localStorage.setItem(PRAYER_CITY_KEY, id);
+    } catch {
+      /* مش مشكلة */
+    }
+  };
+
   const hinkishBackAt = hinkishHidden
     ? new Date(hinkishUntil).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
     : '';
@@ -292,6 +304,46 @@ export function SettingsPage() {
           >
             {!hinkishHidden && <Check className="h-3 w-3" />}
           </span>
+        </button>
+      </section>
+
+      {/* حنكش والصلاة */}
+      <section className="rounded-2xl border border-hair bg-card">
+        <div className="border-b border-hair px-3.5 py-2.5 text-micro font-semibold text-muted-ink">
+          حنكش والصلاة
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3.5 py-3">
+          <label htmlFor="prayer-city" className="min-w-0">
+            <span className="block text-body font-medium text-ink">مدينة مواقيت الصلاة</span>
+            <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
+              حنكش بيحسب المواقيت على الجهاز، ويقولك لما يدخل وقت الصلاة.
+            </span>
+          </label>
+          <select
+            id="prayer-city"
+            value={prayerCity}
+            onChange={(event) => changePrayerCity(event.target.value)}
+            className="h-9 max-w-[10rem] shrink-0 rounded-xl border border-hair bg-background px-2 text-micro font-semibold text-ink"
+          >
+            {PRAYER_CITIES.map((city) => (
+              <option key={city.id} value={city.id}>
+                {city.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event('dtu-tour-restart'))}
+          className="flex w-full items-center justify-between gap-3 border-t border-hair px-3.5 py-3 text-start cursor-pointer"
+        >
+          <span className="min-w-0">
+            <span className="block text-body font-medium text-ink">جولة حنكش</span>
+            <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
+              شرح المنصة كلها من أولها، زي أول مرة.
+            </span>
+          </span>
+          <span className="shrink-0 text-micro font-semibold text-brand">شوفها تاني</span>
         </button>
       </section>
 

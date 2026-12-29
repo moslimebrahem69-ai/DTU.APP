@@ -4,6 +4,8 @@ import { Header } from './Header';
 import { BottomNav } from './BottomNav';
 import { RatingPrompt, trackAppOpen } from '../Feedback/RatingPrompt';
 import { PageGuide } from './PageGuide';
+import { PrayerNudge } from './PrayerNudge';
+import { HankashTour } from './HankashTour';
 import { startAnalytics, trackView } from '../../lib/analytics';
 
 interface LayoutProps {
@@ -41,7 +43,9 @@ export function Layout({ children }: LayoutProps) {
       {/* الشريط السفلي: ثابت فوق المحتوى، وبمساحة أمان تحت للـ iPhone */}
       <BottomNav />
       <RatingPrompt />
-      {/* حنكش بيشرح الصفحة اللي الطالب واقف عليها، أول مرة بس */}
+      {/* حنكش: جولة أول مرة، وتذكير الصلاة، وشرح الصفحة اللي الطالب واقف عليها */}
+      <HankashTour />
+      <PrayerNudge />
       <PageGuide />
 
       {/* The floating tutor button is gone: the tutor is a row on the home screen. */}
