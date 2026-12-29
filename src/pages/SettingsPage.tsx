@@ -14,6 +14,7 @@ import {
 } from '../lib/notifications';
 
 const PUSH_OFF_KEY = 'dtu-push-off';
+const HINKISH_OFF_KEY = 'dtu-hinkish-off';
 
 export function SettingsPage() {
   const { profile, save, reset } = useStudentProfile();
@@ -25,6 +26,9 @@ export function SettingsPage() {
   const [push, setPush] = useState<PushStatus>(() => pushStatus());
   const [pushOff, setPushOff] = useState(() => localStorage.getItem(PUSH_OFF_KEY) === '1');
   const [pushBusy, setPushBusy] = useState(false);
+  /* حنكش: علامة الإخفاء بتتخزن على الجهاز، ومن غير الزرار ده مفيش طريقة
+     ترجّعه تاني بعد ما تتقفل. */
+  const [hinkishOff, setHinkishOff] = useState(() => localStorage.getItem(HINKISH_OFF_KEY) === '1');
 
   const enablePush = async () => {
     setPushBusy(true);
@@ -48,6 +52,20 @@ export function SettingsPage() {
     setPushOff(true);
     setPush(pushStatus());
     setPushBusy(false);
+  };
+
+  /* تشغيل/قفل حنكش. لو رجّعناه، بنروّح للرئيسية على طول عشان يشوفه رجع
+     بدل ما يقعد مستني من غير ما يعرف إذا اشتغل ولا لأ. */
+  const toggleHinkish = () => {
+    const next = !hinkishOff;
+    try {
+      if (next) localStorage.setItem(HINKISH_OFF_KEY, '1');
+      else localStorage.removeItem(HINKISH_OFF_KEY);
+    } catch {
+      /* مش مشكلة: الحالة في الذاكرة كفاية للجلسة دي */
+    }
+    setHinkishOff(next);
+    if (!next) navigate('/');
   };
 
   // /settings#edit يفتح الفورم على طول (من كارت البروفايل في القائمة).
@@ -235,6 +253,28 @@ export function SettingsPage() {
             }`}
           >
             {animationsEnabled && <Check className="h-3 w-3" />}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={toggleHinkish}
+          aria-pressed={!hinkishOff}
+          className="flex w-full items-center justify-between gap-3 border-t border-hair px-3.5 py-3 text-start cursor-pointer"
+        >
+          <span className="min-w-0">
+            <span className="block text-body font-medium text-ink">حنكش في الرئيسية</span>
+            <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
+              {hinkishOff
+                ? 'مخفي. دوس هنا وهو هيرجعلك تاني.'
+                : 'بيظهر في الرئيسية ويقولك جملة من وقت للتاني.'}
+            </span>
+          </span>
+          <span
+            className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${
+              hinkishOff ? 'border-hair' : 'border-brand bg-brand text-brand-ink'
+            }`}
+          >
+            {!hinkishOff && <Check className="h-3 w-3" />}
           </span>
         </button>
       </section>

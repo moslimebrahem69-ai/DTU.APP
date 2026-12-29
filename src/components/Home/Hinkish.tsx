@@ -717,7 +717,13 @@ export function Hinkish() {
   }, [isFreeSpot, later, pickLine]);
 
   useEffect(() => {
-    if (reducedMotion()) return;
+    /* الحركة متقفولة من إعدادات التليفون؟ الشخصية مش هتمشي، بس مش هتختفي:
+       بتظهر ثابتة في مكانها، تقول جملة، وتقعد. الظهور مش حركة. */
+    if (reducedMotion()) {
+      setMounted(true);
+      later(staticAppearance, 1200);
+      return;
+    }
     try {
       if (localStorage.getItem(STORAGE_KEY) === '1') return;
     } catch {

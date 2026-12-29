@@ -12,7 +12,7 @@ import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
 import { useTheme } from '../contexts/ThemeContext';
 import {
-  createRecognizer, speechRecognitionAvailable,
+  createRecognizer, speechRecognitionAvailable, speak, stopSpeaking, whenVoicesReady,
   type Recognizer
 } from '../lib/voice';
 
@@ -296,62 +296,76 @@ export function AITutorPage() {
 
     setIsLoading(true);
 
-    /* المرفقات بتتقرا هنا في المتصفح: الصورة بتتصغر والـPDF بيتحول نص */
-    let read = attachments
-      ? await readAttachments(attachments)
-      : { images: [], fileText: '', problems: [], pagesNote: '' };
+    /* أي حاجة تفشل جوّه الإرسال ما تسيبش الشاشة على «جاري المعالجة» للأبد:
+       بنمسك الخطأ، بنقوله، وبنقفل التحميل في كل الحالات. */
+    try {
 
-    /* سؤال عن صفحة بعد ما الملف اتبعت: بنرسم الصفحة دي ونبعتها */
-    if (!attachments && query) {
-      const pageNumber = pageFromQuery(query);
-      const pdf = pageNumber ? threadPdf(threads[thread] ?? []) : null;
-      if (pdf?.raw) {
-        try {
-          const rendered = await pdfToPageImages(pdf.raw, pageNumber, 1);
-          if (rendered.pages.length) {
-            read = { images: rendered.pages, fileText: '', problems: [], pagesNote: `صفحة ${rendered.first} من ${rendered.total}` };
+      /* المرفقات بتتقرا هنا في المتصفح: الصورة بتتصغر والـPDF بيتحول نص */
+      let read = attachments
+        ? await readAttachments(attachments)
+        : { images: [], fileText: '', problems: [], pagesNote: '' };
+
+      /* سؤال عن صفحة بعد ما الملف اتبعت: بنرسم الصفحة دي ونبعتها */
+      if (!attachments && query) {
+        const pageNumber = pageFromQuery(query);
+        const pdf = pageNumber ? threadPdf(threads[thread] ?? []) : null;
+        if (pdf?.raw) {
+          try {
+            const rendered = await pdfToPageImages(pdf.raw, pageNumber, 1);
+            if (rendered.pages.length) {
+              read = { images: rendered.pages, fileText: '', problems: [], pagesNote: `صفحة ${rendered.first} من ${rendered.total}` };
+            }
+          } catch {
+            /* لو الرسم فشل، بنكمل بالسؤال النصي عادي */
           }
-        } catch {
-          /* لو الرسم فشل، بنكمل بالسؤال النصي عادي */
         }
       }
-    }
 
-    const readable = read.images.length > 0 || Boolean(read.fileText);
+      const readable = read.images.length > 0 || Boolean(read.fileText);
 
-    /* مفيش حاجة اتقريت ومعندوش سؤال: بنقولها زي ما هي بدل ما نبعت للموديل */
-    if (!query && !readable) {
+      /* مفيش حاجة اتقريت ومعندوش سؤال: بنقولها زي ما هي بدل ما نبعت للموديل */
+      if (!query && !readable) {
+        setMessages((list) => [...list, {
+          id: `${Date.now()}-a`,
+          sender: 'ai',
+          text: read.problems[0] ? `${read.problems[0]}.` : 'مش قادر أفتح الملف ده.',
+          time: nowTime()
+        }], thread);
+        setIsLoading(false);
+        return;
+      }
+
+      const history: ChatMessage[] = (threads[thread] ?? []).map((message) => ({
+        role: message.sender === 'user' ? 'user' : 'assistant',
+        content: message.text
+      })).filter((m) => m.content.trim().length > 0);
+
+      const result = await askDTUAssistant(query, history, mode, subject, {
+        images: read.images.length ? read.images : undefined,
+        fileText: read.fileText || undefined
+      });
+
+      const notes = [read.problems[0], read.pagesNote].filter(Boolean);
+      const note = notes.length ? ` (${notes.join(' · ')})` : '';
+
       setMessages((list) => [...list, {
         id: `${Date.now()}-a`,
         sender: 'ai',
-        text: read.problems[0] ? `${read.problems[0]}.` : 'مش قادر أفتح الملف ده.',
+        text: `${result.text}${note}`,
+        error: !result.ok,
         time: nowTime()
       }], thread);
+    } catch {
+      setMessages((list) => [...list, {
+        id: `${Date.now()}-e`,
+        sender: 'ai',
+        text: 'حصلت مشكلة وأنا بجهّز الرد. جرّب تاني.',
+        error: true,
+        time: nowTime()
+      }], thread);
+    } finally {
       setIsLoading(false);
-      return;
     }
-
-    const history: ChatMessage[] = (threads[thread] ?? []).map((message) => ({
-      role: message.sender === 'user' ? 'user' : 'assistant',
-      content: message.text
-    })).filter((m) => m.content.trim().length > 0);
-
-    const result = await askDTUAssistant(query, history, mode, subject, {
-      images: read.images.length ? read.images : undefined,
-      fileText: read.fileText || undefined
-    });
-
-    const notes = [read.problems[0], read.pagesNote].filter(Boolean);
-    const note = notes.length ? ` (${notes.join(' · ')})` : '';
-
-    setMessages((list) => [...list, {
-      id: `${Date.now()}-a`,
-      sender: 'ai',
-      text: `${result.text}${note}`,
-      error: !result.ok,
-      time: nowTime()
-    }], thread);
-    setIsLoading(false);
   };
 
   /* ── الصوت ──────────────────────────────────────────────────────────── */
@@ -366,13 +380,37 @@ export function AITutorPage() {
 
   const startVoiceTurnRef = useRef<() => void>(() => {});
 
-  /* الرد بيتقرا كنص بس. وضع الصوت بيكمّل يسمعك بعد ما الرد يظهر. */
-  const speakMessage = useCallback((_id: string, _text: string, thenListen: boolean) => {
-    if (thenListen && voiceModeRef.current) {
-      window.setTimeout(() => {
-        if (voiceModeRef.current) startVoiceTurnRef.current();
-      }, 700);
-    }
+  /* في وضع الصوت الرد بيتنطق، وبعد ما يخلص بيرجع يسمعك.
+     الأصوات في كروم أندرويد بتتحمّل بعد أول لحظة، فبنستنى whenVoicesReady
+     قبل ما ننطق — من غيرها بنلاقي مفيش صوت عربي ونسكت من غير سبب. */
+  const speakMessage = useCallback((_id: string, text: string, thenListen: boolean) => {
+    const thenHear = () => {
+      if (thenListen && voiceModeRef.current) {
+        window.setTimeout(() => {
+          if (voiceModeRef.current) startVoiceTurnRef.current();
+        }, 700);
+      }
+    };
+    if (!voiceModeRef.current) return;
+    setVoiceState('speaking');
+    void whenVoicesReady().then(() => {
+      const handle = speak(text, {
+        onEnd: () => {
+          setVoiceState('idle');
+          thenHear();
+        },
+        onError: (reason) => {
+          setVoiceState('idle');
+          setVoiceNote(
+            reason === 'no-arabic-voice'
+              ? 'التليفون مفيهوش صوت عربي متسطّب، فردّيتك مكتوبة. نزّل صوت عربي من إعدادات الجهاز وأنا هقراها.'
+              : 'الصوت مش شغال على المتصفح ده — ردّيتك مكتوبة قدامك.'
+          );
+          thenHear();
+        }
+      });
+      if (!handle) return; /* onError اتنده فوق */
+    });
   }, []);
 
   const startVoiceTurn = useCallback(() => {
@@ -427,6 +465,7 @@ export function AITutorPage() {
     recognizerRef.current?.abort();
     recognizerRef.current = null;
     awaitingVoiceReply.current = false;
+    stopSpeaking();
     setVoiceState('idle');
     setVoiceNote(null);
     setVoiceMode(false);
@@ -438,8 +477,7 @@ export function AITutorPage() {
     startVoiceTurn();
   };
 
-  /* الرد الجديد في وضع الصوت: بيتكتب، وبعدها بيفتح المايك تاني.
-     مفيش نطق — صوت الجهاز مش بيتشحن. */
+  /* الرد الجديد في وضع الصوت: بيتكتب، بيتنطق، وبعدها بيفتح المايك تاني. */
   useEffect(() => {
     if (!voiceMode || isLoading || !awaitingVoiceReply.current) return;
     const last = messages[messages.length - 1];
@@ -452,6 +490,7 @@ export function AITutorPage() {
   useEffect(() => () => {
     recognizerRef.current?.abort();
     recognizerRef.current = null;
+    stopSpeaking();
   }, []);
 
   /* إعادة السؤال اللي فشل: بنشيل فقاعة الخطأ وبنعيد نفس السؤال، من غير ما يكتبه تاني */
