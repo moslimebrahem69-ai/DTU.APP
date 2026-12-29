@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NOTIFICATIONS_FEED } from '../data/notificationsFeed';
 import { currentScope, fetchDriveMaterials } from './driveFeed';
+import { KIND_LABELS, fetchActiveTrainings } from './trainings';
 import { supabase } from './supabase';
 
 export type NotificationType = 'training' | 'course' | 'update' | 'material';
@@ -25,6 +26,33 @@ export type AppNotification = {
 
 const READ_KEY = 'dtu-notif-read-v1';
 
+/* ── إشعارات التدريبات والفرص ─────────────────────────────────────────────
+   كل فرصة بتتنشر في القسم بتظهر في الجرس من غير أي خطوة زيادة: الصف اللي
+   بيتحفظ من لوحة الأدمن، والصف اللي بينزل مع الديبلوي في data/trainingsSeed.ts،
+   الاتنين بيقروا من نفس الدالة. الترتيب بالتاريخ، وبناخد أحدث ستة بس وكلهم
+   من آخر أسبوعين، عشان الطالب الجديد ما يلاقيش عشرين إشعار قديم مرة واحدة،
+   والفرصة القديمة ما تفضلش معلّقة للأبد. التعديل على فرصة موجودة مش بيعمل
+   إشعار جديد لأننا بنقرا created_at بس. */
+const TRAININGS_NOTICE_LIMIT = 6;
+const TRAININGS_NOTICE_DAYS = 14;
+
+/** عنوان الإشعار: «تدريب جديد» مذكر و«مسابقة جديدة» مؤنث، فالجنس متكتب لكل نوع. */
+const NOTICE_TITLES: Record<string, string> = {
+  training: 'تدريب جديد',
+  internship: 'تدريب جديد',
+  event: 'إيفنت جديد',
+  competition: 'مسابقة جديدة',
+  course: 'كورس جديد',
+};
+
+/** سطر واحد قصير تحت العنوان؛ التفاصيل الكاملة في صفحة التدريبات. */
+function noticeBody(provider: string | null | undefined, mode: string | null | undefined, description: string | null): string | null {
+  const detail = [provider, mode].filter(Boolean).join(' · ');
+  const text = detail || description || '';
+  if (!text) return null;
+  return text.length > 110 ? `${text.slice(0, 108).trimEnd()}…` : text;
+}
+
 function readIds(): string[] {
   try {
     const raw = localStorage.getItem(READ_KEY);
@@ -47,7 +75,7 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
 
   /* إعلانات الأدمن: هي المصدر الحقيقي للجرس. أي إعلان بيتنشر من اللوحة بيظهر
      هنا كإشعار غير مقروء، فالجرس بيرنّ من غير ما نعمل ديبلوي. */
-  const [materials, announcements] = await Promise.all([
+  const [materials, announcements, trainings] = await Promise.all([
     fetchDriveMaterials(currentScope()),
     supabase
       .from('announcements')
@@ -55,6 +83,7 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .limit(30),
+    fetchActiveTrainings(),
   ]);
 
   const drive: AppNotification[] = materials.map((item) => ({
@@ -85,7 +114,29 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
     };
   });
 
-  return [...fromAdmin, ...drive, ...staticFeed].sort(
+  const cutoff = Date.now() - TRAININGS_NOTICE_DAYS * 86_400_000;
+  const fromTrainings: AppNotification[] = (trainings.missing ? [] : trainings.rows)
+    .filter((t) => {
+      const created = Date.parse(t.created_at);
+      return t.is_active !== false && Number.isFinite(created) && created >= cutoff;
+    })
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+    .slice(0, TRAININGS_NOTICE_LIMIT)
+    .map((t) => {
+      const id = `training-${t.id}`;
+      const kindTitle = NOTICE_TITLES[t.kind] ?? `فرصة (${KIND_LABELS[t.kind] ?? 'جديدة'})`;
+      return {
+        id,
+        type: 'training' as const,
+        title: `${kindTitle}: ${t.title}`,
+        body: noticeBody(t.provider, t.mode, t.description),
+        link: '/trainings',
+        created_at: t.created_at,
+        read_at: read.has(id) ? 'read' : null,
+      };
+    });
+
+  return [...fromAdmin, ...drive, ...fromTrainings, ...staticFeed].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 }
