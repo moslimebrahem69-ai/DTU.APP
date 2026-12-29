@@ -1,47 +1,33 @@
-import { Download, FileText, FolderDown } from 'lucide-react';
-import { COURSE_FILES, formatFileSize } from '../../data/courseFiles';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, FolderDown } from 'lucide-react';
+import { COURSE_FILES } from '../../data/courseFiles';
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 
-/* ملفات المراجعة والامتحانات: بتتحمّل PDF زي ما هي، مش بتتفتح جوه الصفحة،
-   عشان الطالب يفتحها على أي قارئ ويطبعها لو حب. */
-export function ReviewFiles({ compact }: { compact?: boolean }) {
-  const files = compact ? COURSE_FILES.slice(0, 2) : COURSE_FILES;
-
+/* ملفات المراجعة والامتحانات ليها مكان واحد بس: قسم الملفات، وهناك بوصف
+   كامل لكل ملف وبتتفتح جوه التطبيق. قبل كده كانت القايمة نفسها متكررة هنا
+   وفي قسم الملفات، فالكارت ده بقى مدخل واحد بيوديك على القايمة الأصلية. */
+export function ReviewFiles() {
   return (
     <section className="mb-4">
-      <div className="mb-2 flex items-baseline justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <FolderDown className="h-4 w-4 text-brand" />
-          <h2 className="text-title font-bold text-ink">ملفات المراجعة والامتحانات</h2>
-        </div>
-        <span className="text-micro text-muted-ink">{ar(files.length)} ملف PDF</span>
-      </div>
-
-      <div className="divide-y divide-hair overflow-hidden rounded-2xl border border-hair bg-card">
-        {files.map((file) => (
-          <a
-            key={file.id}
-            href={file.url}
-            download
-            className="tap-44 flex items-center gap-2.5 px-3 py-2.5 transition-colors hover:bg-brand-tint/40"
-          >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
-              <FileText className="h-4 w-4" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-body-sm font-semibold text-ink">{file.title}</span>
-              <span className="mt-0.5 block text-[10px] text-muted-ink tnum">
-                PDF · {formatFileSize(file.sizeBytes)}
-              </span>
-            </span>
-            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-hair bg-canvas px-2 py-1 text-micro font-semibold text-ink">
-              <Download className="h-3 w-3" />
-              نزّل
-            </span>
-          </a>
-        ))}
-      </div>
+      <Link
+        to="/files"
+        className="tap-44 flex items-center gap-2.5 rounded-2xl border border-hair bg-card px-3 py-3 transition-colors hover:border-brand/40"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand">
+          <FolderDown className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body-sm font-bold text-ink">ملفات المراجعة والامتحانات</span>
+          <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
+            {ar(COURSE_FILES.length)} ملف PDF — بتتفتح جوه التطبيق من قسم الملفات
+          </span>
+        </span>
+        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-brand-hair bg-brand-tint px-2.5 py-1.5 text-micro font-semibold text-brand">
+          افتح
+          <ArrowLeft className="h-3 w-3" />
+        </span>
+      </Link>
     </section>
   );
 }
