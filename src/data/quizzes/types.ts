@@ -36,5 +36,7 @@ export type Quiz = {
   subtitle: string;
   course: string;
   source: string;
+  /* درجة كل سؤال، للكويزات اللي أصلها ورقة امتحان بدرجات (الميد ٢٠ درجة) */
+  marksPerQuestion?: number;
   questions: QuizQuestion[];
 };

@@ -14,7 +14,7 @@ import {
 import { findQuiz } from '../../data/quizzes';
 import { QuizVisualFigure } from '../../components/Quiz/QuizVisual';
 import { MathExpr } from '../../components/Quiz/MathExpr';
-import { formatPercent, getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
+import { getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -81,7 +81,7 @@ export function QuizPlayerPage() {
     const pct = Math.round((score / total) * 100);
     if (pct === 100) return 'كامل من غير غلطة. المادة دي بقت في جيبك.';
     if (pct >= 80) return 'مستوى قوي. راجع الأسئلة اللي غلطت فيها بس وخلاص.';
-    if (pct >= 50) return 'نص الطريق. اللي غلطت فيه كله في اللادر والرموز، راجعهم من ورقة التلخيص.';
+    if (pct >= 50) return 'نص الطريق. افتح الأسئلة اللي غلطت فيها، اقرا الشرح اللي تحت كل واحدة، وبعدين جرّب تاني.';
     return 'محتاج لفة تانية على الأساسيات. اقرا ورقة التلخيص وجرّب تاني، الأسئلة هي هي.';
   };
 
@@ -104,6 +104,12 @@ export function QuizPlayerPage() {
             <span className="tnum">{ar(pct)}</span>
             <span>٪</span>
           </div>
+
+          {quiz.marksPerQuestion ? (
+            <p className="mt-1 text-micro font-semibold text-muted-ink tnum">
+              الدرجة {ar(score * quiz.marksPerQuestion)} من {ar(total * quiz.marksPerQuestion)}
+            </p>
+          ) : null}
 
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-track">
             <div
