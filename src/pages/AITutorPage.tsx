@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { reportWrongAnswer } from '../lib/analytics';
+import { takeSalahLine } from '../lib/salah';
 import { askDTUAssistant, type AiMode, type ChatMessage, type EngineeringSubject } from '../services/aiService';
 import { ChatMarkdown } from '../components/Common/ChatMarkdown';
 import { classifyFile, imageToDataUrl, pdfToPageImages, readTextFile, MAX_PAGES_PER_REQUEST } from '../lib/fileRead';
@@ -347,11 +348,15 @@ export function AITutorPage() {
 
       const notes = [read.problems[0], read.pagesNote].filter(Boolean);
       const note = notes.length ? ` (${notes.join(' · ')})` : '';
+      /* «صلّي على النبي ﷺ» كل ٥ دقايق: التوقيت من التطبيق، وبيتلزق في آخر
+         الرد كسطر لوحده — مش جوه الجملة، ومش بيتكرر في نفس الرد. */
+      const salah = result.ok ? takeSalahLine() : '';
+      const salahSuffix = salah ? `\n\n${salah}` : '';
 
       setMessages((list) => [...list, {
         id: `${Date.now()}-a`,
         sender: 'ai',
-        text: `${result.text}${note}`,
+        text: `${result.text}${note}${salahSuffix}`,
         error: !result.ok,
         time: nowTime()
       }], thread);

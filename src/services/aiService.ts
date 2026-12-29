@@ -1,5 +1,6 @@
 import { UNIVERSITIES_FACTS } from '../../api/_universities.js';
 import { retrievalBlock } from '../../api/_retrieval.js';
+import { PROFILE_KEY, firstName } from '../lib/studentProfile';
 
 export type AiMode = 'chat' | 'explain' | 'solve' | 'quiz' | 'flashcards' | 'summarize' | 'mechatronics';
 export type EngineeringSubject = 'عام' | 'PLC' | 'Computer Control' | 'MATLAB' | 'Materials Selection' | 'Pneumatics & Hydraulics' | 'PCB' | 'Electromechanical Maintenance' | 'Mechatronics Systems' | 'Capstone Design' | 'Entrepreneurship' | 'Manufacturing Technology';
@@ -18,6 +19,18 @@ const DIRECT_GROQ_KEY = (
  (typeof window !== 'undefined' && (window as any).VITE_GROQ_API_KEY) ||
  ''
 ).trim();
+
+/* أول اسم من بروفايل الطالب (متخزن محلي في المتصفح) — حنكش بينادي الطالب بيه. */
+function studentFirstName(): string {
+ try {
+  const raw = localStorage.getItem(PROFILE_KEY);
+  if (!raw) return '';
+  const parsed = JSON.parse(raw) as { fullName?: string };
+  return firstName(String(parsed?.fullName || '')).slice(0, 30);
+ } catch {
+  return '';
+ }
+}
 
 function appLanguage(): string {
  return typeof window !== 'undefined' ? (localStorage.getItem('dtu-language') || 'ar') : 'ar';
@@ -153,6 +166,7 @@ export async function askDTUAssistant(userPrompt: string, history: ChatMessage[]
   // التطبيق لطلاب جامعة الدلتا، فالسؤال العام (زي «المصاريف كام؟») بيتفسر
   // على جامعتهم بدل ما نسألهم عن اسم الجامعة كل مرة.
   university: 'delta',
+  studentName: studentFirstName(),
   ...(files?.images?.length ? { images: files.images } : {}),
   ...(files?.fileText ? { fileText: files.fileText } : {}),
  });

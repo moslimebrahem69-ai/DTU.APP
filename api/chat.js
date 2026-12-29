@@ -426,6 +426,12 @@ export default async function handler(req, res) {
       },
     });
   }
+  /* اسم الطالب بييجي من بروفايله في التطبيق. بيتنضّف هنا لأنه بيدخل جوه
+     التعليمات: حروف ومسافات بس، وبحد أقصى ٣٠ حرف. */
+  const studentName = typeof body.studentName === 'string'
+    ? body.studentName.replace(/[^\p{L}\s'-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 30)
+    : '';
+
   const instruction = systemInstruction({
     mode: typeof body.mode === 'string' ? body.mode : 'chat',
     subject: typeof body.subject === 'string' ? body.subject.slice(0, 60) : 'عام',
@@ -433,6 +439,7 @@ export default async function handler(req, res) {
     calculation: body.calculation && typeof body.calculation === 'object' ? body.calculation : undefined,
     retrieved,
     studentUniversity: universityHint === 'delta' ? 'جامعة الدلتا التكنولوجية' : '',
+    studentName,
   });
 
   const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();

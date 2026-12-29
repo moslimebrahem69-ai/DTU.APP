@@ -6,6 +6,7 @@ import {
   type Recognizer
 } from '../../lib/voice';
 import { playLine, stopLine, type LineHandle } from '../../lib/hinkishVoice';
+import { SALAH_LINE, markSalah, salahDue } from '../../lib/salah';
 
 /* ── حنكش: شخصية التطبيق ────────────────────────────────────────────────
    بيمشي حر في الصفحة كلها: فوق الكروت، يقف على كارت، يعدّي الصفحة،
@@ -229,6 +230,8 @@ type Pos = { x: number; y: number };
 
 export function Hinkish() {
   const [mounted, setMounted] = useState(false);
+  /* مرآة لحالة الظهور، عشان التايمر يقراها من غير ما يتعمل من الأول كل شوية */
+  const visibleRef = useRef(false);
   const [pose, setPose] = useState<Pose>('front_idle');
   /* ما بنبدّلش الصورة قبل ما تكون جاهزة: مفيش إطار فاضي بين البوزات. */
   const poseSeq = useRef(0);
@@ -719,6 +722,10 @@ export function Hinkish() {
   }, [isFreeSpot, later, pickLine]);
 
   useEffect(() => {
+    visibleRef.current = visible;
+  }, [visible]);
+
+  useEffect(() => {
     /* الحركة متقفولة من إعدادات التليفون؟ الشخصية مش هتمشي، بس مش هتختفي:
        بتظهر ثابتة في مكانها، تقول جملة، وتقعد. الظهور مش حركة. */
     if (reducedMotion()) {
@@ -784,6 +791,22 @@ export function Hinkish() {
       /* مش مشكلة: هو مخفي في الجلسة دي على الأقل */
     }
   }, [clearAll]);
+
+  /* «صلّي على النبي ﷺ» كل ٥ دقايق. التوقيت من التطبيق مش من الموديل:
+     بنبص كل نص دقيقة، ولو فات ٥ دقايق من آخر مرة بيقولها مرة واحدة.
+     لو الصفحة في الخلفية أو فيه ديالوج/فورم مفتوح، بنستنى — عشان ما يتكدّسش
+     وما يقطعش حاجة الطالب بيعملها. */
+  useEffect(() => {
+    const tick = () => {
+      if (stopped.current || busy() || document.hidden) return;
+      if (!salahDue()) return;
+      markSalah();
+      if (!visibleRef.current) staticAppearance();
+      setText(SALAH_LINE);
+    };
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, [staticAppearance]);
 
   useEffect(() => {
     const onResize = () => setNarrow(window.innerWidth < 640);
