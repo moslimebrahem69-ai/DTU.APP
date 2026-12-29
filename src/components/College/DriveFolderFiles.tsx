@@ -118,7 +118,10 @@ export function DriveFolderFiles({
     if (!data) return [] as string[];
     const out: string[] = [];
     for (const entry of data.entries) {
-      if (entry.kind === 'file' && !hidden(entry.name)) out.push(entry.id);
+      /* فولدر مخفي (ماتريال قديم / محاضرات سنة فاتت) مش بيتعرض، فملفاته
+         مش بتتحسب ولا بتظهر في أي عدّاد. */
+      if (hidden(entry.name)) continue;
+      if (entry.kind === 'file') out.push(entry.id);
       for (const child of entry.entries || []) {
         if (child.kind === 'file' && !hidden(child.name)) out.push(child.id);
       }
@@ -171,7 +174,8 @@ export function DriveFolderFiles({
     if (!onFiles || !data) return;
     const all: BatchFile[] = [];
     for (const entry of data.entries) {
-      if (entry.kind === 'file' && !hidden(entry.name)) all.push({ id: entry.id, name: entry.name });
+      if (hidden(entry.name)) continue;
+      if (entry.kind === 'file') all.push({ id: entry.id, name: entry.name });
       for (const child of entry.entries || []) {
         if (child.kind === 'file' && !hidden(child.name)) all.push({ id: child.id, name: child.name });
       }

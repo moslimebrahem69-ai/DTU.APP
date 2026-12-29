@@ -168,15 +168,6 @@ const materialIcons: Record<string, React.ComponentType<{ className?: string }>>
   notes: StickyNote,
 };
 
-/** عدد الروابط بالعربي الصح: رابط واحد، رابطين، ٥ روابط، ١٥ رابط */
-function countLabel(n: number): string {
-  const num = n.toLocaleString('ar-EG');
-  if (n === 1) return 'رابط واحد';
-  if (n === 2) return 'رابطين';
-  if (n >= 3 && n <= 10) return `${num} روابط`;
-  return `${num} رابط`;
-}
-
 /** تقسيم روابط المادة: ملفات / امتحانات سابقة / نسخ قديمة */
 function splitMaterials(materials: MaterialRow[] = []) {
   const files: MaterialRow[] = [];
@@ -298,9 +289,17 @@ export function CollegeSubjectPage() {
     const { files, exams, old } = splitMaterials(
       (course.materials as MaterialRow[]) || []
     );
-    const total = files.length + exams.length;
     const courseKey = (course.id as string) || (course.name as string);
     const open = openCourses[courseKey] === true;
+
+    /* عدد الملفات الحقيقي: كل ملفات فولدرات المادة (محاضرات + مترجمة + شيتات +
+       مراجعات + امتحانات) زي ما اتحمّلت من درايف، + أي رابط ملف مباشر مش فولدر.
+       الرقم ده بيبدأ مخفي وبيظهر لما البيانات توصل، عشان مفيش «٠» غلط. */
+    const knownFiles = filesRef.current[courseKey]?.length ?? 0;
+    const directLinks = [...files, ...exams].filter(
+      (material) => !/\/folders\//.test(material.url || '')
+    ).length;
+    const fileCount = knownFiles + directLinks;
 
     /* مشاركة المادة: أيقونة صغيرة. لو المتصفح فيه Web Share بنستخدمه،
        وإلا واتساب برسالة قصيرة زي ما طالب بيبعتها لزميله. */
@@ -347,9 +346,9 @@ export function CollegeSubjectPage() {
           <span className="min-w-0 flex-1 truncate text-[15px] font-bold leading-snug text-ink lg:text-[16px]">
             {course.name as string}
           </span>
-          {total > 0 && (
-            <span className="shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-sub">
-              {countLabel(total)}
+          {fileCount > 0 && (
+            <span className="shrink-0 rounded-md bg-accent/50 px-1.5 py-0.5 text-[11.5px] font-bold tabular-nums text-sub">
+              {fileCount.toLocaleString('ar-EG')} ملف
             </span>
           )}
         </button>
