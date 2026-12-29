@@ -189,6 +189,8 @@ function pick<T>(arr: T[]): T {
 }
 
 const STORAGE_KEY = 'dtu-hinkish-off';
+/* مدة الإخفاء بعد ما يدوس ✕: نص ساعة وبيرجع لوحده. */
+export const HIDE_FOR_MS = 30 * 60 * 1000;
 const SPRITE_H = 116;
 const SPRITE_W = 93;
 const MOBILE_W = 56;
@@ -725,7 +727,12 @@ export function Hinkish() {
       return;
     }
     try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') return;
+      /* الإخفاء مؤقت: بنخزّن آخر ميعاد يختفي فيه. القيمة القديمة "1" معناها
+         إخفاء دايم من النسخة اللي فاتت — بنعتبرها خلصت وبنرجّعه. */
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const until = Number(raw || 0);
+      if (until > Date.now()) return;
+      if (raw) localStorage.removeItem(STORAGE_KEY);
     } catch {
       /* مش قادرين نقرا التخزين: بنكمل */
     }
@@ -764,13 +771,18 @@ export function Hinkish() {
     };
   }, [appearance, staticAppearance, later, clearAll]);
 
-  /* علامة الإخفاء بتقفله للجلسة دي بس. القفل الدايم بقى من الإعدادات،
-     عشان اللي يدوس ✕ بالغلط ما يلاقيش حنكش اختفى للأبد ومفيش طريقة ترجّعه. */
+  /* علامة الإخفاء بتخفيه نص ساعة وخلاص، وبعدها بيرجع لوحده.
+     مفيش إخفاء دايم: اللي يدوس ✕ بالغلط ما يلاقيش حنكش اختفى للأبد. */
   const dismiss = useCallback(() => {
     stopped.current = true;
     clearAll();
     setVisible(false);
     setText('');
+    try {
+      localStorage.setItem(STORAGE_KEY, String(Date.now() + HIDE_FOR_MS));
+    } catch {
+      /* مش مشكلة: هو مخفي في الجلسة دي على الأقل */
+    }
   }, [clearAll]);
 
   useEffect(() => {

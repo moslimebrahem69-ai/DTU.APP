@@ -15,6 +15,19 @@ import {
 
 const PUSH_OFF_KEY = 'dtu-push-off';
 const HINKISH_OFF_KEY = 'dtu-hinkish-off';
+const HINKISH_HIDE_MS = 30 * 60 * 1000;
+
+/** حنكش مخفي لحد امتى؟ صفر يعني ظاهر. القيمة القديمة "1" بتتعتبر خلصت. */
+function readHinkishUntil(): number {
+  try {
+    const raw = Number(localStorage.getItem(HINKISH_OFF_KEY) || 0);
+    if (Number.isFinite(raw) && raw > Date.now()) return raw;
+    if (localStorage.getItem(HINKISH_OFF_KEY)) localStorage.removeItem(HINKISH_OFF_KEY);
+  } catch {
+    /* مش قادرين نقرا: بنعتبره ظاهر */
+  }
+  return 0;
+}
 
 export function SettingsPage() {
   const { profile, save, reset } = useStudentProfile();
@@ -26,9 +39,9 @@ export function SettingsPage() {
   const [push, setPush] = useState<PushStatus>(() => pushStatus());
   const [pushOff, setPushOff] = useState(() => localStorage.getItem(PUSH_OFF_KEY) === '1');
   const [pushBusy, setPushBusy] = useState(false);
-  /* حنكش: علامة الإخفاء بتتخزن على الجهاز، ومن غير الزرار ده مفيش طريقة
-     ترجّعه تاني بعد ما تتقفل. */
-  const [hinkishOff, setHinkishOff] = useState(() => localStorage.getItem(HINKISH_OFF_KEY) === '1');
+  /* حنكش: الإخفاء مؤقت (نص ساعة) وبيتخزن كوقت، فالسطر ده بيقوله امتى يرجع
+     وبيقدّر يرجّعه على طول. */
+  const [hinkishUntil, setHinkishUntil] = useState(readHinkishUntil);
 
   const enablePush = async () => {
     setPushBusy(true);
@@ -54,19 +67,22 @@ export function SettingsPage() {
     setPushBusy(false);
   };
 
-  /* تشغيل/قفل حنكش. لو رجّعناه، بنروّح للرئيسية على طول عشان يشوفه رجع
-     بدل ما يقعد مستني من غير ما يعرف إذا اشتغل ولا لأ. */
+  /* حنكش مخفي ولا لأ. لو رجّعناه بنروّح للرئيسية على طول عشان يشوفه رجع. */
+  const hinkishHidden = hinkishUntil > 0;
   const toggleHinkish = () => {
-    const next = !hinkishOff;
     try {
-      if (next) localStorage.setItem(HINKISH_OFF_KEY, '1');
-      else localStorage.removeItem(HINKISH_OFF_KEY);
+      if (hinkishHidden) localStorage.removeItem(HINKISH_OFF_KEY);
+      else localStorage.setItem(HINKISH_OFF_KEY, String(Date.now() + HINKISH_HIDE_MS));
     } catch {
       /* مش مشكلة: الحالة في الذاكرة كفاية للجلسة دي */
     }
-    setHinkishOff(next);
+    const next = hinkishHidden ? 0 : Date.now() + HINKISH_HIDE_MS;
+    setHinkishUntil(next);
     if (!next) navigate('/');
   };
+  const hinkishBackAt = hinkishHidden
+    ? new Date(hinkishUntil).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+    : '';
 
   // /settings#edit يفتح الفورم على طول (من كارت البروفايل في القائمة).
   useEffect(() => {
@@ -258,23 +274,23 @@ export function SettingsPage() {
         <button
           type="button"
           onClick={toggleHinkish}
-          aria-pressed={!hinkishOff}
+          aria-pressed={!hinkishHidden}
           className="flex w-full items-center justify-between gap-3 border-t border-hair px-3.5 py-3 text-start cursor-pointer"
         >
           <span className="min-w-0">
             <span className="block text-body font-medium text-ink">حنكش في الرئيسية</span>
             <span className="mt-0.5 block text-micro leading-relaxed text-muted-ink">
-              {hinkishOff
-                ? 'مخفي. دوس هنا وهو هيرجعلك تاني.'
-                : 'بيظهر في الرئيسية ويقولك جملة من وقت للتاني.'}
+              {hinkishHidden
+                ? `مخفي لحد ${hinkishBackAt}. دوس هنا يرجعللك على طول.`
+                : 'ظاهر في الرئيسية. لو خفيته بيرجع لوحده بعد نص ساعة.'}
             </span>
           </span>
           <span
             className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${
-              hinkishOff ? 'border-hair' : 'border-brand bg-brand text-brand-ink'
+              hinkishHidden ? 'border-hair' : 'border-brand bg-brand text-brand-ink'
             }`}
           >
-            {!hinkishOff && <Check className="h-3 w-3" />}
+            {!hinkishHidden && <Check className="h-3 w-3" />}
           </span>
         </button>
       </section>
