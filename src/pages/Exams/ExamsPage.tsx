@@ -23,6 +23,7 @@ import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
 import { QuizList } from "../../components/Quiz/QuizList";
 import { ReviewFiles } from "../../components/Quiz/ReviewFiles";
+import { OfficialExamSchedule } from "../../components/Exams/OfficialExamSchedule";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -131,6 +132,9 @@ export function ExamsPage() {
           </>
         )}
       </nav>
+
+      {/* جدول الامتحانات الرسمي — بيظهر أول ما تتحدد الفرقة والقسم */}
+      <OfficialExamSchedule yearId={selectedYearId} deptId={selectedDeptId} />
 
       {/* الخطوة 1: اختيار السنة */}
       {!selectedYearId && (
