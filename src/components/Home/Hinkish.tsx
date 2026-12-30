@@ -195,8 +195,8 @@ const STORAGE_KEY = 'dtu-hinkish-off';
 export const HIDE_FOR_MS = 30 * 60 * 1000;
 const SPRITE_H = 116;
 const SPRITE_W = 93;
-const MOBILE_W = 56;
-const MOBILE_H = 70;
+const MOBILE_W = 72;
+const MOBILE_H = 90;
 /* خطوة واحدة = ٣٠ بكسل تقريبًا. سرعة إطار المشي بتتحسب من السرعة الحقيقية
    عشان رجله ما تتزحلقش على الأرض. */
 const STEP_PX = 30;
@@ -1115,8 +1115,8 @@ export function Hinkish() {
           onPointerCancel={onPointerUp}
           className={`block w-auto select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
           style={{
-            /* على الموبايل حنكش أصغر: المساحة الفاضية جنب الكروت على ٣٦٠
-               بتشيل جسم ٥٦px، ومابيشيلش ٩٣px غير وهو واقف على كلام. */
+            /* على الموبايل حنكش أصغر من الديسكتوب بس باين كشخصية: ٧٢px
+               عرض، مش نقطة. البابل بيتقلب فوق راسه لو مكانه تحت فوق كلام. */
             height: narrow ? MOBILE_H : SPRITE_H,
             width: narrow ? MOBILE_W : undefined,
             pointerEvents: visible ? 'auto' : 'none',
