@@ -30,7 +30,7 @@ root.render(
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const updateSW = registerSW({
-      immediate: false,
+      immediate: true,
       // نسخة جديدة نزلت: بنطبّقها بدل ما الصفحة تفضل شغالة على بندل قديم
       // لحد ما حد يعمل هارد ريفريش. بنستنى لحظة آمنة، ومش بنقطع امتحان مفتوح.
       onNeedRefresh() {
@@ -61,6 +61,13 @@ if ('serviceWorker' in navigator) {
         if (document.querySelector('[data-exam-player]')) return;
         void registration.update();
       });
+      /* التطبيق المثبّت ممكن يفضل مفتوح ساعات من غير ما يترجعله، ومفيش
+         تنقّل يعني مفيش فحص. كل ربع ساعة بنسأل لو فيه نسخة جديدة. */
+      window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        if (document.querySelector('[data-exam-player]')) return;
+        void registration.update();
+      }, 15 * 60 * 1000);
     });
   });
 }
