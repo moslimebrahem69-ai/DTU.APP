@@ -614,12 +614,50 @@ export default async function handler(req, res) {
 }
 
 // هل الإجابة بتتكلم عن الجزء ده من السؤال؟
-function addressesPart(answer, part) {
+/* جذر تقريبي للكلمة العربية: بيشيل السوابق واللواحق الشائعة عشان «أفتحها»
+   و«تفتح» و«فتح» يبانوا نفس الكلمة. مش stemmer كامل ومش محتاج يكون: الفرق
+   كله إننا منقولش للطالب «مش عندي معلومة موثقة» عن جزء اتجاوب فعلاً. */
+const AR_SUFFIX = /(ها|هما|هم|هن|كما|كم|كن|نا|ها|ات|ون|ين|يه|ية|ه|ك|ي|ا)$/;
+const AR_PREFIX = /^(وال|بال|كال|فال|ولل|ال|و|ف|ب|ك|ل|ي|ت|ن|ا)/;
+
+export function arStem(word = '') {
+  let w = String(word);
+  for (let i = 0; i < 2; i += 1) {
+    const next = w.replace(AR_SUFFIX, '');
+    if (next === w || next.length < 3) break;
+    w = next;
+  }
+  for (let i = 0; i < 2; i += 1) {
+    const next = w.replace(AR_PREFIX, '');
+    if (next === w || next.length < 3) break;
+    w = next;
+  }
+  return w;
+}
+
+export function addressesPart(answer, part) {
   const answerTokens = new Set(normalize(answer).split(/\s+/).filter((t) => t.length >= 4));
-  return normalize(part)
+  const answerStems = new Set(
+    normalize(answer)
+      .split(/\s+/)
+      .filter((t) => t.length >= 4)
+      .map(arStem)
+      .filter((t) => t.length >= 3),
+  );
+  const partTokens = normalize(part)
     .split(/\s+/)
-    .filter((t) => t.length >= 4)
-    .some((t) => answerTokens.has(t));
+    .filter((t) => t.length >= 4);
+  return partTokens.some((token) => {
+    if (answerTokens.has(token)) return true;
+    const stem = arStem(token);
+    if (stem.length < 3) return false;
+    for (const other of answerStems) {
+      if (other === stem) return true;
+      /* «افتح» و«فتح» و«فتحها»: جذر قصير بيطلع من نفس الكلمة. */
+      if (other.length >= 3 && stem.length >= 3 && (other.startsWith(stem) || stem.startsWith(other))) return true;
+    }
+    return false;
+  });
 }
 
 // أرقام الإجابة (عربي أو إنجليزي) عشان نقيس مدى ارتكازها على المقتطفات.

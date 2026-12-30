@@ -4,11 +4,26 @@
 
 import { classify, detectDomain, detectUniversity } from './_retrieval.js';
 
+/* تنبيه النقص اللي التطبيق نفسه بيزوّده آخر الرد (لما سؤال فيه أكتر من
+   مطلب وجزء منه مش متغطي). السطر ده مش رفض للإجابة، فمينفعش يخلّي حالة
+   التغطية «رفض» ولا يسجّل فجوة على سؤال اتجاوب. بنشيله قبل ما نحكم. */
+const GAP_NOTICE_LINE_RE = /^\s*مش\s+عندي\s+معلوم[هة]\s+موثق[هة]\s+عن\s*:/u;
+
+/** بيرجّع الرد من غير سطور تنبيه النقص اللي التطبيق بيضيفها. */
+export function stripGapNotice(text = '') {
+  const lines = String(text).split('\n');
+  const kept = lines.filter((line) => !GAP_NOTICE_LINE_RE.test(line));
+  return kept.join('\n').trim();
+}
+
 const REFUSAL_RE =
   /(مش عندي موثق|مش موثق|مش منشور|غير منشور|مش متأكد|مش معروف|ما عنديش|مفيش عندي|المعلومه دي مش|مش موجود عندي|مش متوفر عندي|مش لاقي معلومه|معرفش|لا املك معلومه)/;
 
 export function isRefusal(text = '') {
-  return REFUSAL_RE.test(String(text));
+  /* بنقيس الرفض على كلام الإجابة نفسه، من غير سطر تنبيه النقص. */
+  const body = stripGapNotice(text);
+  if (!body) return false;
+  return REFUSAL_RE.test(body);
 }
 
 export function normalizeQuestion(q = '') {
@@ -40,7 +55,10 @@ function config() {
 /** حالة التغطية لسؤال واحد: covered / refusal / no_retrieval */
 export function coverageState({ retrieved = [], answer = '' }) {
   if (!retrieved.length) return 'no_retrieval';
-  if (isRefusal(answer)) return 'refusal';
+  const body = stripGapNotice(answer);
+  /* لو الرد كله تنبيه نقص ومفيش كلام إجابة تحته، ده رفض حقيقي. */
+  if (!body) return 'refusal';
+  if (isRefusal(body)) return 'refusal';
   return 'covered';
 }
 
