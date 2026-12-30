@@ -306,8 +306,22 @@ function brandFix(text) {
     .replace(/DTU{2,}/g, 'DTU');
 }
 
+/* لو الموديل لزق سطر مصدر أو رقم مرجع برضه، بنشيله قبل ما الرد يوصل للطالب:
+   لا «المصدر:»، ولا [1]، ولا لينك لوحده في آخر سطر. اللينك جوه جملة مفيدة
+   (زي «المنصة الرسمية https://…») بيفضل لأنه إحالة للطالب مش مصدر للإجابة. */
+function stripSources(text) {
+  return String(text || '')
+    .replace(/^[ \t]*\[[0-9]+\][ \t]*/gm, '')
+    .replace(/[ \t]*[\(\[]\s*(?:المصدر|المصادر|Source|Sources)\s*:[^\)\]]*[\)\]]/gi, '')
+    .replace(/^[ \t]*[-•*]?[ \t]*(?:المصدر|المصادر|Source|Sources)\s*:.*$/gim, '')
+    .replace(/^[ \t]*(?:https?:\/\/\S+|www\.\S+|[a-z0-9-]+\.(?:gov\.eg|edu\.eg|com|eg|org)(?:\/\S*)?)[ \t]*$/gim, '')
+    .replace(/[ \t]+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function plainMath(text) {
-  return brandFix(plainMathRaw(text));
+  return stripSources(brandFix(plainMathRaw(text)));
 }
 
 const FAILURE_TEXT = {
@@ -567,15 +581,12 @@ export default async function handler(req, res) {
     }
   }
 
-  // المصدر بيتضاف من بيانات القطعة نفسها، مش سايبينه لاجتهاد الموديل.
   /* الحكم على التغطية بيكون على اللي اتحط في البرومبت فعلاً (القطع)، مش على
      نتايج الترتيب: سؤال اتجاوب من قطع مسترجعة مايتسجلش فجوة. */
   const evidence = retrieval.chunks?.length ? retrieval.chunks : retrieval.matched || [];
   const state = coverageState({ retrieved: evidence, answer: answerText });
-  if (state === 'covered' && retrieval.chunks?.length && !/المصدر\s*:/.test(answerText)) {
-    const source = String(retrieval.chunks[0].source || '').split('(')[0].trim();
-    if (source) answerText += `\n\nالمصدر: ${source}`;
-  }
+  /* مفيش سطر مصدر في الإجابة: الطالب طلبه صريح. التغطية لسه بتتحسب للتشخيص،
+     والمصدر بيفضل جوه القطعة في الكوربس. */
   result = { ...result, text: answerText };
   const payload = { ok: true, text: result.text, model: result.model, provider: result.provider };
 

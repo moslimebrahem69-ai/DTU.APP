@@ -83,7 +83,10 @@ const block = retrievalBlock('الماتريال بتاعت المحاضرات �
 check('الشريحة فيها قطع', block.chunks.length > 0 && block.chunks.length <= 4, String(block.chunks.length));
 check('الشريحة أصغر من ٤٢٠٠ حرف', block.block.length < 4200, String(block.block.length));
 check('الشريحة أقل من نص الكوربس', block.block.length < JSON.stringify(CORPUS).length / 10);
-check('الشريحة فيها مصدر وتاريخ', /مصدر:/.test(block.block) && /2026-/.test(block.block));
+/* الإجابة للطالب من غير أي إحالة: البلوك اللي بيروح للموديل مافيهوش «مصدر:»
+   ولا تاريخ، والمصدر والتاريخ بيفضلوا محفوظين جوه القطعة نفسها. */
+check('بلوك المقتطفات من غير مصدر ولا تاريخ', !/مصدر:/.test(block.block) && !/2026-/.test(block.block));
+check('المصدر والتاريخ محفوظين جوه القطعة', Boolean(block.chunks?.[0]?.source) && Boolean(block.chunks?.[0]?.date));
 
 /* ٦. واجهة البحث والإحصاء */
 const found = searchCorpus('لوحة الإدارة والتحليلات', { domain: 'app', limit: 3 });
