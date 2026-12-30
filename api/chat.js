@@ -637,10 +637,13 @@ export function arStem(word = '') {
 
 export function addressesPart(answer, part) {
   const answerTokens = new Set(normalize(answer).split(/\s+/).filter((t) => t.length >= 4));
+  /* الجذور بتتحسب من كل الكلمات، حتى القصيرة زي «حفظ» و«نت»: الكلمة اللي
+     في السؤال «أحفظ» بتطلع جذر «حفظ»، ولو استنينا الكلمات القصيرة من
+     الإجابة الجذر ده ما كانش هيتلاقى. */
   const answerStems = new Set(
     normalize(answer)
       .split(/\s+/)
-      .filter((t) => t.length >= 4)
+      .filter((t) => t.length >= 3)
       .map(arStem)
       .filter((t) => t.length >= 3),
   );
