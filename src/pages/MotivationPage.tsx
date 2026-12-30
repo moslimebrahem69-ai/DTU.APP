@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Quote } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {
-  MOTIVATION_AUTHOR,
+  MOTIVATION_SOURCE,
   MOTIVATION_CLOSING,
   MOTIVATION_CREDENTIALS,
   MOTIVATION_PARAGRAPHS,
@@ -23,7 +23,7 @@ function isolateLatin(text: string) {
 }
 
 /* بوست التحفيز: صفحة قراية مش صفحة بيانات. عرض محدود، سطور مريحة،
-   وتوقيع صاحب التطبيق في الأول وفي الآخر. */
+   ومصدر البوست (علاء حامد) واضح في الأول وفي الآخر. */
 export function MotivationPage() {
   const navigate = useNavigate();
 
@@ -44,18 +44,18 @@ export function MotivationPage() {
       <article className="rounded-3xl border border-hair bg-card p-4 sm:p-6">
         <header className="flex items-center gap-3">
           <img
-            src={MOTIVATION_AUTHOR.avatar}
-            alt={MOTIVATION_AUTHOR.name}
+            src={MOTIVATION_SOURCE.avatar}
+            alt={MOTIVATION_SOURCE.name}
             width={44}
             height={44}
             className="h-11 w-11 shrink-0 rounded-full border border-hair object-cover"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-body-sm font-bold text-ink">
-              {MOTIVATION_AUTHOR.name}
+              {MOTIVATION_SOURCE.name}
               <BadgeCheck className="h-3.5 w-3.5 text-brand" />
             </div>
-            <div className="text-micro text-muted-ink">{MOTIVATION_AUTHOR.role}</div>
+            <div className="text-micro text-muted-ink">{MOTIVATION_SOURCE.role}</div>
           </div>
         </header>
 
@@ -85,7 +85,7 @@ export function MotivationPage() {
 
         <footer className="mt-5 flex items-center gap-2 border-t border-hair pt-3.5 text-micro text-muted-ink">
           <Quote className="h-3.5 w-3.5 text-brand" />
-          <span>— {MOTIVATION_AUTHOR.name}</span>
+          <span>— {MOTIVATION_SOURCE.name}</span>
         </footer>
       </article>
     </div>
