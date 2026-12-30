@@ -316,7 +316,15 @@ export function Home() {
           <div className="dir-hero-foot">
             {nextExam ? (
               <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
-                {nextExam.n === 0 ? 'امتحان النهاردة' : `فاضل ${nextExam.n.toLocaleString('ar-EG')} يوم`}
+                {nextExam.n === 0
+                  ? 'امتحان النهاردة'
+                  : `فاضل ${
+                      nextExam.n === 1
+                        ? 'يوم'
+                        : nextExam.n === 2
+                          ? 'يومين'
+                          : `${nextExam.n.toLocaleString('ar-EG')} أيام`
+                    }`}
                 <span className="opacity-70">· {nextExam.name}</span>
               </span>
             ) : (
