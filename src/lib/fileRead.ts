@@ -14,7 +14,7 @@ export function classifyFile(file: File): FileKind {
 
 /* أطول ضلع 1600px وJPEG 0.8: الصورة بتبقى في حدود 300–600KB، فسقف الطلب
    (4.5MB على Hobby، وbase64 بيزوّد التلت) ما يتعداش. */
-const MAX_EDGE = 1600;
+const MAX_EDGE = 1024;
 
 function readAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

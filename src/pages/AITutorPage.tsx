@@ -184,9 +184,18 @@ export function AITutorPage() {
     const el = scrollRef.current;
     if (!el) return;
     const last = messages[messages.length - 1];
-    const node = last?.sender === 'ai' && messages.length > 1 ? el.querySelector<HTMLElement>(`[data-msg="${last.id}"]`) : null;
-    // A long answer starts at its top so it can be read from the beginning; everything else sticks to the bottom.
-    el.scrollTo({ top: node ? Math.max(0, node.offsetTop - 12) : el.scrollHeight, behavior: 'smooth' });
+    const node = last ? el.querySelector<HTMLElement>(`[data-msg="${last.id}"]`) : null;
+    /* آخر رسالة لازم تبان كاملة فوق شريط الكتابة. لو طويلة أكتر من الشاشة
+       بنودّيها لأولها عشان تتقرا من الأول، ولو قصيرة بننزل لآخر الكونتينر
+       فآخر سطر بيبقى ظاهر مش مقطوع تحت الشريط. offsetTop بيتقاس من
+       offsetParent، فبنطرح offsetTop بتاع الكونتينر نفسه. */
+    if (!node) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      return;
+    }
+    const fits = node.offsetHeight + 24 <= el.clientHeight;
+    const top = Math.max(0, node.offsetTop - el.offsetTop - 12);
+    el.scrollTo({ top: fits ? el.scrollHeight : top, behavior: 'smooth' });
   }, [messages, isLoading]);
 
   const pickFiles = (files: FileList | null) => {
@@ -619,7 +628,7 @@ export function AITutorPage() {
         className="flex min-h-0 flex-1 flex-col overflow-hidden border-y border-border/80 bg-card sm:rounded-3xl sm:border sm:shadow-xl"
       >
         {/* Messages Scroll Area */}
-        <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-6">
+        <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 pb-5 sm:p-6 sm:pb-7">
           {messages.map((msg, msgIndex) => (
             <div
               key={msg.id}
