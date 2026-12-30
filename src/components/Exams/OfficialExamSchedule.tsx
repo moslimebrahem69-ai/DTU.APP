@@ -89,7 +89,11 @@ export function OfficialExamSchedule({
       </div>
 
       <p className="mb-2 text-micro leading-relaxed text-muted-ink">
-        {schedule.term} {schedule.year} · الفرقة الثانية ميكاترونكس · كل الامتحانات في نفس الفترة
+        {schedule.term} {schedule.year} · الفرقة الثانية ميكاترونكس
+        <span className="mt-0.5 flex items-center gap-1 tnum">
+          <Clock3 className="h-3 w-3 shrink-0" />
+          كل الامتحانات من {schedule.window.start} لـ {schedule.window.end} · مدة الامتحان ساعتين
+        </span>
       </p>
 
       <ol className="divide-y divide-hair overflow-hidden rounded-2xl border border-hair bg-card">
@@ -115,12 +119,8 @@ export function OfficialExamSchedule({
 
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-body-sm font-bold leading-snug text-ink">{row.exam.subject}</p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-ink" dir="ltr">
+                <p className="mt-0.5 line-clamp-2 break-words text-[10px] leading-snug text-muted-ink" dir="ltr">
                   {row.exam.subjectEn}
-                </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[10px] text-muted-ink tnum">
-                  <Clock3 className="h-3 w-3 shrink-0" />
-                  {schedule.window.start} — {schedule.window.end} · ساعتين
                 </p>
               </div>
 
