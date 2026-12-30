@@ -74,16 +74,6 @@ const GUIDES: Array<{ match: (path: string) => boolean; guide: PageGuide }> = [
     },
   },
   {
-    match: (p) => p === '/files',
-    guide: {
-      title: 'الملفات',
-      lines: [
-        'كل الـ PDF اللي على المنصة في مكان واحد.',
-        'دوس على الملف يتفتح جوه التطبيق، والتنزيل بقى اختياري من جوه العارض.',
-      ],
-    },
-  },
-  {
     match: (p) => p === '/schedule',
     guide: {
       title: 'الجدول',

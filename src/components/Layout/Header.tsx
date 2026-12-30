@@ -9,7 +9,6 @@ import {
   BookOpen,
   Timer,
   Briefcase,
-  Wrench,
   Menu,
   X,
   Search,
@@ -19,7 +18,6 @@ import {
   ChevronLeft,
   ChevronDown,
   FileCheck,
-  FolderOpen,
   CheckSquare,
   Calendar,
   Shield,
@@ -101,14 +99,6 @@ const STATIC_SEARCH_ITEMS = [
     keywords: "امتحانات كويزات اختبارات كويز ميدترم فاينل quiz test",
   },
   {
-    id: "p-10",
-    title: "ملفات الكورسات",
-    category: "قسم",
-    path: "/files",
-    icon: FolderOpen,
-    keywords: "ملفات pdf تحميل امتحان تجريبي ورقة تلخيص نوتس",
-  },
-  {
     id: "p-9",
     title: "خطط المذاكرة والمهام",
     category: "قسم",
@@ -139,22 +129,6 @@ const STATIC_SEARCH_ITEMS = [
     path: "/ai-tools",
     icon: Cpu,
     keywords: "جميناي جوجل",
-  },
-  {
-    id: "sw-1",
-    title: "AutoCAD",
-    category: "برنامج هندسي",
-    path: "/engineering-software",
-    icon: Wrench,
-    keywords: "أوتوكاد رسم هندسي 2D",
-  },
-  {
-    id: "sw-2",
-    title: "SolidWorks",
-    category: "برنامج هندسي",
-    path: "/engineering-software",
-    icon: Wrench,
-    keywords: "سوليد وركس تصميم 3D",
   },
 ];
 
@@ -377,12 +351,6 @@ export function Header() {
       label: "الاختبارات",
       icon: FileCheck,
       desc: "امتحانات تفاعلية واختبارات AI",
-    },
-    {
-      path: "/files",
-      label: "الملفات",
-      icon: FolderOpen,
-      desc: "ملفات الكورسات: امتحانات تجريبية وورق تلخيص",
     },
     {
       path: "/study-plan",
