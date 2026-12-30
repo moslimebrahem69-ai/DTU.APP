@@ -195,8 +195,8 @@ const STORAGE_KEY = 'dtu-hinkish-off';
 export const HIDE_FOR_MS = 30 * 60 * 1000;
 const SPRITE_H = 116;
 const SPRITE_W = 93;
-const MOBILE_W = 72;
-const MOBILE_H = 90;
+const MOBILE_W = 64;
+const MOBILE_H = 80;
 /* خطوة واحدة = ٣٠ بكسل تقريبًا. سرعة إطار المشي بتتحسب من السرعة الحقيقية
    عشان رجله ما تتزحلقش على الأرض. */
 const STEP_PX = 30;
