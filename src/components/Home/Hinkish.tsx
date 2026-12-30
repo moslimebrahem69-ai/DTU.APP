@@ -267,6 +267,10 @@ export function Hinkish() {
      وده مش مقبول في أي مكان في الصفحة. بنقيس مكانه كل مرة يتغيّر ونقارنه
      بمستطيلات النص الحقيقية اللي تحته. */
   const [overText, setOverText] = useState(false);
+  /* على الموبايل البابل كان مسموح له يقعد فوق كلام مكتوب (سطر «فاضل كام يوم»
+     في الهيرو مثلاً). بنجرّب الأول نقلبه فوق راس حنكش، ولو برضه فوق كلام
+     بيتخفي — النص اللي الطالب محتاجه أهم من الكلام. */
+  const [flipAbove, setFlipAbove] = useState(false);
   const overKey = useRef('');
   const [tilt, setTilt] = useState(0);
   /* الصوت: 'off' ساكت، 'speaking' بيتكلم، 'listening' بيسمع، 'thinking' بيستنى الرد */
@@ -850,7 +854,12 @@ export function Hinkish() {
     const key = `${Math.round(r.left)}:${Math.round(r.top)}:${Math.round(r.width)}:${Math.round(r.height)}`;
     if (key !== overKey.current) {
       overKey.current = key;
-      setOverText(r.width > 1 ? textRectsUnder(r, el) : false);
+      const clash = r.width > 1 ? textRectsUnder(r, el) : false;
+      if (clash && narrow && !tailDown && !flipAbove) {
+        setFlipAbove(true);
+      } else {
+        setOverText(clash);
+      }
     }
 
     /* الخط العربي بيتحمّل بعد أول رسم، فسطر الكارت بيتمدد شمال بعد كده
@@ -860,14 +869,18 @@ export function Hinkish() {
     const remeasure = () => {
       if (!alive) return;
       const box = el.getBoundingClientRect();
-      if (box.width > 1) setOverText(textRectsUnder(box, el));
+      if (box.width > 1) {
+        const clash = textRectsUnder(box, el);
+        if (clash && narrow && !tailDown && !flipAbove) setFlipAbove(true);
+        else setOverText(clash);
+      }
     };
     const t = setTimeout(remeasure, 600);
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(remeasure).catch(() => {});
     }
     return () => { alive = false; clearTimeout(t); };
-  }, [text, pos.x, pos.y, tailDown, visible]);
+  }, [text, pos.x, pos.y, tailDown, visible, flipAbove, narrow]);
 
   /* وهو في الإيد: بيتعلّق من نقطة الإمساك، ويتمايل مع سرعة السحب،
      ويهدى لما السحب يقف. مفيش تبديل بوزات سريع زي الأول. */
@@ -1154,15 +1167,15 @@ export function Hinkish() {
                سطر التاريخ. ومابيتخفيش على التليفون — ده الجهاز الأساسي. */
             className={`absolute left-1/2 z-10 w-max whitespace-normal break-words rounded-xl border border-hair bg-card text-center font-semibold text-ink shadow-sm ${
               narrow ? 'max-w-[108px] px-1.5 py-1 text-[9.5px] leading-tight' : 'max-w-[150px] px-2 py-1.5 text-[11px] leading-snug sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px]'
-            } ${overText && !narrow ? 'invisible' : ''} ${
-              tailDown ? 'bottom-full mb-2' : 'top-full mt-2'
+            } ${overText ? 'invisible' : ''} ${
+              tailDown || flipAbove ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
             style={{ transform: `translateX(calc(-50% + ${bubbleShift}px))` }}
           >
             {/* الذيل بيشاور على دماغه */}
             <span
               className={`absolute h-2 w-2 rotate-45 border-hair bg-card ${
-                tailDown
+                tailDown || flipAbove
                   ? '-bottom-1 -translate-x-1/2 border-b border-r'
                   : '-top-1 -translate-x-1/2 border-l border-t'
               }`}
