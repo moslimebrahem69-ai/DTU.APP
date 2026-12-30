@@ -13,13 +13,13 @@ export default defineConfig({
       injectRegister: null,
       // المانيفست الوحيد هو public/manifest.json — مفيش ملف تاني يتولّد
       manifest: false,
-      includeAssets: ['robots.txt', 'push-sw.js', 'sw-refresh.js'],
+      includeAssets: ['robots.txt', 'push-sw.js'],
       workbox: {
         // الـworker اللي بينزل للمتصفح هو الملف اللي Workbox بيولّده،
         // والـpush handler بيتحمّل جواه من push-sw.js. مفيش public/sw.js
         // تاني (اتشال): الملف القديم كان بيتمسح في البيلد فمكانه ماكانش
         // بيوصل للمستخدم، وكان بيدّي إحساس إن فيه worker تاني شغال.
-        importScripts: ['/push-sw.js', '/sw-refresh.js'],
+        importScripts: ['/push-sw.js'],
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2,json,jpg,jpeg}'],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
         globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
