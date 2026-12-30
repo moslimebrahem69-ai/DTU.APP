@@ -237,12 +237,18 @@ export function retrieve(question, { maxChunks = 4, minScore = 4.5, maxChars = 4
   return { chunks: picked, scored: scored.slice(0, 6), university: uni, domain: domainNote };
 }
 
+/* شكل المقتطف في البرومبت: [رقم] العنوان (مصدر: … · التاريخ).
+   اسم المجال (app/universities) مقصود إنه مش هنا: ده تصنيف داخلي بيتقرا في
+   debug وفي تقرير الفجوات، ولما كان في سطر المقتطف الموديل كان بينقله في
+   الإجابة، فالطالب يشوف «المصدر: [1] قسم الاختبارات — app». المصدر اللي
+   بيتقال للطالب هو اللي بين القوسين. */
+
 /** البلوك اللي بيتحط في البرومبت. فاضي لو مفيش حاجة قريبة من السؤال. */
 export function retrievalBlock(question, opts = {}) {
   const { chunks, scored, university, domain } = retrieve(question, opts);
   if (!chunks.length) return { block: '', matched: [], university, domain: domain || null, state: 'no_retrieval' };
   const body = chunks
-    .map((c, i) => `[${i + 1}] ${c.title} — ${c.domain} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
+    .map((c, i) => `[${i + 1}] ${c.title} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
     .join('\n\n');
   const block = `مقتطفات موثقة متعلقة بسؤال الطالب (استخدمها هي، ولو مش كافية قول إن المعلومة مش عندك موثقة):\n\n${body}`;
   return {
@@ -309,7 +315,7 @@ export function retrievalBlockMulti(parts, opts = {}) {
   }
   if (!chunks.length) return { block: '', chunks: [], matched: [], university: opts.university || null, state: 'no_retrieval' };
   const body = chunks
-    .map((c, i) => `[${i + 1}] ${c.title} — ${c.domain} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
+    .map((c, i) => `[${i + 1}] ${c.title} (مصدر: ${c.source} · ${c.date})\n${c.text}`)
     .join('\n\n');
   const required = parts.map((p, i) => `${i + 1}) ${p}`).join('\n');
   const block = `السؤال فيه أكتر من مطلب. لازم تجاوب على كل مطلب، ولو مطلب مش عندك قول صريح إنه مش عندك موثق:\n${required}\n\nمقتطفات موثقة:\n\n${body}`;
