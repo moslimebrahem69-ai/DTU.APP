@@ -421,6 +421,7 @@ export default async function handler(req, res) {
       debug: {
         university: null,
         state: 'clarify',
+        domain: retrieval.domain || null,
         retrieved: (retrieval.matched || []).map((c) => ({ id: c.id, score: c.score })),
         chunkNumbers: [],
       },
@@ -579,6 +580,7 @@ export default async function handler(req, res) {
     payload.debug = {
       university: retrieval.university,
       state,
+      domain: retrieval.domain || null,
       retrieved: (retrieval.matched || []).map((c) => ({ id: c.id, score: c.score })),
       chunkNumbers: numbersIn((retrieval.chunks || []).map((c) => `${c.title} ${c.text}`).join(' ')),
       factNumbers: numbersIn(`${UNIVERSITY_FACTS} ${UNIVERSITIES_FACTS} ${APP_FACTS}`),

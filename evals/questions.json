@@ -1553,7 +1553,8 @@
   "clarify": false,
   "uni": null,
   "chunks": [
-   "app-materials"
+   "app-materials",
+   "app-drive-list"
   ],
   "history": []
  },
@@ -1569,7 +1570,8 @@
   "clarify": false,
   "uni": null,
   "chunks": [
-   "app-pages"
+   "app-pages",
+   "app-nav"
   ],
   "history": []
  },
@@ -1585,6 +1587,7 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-notifications-bell",
    "app-drive-feed"
   ],
   "history": []
@@ -1601,6 +1604,7 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-timer",
    "app-tools"
   ],
   "history": []
@@ -1617,6 +1621,7 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-settings",
    "app-profile"
   ],
   "history": []
@@ -1633,6 +1638,8 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-exam-bank",
+   "app-exams",
    "app-tools"
   ],
   "history": []
@@ -1648,6 +1655,8 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-hanaksh-chat",
+   "app-hanaksh-server",
    "app-pages"
   ],
   "history": []
@@ -1664,6 +1673,7 @@
   "clarify": false,
   "uni": null,
   "chunks": [
+   "app-study-plan",
    "app-tools"
   ],
   "history": []
@@ -1789,5 +1799,106 @@
     "content": "تمام."
    }
   ]
+ },
+ {
+  "id": "ap115",
+  "type": "app",
+  "q": "أثبت التطبيق على الموبايل إزاي؟",
+  "expect": [
+   "تثبيت",
+   "الشاشة الرئيسية"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-install-pwa",
+   "app-install-android"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap116",
+  "type": "app",
+  "q": "لوحة الإدارة بتفتح إزاي؟",
+  "expect": [
+   "لوحة الإدارة",
+   "إيميل"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-admin-access",
+   "app-admin-tabs"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap117",
+  "type": "app",
+  "q": "بنك الأسئلة فيه إجابات؟",
+  "expect": [
+   "بنك",
+   "مفتاح"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-exam-bank"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap118",
+  "type": "app",
+  "q": "التطبيق بيشتغل من غير نت؟",
+  "expect": [
+   "أوفلاين",
+   "من غير نت"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-offline",
+   "app-material-save"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap119",
+  "type": "app",
+  "q": "أنا في قسم مش ميكاترونكس، ليه مفيش مواد في التطبيق؟",
+  "expect": [
+   "قسم",
+   "مواد"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-college-coverage",
+   "app-materials"
+  ],
+  "history": []
+ },
+ {
+  "id": "ap120",
+  "type": "app",
+  "q": "الكويز بيتصحح إزاي؟",
+  "expect": [
+   "كويز",
+   "تصحيح"
+  ],
+  "abstain": false,
+  "clarify": false,
+  "uni": null,
+  "chunks": [
+   "app-quizzes",
+   "app-quiz-progress"
+  ],
+  "history": []
  }
 ]

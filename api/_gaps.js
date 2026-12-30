@@ -2,7 +2,7 @@
 // يجاوب عليه، بيتسجل عشان يبان في تقرير دوري. التسجيل ما بيوقفش الإجابة
 // وما بيكسرش الرد لو قاعدة البيانات وقعت أو مش متظبطة.
 
-import { classify, detectUniversity } from './_retrieval.js';
+import { classify, detectDomain, detectUniversity } from './_retrieval.js';
 
 const REFUSAL_RE =
   /(مش عندي موثق|مش موثق|مش منشور|غير منشور|مش متأكد|مش معروف|ما عنديش|مفيش عندي|المعلومه دي مش|مش موجود عندي|مش متوفر عندي|مش لاقي معلومه|معرفش|لا املك معلومه)/;
@@ -53,10 +53,14 @@ export async function logGap({ question, answer = '', retrieved = [], university
   if (!cfg) return { skipped: 'no_supabase' };
 
   const cls = classify(question);
+  /* سؤال التطبيق بيتسجل كـapp حتى لو classify حطّه في «study» (لأن كلمة
+     زي «خطة المذاكرة» بتقع في تصنيف الدراسة). التصنيف ده اللي بيظهر في
+     تقرير الفجوات عند الأدمن، فالمهم إنه يوصف السؤال صح. */
+  const mainClass = detectDomain(question) === 'app' ? 'app' : cls.main;
   const payload = {
     p_question: String(question).slice(0, 1000),
     p_question_norm: normalizeQuestion(question),
-    p_main_class: cls.main,
+    p_main_class: mainClass,
     p_sub_class: cls.sub || null,
     p_university: university || detectUniversity(question) || null,
     p_state: state,
