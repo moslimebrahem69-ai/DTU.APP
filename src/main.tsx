@@ -26,6 +26,13 @@ root.render(
   </React.StrictMode>
 );
 
+/* عقد التحديث: كل نشرة جديدة لازم توصل للطالب من غير ما يعمل حاجة.
+   1) الـservice worker بيتسجّل بدري (immediate) وبيسأل عن تحديث كل ربع ساعة
+      ولما الطالب يرجع للتطبيق.
+   2) الـworker الجديد بيعمل skipWaiting + clientsClaim، و public/sw-refresh.js
+      بيعمل reload للصفحات المفتوحة أول ما يتفعّل (ما عدا صفحة الكويز).
+   3) index.html بتيجي من الشبكة الأول (NetworkFirst)، فمفيش قشرة قديمة.
+   لو غيّرت أي حاجة في السلسلة دي، اختبرها بنشرة حقيقية قبل ما تسيبها. */
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
