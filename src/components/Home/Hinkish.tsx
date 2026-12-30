@@ -364,14 +364,14 @@ export function Hinkish() {
     /* مش واقف على كلام: النقطة اللي جسمه هيغطي فيها نص بنرفضها ونجرب غيرها،
        فما ينتهيش بيه الأمر واقف فوق سطر أو عنوان. */
     const free = (x: number, y: number) => isFreeSpot(x, y);
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < 24; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const dist = legMax * (0.45 + Math.random() * 0.55);
       const x = from.x + Math.cos(angle) * dist;
       const y = from.y + Math.sin(angle) * dist * 0.7;
       if (x >= minX && x <= maxX && y >= minY && y <= maxY && free(x, y)) return { x, y };
     }
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 10; i += 1) {
       const x = minX + Math.random() * (maxX - minX);
       const y = minY + Math.random() * (maxY - minY);
       if (free(x, y)) return { x, y };
@@ -808,6 +808,20 @@ export function Hinkish() {
       /* مش مشكلة: هو مخفي في الجلسة دي على الأقل */
     }
   }, [clearAll]);
+
+  /* واقف على سطر مكتوب؟ بيتنحّى لوحده أول ما يلاقي مكان فاضي.
+     الصفحة بتترسم بعد ما هو بيقف (الجدول والامتحانات بييجوا من بيانات)،
+     فالنقطة اللي كانت فاضية وقت ما اختارها ممكن يطلع تحتها كلام بعدين.
+     النص اللي الطالب بيقراه أهم من وقفته. */
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (stopped.current || busy() || document.hidden || !visibleRef.current) return;
+      const here = posRef.current;
+      if (isFreeSpot(here.x, here.y)) return;
+      walkTo(spotNear(), () => {}, PACE);
+    }, 6_000);
+    return () => window.clearInterval(id);
+  }, [isFreeSpot, spotNear, walkTo]);
 
   /* «صلّي على النبي ﷺ» كل ٥ دقايق. التوقيت من التطبيق مش من الموديل:
      بنبص كل نص دقيقة، ولو فات ٥ دقايق من آخر مرة بيقولها مرة واحدة.
