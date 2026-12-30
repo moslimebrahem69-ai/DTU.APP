@@ -141,6 +141,13 @@ function askedHanakshBefore(): boolean {
   }
 }
 
+/** امتحان النهاردة بيتقفل بعد آخر الفترة (٣:٠٠ م)، مش بعد نص الليل. */
+function examPassed(date: string, end?: string, now = new Date()): boolean {
+  const [y, m, d] = date.split('-').map(Number);
+  const [h, min] = (end || '23:59').split(':').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, h || 0, min || 0).getTime() < now.getTime();
+}
+
 /**
  * الرئيسية: أربع بلوكات بس — الترحيب، الامتحان، النهاردة، الدوك.
  * مفيش إعلانات ولا جدول أسبوع هنا: صفحة الجدول وصفحة التنبيهات هما اللي بيشيلوهم.
@@ -180,6 +187,7 @@ export function Home() {
       halls: e.halls,
       courseId: e.courseId,
       route: e.route,
+      end: e.end,
       n: daysLeft(e.date, today),
     }));
     const fromUser = readUserExams().map((e) => ({
@@ -190,9 +198,15 @@ export function Home() {
       halls: undefined as string | undefined,
       courseId: undefined as string | undefined,
       route: '/exams',
+      end: undefined as string | undefined,
       n: daysLeft(e.date, today),
     }));
-    return [...fromPlan, ...fromUser].filter((e) => e.n >= 0).sort((a, b) => a.n - b.n)[0] ?? null;
+    /* امتحان عدّى (ولو النهاردة بعد آخر الفترة) مش «أقرب امتحان» خلاص */
+    return (
+      [...fromPlan, ...fromUser]
+        .filter((e) => e.n >= 0 && !examPassed(e.date, e.end))
+        .sort((a, b) => a.n - b.n)[0] ?? null
+    );
   }, [profile?.yearId, profile?.deptId, examsVersion]);
 
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
@@ -255,12 +269,6 @@ export function Home() {
       day: 'numeric',
       month: 'long',
     });
-    if (nextExam.hall) return `${label} · ${nextExam.hall}`;
-    /* أرقام القاعات عربية زي باقي أرقام الصفحة، مش 3-6 لاتينية في نص عربي. */
-    if (nextExam.halls) {
-      const ar = nextExam.halls.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
-      return `${label} · قاعات ${ar}`;
-    }
     return label;
   }, [nextExam]);
 
