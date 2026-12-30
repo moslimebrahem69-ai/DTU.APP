@@ -33,6 +33,20 @@ root.render(
       بيعمل reload للصفحات المفتوحة أول ما يتفعّل (ما عدا صفحة الكويز).
    3) index.html بتيجي من الشبكة الأول (NetworkFirst)، فمفيش قشرة قديمة.
    لو غيّرت أي حاجة في السلسلة دي، اختبرها بنشرة حقيقية قبل ما تسيبها. */
+/* صفحة مفتوحة والـworker الجديد خد التحكم؟ reload مرة واحدة عشان النسخة
+   الجديدة تظهر من غير ما الطالب يعمل أي حاجة. مش بنعملها في أول زيارة
+   (مفيش worker قديم أصلاً) ولا وسط امتحان مفتوح. */
+if ('serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    if (document.querySelector('[data-exam-player]')) return;
+    reloading = true;
+    window.location.reload();
+  });
+}
+
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
