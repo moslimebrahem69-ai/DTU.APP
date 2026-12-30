@@ -189,13 +189,10 @@ export function AITutorPage() {
        بنودّيها لأولها عشان تتقرا من الأول، ولو قصيرة بننزل لآخر الكونتينر
        فآخر سطر بيبقى ظاهر مش مقطوع تحت الشريط. offsetTop بيتقاس من
        offsetParent، فبنطرح offsetTop بتاع الكونتينر نفسه. */
-    if (!node) {
-      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-      return;
-    }
-    const fits = node.offsetHeight + 24 <= el.clientHeight;
-    const top = Math.max(0, node.offsetTop - el.offsetTop - 12);
-    el.scrollTo({ top: fits ? el.scrollHeight : top, behavior: 'smooth' });
+    /* بنثبّت على آخر الكونتينر طول ما الرد بيتكتب وبعده: آخر سطر لازم يبقى
+       ظاهر كامل فوق شريط الكتابة، والرد الطويل بيتقرا لآخره بالسكرول لفوق.
+       (قبل كده كان بيروح لأول رد طويل، فالسطر اللي عند الحد يبان مقطوع.) */
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading]);
 
   const pickFiles = (files: FileList | null) => {
