@@ -568,7 +568,10 @@ export default async function handler(req, res) {
   }
 
   // المصدر بيتضاف من بيانات القطعة نفسها، مش سايبينه لاجتهاد الموديل.
-  const state = coverageState({ retrieved: retrieval.matched || [], answer: answerText });
+  /* الحكم على التغطية بيكون على اللي اتحط في البرومبت فعلاً (القطع)، مش على
+     نتايج الترتيب: سؤال اتجاوب من قطع مسترجعة مايتسجلش فجوة. */
+  const evidence = retrieval.chunks?.length ? retrieval.chunks : retrieval.matched || [];
+  const state = coverageState({ retrieved: evidence, answer: answerText });
   if (state === 'covered' && retrieval.chunks?.length && !/المصدر\s*:/.test(answerText)) {
     const source = String(retrieval.chunks[0].source || '').split('(')[0].trim();
     if (source) answerText += `\n\nالمصدر: ${source}`;
@@ -606,7 +609,7 @@ export default async function handler(req, res) {
   logGap({
     question: message,
     answer: result.text,
-    retrieved: retrieval.matched || [],
+    retrieved: evidence,
     university: retrieval.university,
     state,
   }).catch(() => {});

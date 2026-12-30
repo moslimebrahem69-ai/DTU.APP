@@ -300,7 +300,10 @@ export function retrievalBlockMulti(parts, opts = {}) {
       seen.add(chunk.id);
       chunks.push(chunk);
     }
-    for (const item of result.matched || []) {
+    /* retrieve() بيرجّع scored مش matched؛ matched هنا كان دايمًا فاضي،
+       فحالة التغطية كانت بتطلع no_retrieval على سؤال اتجاوب فعلاً. */
+    for (const item of result.scored || []) {
+      if (!result.chunks.some((c) => c.id === item.id)) continue;
       if (!matched.some((m) => m.id === item.id)) matched.push(item);
     }
   }
