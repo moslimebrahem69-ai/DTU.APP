@@ -11,6 +11,7 @@
 // في push_outbox، وده اللي بيمنع أي حد يعمل POST ويبعت إشعارات للناس.
 import crypto from 'node:crypto';
 import webpush from 'web-push';
+import { countByStatus, endpointsToPrune, isDeadStatus } from './_push-classify.js';
 
 const SUPABASE_URL = 'https://plludqwzpgzkrdbdpslb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_DxlXuiO0PXSc32i5L5UMzA_SzeWmnGy';
@@ -170,8 +171,8 @@ export default async function handler(req, res) {
         return;
       }
       const statusCode = result.reason && result.reason.statusCode;
-      // 404/410 = الاشتراك انتهى فعلاً (الطالب شال التطبيق أو مسح البيانات)
-      if (statusCode === 404 || statusCode === 410) {
+      // 400/403/404/410 = الاشتراك ميت خلاص (شوف api/_push-classify.js)
+      if (isDeadStatus(statusCode)) {
         dead.push(target.endpoint);
       } else {
         failed.push({ statusCode: statusCode || 0, endpoint: String(target.endpoint).slice(0, 60) });
@@ -179,7 +180,18 @@ export default async function handler(req, res) {
     });
   }
 
-  const summary = { sent, failed: failed.length, pruned: dead.length, total: targets.length };
+  /* الأجهزة اللي بترفض المفتاح بتتشال من الجدول، فعدد الاشتراكات اللي
+     الأدمن بيشوفه بيبقى عدد حقيقي. لو ولا إشعار وصل، بنسيب كل حاجة زي ما هي
+     لأن الغالب المشكلة عندنا مش عند الأجهزة. */
+  const prune = endpointsToPrune(dead, sent);
+
+  const summary = {
+    sent,
+    failed: failed.length,
+    pruned: prune.length,
+    total: targets.length,
+    codes: countByStatus(failed),
+  };
 
   try {
     await rpc('push_finish', {
@@ -187,8 +199,8 @@ export default async function handler(req, res) {
       p_secret: secret,
       p_result: summary,
     });
-    if (dead.length) {
-      await rpc('push_prune', { p_id: outboxId, p_secret: secret, p_endpoints: dead });
+    if (prune.length) {
+      await rpc('push_prune', { p_id: outboxId, p_secret: secret, p_endpoints: prune });
     }
   } catch (err) {
     // الإرسال تم؛ تسجيل النتيجة فشل مش سبب نرجع 500

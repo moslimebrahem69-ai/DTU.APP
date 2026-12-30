@@ -1601,16 +1601,42 @@ export function AdminDashboard() {
             {outbox.length > 0 && (
               <div className="pt-2 border-t border-border/40 space-y-2">
                 <div className="text-[11px] font-bold text-muted-foreground">آخر الإشعارات</div>
+                {(() => {
+                  /* الرقم اللي يهم الأدمن: كام جهاز استقبل الإشعار فعلاً، مش كام
+                     صف في الجدول. الصفوف الميتة بتتشال لوحدها مع كل إرسال،
+                     والجهاز اللي بيفتح التطبيق بيجدّد اشتراكه لوحده. */
+                  const last = outbox.find(
+                    (row) => row.result && typeof (row.result as Record<string, unknown>).sent === "number"
+                  );
+                  if (!last || !last.result) return null;
+                  const sent = last.result.sent as number;
+                  const total = typeof last.result.total === "number" ? (last.result.total as number) : null;
+                  return (
+                    <div className="rounded-xl bg-emerald-500/10 px-3 py-2.5 text-[11px] font-bold leading-relaxed text-emerald-700 dark:text-emerald-300">
+                      آخر إشعار وصل فعلاً لـ {sent.toLocaleString("ar-EG")} جهاز
+                      {total !== null ? ` من ${total.toLocaleString("ar-EG")} اشتراك مسجل` : ""}.
+                      <span className="mt-1 block font-normal text-muted-foreground">
+                        الفرق اشتراكات ميتة: بتتشال لوحدها مع كل إرسال، والجهاز اللي بيفتح التطبيق
+                        بيجدّد اشتراكه لوحده من غير ما الطالب يدوس حاجة.
+                      </span>
+                    </div>
+                  );
+                })()}
                 {outbox.map((row) => {
                   const state = row.sent_at ? "اتبعت" : row.claimed_at ? "جاري الإرسال" : "في الطابور";
-                  const sent = row.result && typeof row.result.sent === "number" ? (row.result.sent as number) : null;
-                  const total = row.result && typeof row.result.total === "number" ? (row.result.total as number) : null;
+                  const result = (row.result || {}) as Record<string, unknown>;
+                  const sent = typeof result.sent === "number" ? result.sent : null;
+                  const total = typeof result.total === "number" ? result.total : null;
+                  const pruned = typeof result.pruned === "number" ? result.pruned : 0;
                   return (
                     <div key={row.id} className="flex items-center justify-between gap-3 text-xs bg-accent/15 rounded-xl px-3 py-2">
                       <span className="truncate font-semibold">{row.title}</span>
                       <span className="shrink-0 text-muted-foreground">
                         {state}
-                        {sent !== null && total !== null ? ` · ${sent}/${total}` : ""}
+                        {sent !== null && total !== null
+                          ? ` · وصل لـ ${sent.toLocaleString("ar-EG")} من ${total.toLocaleString("ar-EG")}`
+                          : ""}
+                        {pruned > 0 ? ` · اتشال ${pruned.toLocaleString("ar-EG")} اشتراك ميت` : ""}
                       </span>
                     </div>
                   );

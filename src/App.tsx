@@ -13,7 +13,7 @@ import { getSupabase } from './lib/supabaseLazy';
 import { ensureSession } from './lib/courseProgress';
 import { usePresenceHeartbeat } from './lib/presence';
 import { useInstallTracking } from './lib/installs';
-import { showPlatformNotification, subscribeToPushNotifications } from './lib/notifications';
+import { refreshPushSubscription, showPlatformNotification } from './lib/notifications';
 import './lib/i18n';
 
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
@@ -118,17 +118,9 @@ function AppContent() {
 
   // مزامنة اشتراك الـ Web Push + الاستماع اللحظي للإعلانات الجديدة على مستوى التطبيق
   useEffect(() => {
-    // الاشتراك بيتجدّد لوحده لو الإذن موجود، إلا لو الطالب قفل الإشعارات
-    // بنفسه من الإعدادات (dtu-push-off).
-    const optedOut = localStorage.getItem('dtu-push-off') === '1';
-    if (
-      !optedOut &&
-      typeof window !== 'undefined' &&
-      'Notification' in window &&
-      Notification.permission === 'granted'
-    ) {
-      void subscribeToPushNotifications();
-    }
+    /* الاشتراك بيتجدّد لوحده لو الإذن موجود، إلا لو الطالب قفل الإشعارات
+       بنفسه من الإعدادات (dtu-push-off). من غير أي إيماءة، ومش بيطلب إذن. */
+    void refreshPushSubscription();
 
     /* قناة الإعلانات الحيّة: بتتفتح بعد ما الصفحة ترسم. الـSDK بيتحمّل
        لوحده، فمفيش سبب يخلي أول رسم يستناه. */
