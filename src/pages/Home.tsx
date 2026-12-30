@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
 import { FINALS_PLAN } from '../data/finalsData';
+import { MOTIVATION_AUTHOR, MOTIVATION_TITLE } from '../data/motivation';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
@@ -440,6 +441,32 @@ export function Home() {
           </div>
         )}
       </section>
+
+      {/* ── بوست التحفيز: مدخل واضح من الرئيسية لصفحة القراية ────── */}
+      <button
+        type="button"
+        onClick={() => navigate('/motivation')}
+        className="group flex w-full items-start gap-3 rounded-2xl border border-brand-hair bg-brand-tint p-3 text-start cursor-pointer transition-colors hover:border-brand/50 sm:p-3.5"
+      >
+        <img
+          src={MOTIVATION_AUTHOR.avatar}
+          alt={MOTIVATION_AUTHOR.name}
+          width={40}
+          height={40}
+          className="h-10 w-10 shrink-0 rounded-full border border-brand-hair object-cover"
+        />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
+            <Sparkles className="h-3.5 w-3.5" />
+            بوست التحفيز · {MOTIVATION_AUTHOR.name}
+          </span>
+          <span className="mt-1 block line-clamp-2 text-body-sm font-bold leading-snug text-ink">
+            {MOTIVATION_TITLE}
+          </span>
+          <span className="mt-1 block text-micro text-sub">اقرأ البوست كامل</span>
+        </span>
+        <ChevronLeft className="mt-1 h-4 w-4 shrink-0 text-brand" />
+      </button>
 
       {/* ── النهاردة: خط زمني، سطر لكل حصة، من غير كارت ───────────── */}
       <section>
