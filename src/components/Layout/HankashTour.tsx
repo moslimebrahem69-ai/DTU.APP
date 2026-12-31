@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useStudentProfile } from '../../contexts/StudentProfileContext';
 import { firstName } from '../../lib/studentProfile';
 import { markTourDone, tourDone } from '../../lib/tour';
@@ -12,6 +13,7 @@ const SHOW_AFTER_MS = 2500;
 
 export function HankashTour() {
   const { profile } = useStudentProfile();
+  const { pathname } = useLocation();
   const [step, setStep] = useState(-1);
   const [shown, setShown] = useState(false);
   const name = firstName(profile?.fullName || '');
@@ -68,10 +70,13 @@ export function HankashTour() {
   useEffect(() => {
     if (!profile) return;
     if (tourDone(profile.savedAt)) return;
+    /* الامتحانات والكويزات مستثناة: البابل بيقعد فوق خانة الإجابة في ورقة
+       بوقت، فمينفعش يفتح هناك أصلاً. الجولة بتستنى أول صفحة عادية. */
+    if (pathname.startsWith('/exams')) return;
     const timer = window.setTimeout(start, SHOW_AFTER_MS);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile]);
+  }, [profile, pathname]);
 
   /* «شوف الجولة تاني» من الإعدادات */
   useEffect(() => {

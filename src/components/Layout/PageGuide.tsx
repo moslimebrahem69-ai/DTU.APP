@@ -72,6 +72,8 @@ export function PageGuide() {
     setShown(false);
 
     if (pathname === '/' || hinkishHidden()) return;
+    /* ولا شرح صفحة فوق ورقة امتحان: بيغطي خانة الإجابة */
+    if (pathname.startsWith('/exams')) return;
     /* لسه فيه جولة أول مرة؟ ما نزحمهوش بشرح صفحة في نفس الوقت */
     if (!tourDone(profile?.savedAt)) return;
     const next = guideFor(pathname);

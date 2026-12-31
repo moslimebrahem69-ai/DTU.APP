@@ -22,6 +22,7 @@ import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
 import { QuizList } from "../../components/Quiz/QuizList";
+import { MockList } from "../../components/Mock/MockList";
 import { ReviewFiles } from "../../components/Quiz/ReviewFiles";
 import { OfficialExamSchedule } from "../../components/Exams/OfficialExamSchedule";
 
@@ -298,6 +299,7 @@ export function ExamsPage() {
         </motion.div>
       )}
       {/* الكويزات التفاعلية وملفات المراجعة فوق: دول اللي الطالب بيدخل عشانهم */}
+      <MockList />
       <QuizList />
       <ReviewFiles />
 
