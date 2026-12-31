@@ -1,12 +1,15 @@
 /* ── رسمة سؤال الرسم: دايرة تحكم في السرعة (meter-out) ─────────────────────
-   بترسم SVG بنفس رموز ISO 1219 اللي في المحاضرة السادسة والسابعة، عشان
-   الطالب يتدرب على «سمّي المكونات» و«اشرح الدايرة» على رسمة نضيفة مش صورة.
-   في السؤال بتظهر بأرقام ١–٦، وفي نموذج الإجابة بتظهر بأسماء المكونات.
+   رسمة ISO 1219 على شبكة ثابتة، عشان الطالب يتدرب على «سمّي المكونات»
+   و«اشرح الدايرة» على رسمة نضيفة مش صورة.
 
-   الترتيب على الورق: التانك تحت الشمال، المضخة فوقه بتسحب منه وبتدفع في خط
-   الضغط، وصمام الأمان على فرع من خط الضغط راجع على التانك. صمام التحكم 4/3
-   في النص، و A و B طالعين منه على الأسطوانة فوق يمين، وصمام التحكم في
-   التصرف على خط العادم (جهة الذراع) وصمام لا رجوع على التوازي معاه. */
+   الشبكة: كل الرموز بأحجام ثابتة (صمام 32×32، أسطوانة 100×50، مضخة r16،
+   تانك 56×26، صمام تحكم في التصرف 40×40، صمام أمان 30×30)، والترقيم ١–٦
+   على الرسمة، والأسماء في نموذج الإجابة.
+
+   الترتيب: التانك تحت الشمال، المضخة فوقه بتسحب منه وبتدفع في خط الضغط،
+   وصمام الأمان على فرع من خط الضغط راجع على خط العادم. صمام 4/3 في النص،
+   و A طالع منه على طول على جهة الغطاء، و B على جهة الذراع وعليه صمام
+   التحكم في التصرف (خانق + صمام لا رجوع على التوازي) — meter-out. */
 
 const INK = 'var(--ink)';
 const W = 2.4;
@@ -21,8 +24,8 @@ type Props = {
 function Num({ x, y, n }: { x: number; y: number; n: number }) {
   return (
     <g>
-      <circle cx={x} cy={y} r={8.5} fill="var(--brand)" stroke="var(--brand)" strokeWidth="1.4" />
-      <text x={x} y={y + 3.6} textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF">
+      <circle cx={x} cy={y} r={9} fill="var(--brand)" stroke="var(--brand)" strokeWidth="1.4" />
+      <text x={x} y={y + 3.6} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
         {n}
       </text>
     </g>
@@ -35,12 +38,11 @@ function Dot({ x, y }: { x: number; y: number }) {
 }
 
 /* رأس سهم على مسار، في نقطة النهاية، والاتجاه (dx,dy) */
-function Head({ x, y, dx, dy }: { x: number; y: number; dx: number; dy: number }) {
+function Head({ x, y, dx, dy, s = 4.8 }: { x: number; y: number; dx: number; dy: number; s?: number }) {
   const l = Math.hypot(dx, dy) || 1;
   const ux = dx / l;
   const uy = dy / l;
-  const s = 4.6;
-  const w = s * 0.62;
+  const w = s * 0.6;
   return (
     <path
       d={`M${x - ux * s - uy * w} ${y - uy * s + ux * w} L${x} ${y} L${x - ux * s + uy * w} ${y - uy * s - ux * w}`}
@@ -55,118 +57,146 @@ function Head({ x, y, dx, dy }: { x: number; y: number; dx: number; dy: number }
 
 export function MeterOutCircuit({ mode, labels, caption }: Props) {
   const spots: Array<[number, number]> = [
-    [88, 282], // 1 التانك
-    [24, 246], // 2 المضخة والموتور
-    [120, 222], // 3 صمام الأمان
-    [106, 128], // 4 صمام التحكم 4/3
-    [258, 112], // 5 صمام التحكم في التصرف
-    [158, 44], // 6 الأسطوانة
+    [112, 322], // 1 التانك
+    [22, 248], // 2 المضخة والموتور
+    [164, 268], // 3 صمام الأمان
+    [120, 186], // 4 صمام التحكم 4/3
+    [252, 126], // 5 صمام التحكم في التصرف
+    [140, 58], // 6 الأسطوانة
   ];
+
+  /* أطراف كل مظروف في صمام 4/3: (يسار، يمين) */
+  const envs = [134, 166, 198];
 
   return (
     <figure className="mt-2 rounded-xl border border-hair bg-canvas p-1.5">
       <svg
-        viewBox="8 18 300 280"
+        viewBox="8 32 292 308"
         className="h-auto w-full"
         role="img"
         aria-label="meter-out speed control circuit"
       >
         <g stroke={INK} strokeWidth={W} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* 1 — التانك: مكعب مفتوح من فوق، وخط سطح الزيت جواه */}
-          <path d="M22 262 V290 H70 V262" />
-          <path d="M22 270 H70" strokeWidth={FINE} />
+          <path d="M40 306 V332 H100 V306" />
+          <path d="M40 314 H100" strokeWidth={FINE} />
 
           {/* 2 — المضخة (دايرة بسهم طالع) والموتور (دايرة M) */}
-          <circle cx={26} cy={222} r={9} />
-          <circle cx={48} cy={222} r={13} />
-          <path d="M48 212 L41 228 L55 228 Z" fill={INK} strokeWidth={1} />
+          <circle cx={38} cy={272} r={10} />
+          <circle cx={64} cy={272} r={16} />
+          <path d="M64 259 L55 279 L73 279 Z" fill={INK} strokeWidth={1} />
 
           {/* المضخة بتسحب من التانك */}
-          <path d="M48 235 V278" />
+          <path d="M64 288 V326" />
 
           {/* خط الضغط: من المضخة لـ P */}
-          <path d="M48 209 V200 H154 V182" />
+          <path d="M64 256 V244 H176 V232" />
 
-          {/* 3 — صمام الأمان: على فرع من خط الضغط، وراجع على التانك */}
-          <path d="M91 200 V205" />
-          <path d="M91 231 V246" />
-          <rect x={78} y={205} width={26} height={26} />
-          {/* السوسته (الضبط) والقافل على مقعده */}
-          <path d="M84 209 l-2.5 2 l5 3 l-5 3 l5 3 l-2.5 2" strokeWidth={FINE} />
-          <path d="M94 209 V224" strokeWidth={FINE} />
-          <Head x={94} y={226} dx={0} dy={1} />
-          <path d="M88 226 H100" strokeWidth={FINE} />
+          {/* 3 — صمام الأمان: على فرع من خط الضغط، وراجع على خط العادم.
+                 مقفول في الوضع العادي: القافل بعيد عن مقعده، والسوسته
+                 برّه الصندوق على جهة الضبط بتزنّه على المقعد. */}
+          <path d="M88 244 V269 H100" />
+          <path d="M117 286 V300" />
+          <rect x={100} y={252} width={34} height={34} />
+          {/* المدخل لحد المقعد */}
+          <path d="M100 269 H109" strokeWidth={FINE} />
+          {/* المقعد */}
+          <path d="M113 259 V279" strokeWidth={FINE} />
+          {/* القافل: سهم لسّه ما لمسش المقعد، والسوسته برّه على جهة الضبط */}
+          <path d="M126 269 H117" strokeWidth={FINE} />
+          <Head x={116} y={269} dx={-1} dy={0} />
+          <path d="M126 269 H134" strokeWidth={FINE} />
+          <path d="M134 269 l2 -3 l3 6 l3 -6 l3 6 l2 -3" strokeWidth={FINE} />
+          <path d="M150 261 V277" strokeWidth={FINE} />
+          {/* مخرج الزيت بعد المقعد */}
+          <path d="M113 279 H117 V286" strokeWidth={FINE} />
 
-          {/* 4 — صمام تحكم في الاتجاه 4/3 */}
-          <rect x={124} y={148} width={26} height={34} />
-          <rect x={150} y={148} width={26} height={34} />
-          <rect x={176} y={148} width={26} height={34} />
-          {/* الوضع الشمال: P→A و B→T (طلوع) */}
-          <path d="M128 178 V156" strokeWidth={FINE} />
-          <Head x={128} y={152} dx={0} dy={-1} />
-          <path d="M144 156 V174" strokeWidth={FINE} />
-          <Head x={144} y={178} dx={0} dy={1} />
-          {/* النص: الأربع فتحات مقفولة */}
-          <path d="M154 148 V154 M150 154 H158" strokeWidth={FINE} />
-          <path d="M170 148 V154 M166 154 H174" strokeWidth={FINE} />
-          <path d="M154 182 V176 M150 176 H158" strokeWidth={FINE} />
-          <path d="M170 182 V176 M166 176 H174" strokeWidth={FINE} />
-          {/* الوضع اليمين: P→B و A→T (رجوع) */}
-          <path d="M180 178 L193 156" strokeWidth={FINE} />
-          <Head x={196} y={152} dx={1} dy={-1} />
-          <path d="M180 156 L193 178" strokeWidth={FINE} />
-          <Head x={196} y={182} dx={1} dy={1} />
+          {/* 4 — صمام تحكم في الاتجاه 4/3: تلات مظاريف 32×32، وكل مظروف
+                 ليه أطراف قصيرة على حدّه العلوي والسفلي */}
+          <rect x={envs[0]} y={200} width={32} height={32} />
+          <rect x={envs[1]} y={200} width={32} height={32} />
+          <rect x={envs[2]} y={200} width={32} height={32} />
+          {/* أطراف المظروف الشمال (P→A و B→T) */}
+          <path d="M144 200 V206 M156 200 V206 M144 232 V226 M156 232 V226" strokeWidth={FINE} />
+          {/* أطراف المظروف النص: الأربعة مقفولين عند الأطراف */}
+          <path d="M176 200 V206 M172 206 H180" strokeWidth={FINE} />
+          <path d="M188 200 V206 M184 206 H192" strokeWidth={FINE} />
+          <path d="M176 232 V226 M172 226 H180" strokeWidth={FINE} />
+          <path d="M188 232 V226 M184 226 H192" strokeWidth={FINE} />
+          {/* أطراف المظروف اليمين (P→B و A→T) */}
+          <path d="M208 200 V206 M220 200 V206 M208 232 V226 M220 232 V226" strokeWidth={FINE} />
+          {/* الشمال: P→A (سهم لفوق) و B→T (سهم لتحت) */}
+          <path d="M144 224 V209" strokeWidth={FINE} />
+          <Head x={144} y={207} dx={0} dy={-1} />
+          <path d="M156 208 V223" strokeWidth={FINE} />
+          <Head x={156} y={225} dx={0} dy={1} />
+          {/* اليمين: P→B و A→T */}
+          <path d="M208 224 L218 210" strokeWidth={FINE} />
+          <Head x={220} y={207} dx={1} dy={-1} />
+          <path d="M208 208 L218 222" strokeWidth={FINE} />
+          <Head x={220} y={225} dx={1} dy={1} />
           {/* ترجيع بسوسته على الشمال */}
-          <path d="M124 165 H120" strokeWidth={FINE} />
-          <path d="M120 165 l-1.5 -3 l-3 6 l-3 -6 l-3 6 l-1.5 -3" strokeWidth={FINE} />
-          <path d="M108 158 V172" strokeWidth={FINE} />
+          <path d="M134 216 H128" strokeWidth={FINE} />
+          <path d="M128 216 l-2 -3 l-3 6 l-3 -6 l-3 6 l-2 -3" strokeWidth={FINE} />
+          <path d="M115 208 V224" strokeWidth={FINE} />
           {/* ذراع التشغيل على اليمين */}
-          <path d="M202 165 H208" strokeWidth={FINE} />
-          <path d="M208 159 V171" strokeWidth={FINE} />
+          <path d="M230 216 H238" strokeWidth={FINE} />
+          <path d="M238 209 V223" strokeWidth={FINE} />
 
-          {/* A: من الصمام لجهة الغطاء */}
-          <path d="M154 148 V110 H192 V76" />
-          {/* B: من الصمام لجهة الذراع، وعليه صمام التحكم في التصرف */}
-          <path d="M170 148 V132 H214" />
-          <path d="M242 132 H248 V76" />
+          {/* A: من حدّ المظروف النص لجهة الغطاء، على طول واحد */}
+          <path d="M176 200 V98" />
+          {/* B: من المظروف لجهة الذراع، وعليه صمام التحكم في التصرف */}
+          <path d="M188 200 V150 H196" />
+          <path d="M236 150 V98" />
 
-          {/* 5 — صمام تحكم في التصرف باتجاه واحد (meter-out) على العادم */}
-          <rect x={214} y={118} width={28} height={28} />
-          {/* الخانق */}
-          <path d="M214 132 H221" strokeWidth={FINE} />
-          <path d="M221 123 Q229 132 221 141" strokeWidth={FINE} />
-          <path d="M235 123 Q227 132 235 141" strokeWidth={FINE} />
-          <path d="M235 132 H242" strokeWidth={FINE} />
-          {/* صمام لا رجوع على التوازي: بيعدّي الزيت للأسطوانة حر */}
-          <path d="M214 132 V160 H220" strokeWidth={FINE} />
-          <path d="M232 160 H242 V132" strokeWidth={FINE} />
-          <path d="M220 151 V169" strokeWidth={FINE} />
-          <circle cx={224.5} cy={160} r={4} fill={INK} stroke="none" />
-          <Head x={240} y={160} dx={1} dy={0} />
+          {/* 5 — صمام تحكم في التصرف باتجاه واحد على خط العادم:
+                 صندوق واحد بمسارين على التوازي، الخانق فوق وصمام
+                 لا رجوع تحت. الزيت الخارج من الأسطوانة (يمين لشمال)
+                 بيعدّي على الخانق، والراجع (شمال ليمين) بيفتح الصمام. */}
+          <rect x={196} y={130} width={40} height={40} />
+          {/* تفرّع المدخل لمسارين */}
+          <path d="M196 150 H202 V140 H214" strokeWidth={FINE} />
+          <path d="M202 150 V160 H212" strokeWidth={FINE} />
+          {/* الخانق (قابل للضبط) */}
+          <path d="M214 134 Q220 140 214 146" strokeWidth={FINE} />
+          <path d="M224 134 Q218 140 224 146" strokeWidth={FINE} />
+          <path d="M224 140 H230 V150 H236" strokeWidth={FINE} />
+          <path d="M212 145 L225 134" strokeWidth={1.4} />
+          <Head x={226} y={133} dx={1} dy={-1} s={4} />
+          {/* صمام لا رجوع: كورة قاعدة على مقعدها، والمسار الحر لليمين.
+                 الكورة على الجهة اللي الزيت الخارج جاي منها، فالعادم
+                 بيتقفل عليها وبيعدّي على الخانق. */}
+          <path d="M202 160 H210" strokeWidth={FINE} />
+          <path d="M210 151 V169" strokeWidth={FINE} />
+          <circle cx={214} cy={160} r={3.8} fill={INK} stroke="none" />
+          <path d="M218 160 H230" strokeWidth={FINE} />
+          <Head x={229} y={160} dx={1} dy={0} s={4} />
 
           {/* 6 — أسطوانة مزدوجة المفعول: الغطاء شمال، والذراع طالعة يمين */}
-          <rect x={176} y={26} width={90} height={50} />
-          <rect x={219} y={26} width={6} height={50} fill={INK} stroke="none" />
-          <path d="M222 51 H300" strokeWidth={3} />
+          <rect x={156} y={40} width={100} height={50} />
+          <rect x={203} y={40} width={6} height={50} fill={INK} stroke="none" />
+          <path d="M206 65 H296" strokeWidth={3} />
+          <path d="M176 90 V98" strokeWidth={FINE} />
+          <path d="M236 90 V98" strokeWidth={FINE} />
 
-          {/* عادم صمام التحكم راجع على التانك */}
-          <path d="M170 182 V246 H58 V270" />
+          {/* عادم الصمام راجع على التانك */}
+          <path d="M188 232 V300 H84 V326" />
 
           {/* نقاط الوصل */}
-          <Dot x={91} y={200} />
-          <Dot x={91} y={246} />
+          <Dot x={88} y={244} />
+          <Dot x={117} y={300} />
         </g>
 
-        {/* حروف الأطراف */}
-        <g fill={INK} fontSize="9.5" fontWeight="700">
-          <text x={149} y={138} textAnchor="end">A</text>
-          <text x={175} y={138} textAnchor="start">B</text>
-          <text x={149} y={197} textAnchor="end">P</text>
-          <text x={175} y={197} textAnchor="start">T</text>
+        {/* حروف الأطراف، برّه الجسم وجنب خطها */}
+        <g fill={INK} fontSize="11" fontWeight="700">
+          <text x={172} y={194} textAnchor="end">A</text>
+          <text x={192} y={194} textAnchor="start">B</text>
+          <text x={172} y={240} textAnchor="end">P</text>
+          <text x={192} y={240} textAnchor="start">T</text>
         </g>
 
         {/* M جوه دايرة الموتور */}
-        <text x={26} y={225.5} textAnchor="middle" fontSize="9" fontWeight="700" fill={INK}>
+        <text x={38} y={275.5} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={INK}>
           M
         </text>
 
