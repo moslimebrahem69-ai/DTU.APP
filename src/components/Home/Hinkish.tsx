@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { HinkishLookLayer } from '../Common/HinkishLook';
+import { useLook } from '../../lib/rewards';
 import { X, Volume2, VolumeX } from 'lucide-react';
 import {
   createRecognizer, speechRecognitionAvailable, speakableText,
@@ -233,6 +235,7 @@ export function Hinkish() {
   const [mounted, setMounted] = useState(false);
   /* مرآة لحالة الظهور، عشان التايمر يقراها من غير ما يتعمل من الأول كل شوية */
   const visibleRef = useRef(false);
+  const look = useLook();
   const [pose, setPose] = useState<Pose>('front_idle');
   /* ما بنبدّلش الصورة قبل ما تكون جاهزة: مفيش إطار فاضي بين البوزات. */
   const poseSeq = useRef(0);
@@ -1145,6 +1148,10 @@ export function Hinkish() {
             transformOrigin: dragging ? '50% 12%' : '50% 60%',
           }}
         />
+
+        {visible && pose.startsWith('front') && (
+          <HinkishLookLayer look={look} flip={facing} />
+        )}
 
         {visible && (
           <button

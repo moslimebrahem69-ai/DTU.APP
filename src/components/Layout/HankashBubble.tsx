@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { hankashVoiceOn, speakHankash, stopHankashSpeech } from '../../lib/hankashSpeak';
+import { HinkishLookLayer } from '../Common/HinkishLook';
+import { useLook } from '../../lib/rewards';
 
 /* بابل حنكش الموحّد: صورة + عنوان + كلام + زرار اختياري.
    مش مودال: ثابت فوق الشريط السفلي، والصفحة شغالة وراه عادي. */
@@ -15,6 +17,7 @@ interface HankashBubbleProps {
 }
 
 export function HankashBubble({ title, lines, shown, onClose, action, footer }: HankashBubbleProps) {
+  const look = useLook();
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const spokenKey = useRef('');
 
@@ -47,11 +50,10 @@ export function HankashBubble({ title, lines, shown, onClose, action, footer }: 
     >
       <div className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-hair bg-card p-3 shadow-lg">
         <div className="flex items-start gap-2.5">
-          <img
-            src="/hinkish/avatar.webp"
-            alt=""
-            className="mt-0.5 h-8 w-8 shrink-0 rounded-full border border-hair bg-background object-contain"
-          />
+          <span className="relative mt-0.5 inline-block h-8 w-8 shrink-0 overflow-hidden rounded-full border border-hair bg-background">
+            <img src="/hinkish/avatar.webp" alt="" className="h-full w-full object-contain" />
+            <HinkishLookLayer look={look} frame="head" />
+          </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <span className="text-body-sm font-bold leading-tight text-ink">حنكش</span>

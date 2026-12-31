@@ -250,9 +250,6 @@ export function SideDrawer() {
             <SelectContent>
               <SelectItem value="light">{t('light')}</SelectItem>
               <SelectItem value="dark">{t('dark')}</SelectItem>
-              <SelectItem value="blue">{t('blue')}</SelectItem>
-              <SelectItem value="green">{t('green')}</SelectItem>
-              <SelectItem value="yellow">{t('yellow')}</SelectItem>
             </SelectContent>
           </Select>
         </div>

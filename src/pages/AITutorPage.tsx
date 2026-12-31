@@ -1,3 +1,5 @@
+import { HinkishLookLayer } from '../components/Common/HinkishLook';
+import { useLook } from '../lib/rewards';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -105,6 +107,7 @@ function loadThreads(): Threads {
 }
 
 export function AITutorPage() {
+  const look = useLook();
   const { animationsEnabled } = useTheme();
   const [threads, setThreads] = useState<Threads>(() => loadThreads());
   const [subject, setSubject] = useState<EngineeringSubject>('عام');
@@ -574,7 +577,10 @@ export function AITutorPage() {
         {/* سطر واحد: وشّه واسمه، وجنبه اختيار المادة في نفس السطر بدل ما ياخد سطر لوحده */}
         <div className="flex items-center gap-2.5">
           <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-2xl bg-primary/10">
-            <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />
+            <span className="relative inline-block h-full w-full">
+                  <img src={HINKISH_FACE} alt="" className="h-full w-full object-contain" />
+                  <HinkishLookLayer look={look} frame="head" />
+                </span>
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="text-[13px] font-black leading-tight text-foreground sm:text-sm">حنكش</h1>

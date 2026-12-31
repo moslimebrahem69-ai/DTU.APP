@@ -17,6 +17,9 @@ import {
   Store,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
+import { LevelBadge } from '../components/Home/LevelBadge';
+import { computePoints, levelFor } from '../lib/points';
+import { titleFor } from '../lib/rewards';
 import { FINALS_PLAN } from '../data/finalsData';
 import { MOTIVATION_SOURCE, MOTIVATION_TITLE } from '../data/motivation';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
@@ -25,7 +28,6 @@ import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
 import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes } from '../lib/focusLog';
 import { allSubjectsFor } from '../lib/subjectScope';
-import { useOpenedSubjects } from '../lib/subjectProgress';
 import { Stagger } from '../components/Common/Stagger';
 
 
@@ -213,6 +215,7 @@ export function Home() {
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 
   const studentFirstName = useMemo(() => profileFirstName(profile?.fullName ?? ''), [profile?.fullName]);
+  const heroTitle = useMemo(() => titleFor(levelFor(computePoints().total).index).title, []);
 
   const greeting = useMemo(() => {
     /* الساعة بتتقرأ بتوقيت القاهرة مهما كان توقيت الجهاز. */
@@ -229,27 +232,6 @@ export function Home() {
     () => new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }),
     []
   );
-
-  /* سطر التقدّم: كام مادة من مواد فرقته وقسمه اتفتحت فعلاً. */
-  const openedSubjects = useOpenedSubjects();
-  const subjectsTotal = useMemo(
-    () => allSubjectsFor(profile?.yearId, profile?.deptId).length,
-    [profile?.yearId, profile?.deptId]
-  );
-  const subjectsOpened = useMemo(() => {
-    if (!subjectsTotal) return 0;
-    const opened = new Set(openedSubjects);
-    return allSubjectsFor(profile?.yearId, profile?.deptId).filter((course) => opened.has(course.id)).length;
-  }, [openedSubjects, profile?.yearId, profile?.deptId, subjectsTotal]);
-
-  const progressLine = useMemo(() => {
-    if (!subjectsTotal) return '';
-    const total = subjectsTotal.toLocaleString('ar-EG');
-    const done = subjectsOpened.toLocaleString('ar-EG');
-    if (subjectsOpened === 0) return `لسه مفتحتش ولا مادة من ${total}`;
-    if (subjectsOpened === subjectsTotal) return `فتحت كل المواد · ${total} من ${total}`;
-    return `فتحت ${done} من ${total} مواد`;
-  }, [subjectsOpened, subjectsTotal]);
 
   /* الاختيارات بتفتح حنكش والسؤال مكتوب جاهز في الخانة، مش بتبعته لوحده. */
   const askHanaksh = (prompt: string) => {
@@ -312,28 +294,12 @@ export function Home() {
             {greeting}
             {studentFirstName ? `، ${studentFirstName}` : ''}
           </h1>
+          <p className="dir-title">
+            <span aria-hidden="true" className="dir-title-dot" />
+            {heroTitle}
+          </p>
           <p className="dir-date">{todayLabel}</p>
-          {progressLine && <p className="dir-hero-sub">{progressLine}</p>}
-          <div className="dir-hero-foot">
-            {nextExam ? (
-              <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
-                {nextExam.n === 0
-                  ? 'امتحان النهاردة'
-                  : `فاضل ${
-                      nextExam.n === 1
-                        ? 'يوم'
-                        : nextExam.n === 2
-                          ? 'يومين'
-                          : `${nextExam.n.toLocaleString('ar-EG')} أيام`
-                    }`}
-                <span className="opacity-70">· {nextExam.name}</span>
-              </span>
-            ) : (
-              <span className="dir-badge inline-flex items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold text-brand">
-                مفيش امتحان مسجّل
-              </span>
-            )}
-          </div>
+          <LevelBadge />
         </div>
 
         <div className="dir-hero-side">
@@ -376,7 +342,20 @@ export function Home() {
       {/* ── الهيرو: أقرب امتحان. السطح الوحيد اللي بيرتفع في الصفحة ── */}
       <section className="rounded-2xl border border-brand-hair bg-card px-4 py-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-micro font-semibold text-brand">أقرب امتحان</span>
+          <span className="flex items-baseline gap-1.5 text-micro">
+            <span className="font-semibold text-brand">أقرب امتحان</span>
+            {nextExam && (
+              <span className="tnum font-bold text-ink">
+                {nextExam.n === 0
+                  ? 'النهاردة'
+                  : nextExam.n === 1
+                    ? 'فاضل يوم'
+                    : nextExam.n === 2
+                      ? 'فاضل يومين'
+                      : `فاضل ${nextExam.n.toLocaleString('ar-EG')} أيام`}
+              </span>
+            )}
+          </span>
           <button
             type="button"
             onClick={() => setExamPanelOpen((v) => !v)}

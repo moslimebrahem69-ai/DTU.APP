@@ -21,8 +21,26 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+.dir-hero .dir-title {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--dir-gold-soft, #E3C87F);
+}
+.dir-hero .dir-title-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dir-gold, #C6A03C);
+  box-shadow: 0 0 0 3px rgba(198, 160, 60, 0.18);
+  flex: 0 0 auto;
+}
 .dir-hero .dir-date {
-  margin-top: 0.25rem;
+  margin-top: 0.15rem;
   font-size: 0.78rem;
   font-weight: 600;
   opacity: 0.72;
@@ -171,6 +189,14 @@
   --dir-gold: #C6A03C;
   --dir-gold-soft: #E3C87F;
   --dir-navy: #0A1730;
+
+  /* ألوان الهيرو بقت توكنز: أي عيلة ثيم بتغيّرها، فالشاشة كلها بتتلوّن
+     مش زرار واحد. القيم دي هي الكحلي الأصلي. */
+  --hero-glow: #1B3A6E;
+  --hero-from: #10224A;
+  --hero-to: #081227;
+  --hero-border: #22314F;
+  --hero-ink: #F4EFE1;
 }
 [data-direction='d'][data-theme='dark'] {
   --ink: #F4EFE1;
@@ -206,10 +232,10 @@
 /* الهيرو كحلي في الوضعين: بقعة الكحلي هي التوقيع */
 [data-direction='d'] .dir-hero {
   background:
-    radial-gradient(130% 130% at 88% -25%, #1B3A6E 0%, transparent 52%),
-    linear-gradient(165deg, #10224A 0%, #081227 100%);
-  color: #F4EFE1;
-  border: 1px solid #22314F;
+    radial-gradient(130% 130% at 88% -25%, var(--hero-glow) 0%, transparent 52%),
+    linear-gradient(165deg, var(--hero-from) 0%, var(--hero-to) 100%);
+  color: var(--hero-ink);
+  border: 1px solid var(--hero-border);
   box-shadow: inset 0 1px 0 rgba(198, 160, 60, 0.22), 0 20px 44px -32px rgba(6, 13, 30, 0.95);
 }
 [data-direction='d'][data-theme='dark'] {

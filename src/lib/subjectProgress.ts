@@ -54,6 +54,11 @@ function subscribe(listener: () => void) {
 
 const snapshot = () => state;
 
+/** معرّفات المواد المفتوحة من غير hook — للحسابات اللي مش في كومبوننت. */
+export function readOpenedSubjects(): string[] {
+  return state;
+}
+
 /** معرّفات المواد المفتوحة، كـsnapshot مستقر لـuseSyncExternalStore. */
 export function useOpenedSubjects(): string[] {
   return useSyncExternalStore(subscribe, snapshot, snapshot);

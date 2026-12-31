@@ -1,3 +1,5 @@
+@import './themes.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -86,50 +88,6 @@
   --border: 220 12% 18%;
   --input: 220 12% 18%;
   --ring: 245 82% 75%;
-}
-
-/* Accent variants: same neutral ramp, only the accent hue changes. */
-[data-theme="blue"] {
-  --primary: 214 88% 48%; --primary-foreground: 0 0% 100%; --ring: 214 88% 48%;
-  --brand: #2E7DF6; --accent-tint: #EDF4FE; --accent-hair: #D8E7FD;
-}
-
-
-
-[data-theme="green"] {
-  --background: 120 100% 98%;
-  --foreground: 120 100% 8%;
-  --card: 120 100% 100%;
-  --card-foreground: 120 100% 8%;
-  --primary: 120 100% 35%;
-  --primary-foreground: 120 100% 98%;
-  --secondary: 120 50% 92%;
-  --secondary-foreground: 120 100% 8%;
-  --muted: 120 50% 92%;
-  --muted-foreground: 120 25% 45%;
-  --accent: 120 50% 92%;
-  --accent-foreground: 120 100% 8%;
-  --border: 120 50% 85%;
-  --input: 120 50% 85%;
-  --ring: 120 100% 35%;
-}
-
-[data-theme="yellow"] {
-  --background: 48 100% 98%;
-  --foreground: 48 100% 8%;
-  --card: 48 100% 100%;
-  --card-foreground: 48 100% 8%;
-  --primary: 48 100% 50%;
-  --primary-foreground: 48 100% 8%;
-  --secondary: 48 50% 92%;
-  --secondary-foreground: 48 100% 8%;
-  --muted: 48 50% 92%;
-  --muted-foreground: 48 25% 35%;
-  --accent: 48 50% 92%;
-  --accent-foreground: 48 100% 8%;
-  --border: 48 50% 85%;
-  --input: 48 50% 85%;
-  --ring: 48 100% 50%;
 }
 
 /* 🔹 Global Fixes for Inputs, Selects & Option Contrast */

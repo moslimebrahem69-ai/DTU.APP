@@ -1,10 +1,26 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { computePoints, levelFor } from '../lib/points';
+import {
+  FAMILIES,
+  isUnlocked,
+  parseTheme,
+  serializeTheme,
+  themeAttribute,
+  type ThemeChoice,
+  type ThemeFamily,
+  type ThemeMode,
+} from '../lib/themes';
 
-export type Theme = 'light' | 'dark' | 'blue' | 'green' | 'yellow';
+/* الثيم بقى عيلة × وضع. اللي بيتخزن مفتاح واحد (dtu-theme) بشكل
+   «عيلة:وضع»، وأي قيمة قديمة بتتحوّل عند القراءة. */
 
 interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
+  theme: string;
+  family: ThemeFamily;
+  mode: ThemeMode;
+  setTheme: (theme: string) => void;
+  setFamily: (family: ThemeFamily) => void;
+  setMode: (mode: ThemeMode) => void;
   toggleDarkLight: () => void;
   animationsEnabled: boolean;
   toggleAnimations: () => void;
@@ -12,28 +28,30 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const STORAGE_KEY = 'dtu-theme';
+
+function initialChoice(): ThemeChoice {
+  const choice = parseTheme(localStorage.getItem(STORAGE_KEY));
+  /* لو الثيم المحفوظ لعيلة مقفولة (جهاز مشترك، بروفايل اتمسح)، بنرجع
+     للمحايد بدل ما نسيب ثيم مقفول شغال. */
+  const levelIndex = levelFor(computePoints().total).index;
+  if (!isUnlocked(choice.family, levelIndex)) return { family: 'neutral', mode: choice.mode };
+  return choice;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('dtu-theme');
-    return (saved as Theme) || 'light';
-  });
-  
+  const [choice, setChoice] = useState<ThemeChoice>(initialChoice);
+
   const [animationsEnabled, setAnimationsEnabled] = useState<boolean>(() => {
     const saved = localStorage.getItem('dtu-animations');
     return saved ? JSON.parse(saved) : true;
   });
 
   useEffect(() => {
-    localStorage.setItem('dtu-theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    
-    // إضافة/إزالة كلاس dark لتبسيط تنسيقات Tailwind CSS
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [theme]);
+    localStorage.setItem(STORAGE_KEY, serializeTheme(choice));
+    document.documentElement.setAttribute('data-theme', themeAttribute(choice));
+    document.documentElement.classList.toggle('dark', choice.mode === 'dark');
+  }, [choice]);
 
   /* لون شريط المتصفح/النظام بيتبع الثيم المختار جوه التطبيق، مش إعدادات
      الجهاز بس، عشان مفيش شريط بلون مختلف تحت أو فوق الصفحة. */
@@ -43,35 +61,55 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document
       .querySelectorAll('meta[name="theme-color"]')
       .forEach((tag) => tag.setAttribute('content', canvas));
-  }, [theme]);
+  }, [choice]);
 
   useEffect(() => {
     localStorage.setItem('dtu-animations', JSON.stringify(animationsEnabled));
     document.documentElement.setAttribute('data-animations', animationsEnabled.toString());
   }, [animationsEnabled]);
 
-  // دالة تبديل الثيم بين الوضعين المظلم والمضيء
-  const toggleDarkLight = () => {
-    setTheme((prev: Theme) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  const setFamily = useCallback((family: ThemeFamily) => {
+    const levelIndex = levelFor(computePoints().total).index;
+    if (!isUnlocked(family, levelIndex)) return;
+    setChoice((prev) => ({ ...prev, family }));
+  }, []);
 
-  const toggleAnimations = () => {
+  const setMode = useCallback((mode: ThemeMode) => {
+    setChoice((prev) => ({ ...prev, mode }));
+  }, []);
+
+  /* أي نداء قديم بـsetTheme('light'|'dark'|'blue'...) بيتفسّر بنفس المحلّل. */
+  const setTheme = useCallback((next: string) => {
+    const parsed = parseTheme(next);
+    const levelIndex = levelFor(computePoints().total).index;
+    if (!isUnlocked(parsed.family, levelIndex)) return;
+    setChoice(parsed);
+  }, []);
+
+  const toggleDarkLight = useCallback(() => {
+    setChoice((prev) => ({ ...prev, mode: prev.mode === 'dark' ? 'light' : 'dark' }));
+  }, []);
+
+  const toggleAnimations = useCallback(() => {
     setAnimationsEnabled((prev: boolean) => !prev);
-  };
+  }, []);
 
-  return (
-    <ThemeContext.Provider 
-      value={{ 
-        theme, 
-        setTheme, 
-        toggleDarkLight, 
-        animationsEnabled, 
-        toggleAnimations 
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({
+      theme: serializeTheme(choice),
+      family: choice.family,
+      mode: choice.mode,
+      setTheme,
+      setFamily,
+      setMode,
+      toggleDarkLight,
+      animationsEnabled,
+      toggleAnimations,
+    }),
+    [choice, setTheme, setFamily, setMode, toggleDarkLight, animationsEnabled, toggleAnimations],
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
@@ -80,4 +118,20 @@ export function useTheme() {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
   return context;
+}
+
+/** كل العائلات مع حالة الفتح للعرض في البيكر. */
+export function useThemeFamilies() {
+  const { family, mode } = useTheme();
+  const level = useMemo(() => levelFor(computePoints().total), []);
+  return {
+    level,
+    items: FAMILIES.map((info) => ({
+      ...info,
+      unlocked: isUnlocked(info.id, level.index),
+      active: info.id === family,
+    })),
+    family,
+    mode,
+  };
 }

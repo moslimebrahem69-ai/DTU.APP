@@ -1,0 +1,863 @@
+/* ── عائلات الثيمات · ١١ عيلة + المحايد ────────────────────────────────
+   كل عيلة بنسختين كاملتين (نهاري/ليلي): النص والأرضية والخطوط والعلامة
+   والتنت والهيرو كلهم من درجة العيلة. العيلة المجانية المحايدة سايبينها
+   زي ما هي. التوكنز هنا متولّدة ومقاسة، مش مكتوبة بالإيد. */
+
+/* فحمي · نهاري · مستوى 1 */
+[data-direction='d'][data-theme="graphite"] {
+  --ink: #191E24;
+  --ink-2: #474C52;
+  --muted-ink: #676A6F;
+  --hairline: #DCDDE0;
+  --canvas: #EFF0F1;
+  --brand: #232A34;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E8EAED;
+  --accent-hair: #CDD0D6;
+  --track: #E4E5E7;
+  --hero-glow: #3F4A5A;
+  --hero-from: #242A33;
+  --hero-to: #0E1115;
+  --hero-border: #31373F;
+  --hero-ink: #F3EFE2;
+
+  --background: 215 7% 94%;
+  --foreground: 215 19% 12%;
+  --card: 215 12% 98%;
+  --card-foreground: 215 19% 12%;
+  --popover: 215 12% 98%;
+  --popover-foreground: 215 19% 12%;
+  --primary: 215 19% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 215 9% 90%;
+  --secondary-foreground: 215 19% 12%;
+  --muted: 215 9% 90%;
+  --muted-foreground: 215 4% 42%;
+  --accent: 215 9% 90%;
+  --accent-foreground: 215 19% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 7% 84%;
+  --input: 215 7% 84%;
+  --ring: 215 19% 17%;
+}
+
+/* فحمي · ليلي · مستوى 1 */
+[data-direction='d'][data-theme="graphite"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #C4C6CA;
+  --muted-ink: #9B9EA2;
+  --hairline: #2D3239;
+  --canvas: #111418;
+  --brand: #8E9BAE;
+  --brand-ink: #15191E;
+  --accent-tint: #21252B;
+  --accent-hair: #383E47;
+  --track: #1F2328;
+  --hero-glow: #37404D;
+  --hero-from: #1E2329;
+  --hero-to: #0D0F12;
+  --hero-border: #31373F;
+  --hero-ink: #F3EFE2;
+
+  --background: 215 17% 8%;
+  --foreground: 44 43% 92%;
+  --card: 215 15% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 215 15% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 215 17% 62%;
+  --primary-foreground: 215 18% 10%;
+  --secondary: 215 13% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 215 13% 14%;
+  --muted-foreground: 215 4% 62%;
+  --accent: 215 13% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 215 12% 8%;
+  --border: 215 11% 20%;
+  --input: 215 11% 20%;
+  --ring: 215 17% 62%;
+}
+
+/* أزرق · نهاري · مستوى 2 */
+[data-direction='d'][data-theme="blue"] {
+  --ink: #0C1D32;
+  --ink-2: #394B60;
+  --muted-ink: #5A6572;
+  --hairline: #D7DDE5;
+  --canvas: #ECEFF3;
+  --brand: #102A47;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E2EAF3;
+  --accent-hair: #C2D0E0;
+  --track: #DFE5EC;
+  --hero-glow: #204A79;
+  --hero-from: #142A43;
+  --hero-to: #06111D;
+  --hero-border: #22374F;
+  --hero-ink: #F3EFE2;
+
+  --background: 212 24% 94%;
+  --foreground: 212 62% 12%;
+  --card: 212 40% 98%;
+  --card-foreground: 212 62% 12%;
+  --popover: 212 40% 98%;
+  --popover-foreground: 212 62% 12%;
+  --primary: 212 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 212 30% 90%;
+  --secondary-foreground: 212 62% 12%;
+  --muted: 212 30% 90%;
+  --muted-foreground: 212 12% 40%;
+  --accent: 212 30% 90%;
+  --accent-foreground: 212 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 212 24% 84%;
+  --input: 212 24% 84%;
+  --ring: 212 64% 17%;
+}
+
+/* أزرق · ليلي · مستوى 2 */
+[data-direction='d'][data-theme="blue"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #BDC6D1;
+  --muted-ink: #929DAA;
+  --hairline: #1F3247;
+  --canvas: #091420;
+  --brand: #699BD3;
+  --brand-ink: #0A1829;
+  --accent-tint: #152537;
+  --accent-hair: #263E59;
+  --track: #152332;
+  --hero-glow: #1E4067;
+  --hero-from: #122336;
+  --hero-to: #060F18;
+  --hero-border: #22374F;
+  --hero-ink: #F3EFE2;
+
+  --background: 212 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 212 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 212 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 212 55% 62%;
+  --primary-foreground: 212 60% 10%;
+  --secondary: 212 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 212 42% 14%;
+  --muted-foreground: 212 12% 62%;
+  --accent: 212 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 212 40% 8%;
+  --border: 212 38% 20%;
+  --input: 212 38% 20%;
+  --ring: 212 55% 62%;
+}
+
+/* فيروزي · نهاري · مستوى 2 */
+[data-direction='d'][data-theme="teal"] {
+  --ink: #0C2E32;
+  --ink-2: #395C60;
+  --muted-ink: #5A7072;
+  --hairline: #D7E4E5;
+  --canvas: #ECF3F3;
+  --brand: #104247;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E2F1F3;
+  --accent-hair: #C2DDE0;
+  --track: #DFEBEC;
+  --hero-glow: #207079;
+  --hero-from: #143E43;
+  --hero-to: #061B1D;
+  --hero-border: #224A4F;
+  --hero-ink: #F3EFE2;
+
+  --background: 186 24% 94%;
+  --foreground: 186 62% 12%;
+  --card: 186 40% 98%;
+  --card-foreground: 186 62% 12%;
+  --popover: 186 40% 98%;
+  --popover-foreground: 186 62% 12%;
+  --primary: 186 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 186 30% 90%;
+  --secondary-foreground: 186 62% 12%;
+  --muted: 186 30% 90%;
+  --muted-foreground: 186 12% 40%;
+  --accent: 186 30% 90%;
+  --accent-foreground: 186 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 186 24% 84%;
+  --input: 186 24% 84%;
+  --ring: 186 64% 17%;
+}
+
+/* فيروزي · ليلي · مستوى 2 */
+[data-direction='d'][data-theme="teal"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #BDCFD1;
+  --muted-ink: #92A7AA;
+  --hairline: #1F4347;
+  --canvas: #091D20;
+  --brand: #69C9D3;
+  --brand-ink: #0A2629;
+  --accent-tint: #153437;
+  --accent-hair: #265459;
+  --track: #152F32;
+  --hero-glow: #1E5F67;
+  --hero-from: #123236;
+  --hero-to: #061718;
+  --hero-border: #224A4F;
+  --hero-ink: #F3EFE2;
+
+  --background: 186 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 186 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 186 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 186 55% 62%;
+  --primary-foreground: 186 60% 10%;
+  --secondary: 186 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 186 42% 14%;
+  --muted-foreground: 186 12% 62%;
+  --accent: 186 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 186 40% 8%;
+  --border: 186 38% 20%;
+  --input: 186 38% 20%;
+  --ring: 186 55% 62%;
+}
+
+/* أخضر · نهاري · مستوى 3 */
+[data-direction='d'][data-theme="green"] {
+  --ink: #0C3224;
+  --ink-2: #396052;
+  --muted-ink: #4F645C;
+  --hairline: #D7E5E0;
+  --canvas: #ECF3F1;
+  --brand: #104733;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E2F3ED;
+  --accent-hair: #C2E0D5;
+  --track: #DFECE7;
+  --hero-glow: #207958;
+  --hero-from: #144332;
+  --hero-to: #061D15;
+  --hero-border: #224F3E;
+  --hero-ink: #F3EFE2;
+
+  --background: 158 24% 94%;
+  --foreground: 158 62% 12%;
+  --card: 158 40% 98%;
+  --card-foreground: 158 62% 12%;
+  --popover: 158 40% 98%;
+  --popover-foreground: 158 62% 12%;
+  --primary: 158 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 158 30% 90%;
+  --secondary-foreground: 158 62% 12%;
+  --muted: 158 30% 90%;
+  --muted-foreground: 158 12% 35%;
+  --accent: 158 30% 90%;
+  --accent-foreground: 158 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 158 24% 84%;
+  --input: 158 24% 84%;
+  --ring: 158 64% 17%;
+}
+
+/* أخضر · ليلي · مستوى 3 */
+[data-direction='d'][data-theme="green"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #BDD1CA;
+  --muted-ink: #92AAA1;
+  --hairline: #1F4738;
+  --canvas: #092017;
+  --brand: #69D3AC;
+  --brand-ink: #0A291E;
+  --accent-tint: #15372B;
+  --accent-hair: #265947;
+  --track: #153228;
+  --hero-glow: #1E674C;
+  --hero-from: #123628;
+  --hero-to: #061812;
+  --hero-border: #224F3E;
+  --hero-ink: #F3EFE2;
+
+  --background: 158 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 158 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 158 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 158 55% 62%;
+  --primary-foreground: 158 60% 10%;
+  --secondary: 158 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 158 42% 14%;
+  --muted-foreground: 158 12% 62%;
+  --accent: 158 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 158 40% 8%;
+  --border: 158 38% 20%;
+  --input: 158 38% 20%;
+  --ring: 158 55% 62%;
+}
+
+/* زيتوني · نهاري · مستوى 3 */
+[data-direction='d'][data-theme="olive"] {
+  --ink: #1B2F0E;
+  --ink-2: #495D3C;
+  --muted-ink: #5A6552;
+  --hairline: #DDE4D8;
+  --canvas: #EFF3ED;
+  --brand: #274314;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E9F2E4;
+  --accent-hair: #CFDEC5;
+  --track: #E4EBE0;
+  --hero-glow: #457227;
+  --hero-from: #274017;
+  --hero-to: #101C08;
+  --hero-border: #344B25;
+  --hero-ink: #F3EFE2;
+
+  --background: 96 20% 94%;
+  --foreground: 96 53% 12%;
+  --card: 96 34% 98%;
+  --card-foreground: 96 53% 12%;
+  --popover: 96 34% 98%;
+  --popover-foreground: 96 53% 12%;
+  --primary: 96 54% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 96 26% 90%;
+  --secondary-foreground: 96 53% 12%;
+  --muted: 96 26% 90%;
+  --muted-foreground: 96 10% 36%;
+  --accent: 96 26% 90%;
+  --accent-foreground: 96 53% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 96 20% 84%;
+  --input: 96 20% 84%;
+  --ring: 96 54% 17%;
+}
+
+/* زيتوني · ليلي · مستوى 3 */
+[data-direction='d'][data-theme="olive"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #C5CFBE;
+  --muted-ink: #9CA894;
+  --hairline: #304422;
+  --canvas: #121E0B;
+  --brand: #95CB71;
+  --brand-ink: #17270C;
+  --accent-tint: #233518;
+  --accent-hair: #3B552A;
+  --track: #213018;
+  --hero-glow: #3C6123;
+  --hero-from: #213315;
+  --hero-to: #0E1707;
+  --hero-border: #344B25;
+  --hero-ink: #F3EFE2;
+
+  --background: 96 47% 8%;
+  --foreground: 44 43% 92%;
+  --card: 96 43% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 96 43% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 96 47% 62%;
+  --primary-foreground: 96 51% 10%;
+  --secondary: 96 36% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 96 36% 14%;
+  --muted-foreground: 96 10% 62%;
+  --accent: 96 36% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 96 34% 8%;
+  --border: 96 32% 20%;
+  --input: 96 32% 20%;
+  --ring: 96 47% 62%;
+}
+
+/* بنفسجي · نهاري · مستوى 4 */
+[data-direction='d'][data-theme="violet"] {
+  --ink: #1D0C32;
+  --ink-2: #4B3960;
+  --muted-ink: #6A5E78;
+  --hairline: #DDD7E5;
+  --canvas: #EFECF3;
+  --brand: #2A1047;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #EAE2F3;
+  --accent-hair: #D0C2E0;
+  --track: #E5DFEC;
+  --hero-glow: #4A2079;
+  --hero-from: #2A1443;
+  --hero-to: #11061D;
+  --hero-border: #37224F;
+  --hero-ink: #F3EFE2;
+
+  --background: 268 24% 94%;
+  --foreground: 268 62% 12%;
+  --card: 268 40% 98%;
+  --card-foreground: 268 62% 12%;
+  --popover: 268 40% 98%;
+  --popover-foreground: 268 62% 12%;
+  --primary: 268 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 268 30% 90%;
+  --secondary-foreground: 268 62% 12%;
+  --muted: 268 30% 90%;
+  --muted-foreground: 268 12% 42%;
+  --accent: 268 30% 90%;
+  --accent-foreground: 268 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 268 24% 84%;
+  --input: 268 24% 84%;
+  --ring: 268 64% 17%;
+}
+
+/* بنفسجي · ليلي · مستوى 4 */
+[data-direction='d'][data-theme="violet"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #C6BDD1;
+  --muted-ink: #9D92AA;
+  --hairline: #321F47;
+  --canvas: #140920;
+  --brand: #B088DD;
+  --brand-ink: #180A29;
+  --accent-tint: #251537;
+  --accent-hair: #3E2659;
+  --track: #231532;
+  --hero-glow: #401E67;
+  --hero-from: #231236;
+  --hero-to: #0F0618;
+  --hero-border: #37224F;
+  --hero-ink: #F3EFE2;
+
+  --background: 268 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 268 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 268 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 268 55% 70%;
+  --primary-foreground: 268 60% 10%;
+  --secondary: 268 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 268 42% 14%;
+  --muted-foreground: 268 12% 62%;
+  --accent: 268 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 268 40% 8%;
+  --border: 268 38% 20%;
+  --input: 268 38% 20%;
+  --ring: 268 55% 70%;
+}
+
+/* أرجواني · نهاري · مستوى 4 */
+[data-direction='d'][data-theme="magenta"] {
+  --ink: #310D29;
+  --ink-2: #5F3A58;
+  --muted-ink: #725A6D;
+  --hairline: #E5D7E2;
+  --canvas: #F3ECF2;
+  --brand: #46113B;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #F2E3EF;
+  --accent-hair: #DFC3D9;
+  --track: #ECDFE9;
+  --hero-glow: #772266;
+  --hero-from: #421539;
+  --hero-to: #1D0718;
+  --hero-border: #4D2345;
+  --hero-ink: #F3EFE2;
+
+  --background: 312 23% 94%;
+  --foreground: 312 59% 12%;
+  --card: 312 38% 98%;
+  --card-foreground: 312 59% 12%;
+  --popover: 312 38% 98%;
+  --popover-foreground: 312 59% 12%;
+  --primary: 312 61% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 312 29% 90%;
+  --secondary-foreground: 312 59% 12%;
+  --muted: 312 29% 90%;
+  --muted-foreground: 312 11% 40%;
+  --accent: 312 29% 90%;
+  --accent-foreground: 312 59% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 312 23% 84%;
+  --input: 312 23% 84%;
+  --ring: 312 61% 17%;
+}
+
+/* أرجواني · ليلي · مستوى 4 */
+[data-direction='d'][data-theme="magenta"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #D0BDCD;
+  --muted-ink: #A993A5;
+  --hairline: #46203F;
+  --canvas: #1F0A1B;
+  --brand: #D67BC3;
+  --brand-ink: #280B22;
+  --accent-tint: #371630;
+  --accent-hair: #58284E;
+  --track: #31162C;
+  --hero-glow: #652057;
+  --hero-from: #35132E;
+  --hero-to: #180715;
+  --hero-border: #4D2345;
+  --hero-ink: #F3EFE2;
+
+  --background: 312 52% 8%;
+  --foreground: 44 43% 92%;
+  --card: 312 48% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 312 48% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 312 52% 66%;
+  --primary-foreground: 312 57% 10%;
+  --secondary: 312 40% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 312 40% 14%;
+  --muted-foreground: 312 11% 62%;
+  --accent: 312 40% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 312 38% 8%;
+  --border: 312 36% 20%;
+  --input: 312 36% 20%;
+  --ring: 312 52% 66%;
+}
+
+/* ذهبي · نهاري · مستوى 5 */
+[data-direction='d'][data-theme="gold"] {
+  --ink: #32210C;
+  --ink-2: #604F39;
+  --muted-ink: #72685A;
+  --hairline: #E5DFD7;
+  --canvas: #F3F0EC;
+  --brand: #472F10;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #F3ECE2;
+  --accent-hair: #E0D3C2;
+  --track: #ECE6DF;
+  --hero-glow: #795220;
+  --hero-from: #432F14;
+  --hero-to: #1D1306;
+  --hero-border: #4F3B22;
+  --hero-ink: #F3EFE2;
+
+  --background: 34 24% 94%;
+  --foreground: 34 62% 12%;
+  --card: 34 40% 98%;
+  --card-foreground: 34 62% 12%;
+  --popover: 34 40% 98%;
+  --popover-foreground: 34 62% 12%;
+  --primary: 34 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 34 30% 90%;
+  --secondary-foreground: 34 62% 12%;
+  --muted: 34 30% 90%;
+  --muted-foreground: 34 12% 40%;
+  --accent: 34 30% 90%;
+  --accent-foreground: 34 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 34 24% 84%;
+  --input: 34 24% 84%;
+  --ring: 34 64% 17%;
+}
+
+/* ذهبي · ليلي · مستوى 5 */
+[data-direction='d'][data-theme="gold"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #D1C8BD;
+  --muted-ink: #AAA092;
+  --hairline: #47361F;
+  --canvas: #201609;
+  --brand: #D8AF79;
+  --brand-ink: #291C0A;
+  --accent-tint: #372915;
+  --accent-hair: #594326;
+  --track: #322615;
+  --hero-glow: #67471E;
+  --hero-from: #362612;
+  --hero-to: #181106;
+  --hero-border: #4F3B22;
+  --hero-ink: #F3EFE2;
+
+  --background: 34 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 34 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 34 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 34 55% 66%;
+  --primary-foreground: 34 60% 10%;
+  --secondary: 34 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 34 42% 14%;
+  --muted-foreground: 34 12% 62%;
+  --accent: 34 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 34 40% 8%;
+  --border: 34 38% 20%;
+  --input: 34 38% 20%;
+  --ring: 34 55% 66%;
+}
+
+/* نحاسي · نهاري · مستوى 5 */
+[data-direction='d'][data-theme="copper"] {
+  --ink: #31160D;
+  --ink-2: #5F443A;
+  --muted-ink: #72615A;
+  --hairline: #E5DBD7;
+  --canvas: #F3EEEC;
+  --brand: #461F11;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #F2E7E3;
+  --accent-hair: #DFCBC3;
+  --track: #ECE3DF;
+  --hero-glow: #773922;
+  --hero-from: #422115;
+  --hero-to: #1D0D07;
+  --hero-border: #4D2E23;
+  --hero-ink: #F3EFE2;
+
+  --background: 16 23% 94%;
+  --foreground: 16 59% 12%;
+  --card: 16 38% 98%;
+  --card-foreground: 16 59% 12%;
+  --popover: 16 38% 98%;
+  --popover-foreground: 16 59% 12%;
+  --primary: 16 61% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 16 29% 90%;
+  --secondary-foreground: 16 59% 12%;
+  --muted: 16 29% 90%;
+  --muted-foreground: 16 11% 40%;
+  --accent: 16 29% 90%;
+  --accent-foreground: 16 59% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 16 23% 84%;
+  --input: 16 23% 84%;
+  --ring: 16 61% 17%;
+}
+
+/* نحاسي · ليلي · مستوى 5 */
+[data-direction='d'][data-theme="copper"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #D0C2BD;
+  --muted-ink: #A99993;
+  --hairline: #462A20;
+  --canvas: #1F0F0A;
+  --brand: #D38D73;
+  --brand-ink: #28130B;
+  --accent-tint: #371F16;
+  --accent-hair: #583428;
+  --track: #311D16;
+  --hero-glow: #653220;
+  --hero-from: #351C13;
+  --hero-to: #180B07;
+  --hero-border: #4D2E23;
+  --hero-ink: #F3EFE2;
+
+  --background: 16 52% 8%;
+  --foreground: 44 43% 92%;
+  --card: 16 48% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 16 48% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 16 52% 64%;
+  --primary-foreground: 16 57% 10%;
+  --secondary: 16 40% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 16 40% 14%;
+  --muted-foreground: 16 11% 62%;
+  --accent: 16 40% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 16 38% 8%;
+  --border: 16 36% 20%;
+  --input: 16 36% 20%;
+  --ring: 16 52% 64%;
+}
+
+/* عنّابي · نهاري · مستوى 6 */
+[data-direction='d'][data-theme="crimson"] {
+  --ink: #320C13;
+  --ink-2: #603941;
+  --muted-ink: #725A5F;
+  --hairline: #E5D7D9;
+  --canvas: #F3ECED;
+  --brand: #47101B;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #F3E2E6;
+  --accent-hair: #E0C2C8;
+  --track: #ECDFE2;
+  --hero-glow: #792032;
+  --hero-from: #43141D;
+  --hero-to: #1D060B;
+  --hero-border: #4F222B;
+  --hero-ink: #F3EFE2;
+
+  --background: 348 24% 94%;
+  --foreground: 348 62% 12%;
+  --card: 348 40% 98%;
+  --card-foreground: 348 62% 12%;
+  --popover: 348 40% 98%;
+  --popover-foreground: 348 62% 12%;
+  --primary: 348 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 348 30% 90%;
+  --secondary-foreground: 348 62% 12%;
+  --muted: 348 30% 90%;
+  --muted-foreground: 348 12% 40%;
+  --accent: 348 30% 90%;
+  --accent-foreground: 348 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 348 24% 84%;
+  --input: 348 24% 84%;
+  --ring: 348 64% 17%;
+}
+
+/* عنّابي · ليلي · مستوى 6 */
+[data-direction='d'][data-theme="crimson"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #D1BDC1;
+  --muted-ink: #AA9297;
+  --hairline: #471F27;
+  --canvas: #20090E;
+  --brand: #D8798C;
+  --brand-ink: #290A10;
+  --accent-tint: #37151C;
+  --accent-hair: #592630;
+  --track: #32151B;
+  --hero-glow: #671E2C;
+  --hero-from: #361219;
+  --hero-to: #18060A;
+  --hero-border: #4F222B;
+  --hero-ink: #F3EFE2;
+
+  --background: 348 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 348 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 348 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 348 55% 66%;
+  --primary-foreground: 348 60% 10%;
+  --secondary: 348 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 348 42% 14%;
+  --muted-foreground: 348 12% 62%;
+  --accent: 348 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 348 40% 8%;
+  --border: 348 38% 20%;
+  --input: 348 38% 20%;
+  --ring: 348 55% 66%;
+}
+
+/* ليلي · نهاري · مستوى 6 */
+[data-direction='d'][data-theme="indigo"] {
+  --ink: #130C32;
+  --ink-2: #413960;
+  --muted-ink: #635E78;
+  --hairline: #D9D7E5;
+  --canvas: #EDECF3;
+  --brand: #1B1047;
+  --brand-ink: #FAF6EA;
+  --accent-tint: #E6E2F3;
+  --accent-hair: #C8C2E0;
+  --track: #E2DFEC;
+  --hero-glow: #322079;
+  --hero-from: #1D1443;
+  --hero-to: #0B061D;
+  --hero-border: #2B224F;
+  --hero-ink: #F3EFE2;
+
+  --background: 252 24% 94%;
+  --foreground: 252 62% 12%;
+  --card: 252 40% 98%;
+  --card-foreground: 252 62% 12%;
+  --popover: 252 40% 98%;
+  --popover-foreground: 252 62% 12%;
+  --primary: 252 64% 17%;
+  --primary-foreground: 44 62% 95%;
+  --secondary: 252 30% 90%;
+  --secondary-foreground: 252 62% 12%;
+  --muted: 252 30% 90%;
+  --muted-foreground: 252 12% 42%;
+  --accent: 252 30% 90%;
+  --accent-foreground: 252 62% 12%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 252 24% 84%;
+  --input: 252 24% 84%;
+  --ring: 252 64% 17%;
+}
+
+/* ليلي · ليلي · مستوى 6 */
+[data-direction='d'][data-theme="indigo"].dark {
+  --ink: #F3EFE2;
+  --ink-2: #C1BDD1;
+  --muted-ink: #9792AA;
+  --hairline: #271F47;
+  --canvas: #0E0920;
+  --brand: #9988DD;
+  --brand-ink: #100A29;
+  --accent-tint: #1C1537;
+  --accent-hair: #302659;
+  --track: #1B1532;
+  --hero-glow: #2C1E67;
+  --hero-from: #191236;
+  --hero-to: #0A0618;
+  --hero-border: #2B224F;
+  --hero-ink: #F3EFE2;
+
+  --background: 252 55% 8%;
+  --foreground: 44 43% 92%;
+  --card: 252 50% 12%;
+  --card-foreground: 44 43% 92%;
+  --popover: 252 50% 12%;
+  --popover-foreground: 44 43% 92%;
+  --primary: 252 55% 70%;
+  --primary-foreground: 252 60% 10%;
+  --secondary: 252 42% 14%;
+  --secondary-foreground: 44 43% 92%;
+  --muted: 252 42% 14%;
+  --muted-foreground: 252 12% 62%;
+  --accent: 252 42% 14%;
+  --accent-foreground: 44 43% 92%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 252 40% 8%;
+  --border: 252 38% 20%;
+  --input: 252 38% 20%;
+  --ring: 252 55% 70%;
+}
+
