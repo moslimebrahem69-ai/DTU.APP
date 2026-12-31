@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 import * as pdfjs from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { ArrowRight, Download, Loader2, AlertCircle, FileText } from 'lucide-react';
-import { materialBytes, isSaved } from '../../lib/materialCache';
-import { isPdf } from '../../lib/platform';
+import { announceSavedChange, isSaved, materialBytes, rememberMaterial } from '../../lib/materialCache';
+import { isCacheable, isPdf } from '../../lib/platform';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -61,6 +61,16 @@ export function MaterialViewer({
         return;
       }
       setFromCache(cached || got.fromCache);
+
+      /* الملف اللي اتفتح مرة بيفتح من غير نت بعد كده: بنحفظ بايتاته في كاش
+         التطبيق أول ما تيجي من الشبكة، مش بس لما الطالب يدوس «احفظ». */
+      if (!cached && !got.fromCache && isCacheable(url)) {
+        const remembered = await rememberMaterial(url, got.blob);
+        if (remembered) {
+          setFromCache(true);
+          announceSavedChange();
+        }
+      }
 
       /* الامتداد مش دايماً موجود (درايف بيرجّع octet-stream)، فبنبص على
          أول بايتات الملف: أي PDF بيبدأ بـ%PDF. */
@@ -156,7 +166,13 @@ export function MaterialViewer({
         <div className="min-w-0 flex-1">
           <p className="truncate text-body-sm font-semibold text-ink">{title}</p>
           <p className="text-micro text-muted-ink">
-            {status === 'loading' ? 'بنجهّز الملف…' : fromCache ? 'محفوظ على الجهاز — بيفتح من غير نت' : 'من الإنترنت'}
+            {status === 'loading'
+              ? 'بنجهّز الملف…'
+              : status === 'error'
+                ? 'مش محفوظ على الجهاز'
+                : fromCache
+                  ? 'محفوظ على الجهاز — بيفتح من غير نت'
+                  : 'من الإنترنت'}
             {pages > 0 ? ` · ${new Intl.NumberFormat('ar-EG').format(pages)} صفحة` : ''}
           </p>
         </div>

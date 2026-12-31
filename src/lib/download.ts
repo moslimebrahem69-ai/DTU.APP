@@ -1,4 +1,4 @@
-import { materialBytes } from './materialCache';
+import { materialBytes, rememberMaterial } from './materialCache';
 import { canSaveToDevice, fileNameFromUrl, isAndroidWebView, nativeBridge } from './platform';
 
 export type DownloadOutcome = 'saved' | 'needs-update' | 'failed';
@@ -13,6 +13,10 @@ export async function downloadMaterial(
 ): Promise<DownloadOutcome> {
   const got = await materialBytes(url);
   if (!got) return 'failed';
+
+  /* اللي الطالب نزّله بيبقى على جهازه برضه: بنحفظ بايتاته في كاش التطبيق
+     عشان الملف يفتح من جوّه التطبيق من غير نت، مش بس من فولدر التنزيلات. */
+  if (!got.fromCache) await rememberMaterial(url, got.blob);
 
   const base = (explicitName || title || '').trim();
   const name = base

@@ -83,6 +83,33 @@ export async function saveMaterial(
   return blob.size;
 }
 
+/* أكتر حجم بنحفظه تلقائي لما الطالب يفتح ملف: الملفات الكبيرة جدًا
+   بتتفتح من الشبكة كل مرة بدل ما ناكل مساحة الجهاز من غير ما يطلب. */
+const AUTO_SAVE_LIMIT = 30 * 1024 * 1024;
+
+/** بنحفظ بايتات ملف اتفتح للتو (مش الطالب اللي طلب) عشان يفتح تاني من غير
+ *  نت. لو مقدرناش، بنرجّع false والملف بيفتح عادي من الشبكة. */
+export async function rememberMaterial(url: string, blob: Blob): Promise<boolean> {
+  if (!cacheSupported() || !url || !blob || blob.size === 0) return false;
+  if (blob.size > AUTO_SAVE_LIMIT) return false;
+  try {
+    const cache = await openCache();
+    if (await cache.match(url)) return true;
+    await cache.put(
+      url,
+      new Response(blob, {
+        headers: {
+          'Content-Type': blob.type || 'application/pdf',
+          'X-Saved-At': String(Date.now()),
+        },
+      }),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function removeMaterial(url: string): Promise<void> {
   if (!cacheSupported()) return;
   const cache = await openCache();

@@ -202,10 +202,11 @@ export function DynamicMaterials({
     }
   }, [academicYear, department, semester, courseName]);
 
-  /* حالة الحفظ لكل ملف: بنقراها مرة بعد ما القائمة توصل */
+  /* حالة الحفظ لكل ملف: بنقراها بعد ما القائمة توصل، وبعد أي حفظ —
+     بما فيهم الحفظ التلقائي لما الطالب يفتح ملف لأول مرة. */
   useEffect(() => {
     let alive = true;
-    (async () => {
+    const read = async () => {
       const entries = await Promise.all(
         materials
           .filter((m) => isCacheable(m.file_url))
@@ -213,9 +214,13 @@ export function DynamicMaterials({
       );
       if (!alive) return;
       setSavedMap(Object.fromEntries(entries));
-    })();
+    };
+    void read();
+    const onChange = () => void read();
+    window.addEventListener("dtu-saved-changed", onChange);
     return () => {
       alive = false;
+      window.removeEventListener("dtu-saved-changed", onChange);
     };
   }, [materials]);
 

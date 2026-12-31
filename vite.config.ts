@@ -20,7 +20,11 @@ export default defineConfig({
         // تاني (اتشال): الملف القديم كان بيتمسح في البيلد فمكانه ماكانش
         // بيوصل للمستخدم، وكان بيدّي إحساس إن فيه worker تاني شغال.
         importScripts: ['/push-sw.js'],
-        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2,json,jpg,jpeg}'],
+        /* pfb و ttf بتاعة خطوط pdf.js القياسية: من غيرها الملف اللي مش
+           مضمّم خطوطه بيطلع فاضي أو بخط غلط وانت أوفلاين. */
+        globPatterns: [
+          '**/*.{js,mjs,css,html,ico,png,svg,webp,woff2,json,jpg,jpeg,pfb,ttf,otf,bcmap}',
+        ],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
         globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
         cleanupOutdatedCaches: true,

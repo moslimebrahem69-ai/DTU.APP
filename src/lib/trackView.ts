@@ -1,6 +1,8 @@
 import { getSupabase } from './supabaseLazy';
 
 export async function trackMaterialView(materialId: string): Promise<void> {
+  /* من غير نت مفيش عدّاد يتحسب، والسكربت ميسيبش خطأ أحمر في الكونسول. */
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
   try {
     const supabase = await getSupabase();
     const storageKey = 'dtu-viewed-materials';
