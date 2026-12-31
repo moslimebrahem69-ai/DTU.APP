@@ -92,6 +92,9 @@ const AUTO_SAVE_LIMIT = 30 * 1024 * 1024;
 export async function rememberMaterial(url: string, blob: Blob): Promise<boolean> {
   if (!cacheSupported() || !url || !blob || blob.size === 0) return false;
   if (blob.size > AUTO_SAVE_LIMIT) return false;
+  /* قبل ما نحفظ: بنطلب من المتصفح ميمسحش الكاش لما مساحة الجهاز تضيق،
+     زي ما بنعمل بالظبط في الحفظ اليدوي. */
+  await askPersistentStorage();
   try {
     const cache = await openCache();
     if (await cache.match(url)) return true;
