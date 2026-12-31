@@ -360,6 +360,30 @@ export function AdminDashboard() {
     return () => subscription.unsubscribe();
   }, []);
 
+  /* عدد الفيدباك اللي لسه ما اتظبطش: بيظهر جنب اسم التبويب كإشعار،
+     وبيتحدّث لما الأدمن يعلّم رسالة كمتظبطة. */
+  const [newFeedback, setNewFeedback] = useState(0);
+
+  const refreshFeedbackCount = useCallback(async () => {
+    const { count, error } = await supabase
+      .from("app_feedback")
+      .select("id", { count: "exact", head: true })
+      .eq("resolved", false);
+    if (error) return;
+    setNewFeedback(count ?? 0);
+  }, []);
+
+  useEffect(() => {
+    if (!session || session.user?.is_anonymous) {
+      setNewFeedback(0);
+      return;
+    }
+    void refreshFeedbackCount();
+    const onChange = () => void refreshFeedbackCount();
+    window.addEventListener("dtu-feedback-changed", onChange);
+    return () => window.removeEventListener("dtu-feedback-changed", onChange);
+  }, [session, activeTab, refreshFeedbackCount]);
+
   const fetchAllData = useCallback(async () => {
     try {
       setFetchingData(true);
@@ -1111,7 +1135,9 @@ export function AdminDashboard() {
   const labelClasses =
     "flex items-center gap-1.5 text-xs font-bold text-muted-foreground mb-1.5 px-1";
 
-  if (!session) {
+  /* الجلسة المجهولة اللي بتتفتح لتقدّم الطالب مش جلسة أدمن: من غير الشرط
+     ده أي زائر يشوف اللوحة، والفيدباك يبان فاضي لأن RLS بيرجّع صفر صفوف. */
+  if (!session || session.user?.is_anonymous) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-background">
         <motion.div
@@ -1460,6 +1486,11 @@ export function AdminDashboard() {
             }`}
           >
             <MessageSquare className="w-4 h-4 shrink-0" /> الفيدباك
+            {newFeedback > 0 && (
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive/15 px-1.5 text-[10px] font-bold text-destructive">
+                {new Intl.NumberFormat("ar-EG").format(newFeedback)}
+              </span>
+            )}
           </button>
 
           <button

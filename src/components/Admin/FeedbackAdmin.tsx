@@ -31,6 +31,14 @@ export function FeedbackAdmin() {
 
   const load = useCallback(async () => {
     setError('');
+    /* RLS بيرجّع صفر صفوف للجلسة المجهولة من غير خطأ، فالقراءة كانت بتقول
+       «مفيش فيدباك» وهو فيه. بنقول الحقيقة بدل ما نسكت. */
+    const { data: auth } = await supabase.auth.getSession();
+    if (!auth.session || auth.session.user?.is_anonymous) {
+      setError('الجلسة دي مش جلسة أدمن. سجّل دخول الأدمن عشان تقرا الفيدباك.');
+      setRows([]);
+      return;
+    }
     const { data, error: err } = await supabase
       .from('app_feedback')
       .select('id,rating,message,name,contact,page,resolved,created_at')
@@ -60,6 +68,8 @@ export function FeedbackAdmin() {
       return;
     }
     setRows((list) => (list ?? []).map((r) => (r.id === row.id ? { ...r, resolved: !r.resolved } : r)));
+    /* اللوحة بتحدّث عدّاد التبويب من غير ما تعمل ريفريش للصفحة. */
+    window.dispatchEvent(new Event('dtu-feedback-changed'));
   }
 
   const count = rows?.length ?? 0;
