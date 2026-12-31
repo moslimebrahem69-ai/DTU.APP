@@ -37,7 +37,10 @@ export function QuizPlayerPage() {
   const navigate = useNavigate();
   const quiz = findQuiz(quizId);
 
-  const [lang, setLang] = useState<Lang>(readLang);
+  const [lang, setLang] = useState<Lang>(() => quiz?.defaultLang ?? readLang());
+  /* بنحفظ الاختيار بس لما الطالب يقلّب بنفسه، عشان كويز عربي ما يغيّرش
+     لغة باقي الكويزات من غير ما يطلب. */
+  const [langTouched, setLangTouched] = useState(false);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [finished, setFinished] = useState(false);
@@ -52,12 +55,13 @@ export function QuizPlayerPage() {
   }, [index, finished]);
 
   useEffect(() => {
+    if (!langTouched) return;
     try {
       localStorage.setItem(LANG_KEY, lang);
     } catch {
       /* وضع خاص: اللغة تفضل في الذاكرة */
     }
-  }, [lang]);
+  }, [lang, langTouched]);
 
   const total = quiz?.questions.length ?? 0;
   const score = useMemo(() => {
@@ -164,7 +168,10 @@ export function QuizPlayerPage() {
   const langButton = (
     <button
       type="button"
-      onClick={() => setLang(ar ? 'en' : 'ar')}
+      onClick={() => {
+        setLangTouched(true);
+        setLang(ar ? 'en' : 'ar');
+      }}
       aria-label={t.langAria}
       className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-micro font-bold cursor-pointer ${
         ar ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'

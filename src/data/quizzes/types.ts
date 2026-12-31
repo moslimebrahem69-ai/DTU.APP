@@ -45,5 +45,8 @@ export type Quiz = {
   courseEn?: string;
   /* درجة كل سؤال، للكويزات اللي أصلها ورقة امتحان بدرجات (الميد ٢٠ درجة) */
   marksPerQuestion?: number;
+  /* اللغة اللي الكويز بيفتح بيها. الكويزات الجديدة بتفتح عربي، والقديمة
+     بتفضل على اختيار الطالب المحفوظ. */
+  defaultLang?: 'ar' | 'en';
   questions: QuizQuestion[];
 };

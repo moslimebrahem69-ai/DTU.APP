@@ -7,8 +7,8 @@ import type { Quiz } from './types';
 
 export const HYDRAULICS_QUIZ: Quiz = {
   id: 'hydraulics-mock-2027',
-  title: 'هيدروليك، كويز مراجعة سريع',
-  titleEn: 'Hydraulics, Quick Review Quiz',
+  title: 'مراجعة سريعة على المنهج — هيدروليك',
+  titleEn: 'Hydraulics, Quick Syllabus Review',
   subtitle: '١٠ أسئلة على المنهج، بدرجة لكل سؤال',
   subtitleEn: 'Ten questions across the syllabus, one mark each',
   course: 'تطبيقات الهيدروليك والنيوماتيك',

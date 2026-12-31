@@ -4,9 +4,13 @@ import { PLC_QUIZ_2 } from './plcQuiz2';
 import { PLC_MIDTERM_2026 } from './plcMidterm2026';
 import { PNEUMATICS_MOCK } from './pneumaticsMock';
 import { HYDRAULICS_QUIZ } from './hydraulicsQuiz';
+import { HYDRAULICS_QUIZ1 } from './hydraulicsQuiz1';
+import { HYDRAULICS_MIDTERM_MCQ } from './hydraulicsMidtermMcq';
 
-/* الأحدث فوق: ورقة الميد الأول، وبعدها الكويزات */
+/* الأحدث فوق: كويز ١ وأسئلة الميد الاختياري، وبعدهم الكويزات */
 export const QUIZZES: Quiz[] = [
+  HYDRAULICS_QUIZ1,
+  HYDRAULICS_MIDTERM_MCQ,
   HYDRAULICS_QUIZ,
   PNEUMATICS_MOCK,
   PLC_MIDTERM_2026,
