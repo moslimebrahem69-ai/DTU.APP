@@ -38,7 +38,6 @@ export const FEE_STATES: Record<string, FeeState> = {
   'seed-creativa-cyber-security-2027': 'paid', // تدريب مدفوع، الرسوم مش معلنة
 
   /* ── الرسوم مش معلنة ── */
-  'seed-hitachi-energy-intern': 'unknown', // غير مذكورة في الإعلان
   'seed-hitachi-energy-intern-2027': 'unknown', // مش مذكورة في الإعلان
   'seed-ge-vernova-substation': 'unknown', // غير مذكورة في الإعلان
   'seed-siemens-energy-graduates': 'unknown', // غير مذكورة في الإعلان
