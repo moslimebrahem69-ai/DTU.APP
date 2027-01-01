@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FolderOpen, AlertCircle, Download, Check } from 'lucide-react';
 import { FileRow } from '../Materials/FileRow';
 import { MaterialViewer } from '../Materials/MaterialViewer';
@@ -170,8 +170,16 @@ export function DriveFolderFiles({
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  /* `onFiles` بيتبني جديد مع كل رسم عند الأب، فلو حطيناه في الاعتماديات
+     النداء بيحصل كل رسم → الأب يعمل setState → رسم جديد → نداء تاني.
+     ده كان بيخلّي صفحة المادة تقفل على الموبايل. بنقراه من مرجع، والاعتماد
+     بيبقى على البيانات نفسها. */
+  const onFilesRef = useRef(onFiles);
+  onFilesRef.current = onFiles;
+
   useEffect(() => {
-    if (!onFiles || !data) return;
+    const cb = onFilesRef.current;
+    if (!cb || !data) return;
     const all: BatchFile[] = [];
     for (const entry of data.entries) {
       if (hidden(entry.name)) continue;
@@ -180,8 +188,8 @@ export function DriveFolderFiles({
         if (child.kind === 'file' && !hidden(child.name)) all.push({ id: child.id, name: child.name });
       }
     }
-    onFiles(all);
-  }, [data, onFiles]);
+    cb(all);
+  }, [data]);
 
   const setBulkPhase = (id: string, patch: Partial<Bulk>) =>
     setBulk((prev) => ({ ...prev, [id]: { ...(prev[id] || { phase: 'idle', done: 0, total: 0, failed: [] }), ...patch } }));

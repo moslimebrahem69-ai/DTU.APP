@@ -255,8 +255,11 @@ export function CollegeSubjectPage() {
   }, []);
   const registerFiles = useCallback((courseKey: string, files: BatchFile[]) => {
     const prev = filesRef.current[courseKey] || [];
-    const same = prev.length === files.length && prev.every((f, i) => f.id === files[i].id);
-    if (same) return;
+    /* المقارنة بالمجموعة مش بالترتيب: نفس الملفات بترتيب مختلف مش تغيير،
+       وكانت بتعمل setState كل نداء فتدخل في حلقة رسم. */
+    const before = prev.map((f) => f.id).sort().join('|');
+    const after = files.map((f) => f.id).sort().join('|');
+    if (before === after) return;
     filesRef.current = { ...filesRef.current, [courseKey]: files };
     setFilesVersion((v) => v + 1);
   }, []);
