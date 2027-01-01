@@ -352,6 +352,9 @@ function stripNagging(text) {
     if (NAG_PATTERNS.some((re) => re.test(last))) { lines.pop(); continue; }
     /* سطر إيموجي بس */
     if (/^[\p{Extended_Pictographic}\s\uFE0F\u200D]+$/u.test(last)) { lines.pop(); continue; }
+    /* إيموجي ملزوق في آخر آخر سطر بعد إجابة معلومات */
+    const trimmed = last.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]+\s*$/u, '').trim();
+    if (trimmed !== last && trimmed.length > 0) { lines[lines.length - 1] = trimmed; break; }
     break;
   }
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
