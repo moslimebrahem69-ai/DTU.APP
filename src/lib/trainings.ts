@@ -1,5 +1,6 @@
 import { getSupabase } from './supabaseLazy';
 import { clockLabel, isMidnight } from './clock';
+import { FEE_STATES, type FeeState } from '../data/feeStates';
 
 /* ── التدريبات والإيفنتس: النوع والقراءة والتواريخ ─────────────────────────
    الجدول في Supabase اسمه trainings. لحد ما الأدمن ينفّذ سكربت SQL
@@ -37,6 +38,8 @@ export interface Training {
   free?: boolean | null;
   /** اللي الطالب يجهزه قبل ما يفتح استمارة التقديم */
   prep?: string | null;
+  /** حالة الرسوم: مكتوبة لكل إعلان في data/feeStates.ts، مش مستنتجة من نص */
+  feeState?: FeeState | null;
   /** سطر قصير إلزامي على الكارت نفسه (زي «الفرقة النهائية بس») قبل ما حد يفتح */
   notice?: string | null;
   /** بديل السطر الافتراضي لو مفيش ميعاد */
@@ -277,4 +280,9 @@ export function downloadIcs(t: Training): void {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** حالة الرسوم لإعلان: الحقل الصريح، وبعده الجدول المكتوب بالإيد، وإلا «مش معلنة». */
+export function feeStateOf(t: Training): FeeState {
+  return t.feeState ?? FEE_STATES[t.id] ?? 'unknown';
 }

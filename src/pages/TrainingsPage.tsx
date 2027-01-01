@@ -22,6 +22,7 @@ import {
   timeRangeLabel,
   whenLabel,
   downloadIcs,
+  feeStateOf,
   type Training,
   type TrainingKind,
 } from '../lib/trainings';
@@ -54,30 +55,11 @@ type ModeFilter = 'all' | 'online' | 'onsite';
 
 const matches = (haystack: string, words: string[]) => words.some((w) => haystack.includes(w));
 
-/* تلات حالات للرسوم، مش اتنين:
-   مجاني   = الإعلان قال مجاني صريح.
-   مدفوع   = الإعلان قال فيه رسوم (حتى لو المبلغ نفسه مش مكتوب).
-   مش معلقة = الإعلان ساكت عن الرسوم خالص. دي مش مدفوع، ومش مجاني:
-              الطالب اللي بيفلتر «مجاني» مايشوفهاش، واللي بيفلتر «مدفوع»
-              مايشوفهاش برضه، وبتتعرض لوحدها بشارة «الرسوم مش معلقة». */
-type FeeState = 'free' | 'paid' | 'unknown';
-
-const NOT_ANNOUNCED = /مش معلن|غير معلن|لم يعلن|مش معلقة|غير محددة|غير معروف|مش معروف/;
-const SAYS_PAID = /مدفوع|مدفوعة|رسوم|جنيه|ج\.م|EGP|\d/;
-
-function feeState(t: Training): FeeState {
-  if (t.free === true) return 'free';
-  const text = (t.fee ?? '').trim();
-  if (!text) return t.free === false ? 'paid' : 'unknown';
-  /* «مدفوعة وغير معلنة»: بتقول مدفوع، فبتتحسب مدفوع. */
-  if (SAYS_PAID.test(text) && !NOT_ANNOUNCED.test(text)) return 'paid';
-  if (NOT_ANNOUNCED.test(text)) return SAYS_PAID.test(text) ? 'paid' : 'unknown';
-  return 'paid';
-}
-
-const isFree = (t: Training) => feeState(t) === 'free';
-const isPaid = (t: Training) => feeState(t) === 'paid';
-const isUnknownFee = (t: Training) => feeState(t) === 'unknown';
+/* تلات حالات للرسوم، والقراءة من الحالة المكتوبة لكل إعلان (feeStateOf)،
+   مش من تحليل نص الرسوم: أي استنتاج من الكلام بيغلط مع أول صياغة جديدة. */
+const isFree = (t: Training) => feeStateOf(t) === 'free';
+const isPaid = (t: Training) => feeStateOf(t) === 'paid';
+const isUnknownFee = (t: Training) => feeStateOf(t) === 'unknown';
 
 function audienceOf(t: Training): { students: boolean; graduates: boolean } {
   const text = `${t.eligibility ?? ''} ${t.description ?? ''} ${t.title}`;
