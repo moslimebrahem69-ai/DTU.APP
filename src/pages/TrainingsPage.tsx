@@ -45,16 +45,36 @@ const KINDS_BY_SEGMENT: Record<Exclude<Segment, 'creativa'>, TrainingKind[]> = {
   events: ['event', 'competition'],
 };
 
-type FeeFilter = 'all' | 'free' | 'paid';
+type FeeFilter = 'all' | 'free' | 'paid' | 'unknown';
 type WhoFilter = 'all' | 'students' | 'graduates';
 type ModeFilter = 'all' | 'online' | 'onsite';
 
 const matches = (haystack: string, words: string[]) => words.some((w) => haystack.includes(w));
 
-/** مجاني بس لما البيانات تقول كده صريح. مفيش «مجاني» من غير تأكيد. */
-const isFree = (t: Training) => t.free === true;
-/** مدفوع: رسوم مكتوبة أو علامة إنه مش مجاني. */
-const isPaid = (t: Training) => !isFree(t) && Boolean(t.fee || t.free === false);
+/* تلات حالات للرسوم، مش اتنين:
+   مجاني   = الإعلان قال مجاني صريح.
+   مدفوع   = الإعلان قال فيه رسوم (حتى لو المبلغ نفسه مش مكتوب).
+   مش معلقة = الإعلان ساكت عن الرسوم خالص. دي مش مدفوع، ومش مجاني:
+              الطالب اللي بيفلتر «مجاني» مايشوفهاش، واللي بيفلتر «مدفوع»
+              مايشوفهاش برضه، وبتتعرض لوحدها بشارة «الرسوم مش معلقة». */
+type FeeState = 'free' | 'paid' | 'unknown';
+
+const NOT_ANNOUNCED = /مش معلن|غير معلن|لم يعلن|مش معلقة|غير محددة|غير معروف|مش معروف/;
+const SAYS_PAID = /مدفوع|مدفوعة|رسوم|جنيه|ج\.م|EGP|\d/;
+
+function feeState(t: Training): FeeState {
+  if (t.free === true) return 'free';
+  const text = (t.fee ?? '').trim();
+  if (!text) return t.free === false ? 'paid' : 'unknown';
+  /* «مدفوعة وغير معلنة»: بتقول مدفوع، فبتتحسب مدفوع. */
+  if (SAYS_PAID.test(text) && !NOT_ANNOUNCED.test(text)) return 'paid';
+  if (NOT_ANNOUNCED.test(text)) return SAYS_PAID.test(text) ? 'paid' : 'unknown';
+  return 'paid';
+}
+
+const isFree = (t: Training) => feeState(t) === 'free';
+const isPaid = (t: Training) => feeState(t) === 'paid';
+const isUnknownFee = (t: Training) => feeState(t) === 'unknown';
 
 function audienceOf(t: Training): { students: boolean; graduates: boolean } {
   const text = `${t.eligibility ?? ''} ${t.description ?? ''} ${t.title}`;
@@ -100,6 +120,9 @@ function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; mute
             <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-amber-700 dark:text-amber-400">
               مدفوع
             </span>
+          )}
+          {isUnknownFee(item) && (
+            <span className="rounded-md bg-canvas px-1.5 py-0.5 text-muted-ink">الرسوم مش معلقة</span>
           )}
           {deadline && <span className="text-amber-700 dark:text-amber-400">{deadline}</span>}
           {/* بلا موعد تقديم: الشيب بيقول إنه ميعاد البداية، مش آخر موعد،
@@ -154,6 +177,11 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
               {isPaid(item) && (
                 <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-400">
                   مدفوع
+                </span>
+              )}
+              {isUnknownFee(item) && (
+                <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-semibold text-muted-ink">
+                  الرسوم مش معلقة
                 </span>
               )}
               {deadline && (
@@ -323,17 +351,19 @@ export function TrainingsPage() {
   const facets = useMemo(() => {
     const free = inSegment.filter(isFree).length;
     const paid = inSegment.filter(isPaid).length;
+    const unknown = inSegment.filter(isUnknownFee).length;
     const students = inSegment.filter((t) => audienceOf(t).students).length;
     const graduates = inSegment.filter((t) => audienceOf(t).graduates).length;
     const online = inSegment.filter((t) => modeOf(t) === 'online').length;
     const onsite = inSegment.filter((t) => modeOf(t) === 'onsite').length;
-    return { free, paid, students, graduates, online, onsite };
+    return { free, paid, unknown, students, graduates, online, onsite };
   }, [inSegment]);
 
   const visible = useMemo(() => {
     return inSegment.filter((t) => {
       if (fee === 'free' && !isFree(t)) return false;
       if (fee === 'paid' && !isPaid(t)) return false;
+      if (fee === 'unknown' && !isUnknownFee(t)) return false;
       if (who !== 'all') {
         const a = audienceOf(t);
         if (who === 'students' && !a.students) return false;
@@ -410,6 +440,14 @@ export function TrainingsPage() {
             {facets.paid > 0 && (
               <Chip active={fee === 'paid'} onClick={() => setFee(fee === 'paid' ? 'all' : 'paid')}>
                 مدفوع {arDigits(facets.paid)}
+              </Chip>
+            )}
+            {facets.unknown > 0 && (
+              <Chip
+                active={fee === 'unknown'}
+                onClick={() => setFee(fee === 'unknown' ? 'all' : 'unknown')}
+              >
+                الرسوم مش معلقة {arDigits(facets.unknown)}
               </Chip>
             )}
             {facets.students > 0 && (
