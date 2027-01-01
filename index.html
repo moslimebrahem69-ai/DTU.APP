@@ -40,6 +40,8 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plex/plex-arabic-400.woff2" crossorigin="anonymous" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plex/plex-arabic-600.woff2" crossorigin="anonymous" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <!-- شعار السبلاش نفسه محمّل قبل الرسم: بيطلع مع أول فريم مش بعد ثانية. -->
+    <link rel="preload" as="image" href="/icons/icon-splash.png" />
 
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
@@ -106,34 +108,25 @@
       .splash-mark {
         width: 132px;
         height: 132px;
+        border-radius: 50%;
+        overflow: hidden;
         display: block;
-        color: var(--ink, #0A1730);
+        background: var(--canvas, #F5F2EA);
+        /* الشعار قرص غامق فيه أزرق كتير: على الأرضية الغامقة محتاج حد يفصله
+           عنها، فحلقة رفيعة وهالة خفيفة حواليه. */
+        box-shadow: 0 0 0 1px var(--accent-hair, #DDD1AE), 0 18px 36px -20px rgba(10, 23, 48, 0.45);
+        animation: splash-mark-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .splash-mark svg {
-        width: 132px;
-        height: 132px;
+      html.dark .splash-mark,
+      html[data-theme$="dark"] .splash-mark,
+      html[data-theme="dark"] .splash-mark {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 46px -8px rgba(96, 140, 255, 0.38);
+      }
+      .splash-mark img {
+        width: 100%;
+        height: 100%;
         display: block;
-        overflow: visible;
-      }
-      /* الحلقة بترسم نفسها من فوق لتحت، والنقطة الذهبية تطلع في آخرها،
-         والقرص بيكبر في نصها. ده دخول الماركة. */
-      .splash-ring {
-        stroke-dasharray: 264;
-        stroke-dashoffset: 264;
-        transform-box: view-box;
-        transform-origin: 50% 50%;
-        transform: rotate(-90deg);
-        animation: splash-ring-draw 560ms cubic-bezier(0.33, 0, 0.2, 1) 40ms forwards;
-      }
-      .splash-dot {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: splash-dot-in 300ms 400ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
-      }
-      .splash-core {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: splash-core-in 420ms 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        object-fit: cover;
       }
       .splash-name {
         margin-top: 20px;
@@ -161,15 +154,8 @@
         background: var(--dir-gold, #C6A03C);
         animation: splash-rule-in 360ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      @keyframes splash-ring-draw {
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes splash-core-in {
-        from { opacity: 0; transform: scale(0.7); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes splash-dot-in {
-        from { opacity: 0; transform: scale(0.2); }
+      @keyframes splash-mark-in {
+        from { opacity: 0; transform: scale(0.88); }
         to { opacity: 1; transform: scale(1); }
       }
       @keyframes splash-rise {
@@ -181,9 +167,8 @@
         to { opacity: 1; transform: scaleX(1); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .splash-ring, .splash-core, .splash-dot, .splash-name, .splash-tag, .splash-rule {
+        .splash-mark, .splash-name, .splash-tag, .splash-rule {
           animation: none;
-          stroke-dashoffset: 0;
         }
       }
     </style>
@@ -192,12 +177,8 @@
     <!-- شاشة الفتح -->
     <div id="app-splash-screen" role="status" aria-live="polite" aria-label="DTU">
       <div class="splash-lockup">
-        <div class="splash-mark" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle class="splash-ring" cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2.4" opacity="0.55" />
-            <circle class="splash-dot" cx="79.7" cy="20.3" r="6.4" fill="var(--dir-gold, #C6A03C)" />
-            <circle class="splash-core" cx="50" cy="50" r="15.5" fill="currentColor" />
-          </svg>
+        <div class="splash-mark">
+          <img src="/icons/icon-splash.png" alt="DTU" width="132" height="132" />
         </div>
         <div class="splash-name" dir="ltr">DTU</div>
         <div class="splash-tag">منصتك الهندسية المتكاملة</div>
