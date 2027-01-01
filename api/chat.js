@@ -366,7 +366,7 @@ function plainMath(text) {
 
 const FAILURE_TEXT = {
   bad_key: 'المساعد مش متظبط دلوقتي. جرب تاني بعد شوية.',
-  rate_limited: 'الأسئلة كتير دلوقتي والخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
+  rate_limited: 'محتاج لحظة واحدة بس. الأسئلة كتير دلوقتي، ابعت السؤال تاني بعد ثانيتين وهرد عليك على طول.',
   blocked: 'مش قادر أرد على السؤال ده. جرّب تعيد صياغته.',
   upstream: 'مش قادر أوصل للمساعد دلوقتي. جرب تاني بعد شوية.',
   no_key: 'المساعد لسه مش متظبط. جرب تاني بعد شوية.',
@@ -598,6 +598,23 @@ export default async function handler(req, res) {
       else if (geminiResult.error) geminiResult = retry;
     }
     if (!geminiResult.error || !result) result = geminiResult;
+  }
+
+  /* لو المزود قال «أسئلة كتير»، بنستنى شوية ونجرب تاني مرتين قبل ما نستسلم:
+     طالب قدام الامتحان مش المفروض يشوف حيطة بسبب حد استخدام لحظي. */
+  if (result.error === 'rate_limited') {
+    for (const waitMs of [1200, 2600]) {
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+      const again = groqKey ? await callGroq({ apiKey: groqKey, instruction, history, message }) : null;
+      if (again && !again.error) { result = again; break; }
+      if ((!again || again.error) && geminiKey) {
+        const models = (process.env.GEMINI_MODEL || '').trim()
+          ? [process.env.GEMINI_MODEL.trim(), ...GEMINI_MODELS]
+          : GEMINI_MODELS;
+        const g = await callGemini({ apiKey: geminiKey, models, instruction, history, message });
+        if (!g.error) { result = g; break; }
+      }
+    }
   }
 
   if (result.error) {
