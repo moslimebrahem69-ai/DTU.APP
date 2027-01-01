@@ -16,12 +16,20 @@ import { findQuiz } from '../../data/quizzes';
 import { QuizVisualFigure } from '../../components/Quiz/QuizVisual';
 import { MathExpr } from '../../components/Quiz/MathExpr';
 import { getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
+import {
+  announcePaperClosed,
+  clearPaperDraft,
+  readPaperDraft,
+  writePaperDraft,
+} from '../../lib/paperDraft';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 /* لغة الكويز: الإنجليزي هو الأساس (الورقة إنجليزي)، والعربي طبقة اختيارية
    بتظهر لما الطالب يدوس «ترجمة». الاختيار بيفضل محفوظ على الجهاز. */
 const LANG_KEY = 'dtu-quiz-lang-v1';
+
+type QuizDraft = { index: number; answers: Record<number, number> };
 type Lang = 'en' | 'ar';
 
 function readLang(): Lang {
@@ -41,8 +49,18 @@ export function QuizPlayerPage() {
   /* بنحفظ الاختيار بس لما الطالب يقلّب بنفسه، عشان كويز عربي ما يغيّرش
      لغة باقي الكويزات من غير ما يطلب. */
   const [langTouched, setLangTouched] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  /* كل إجابة بتتكتب على الجهاز فورًا، والورقة المفتوحة محمية من الريلود. */
+  useEffect(() => {
+    if (!draftKey || finished) return;
+    writePaperDraft(draftKey, { index, answers });
+  }, [draftKey, index, answers, finished]);
+
+  useEffect(() => () => announcePaperClosed(), []);
+  /* مسودة الورقة: نفس السؤال ونفس الإجابات بعد أي reload. */
+  const draftKey = quiz ? `quiz:${quiz.id}` : '';
+  const draft = useMemo(() => readPaperDraft<QuizDraft>(draftKey), [draftKey]);
+  const [index, setIndex] = useState(draft?.index ?? 0);
+  const [answers, setAnswers] = useState<Record<number, number>>(draft?.answers ?? {});
   const [finished, setFinished] = useState(false);
   const [best, setBest] = useState<BestScore | null>(() => (quiz ? getBest(quiz.id) : null));
   const savedRef = useRef(false);
@@ -141,11 +159,13 @@ export function QuizPlayerPage() {
       savedRef.current = true;
       setBest(saveAttempt(quiz.id, score, total));
     }
+    clearPaperDraft(draftKey);
     setFinished(true);
   };
 
   const restart = () => {
     savedRef.current = false;
+    clearPaperDraft(draftKey);
     setAnswers({});
     setIndex(0);
     setFinished(false);
@@ -280,7 +300,7 @@ export function QuizPlayerPage() {
 
   /* ── شاشة السؤال ──────────────────────────────────────────────────────── */
   return (
-    <div className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
+    <div data-exam-player className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
       <div className="mb-2 flex items-center gap-2">
         <button
           type="button"

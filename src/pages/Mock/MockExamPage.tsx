@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -17,8 +17,24 @@ import {
 import { findMock } from '../../data/mocks';
 import { MeterOutCircuit } from '../../components/Mock/CircuitFigure';
 import { getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
+import {
+  announcePaperClosed,
+  clearPaperDraft,
+  readPaperDraft,
+  writePaperDraft,
+} from '../../lib/paperDraft';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+type MockDraft = {
+  stage: 'mcq' | 'written';
+  mi: number;
+  picks: Record<number, number>;
+  pi: number;
+  texts: Record<string, string>;
+  revealed: Record<string, boolean>;
+  selfMarks: Record<string, number>;
+};
 
 const LANG_KEY = 'dtu-quiz-lang-v1';
 type Lang = 'en' | 'ar';
@@ -47,15 +63,29 @@ export function MockExamPage() {
   const mock = findMock(mockId);
 
   const [lang, setLang] = useState<Lang>(readLang);
-  const [stage, setStage] = useState<'mcq' | 'written' | 'done'>('mcq');
-  const [mi, setMi] = useState(0);
-  const [picks, setPicks] = useState<Record<number, number>>({});
-  const [pi, setPi] = useState(0);
-  const [texts, setTexts] = useState<Record<string, string>>({});
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const [selfMarks, setSelfMarks] = useState<Record<string, number>>({});
+
+  /* مسودة الورقة: نفس السؤال ونفس الإجابات بعد أي reload. */
+  const draftKey = mock ? `mock:${mock.id}` : '';
+  const draft = useMemo(() => readPaperDraft<MockDraft>(draftKey), [draftKey]);
+  const [stage, setStage] = useState<'mcq' | 'written' | 'done'>(
+    draft?.stage === 'written' ? 'written' : 'mcq',
+  );
+  const [mi, setMi] = useState(draft?.mi ?? 0);
+  const [picks, setPicks] = useState<Record<number, number>>(draft?.picks ?? {});
+  const [pi, setPi] = useState(draft?.pi ?? 0);
+  const [texts, setTexts] = useState<Record<string, string>>(draft?.texts ?? {});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>(draft?.revealed ?? {});
+  const [selfMarks, setSelfMarks] = useState<Record<string, number>>(draft?.selfMarks ?? {});
   const [best, setBest] = useState<BestScore | null>(() => (mock ? getBest(mock.id) : null));
   const savedRef = useRef(false);
+
+  /* كل إجابة بتتكتب على الجهاز فورًا: reload في نص الورقة بيرجع لنفس المكان. */
+  useEffect(() => {
+    if (!draftKey || stage === 'done') return;
+    writePaperDraft(draftKey, { stage, mi, picks, pi, texts, revealed, selfMarks });
+  }, [draftKey, stage, mi, picks, pi, texts, revealed, selfMarks]);
+
+  useEffect(() => () => announcePaperClosed(), []);
 
   const ar = lang === 'ar';
   const n = (v: number) => (ar ? v.toLocaleString('ar-EG') : String(v));
@@ -187,12 +217,14 @@ export function MockExamPage() {
       savedRef.current = true;
       setBest(saveAttempt(mock.id, mcqScore + writtenScore, mock.marks));
     }
+    clearPaperDraft(draftKey);
     setStage('done');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const restart = () => {
     savedRef.current = false;
+    clearPaperDraft(draftKey);
     setPicks({});
     setTexts({});
     setRevealed({});
@@ -330,7 +362,7 @@ export function MockExamPage() {
     const progress = Math.round(((mi + (answered ? 1 : 0)) / total) * 100);
 
     return (
-      <div className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
+      <div data-exam-player className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
         <div className="mb-2 flex items-center gap-2">
           <button
             type="button"
@@ -495,7 +527,7 @@ export function MockExamPage() {
   const lastPart = pi === parts.length - 1;
 
   return (
-    <div className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
+    <div data-exam-player className="mx-auto w-full max-w-[620px] pb-36 md:pb-10" dir="rtl">
       <div className="mb-2 flex items-center gap-2">
         <button
           type="button"

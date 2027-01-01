@@ -36,15 +36,58 @@ root.render(
 /* صفحة مفتوحة والـworker الجديد خد التحكم؟ reload مرة واحدة عشان النسخة
    الجديدة تظهر من غير ما الطالب يعمل أي حاجة. مش بنعملها في أول زيارة
    (مفيش worker قديم أصلاً) ولا وسط امتحان مفتوح. */
+const PENDING_UPDATE_KEY = 'dtu-update-pending';
+const paperOpen = () => Boolean(document.querySelector('[data-exam-player]'));
+
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   let reloading = false;
+
+  /* نسخة جديدة خدت التحكم. لو فيه ورقة امتحان مفتوحة، مفيش reload دلوقتي:
+     بنسجّل إن فيه تحديث مستني، وبيتطبق أول ما الورقة تتقفل. */
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || reloading) return;
-    if (document.querySelector('[data-exam-player]')) return;
+    if (paperOpen()) {
+      try {
+        sessionStorage.setItem(PENDING_UPDATE_KEY, '1');
+      } catch {
+        /* التخزين مقفول: التحديث هيتطبق في أول فتحة جديدة */
+      }
+      return;
+    }
     reloading = true;
     window.location.reload();
   });
+
+  /* الورقة اتقفلت: التحديث المستني بيتطبق هنا، مش في نص الامتحان. */
+  window.addEventListener('dtu-exam-closed', () => {
+    let pending = false;
+    try {
+      pending = sessionStorage.getItem(PENDING_UPDATE_KEY) === '1';
+    } catch {
+      pending = false;
+    }
+    if (!pending || reloading) return;
+    window.setTimeout(() => {
+      if (paperOpen() || reloading) return;
+      try {
+        sessionStorage.removeItem(PENDING_UPDATE_KEY);
+      } catch {
+        /* مش مشكلة */
+      }
+      reloading = true;
+      window.location.reload();
+    }, 500);
+  });
+
+  /* صفحة مش ورقة امتحان: أي علامة تحديث قديمة اتطبقت خلاص، مالهاش لازمة. */
+  if (!paperOpen()) {
+    try {
+      sessionStorage.removeItem(PENDING_UPDATE_KEY);
+    } catch {
+      /* مش مشكلة */
+    }
+  }
 }
 
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
@@ -56,7 +99,15 @@ if ('serviceWorker' in navigator) {
       // لحد ما حد يعمل هارد ريفريش. بنستنى لحظة آمنة، ومش بنقطع امتحان مفتوح.
       onNeedRefresh() {
         const apply = () => {
-          if (document.querySelector('[data-exam-player]')) return;
+          /* ورقة مفتوحة: التحديث يستنى لما تقفل. */
+          if (document.querySelector('[data-exam-player]')) {
+            try {
+              sessionStorage.setItem(PENDING_UPDATE_KEY, '1');
+            } catch {
+              /* مش مشكلة */
+            }
+            return;
+          }
           void updateSW(true);
         };
         if (document.visibilityState === 'visible') {

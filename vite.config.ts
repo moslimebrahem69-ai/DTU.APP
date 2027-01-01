@@ -6,7 +6,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      /* الريلود التلقائي بيتخطى أي حماية للتطبيق: ورقة امتحان مفتوحة اتقفلت
+         واترجعت لأول سؤال. بنسجّل التحديث ونطبقه احنا في الوقت الآمن. */
+      registerType: 'prompt',
       // التسجيل من مكان واحد بس: src/main.tsx بينادي registerSW().
       // من غير السطر ده الـplugin ممكن يحقن سكريبت تاني في index.html
       // فيبقى عندنا تسجيلين لنفس الـworker.
