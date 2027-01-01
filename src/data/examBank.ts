@@ -34,7 +34,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To physically move mechanical parts",
           "To generate high-voltage power for motors"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 2,
@@ -45,7 +46,8 @@ export const EXAM_BANK: BankSubject[] = [
           "CPU Module",
           "Rack"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 3,
@@ -56,7 +58,8 @@ export const EXAM_BANK: BankSubject[] = [
           "1 to 200 seconds",
           "1 to 200 minutes"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 4,
@@ -67,7 +70,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The CPU resets",
           "The power supply is checked"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 5,
@@ -78,7 +82,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Dust, vibration, and temperature",
           "Communication protocols"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 6,
@@ -89,7 +94,8 @@ export const EXAM_BANK: BankSubject[] = [
           "A sensor that requires no power",
           "A sensor that only works with AC current"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 7,
@@ -100,7 +106,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Black wire",
           "White wire"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 8,
@@ -111,7 +118,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Sequential Function Chart (SFC)",
           "Structured Text (ST)"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 3
       },
       {
         "n": 9,
@@ -122,7 +130,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It burns out",
           "It has no effect on the circuit"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 10,
@@ -133,7 +142,8 @@ export const EXAM_BANK: BankSubject[] = [
           "A contactor only works on DC",
           "There is no difference"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 11,
@@ -144,7 +154,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Timer",
           "Push Button"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 12,
@@ -155,7 +166,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Air pressure",
           "Photoelectric effect"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 13,
@@ -166,7 +178,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Air Timer",
           "Mechanical Timer"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 14,
@@ -177,7 +190,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Brown to Input, Black to (+), Blue to (-)",
           "Brown to (+), Black to (-), Blue to Input"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 15,
@@ -188,7 +202,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Hardware Memory Interface",
           "Hybrid Motor Interface"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 16,
@@ -199,7 +214,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Ladder Diagram (LD)",
           "None of the above"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 17,
@@ -210,7 +226,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Top to Bottom",
           "Bottom to Top"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 18,
@@ -221,7 +238,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To reset the timer",
           "To increase the voltage"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 19,
@@ -232,7 +250,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Motor Starter",
           "Limit Switch"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 20,
@@ -243,7 +262,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To store the program",
           "To communicate with other PLCs"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 21,
@@ -254,7 +274,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Blue",
           "White"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 22,
@@ -265,7 +286,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Ladder Diagram",
           "Low Data"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 23,
@@ -276,7 +298,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Start, Stop, Reset",
           "Power on, Program, Power off"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 24,
@@ -287,7 +310,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Both PNP and NPN",
           "None of the above"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 25,
@@ -298,7 +322,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To cool the PLC",
           "To provide power to the PLC"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 26,
@@ -309,7 +334,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It remains unchanged",
           "It triggers an alarm"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 27,
@@ -320,7 +346,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Flexibility and ease of implementing changes",
           "Less reliable"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 28,
@@ -331,7 +358,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The sensor has no power supply",
           "The sensor only works with AC"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 29,
@@ -342,7 +370,8 @@ export const EXAM_BANK: BankSubject[] = [
           "A circle with a line through it",
           "A triangle"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 30,
@@ -353,7 +382,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Temperature Sensor",
           "Proximity Sensor"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 31,
@@ -364,7 +394,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To provide overload protection",
           "To convert AC to DC"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 32,
@@ -375,7 +406,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Function Block Diagram (FBD)",
           "Structured Text (ST)"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 33,
@@ -386,7 +418,8 @@ export const EXAM_BANK: BankSubject[] = [
           "A contact that is always closed",
           "A contact that never closes"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 34,
@@ -397,7 +430,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The physical output terminals",
           "The input status memory"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 35,
@@ -408,7 +442,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It requires more wiring",
           "It cannot handle analog signals"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 36,
@@ -419,7 +454,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Air Timer",
           "All of the above"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 3
       },
       {
         "n": 37,
@@ -430,7 +466,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To provide overload protection",
           "To act as a spring"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 38,
@@ -441,7 +478,8 @@ export const EXAM_BANK: BankSubject[] = [
           "An Output Coil",
           "A Timer"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 39,
@@ -452,7 +490,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Proximity Sensor",
           "Selector Switch"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 40,
@@ -463,7 +502,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To protect the motor from overheating due to excessive current",
           "To change the direction of the motor"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 41,
@@ -474,7 +514,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Sequential Function Chart (SFC)",
           "Instruction List (IL)"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 42,
@@ -485,7 +526,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To physically connect the sensors",
           "To cool the CPU"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 43,
@@ -496,7 +538,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The communication ports",
           "The grounding terminals"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 44,
@@ -507,7 +550,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Push button",
           "Flow meter"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 45,
@@ -518,7 +562,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The time it takes to turn the PLC on and off",
           "The time it takes to download a program"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 46,
@@ -529,7 +574,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It is based on relay logic",
           "It is the only language used in PLCs"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 1
       },
       {
         "n": 47,
@@ -540,7 +586,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The output signal",
           "The ground"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 48,
@@ -551,7 +598,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To provide overload protection",
           "To convert AC to DC"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 49,
@@ -562,7 +610,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Motor Starter",
           "Limit Switch"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 2
       },
       {
         "n": 50,
@@ -573,7 +622,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The process of physically wiring the PLC",
           "The process of turning on the PLC"
         ],
-        "sec": "عام"
+        "sec": "عام",
+      "a": 0
       },
       {
         "n": 51,
@@ -584,7 +634,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To convert AC power to DC power",
           "To protect the motor from overheating"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 52,
@@ -595,7 +646,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Bimetallic strip",
           "Contacts"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 2
       },
       {
         "n": 53,
@@ -606,7 +658,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To conduct the main load current",
           "To insulate the contacts"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 54,
@@ -617,7 +670,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To make it cheaper to manufacture",
           "To increase the magnetic field strength"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 55,
@@ -628,7 +682,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To protect the motor from overheating and winding damage due to excessive current",
           "To control the speed of the motor"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 2
       },
       {
         "n": 56,
@@ -639,7 +694,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Air pressure",
           "Photoelectric effect"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 57,
@@ -650,7 +706,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Independent of the current flow",
           "Always fixed at 10 seconds"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 58,
@@ -661,7 +718,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Both A and B",
           "Neither A nor B"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 2
       },
       {
         "n": 59,
@@ -672,7 +730,8 @@ export const EXAM_BANK: BankSubject[] = [
           "A relay cannot be used in control circuits",
           "A contactor works only on DC"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 60,
@@ -683,7 +742,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Air Timer",
           "Mechanical Timer"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 61,
@@ -694,7 +754,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Electronic Timer",
           "Gear Timer"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 62,
@@ -705,7 +766,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To reset the overload relay",
           "To change the motor speed"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 63,
@@ -716,7 +778,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Normally Open and Normally Closed",
           "A selector switch"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 64,
@@ -727,7 +790,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It melts and shorts the circuit",
           "It has no effect on the circuit"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 65,
@@ -738,7 +802,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Push Button",
           "All of the above"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 3
       },
       {
         "n": 66,
@@ -749,7 +814,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To measure temperature",
           "To control the speed of a motor"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 67,
@@ -760,7 +826,8 @@ export const EXAM_BANK: BankSubject[] = [
           "It requires no maintenance",
           "It works only on DC"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 68,
@@ -771,7 +838,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The contacts open",
           "The coil burns out"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 69,
@@ -782,7 +850,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To conduct the load current",
           "To increase the speed of operation"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 70,
@@ -793,7 +862,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Overload relay's auxiliary contact",
           "Selector Switch"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 71,
@@ -804,7 +874,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To protect the motor from overload",
           "To measure the current"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 72,
@@ -815,7 +886,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Output Logic",
           "Operating Level"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 73,
@@ -826,7 +898,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To reset the relay after a trip",
           "To adjust the current setting"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 74,
@@ -837,7 +910,8 @@ export const EXAM_BANK: BankSubject[] = [
           "Bimetallic strip",
           "Spring"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 2
       },
       {
         "n": 75,
@@ -848,7 +922,8 @@ export const EXAM_BANK: BankSubject[] = [
           "There is no difference",
           "The control circuit works on AC, while the power circuit works on DC"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 76,
@@ -859,7 +934,8 @@ export const EXAM_BANK: BankSubject[] = [
           "The coil winding",
           "The spring"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 77,
@@ -870,7 +946,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To convert analog signals to digital",
           "To communicate over a network"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 0
       },
       {
         "n": 78,
@@ -881,7 +958,8 @@ export const EXAM_BANK: BankSubject[] = [
           "They burn out",
           "They vibrate"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       },
       {
         "n": 79,
@@ -892,7 +970,8 @@ export const EXAM_BANK: BankSubject[] = [
           "3",
           "4"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 2
       },
       {
         "n": 80,
@@ -903,7 +982,8 @@ export const EXAM_BANK: BankSubject[] = [
           "To adjust the current setting",
           "To start the motor"
         ],
-        "sec": "كلاسيك كنترول"
+        "sec": "كلاسيك كنترول",
+      "a": 1
       }
     ]
   }
@@ -927,7 +1007,8 @@ export const EXAM_BANK: BankSubject[] = [
         "Nanotechnology",
         "All of the mentioned"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 3
     },
     {
       "n": 2,
@@ -938,7 +1019,8 @@ export const EXAM_BANK: BankSubject[] = [
         "Product details.",
         "All of the mentioned"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 3
     },
     {
       "n": 3,
@@ -947,7 +1029,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 4,
@@ -956,7 +1039,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 5,
@@ -965,7 +1049,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 1
     },
     {
       "n": 6,
@@ -974,7 +1059,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 7,
@@ -983,7 +1069,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 8,
@@ -992,7 +1079,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 9,
@@ -1003,7 +1091,8 @@ export const EXAM_BANK: BankSubject[] = [
         "forging",
         "milling"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 2
     },
     {
       "n": 10,
@@ -1012,7 +1101,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 11,
@@ -1021,7 +1111,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 12,
@@ -1030,7 +1121,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 13,
@@ -1041,7 +1133,8 @@ export const EXAM_BANK: BankSubject[] = [
         "component shape",
         "All of the mentioned"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 3
     },
     {
       "n": 14,
@@ -1050,7 +1143,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 0
     },
     {
       "n": 15,
@@ -1059,7 +1153,8 @@ export const EXAM_BANK: BankSubject[] = [
         "True",
         "False"
       ],
-      "sec": "عمليات التصنيع"
+      "sec": "عمليات التصنيع",
+      "a": 1
     }
   ]
 }
