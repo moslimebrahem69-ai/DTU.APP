@@ -1688,7 +1688,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [2 4 6 8 10], y = [1 2 3 4 5] and z is the 5x5 matrix given in the sheet.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
-      "model": ["x = [2 4 6 8 10]; y = [1 2 3 4 5];", "z = [...];  % المصفوفة 5×5 من الشيت", "mesh(x,y,z)  % أو surf(x,y,z)"],
+      "model": ["x = [2 4 6 8 10]; y = [1 2 3 4 5];", "z = [2220.6 0 0 0 0; 1160.4 1106.3 0 0 0; 806.9 0 734.86 0 0; 630.2 576.1 0 549.1438 0; 524.2 0 0 0 436.4909];", "mesh(x,y,z)  % أو surf(x,y,z)"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1697,7 +1697,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [1 2 3 4], y = [1 2 3 4] and z is the 4x4 matrix given in the sheet.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
-      "model": ["x = [1 2 3 4]; y = [1 2 3 4];", "z = [...];  % المصفوفة 4×4 من الشيت", "mesh(x,y,z)  % أو surf(x,y,z)"],
+      "model": ["x = [1 2 3 4]; y = [1 2 3 4];", "z = [2 -1 4 5; 3 8 7 4; 7 9 -1 -4; 5 7 6 1];", "mesh(x,y,z)  % أو surf(x,y,z)"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
