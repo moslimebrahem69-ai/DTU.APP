@@ -684,6 +684,86 @@ const INNOVEGYPT_WINTER_2027: Training = {
   dateNote: 'المواعيد بتتحدد بعد التسجيل — مفيش موعد معلن في الإعلان',
 };
 
+/* ── مبادرة وزارة الاتصالات للوعي بالذكاء الاصطناعي ────────────────────
+   اللينك الرسمي اللي في المقال بيوصل لصفحة إعلان الوزارة نفسها، فالكارت
+   بيفتح على الوزارة مش على موقع وسيط. مجانية، ومن غير شروط، وفيها شهادة. */
+const MCIT_AI_LITERACY: Training = {
+  id: 'seed-mcit-ai-literacy',
+  title: 'مبادرة رفع الوعي بالذكاء الاصطناعي — وزارة الاتصالات',
+  description:
+    'مبادرة قومية من وزارة الاتصالات وتكنولوجيا المعلومات بمشاركة Microsoft و Fast Lane، لرفع الوعي بالذكاء الاصطناعي. مفتوحة للطلبة والمدرسين والمهنيين والسيدات وأصحاب الهمم والقطاع الحكومي وأي حد عايز يطوّر نفسه — مفيش شروط للتقديم، وفي شهادة في الآخر.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: null,
+  application_url: 'https://mcit.gov.eg/ar/Media_Center/Latest_News/Announcement/98989',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T17:30:00.000Z',
+  provider: 'وزارة الاتصالات وتكنولوجيا المعلومات — بمشاركة Microsoft و Fast Lane',
+  eligibility: 'الطلبة والمدرسين والمهنيين والسيدات وأصحاب الهمم والقطاع الحكومي — من غير شروط',
+  certificate: 'شهادة بعد إتمام المبادرة',
+  fee: 'مجاني',
+  free: true,
+  dateNote: 'التسجيل مفتوح — مفيش مواعيد معلنة في إعلان الوزارة',
+  deadlineNote: 'التسجيل مفتوح',
+  deadlineNoteTone: 'open',
+};
+
+/* كورسين قصيرين من LinkedIn Learning، مجانيين وشهادتهم بعد الاختبار.
+   المدة مكتوبة على الكارت لأنها أهم حاجة فيهم. */
+const LINKEDIN_CYBER_FOUNDATIONS: Training = {
+  id: 'seed-linkedin-cyber-foundations',
+  title: 'Cybersecurity Foundations — LinkedIn Learning',
+  description:
+    'كورس مجاني قصير من LinkedIn Learning في أساسيات الأمن السيبراني، بينتهي باختبار وشهادة.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'أونلاين — بتتعلم في وقتك',
+  application_url:
+    'https://www.linkedin.com/learning/cybersecurity-foundations-22006082/understanding-the-cybersecurity-framework',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T17:30:00.000Z',
+  provider: 'LinkedIn Learning',
+  duration: '٣ ساعات',
+  mode: 'أونلاين',
+  certificate: 'شهادة بعد اختبار الكورس',
+  fee: 'مجاني',
+  free: true,
+  dateNote: 'كورس بيتعلم في وقتك — مفيش موعد بدء',
+};
+
+const LINKEDIN_CYBER_THREATS: Training = {
+  id: 'seed-linkedin-cyber-threats',
+  title: 'The Cybersecurity Threat Landscape — LinkedIn Learning',
+  description:
+    'كورس مجاني قصير من LinkedIn Learning في مشهد تهديدات الأمن السيبراني، بينتهي باختبار وشهادة.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'أونلاين — بتتعلم في وقتك',
+  application_url:
+    'https://www.linkedin.com/learning/the-cybersecurity-threat-landscape-18018064/examine-the-cybersecurity-threat',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T17:30:00.000Z',
+  provider: 'LinkedIn Learning',
+  duration: '٤٤ دقيقة',
+  mode: 'أونلاين',
+  certificate: 'شهادة بعد اختبار الكورس',
+  fee: 'مجاني',
+  free: true,
+  dateNote: 'كورس بيتعلم في وقتك — مفيش موعد بدء',
+};
+
 export const SEED_TRAININGS: Training[] = [
   CBE_EVOLVE_2027,
   BUE_AI_WINTER,
@@ -702,4 +782,7 @@ export const SEED_TRAININGS: Training[] = [
   CREATIVA_PS_MANAGEMENT,
   CREATIVA_PS_HACKATHON,
   INNOVEGYPT_WINTER_2027,
+  MCIT_AI_LITERACY,
+  LINKEDIN_CYBER_FOUNDATIONS,
+  LINKEDIN_CYBER_THREATS,
 ];
