@@ -33,7 +33,16 @@ export default defineConfig({
           'icons/*.png',
         ],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
-        globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
+        /* أكبر شانكين مش في البرستة: صفحة يوتيوب ٥٢٤ ك.ب وكانت بتنزل مع
+           أول زيارة لحد ما فتحها حد، ومحرك الـpdf ٣١٩ ك.ب. الاتنين بيتخزنوا
+           أول ما يتفتحوا فعلاً (runtimeCaching تحت)، فالأوفلاين بيفضل شغال
+           بعد أول زيارة للصفحة، وأول تحميل بقى أخف بحوالي ٨٤٠ ك.ب. */
+        globIgnores: [
+          '**/icons/icon.png',
+          '**/youtube-lessons.json',
+          '**/YouTubePage-*.js',
+          '**/pdf.worker.min-*.js',
+        ],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
@@ -41,6 +50,15 @@ export default defineConfig({
         // من غير كده الـ navigateFallback بيرجّع التطبيق بدل الصفحة نفسها.
         navigateFallbackDenylist: [/^\/diag\.html/, /^\/manifest\.json$/],
         runtimeCaching: [
+          {
+            /* الشانكات الكبيرة المستثناة من البرستة: تتخزن أول ما تتفتح. */
+            urlPattern: /\/assets\/(YouTubePage-|pdf\.worker\.min-).*\.js$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'page-chunks',
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 },
+            },
+          },
           {
             /* صور الواجهة: تتخزن أول ما تتعرض، وتفضل للأوفلاين بعد كده. */
             urlPattern: /\.(?:png|jpe?g|webp|avif)$/i,
