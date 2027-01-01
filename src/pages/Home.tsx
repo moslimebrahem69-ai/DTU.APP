@@ -15,6 +15,7 @@ import {
   MessageSquare,
   FolderKanban,
   Store,
+  PlayCircle,
 } from 'lucide-react';
 import { ExamCountdown, readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
 import { LevelBadge } from '../components/Home/LevelBadge';
@@ -445,6 +446,27 @@ export function Home() {
           <span className="mt-1 block text-micro text-sub">اقرأ البوست كامل</span>
         </span>
         <ChevronLeft className="mt-1 h-4 w-4 shrink-0 text-brand" />
+      </button>
+
+      {/* ── الكورس الجديد: سطر واحد من الرئيسية لحد ما الناس تلاقيه ── */}
+      <button
+        type="button"
+        onClick={() => navigate('/course/robot-learning')}
+        className="flex w-full items-center gap-3 rounded-2xl border border-hair bg-card p-3 text-start transition-colors hover:border-brand/40 cursor-pointer"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand">
+          <PlayCircle className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
+            <span className="rounded-md bg-brand/12 px-1.5 py-0.5">جديد</span>
+            كورس على المنصة
+          </span>
+          <span className="mt-0.5 block truncate text-body-sm font-bold text-ink">
+            Robot Learning · ETH Zürich
+          </span>
+        </span>
+        <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
       </button>
 
       {/* ── النهاردة: خط زمني، سطر لكل حصة، من غير كارت ───────────── */}

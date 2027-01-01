@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
-import { ArrowUpLeft } from 'lucide-react';
+import { ArrowUpLeft, Bot, ChevronLeft, FileText, PlayCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { SiteLogo } from '../components/Common/SiteLogo';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
@@ -55,6 +56,35 @@ export function LearningPlatformsPage() {
           منصات تعلّم محلية وعالمية، بلوجوها وكل حاجة عنها في مكان واحد.
         </p>
       </header>
+
+      {/* ── كورس المنصة نفسه: بيدخل صفحة جوه التطبيق، مش زيارة بره ── */}
+      <Link
+        to="/course/robot-learning"
+        className="group mb-3 flex items-center gap-3 rounded-2xl border border-brand-hair bg-brand-tint p-3 transition-colors hover:border-brand/50 sm:p-3.5"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
+          <Bot className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
+            <span className="rounded-md bg-brand/12 px-1.5 py-0.5">جديد</span>
+            كورس كامل على المنصة
+          </span>
+          <span className="mt-1 block truncate text-body-sm font-bold text-ink">
+            Robot Learning · ETH Zürich
+          </span>
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] font-semibold text-sub">
+            <span className="inline-flex items-center gap-0.5">
+              <PlayCircle className="h-3 w-3" /> ١١ محاضرة
+            </span>
+            <span className="inline-flex items-center gap-0.5">
+              <FileText className="h-3 w-3" /> سلايدات وأوراق
+            </span>
+            <span>٤ دروس عملية</span>
+          </span>
+        </span>
+        <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
+      </Link>
 
       <SearchAndFilter
         searchTerm={searchTerm}

@@ -22,6 +22,8 @@ const YouTubePage = lazy(() => import('./pages/YouTubePage').then(m => ({ defaul
 const LearningPlatformsPage = lazy(() => import('./pages/LearningPlatformsPage').then(m => ({ default: m.LearningPlatformsPage })));
 const CollegePage = lazy(() => import('./pages/CollegePage').then(m => ({ default: m.CollegePage })));
 const CollegeSubjectPage = lazy(() => import('./pages/CollegeSubjectPage').then(m => ({ default: m.CollegeSubjectPage })));
+const RobotLearningPage = lazy(() => import('./pages/robotLearning/RobotLearningPage').then(m => ({ default: m.RobotLearningPage })));
+const RobotLecturePage = lazy(() => import('./pages/robotLearning/LecturePage').then(m => ({ default: m.LecturePage })));
 const TimerPage = lazy(() => import('./pages/TimerPage').then(m => ({ default: m.TimerPage })));
 const StudyPlanPage = lazy(() => import('./pages/StudyPlanPage').then(m => ({ default: m.StudyPlanPage })));
 const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ default: m.SchedulePage })));
@@ -197,6 +199,8 @@ function AppContent() {
               <Route path="/freelance" element={<FreelancePage />} />
               <Route path="/prompts" element={<PromptsPage />} />
               <Route path="/course" element={<CoursePage />} />
+              <Route path="/course/robot-learning" element={<RobotLearningPage />} />
+              <Route path="/course/robot-learning/:n" element={<RobotLecturePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/ai-tutor" element={<AITutorPage />} />
               <Route path="/motivation" element={<MotivationPage />} />
