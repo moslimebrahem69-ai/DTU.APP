@@ -1658,10 +1658,10 @@ export const EXAM_BANK: BankSubject[] = [
     },
     {
       "n": 6,
-      "q": "Use MATLAB to find the solution of the two linear systems of five equations given in the sheet (the coefficient matrices are in the file).",
+      "q": "Use MATLAB to find the solution of the two linear systems of five equations: (1) 2x1+3x2+4x3-5x4+7x5 = -35, 8x1-2x2-3x3+9x4+3x5 = 53, 4x2+6x3-3x4-2x5 = -33, 5x1-7x2+8x3+3x4-9x5 = -19, 3x1+5x2-2x3+4x4+6x5 = 27. (2) 97x1+17x2+95x3+41x4+7x5 = 37, 40x1+4x2+45x3+29x4+72x5 = 30, 13x1+47x2+53x3+28x4+76x5 = 37, 72x1+9x2+6x3+75x4+65x5 = 70, 89x1+65x2+49x3+9x4+81x5 = 16.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
-      "model": ["A1 = [...]; b1 = [...];  % المصفوفات من الشيت", "x1 = A1\\b1;", "A2 = [...]; b2 = [...];", "x2 = A2\\b2;"],
+      "model": ["A1 = [2 3 4 -5 7; 8 -2 -3 9 3; 0 4 6 -3 -2; 5 -7 8 3 -9; 3 5 -2 4 6];", "b1 = [-35; 53; -33; -19; 27];", "x1 = A1\\b1        % = [2; 1; -5; 3; -1]", "A2 = [97 17 95 41 7; 40 4 45 29 72; 13 47 53 28 76; 72 9 6 75 65; 89 65 49 9 81];", "b2 = [37; 30; 37; 70; 16];", "x2 = A2\\b2        % = [-0.0732; 0.1281; 0.0313; 0.9410; 0.0516]"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
