@@ -1,12 +1,7 @@
-import { ArrowRight, BadgeCheck, Quote } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Link2, Quote } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import {
-  MOTIVATION_SOURCE,
-  MOTIVATION_CLOSING,
-  MOTIVATION_CREDENTIALS,
-  MOTIVATION_PARAGRAPHS,
-  MOTIVATION_TITLE,
-} from '../data/motivation';
+import { postOfDay } from '../data/motivation';
+import { AuthorAvatar } from '../components/Motivation/AuthorAvatar';
 
 /* الأقواس اللاتينية زي (Cisco Certified) لازم تفضل كتلة واحدة،
    ما تتقطعش نصها في سطر ونصها في سطر تاني وسط الكلام العربي. */
@@ -23,9 +18,10 @@ function isolateLatin(text: string) {
 }
 
 /* بوست التحفيز: صفحة قراية مش صفحة بيانات. عرض محدود، سطور مريحة،
-   ومصدر البوست (علاء حامد) واضح في الأول وفي الآخر. */
+   ومصدر البوست واضح في الأول وفي الآخر. البوست بيتغيّر كل يوم (بوست اليوم). */
 export function MotivationPage() {
   const navigate = useNavigate();
+  const post = postOfDay();
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-3 pb-10">
@@ -39,53 +35,66 @@ export function MotivationPage() {
           <ArrowRight className="h-4 w-4" />
         </button>
         <span className="text-micro font-semibold text-muted-ink">تحفيز</span>
+        <span className="rounded-md bg-brand-tint px-1.5 py-0.5 text-[10px] font-semibold text-brand">
+          بوست اليوم
+        </span>
       </div>
 
       <article className="rounded-3xl border border-hair bg-card p-4 sm:p-6">
         <header className="flex items-center gap-3">
-          <img
-            src={MOTIVATION_SOURCE.avatar}
-            alt={MOTIVATION_SOURCE.name}
-            width={44}
-            height={44}
-            className="h-11 w-11 shrink-0 rounded-full border border-hair object-cover"
-          />
+          <AuthorAvatar post={post} size={44} />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-body-sm font-bold text-ink">
-              {MOTIVATION_SOURCE.name}
+              {post.author.nameAr}
               <BadgeCheck className="h-3.5 w-3.5 text-brand" />
             </div>
-            <div className="text-micro text-muted-ink">{MOTIVATION_SOURCE.role}</div>
+            <div className="text-micro text-muted-ink">{post.author.role}</div>
           </div>
         </header>
 
-        <h1 className="mt-4 text-title font-bold leading-snug text-ink sm:text-head">{MOTIVATION_TITLE}</h1>
+        <h1 className="mt-4 text-title font-bold leading-snug text-ink sm:text-head">{post.title}</h1>
         <div className="mt-3 h-px bg-hair" />
 
         <div className="mt-4 space-y-3.5 text-body-sm leading-[1.95] text-ink sm:text-body">
-          {MOTIVATION_PARAGRAPHS.map((line) => (
+          {post.paragraphs.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
 
-        <ul className="mt-3.5 space-y-2.5">
-          {MOTIVATION_CREDENTIALS.map((line) => (
-            <li key={line} className="flex items-start gap-2 text-body-sm leading-[1.9] text-ink sm:text-body">
-              <BadgeCheck className="mt-1 h-4 w-4 shrink-0 text-brand" />
-              <span>{isolateLatin(line)}</span>
-            </li>
-          ))}
-        </ul>
+        {post.credentials && post.credentials.length > 0 && (
+          <ul className="mt-3.5 space-y-2.5">
+            {post.credentials.map((line) => (
+              <li key={line} className="flex items-start gap-2 text-body-sm leading-[1.9] text-ink sm:text-body">
+                <BadgeCheck className="mt-1 h-4 w-4 shrink-0 text-brand" />
+                <span>{isolateLatin(line)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="mt-3.5 space-y-3.5 text-body-sm leading-[1.95] text-ink sm:text-body">
-          {MOTIVATION_CLOSING.map((line) => (
+          {post.closing.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
 
-        <footer className="mt-5 flex items-center gap-2 border-t border-hair pt-3.5 text-micro text-muted-ink">
-          <Quote className="h-3.5 w-3.5 text-brand" />
-          <span>— {MOTIVATION_SOURCE.name}</span>
+        <footer className="mt-5 space-y-2 border-t border-hair pt-3.5 text-micro text-muted-ink">
+          <div className="flex items-center gap-2">
+            <Quote className="h-3.5 w-3.5 shrink-0 text-brand" />
+            <span>— {post.author.nameAr}</span>
+          </div>
+          {/* البوست منشور زي ما هو، فلازم يقول جه منين. */}
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-brand underline decoration-brand/30 underline-offset-2 cursor-pointer"
+          >
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              المصدر على {post.site} — {post.author.name}
+            </span>
+          </a>
         </footer>
       </article>
     </div>

@@ -7,6 +7,9 @@ import { useLook } from '../../lib/rewards';
 /* بابل حنكش الموحّد: صورة + عنوان + كلام + زرار اختياري.
    مش مودال: ثابت فوق الشريط السفلي، والصفحة شغالة وراه عادي. */
 
+/* عدد البابلات المفتوحة: الزر العائم بيختفي وهو مفتوح */
+let bubbleCount = 0;
+
 interface HankashBubbleProps {
   title: string;
   lines: string[];
@@ -39,6 +42,21 @@ export function HankashBubble({ title, lines, shown, onClose, action, footer }: 
   }, [shown, lines.join('|')]);
 
   useEffect(() => () => stopHankashSpeech(), []);
+
+  /* البابل بيعلّم الصفحة إنه مفتوح، فالزر العائم بتاع حنكش بيسيب مكانه
+     بهدوء بدل ما يتركب فوقه. العدّاد لأن أكتر من بابل ممكن يتواجد. */
+  useEffect(() => {
+    if (!shown) return;
+    bubbleCount += 1;
+    document.body.classList.add('hankash-bubble-open');
+    return () => {
+      bubbleCount -= 1;
+      if (bubbleCount <= 0) {
+        bubbleCount = 0;
+        document.body.classList.remove('hankash-bubble-open');
+      }
+    };
+  }, [shown]);
 
   return (
     <div

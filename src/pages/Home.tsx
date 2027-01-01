@@ -1,6 +1,7 @@
 const Hinkish = lazy(() => import('../components/Home/Hinkish').then((m) => ({ default: m.Hinkish })));
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { HankashDock } from '../components/Home/HankashDock';
 import {
   Youtube,
   GraduationCap,
@@ -12,7 +13,6 @@ import {
   Bell,
   BellRing,
   ArrowLeft,
-  MessageSquare,
   FolderKanban,
   Store,
   PlayCircle,
@@ -22,7 +22,8 @@ import { LevelBadge } from '../components/Home/LevelBadge';
 import { computePoints, levelFor } from '../lib/points';
 import { titleFor } from '../lib/rewards';
 import { FINALS_PLAN } from '../data/finalsData';
-import { MOTIVATION_SOURCE, MOTIVATION_TITLE } from '../data/motivation';
+import { postOfDay } from '../data/motivation';
+import { AuthorAvatar } from '../components/Motivation/AuthorAvatar';
 import { useStudentProfile } from '../contexts/StudentProfileContext';
 import { firstName as profileFirstName } from '../lib/studentProfile';
 import { SCHEDULE_DATA, PERIODS } from '../data/scheduleData';
@@ -229,6 +230,9 @@ export function Home() {
     return 'سهران لسه';
   }, []);
 
+  /* بوست اليوم: نفس الاختيار لكل الناس في نفس اليوم، وبيتغيّر مع نص الليل. */
+  const motivation = useMemo(() => postOfDay(), []);
+
   const todayLabel = useMemo(
     () => new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }),
     []
@@ -287,7 +291,7 @@ export function Home() {
 
   return (
     <>
-    <Stagger name="home" className="mx-auto w-full max-w-[1080px] space-y-8 pb-32 sm:pb-0">
+    <Stagger name="home" className="mx-auto w-full max-w-[1080px] space-y-8 pb-14 md:pb-12">
       {/* ── الهيرو: أول حاجة المستخدم بيشوفها، وبتوقيع كل اتجاه ─────── */}
       <section className="dir-hero">
         <div className="dir-hero-main">
@@ -428,20 +432,14 @@ export function Home() {
         onClick={() => navigate('/motivation')}
         className="group flex w-full items-start gap-3 rounded-2xl border border-brand-hair bg-brand-tint p-3 text-start cursor-pointer transition-colors hover:border-brand/50 sm:p-3.5"
       >
-        <img
-          src={MOTIVATION_SOURCE.avatar}
-          alt={MOTIVATION_SOURCE.name}
-          width={40}
-          height={40}
-          className="h-10 w-10 shrink-0 rounded-full border border-brand-hair object-cover"
-        />
+        <AuthorAvatar post={motivation} size={40} />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
             <Sparkles className="h-3.5 w-3.5" />
-            بوست التحفيز · {MOTIVATION_SOURCE.name}
+            بوست التحفيز · {motivation.author.nameAr}
           </span>
           <span className="mt-1 block line-clamp-2 text-body-sm font-bold leading-snug text-ink">
-            {MOTIVATION_TITLE}
+            {motivation.title}
           </span>
           <span className="mt-1 block text-micro text-sub">اقرأ البوست كامل</span>
         </span>
@@ -554,24 +552,11 @@ export function Home() {
           ))}
         </Stagger>
 
-        {/* حنكش مش أداة من الأدوات: سطر كامل لوحده تحت الشبكة، فما بيكسرش
-            توازنها، وبياخد لون الثيم بدل البنفسجي اللي كان شارد عنها. */}
-        <button
-          type="button"
-          onClick={() => navigate('/ai-tutor')}
-          className="hanaksh-glow mt-2 flex w-full items-center gap-3 rounded-2xl bg-card px-3.5 py-3 text-start active:bg-brand-tint cursor-pointer"
-        >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-hair bg-background">
-            <MessageSquare className="h-4 w-4 text-brand" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-body-sm font-bold leading-tight text-ink">اسأل حنكش</span>
-            <span className="mt-0.5 block text-micro leading-tight text-muted-ink">سؤال في أي مادة، أو صورة من المحاضرة</span>
-          </span>
-          <ArrowLeft className="h-4 w-4 shrink-0 text-brand" />
-        </button>
       </section>
     </Stagger>
+      {/* حنكش مش أداة من الأدوات ولا سطر تحت الشبكة: وشه عائم في الركن،
+          على الرئيسية بس، ولمسة واحدة بتفتح الشات. */}
+      <HankashDock />
       <Suspense fallback={null}>
         <Hinkish />
       </Suspense>
