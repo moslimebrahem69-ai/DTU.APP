@@ -1,11 +1,14 @@
 import type { Quiz } from './types';
-import { HYDRAULICS_FINAL_MOCK } from '../mocks/hydraulicsFinal';
+import { HYDRAULICS_QUIZ1 } from './hydraulicsQuiz1';
 
-/* ── أسئلة الميد الاختياري لوحدها ─────────────────────────────────────────
-   الجزء الاختياري من ميد الهيدروليك، مأخوذ حرفيًا من نفس مصدر الامتحان
-   التدريبي — نفس النص ونفس ترتيب الاختيارات ونفس الإجابة الصح ونفس الشرح،
-   من غير أي إعادة كتابة. الفرق إن هنا مجموعة مستقلة بتتصحح لوحدها وبتدي
-   درجة في الآخر، مش جوّه الامتحان الكامل. */
+/* ── أسئلة الميد الاختياري ───────────────────────────────────────────────
+   الورقة اللي معاه هي المصدر الوحيد: ١٠ أسئلة اختيار من متعدد بنفس نصها
+   الإنجليزي ونفس ترتيب الاختيارات ونفس الإجابة الصح.
+
+   قبل كده كان السيت ده متوصّل بأسئلة الامتحان التدريبي (١٧ سؤال مش من
+   الورقة)، فالميد اللي بيفتح من هنا مكانش هو الورقة. دلوقتي الاتنين
+   بيقروا من نفس المصدر (HYDRAULICS_QUIZ1) — مفيش نص متكرر يتفرّع، فمستحيل
+   يتغيّر واحد فيهم ويسيب التاني. */
 
 export const HYDRAULICS_MIDTERM_MCQ: Quiz = {
   id: 'hydraulics-midterm-mcq-2027',
@@ -18,13 +21,5 @@ export const HYDRAULICS_MIDTERM_MCQ: Quiz = {
   source: 'الجزء الاختياري من ميد المادة، ٢٠٢٦/٢٠٢٧',
   marksPerQuestion: 1,
   defaultLang: 'ar',
-  questions: HYDRAULICS_FINAL_MOCK.mcqs.map((mcq) => ({
-    id: mcq.id,
-    prompt: mcq.prompt,
-    promptEn: mcq.promptEn,
-    options: mcq.options,
-    correct: mcq.correct,
-    explanation: mcq.explanation,
-    explanationEn: mcq.explanationEn,
-  })),
+  questions: HYDRAULICS_QUIZ1.questions.map((question) => ({ ...question })),
 };
