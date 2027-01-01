@@ -7,11 +7,11 @@ import { HYDRAULICS_QUIZ } from './hydraulicsQuiz';
 import { HYDRAULICS_QUIZ1 } from './hydraulicsQuiz1';
 import { HYDRAULICS_MIDTERM_MCQ } from './hydraulicsMidtermMcq';
 
-/* الأحدث فوق: كويز ١ وأسئلة الميد الاختياري، وبعدهم الكويزات.
-   الاتنين بيعرضوا أسئلة الورقة نفسها عن قصد — ده قراره: يلاقيها من أي
-   مدخل يدوس عليه. */
+/* الأحدث فوق: أسئلة الميد الاختياري، وبعده الكويزات.
+   «كويز ١» اتشال من الليستة لأنه بقى نفس العشرة بتوع الميد بالحرف (نفس
+   الورقة) — مدخلين بنفس الأسئلة تكرار. السيت نفسه موجود في HIDDEN_QUIZZES
+   تحت، ويرجع بسطر واحد لو طلبه. */
 export const QUIZZES: Quiz[] = [
-  HYDRAULICS_QUIZ1,
   HYDRAULICS_MIDTERM_MCQ,
   HYDRAULICS_QUIZ,
   PNEUMATICS_MOCK,
@@ -19,6 +19,9 @@ export const QUIZZES: Quiz[] = [
   PLC_QUIZ_1,
   PLC_QUIZ_2,
 ];
+
+/* سيت موجود بس مش ظاهر في الليستة: كويز ١ (نفس أسئلة الميد) */
+export const HIDDEN_QUIZZES: Quiz[] = [HYDRAULICS_QUIZ1];
 
 export function findQuiz(id?: string): Quiz | undefined {
   if (!id) return undefined;

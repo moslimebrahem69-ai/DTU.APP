@@ -39,7 +39,7 @@ export const MOTIVATION_POSTS: MotivationPost[] = [
   {
     id: "mohamed-tohami-perfect-son",
     title: "كنت الإبن المثالي",
-    author: { name: "Mohamed Tohami", nameAr: "محمد توهامي", role: 'بوست منشور زي ما هو', initials: "MT" },
+    author: { name: "Mohamed Tohami", nameAr: "محمد توهامي", role: 'بوست منشور زي ما هو', initials: "MT", avatar: '/authors/mohamed-tohami.jpg' },
     site: "LinkedIn",
     url: "https://ae.linkedin.com/posts/tohami_%D9%83%D9%86%D8%AA-%D8%A7%D9%84%D8%A5%D8%A8%D9%86-%D8%A7%D9%84%D9%85%D8%AB%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D8%AA%D9%81%D9%88%D9%82-%D8%A7%D9%84%D9%84%D9%8A-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-activity-7270783315832434688-mJO2",
     paragraphs: [
@@ -98,7 +98,7 @@ export const MOTIVATION_POSTS: MotivationPost[] = [
   {
     id: "shaimaa-mohiey-engineering-prep",
     title: "اول لما دخلت اعدادي هندسه في هندسه عين شمس.. كانت كل حاجه مختلفه بالنسبه ليا.. كليه ما كنتش هي الرغبه الاولى بالنسبه ليا.. بلد غير اللي طول عمري عايشه فيها بثقافة وواقع مختلف.. بعيد عن بيتي و اهلي.. كل حاجه كانت تحديات.. و ان الكليه دي بتاعت الرجاله مش البنات.. و مش أنا تحديدا..",
-    author: { name: "Dr. Shaimaa Mohiey El Dean", nameAr: "د. شيماء محيي الدين", role: 'بوست منشور زي ما هو', initials: "SM" },
+    author: { name: "Dr. Shaimaa Mohiey El Dean", nameAr: "د. شيماء محيي الدين", role: 'بوست منشور زي ما هو', initials: "SM", avatar: '/authors/shaimaa-mohiey.jpg' },
     site: "LinkedIn",
     url: "https://ae.linkedin.com/posts/shaimaa-mohiey-el-dean-5a702671_%D8%A7%D9%88%D9%84-%D9%84%D9%85%D8%A7-%D8%AF%D8%AE%D9%84%D8%AA-%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A-%D9%87%D9%86%D8%AF%D8%B3%D9%87-%D9%81%D9%8A-%D9%87%D9%86%D8%AF%D8%B3%D9%87-%D8%B9%D9%8A%D9%86-%D8%B4%D9%85%D8%B3-activity-7426330561243176960-FagY",
     paragraphs: [
