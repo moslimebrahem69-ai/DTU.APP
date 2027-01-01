@@ -10,6 +10,12 @@ export function ExamBank({ yearId, deptId }: { yearId?: string | null; deptId?: 
   const [open, setOpen] = useState<string | null>(null);
   const [visible, setVisible] = useState(10);
   const [picked, setPicked] = useState<Record<string, number>>({});
+  /* أسئلة الحساب: اللي الطالب كتبه، ونتيجة التصحيح. وأسئلة الإجابة
+     النموذجية: هل اتفتحت، وتقييم الطالب لنفسه. */
+  const [numIn, setNumIn] = useState<Record<string, string>>({});
+  const [numOk, setNumOk] = useState<Record<string, boolean>>({});
+  const [shown, setShown] = useState<Record<string, boolean>>({});
+  const [selfOk, setSelfOk] = useState<Record<string, boolean>>({});
   const { profile } = useStudentProfile();
 
   /* البنك بيتعرض لصاحب فرقته بس: كل مادة في البنك متسجلة من شيتات فرقة وقسم
@@ -74,12 +80,14 @@ export function ExamBank({ yearId, deptId }: { yearId?: string | null; deptId?: 
                 </span>
                 <span
                   className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
-                    s.questions.some((q) => q.a !== undefined)
+                    s.questions.some((q) => q.a !== undefined || q.num || q.model)
                       ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
                       : 'border-hair bg-canvas text-muted-ink'
                   }`}
                 >
-                  {s.questions.some((q) => q.a !== undefined) ? 'بيصحح' : 'تدريب بدون تصحيح'}
+                  {s.questions.some((q) => q.a !== undefined || q.num || q.model)
+                    ? 'بيصحح'
+                    : 'تدريب بدون تصحيح'}
                 </span>
               </span>
             </button>
@@ -95,10 +103,110 @@ export function ExamBank({ yearId, deptId }: { yearId?: string | null; deptId?: 
                         <p dir="ltr" className="text-start text-label font-semibold leading-relaxed text-ink">
                           {q.n}. {q.q}
                         </p>
-                        {q.o.length === 0 && (
-                          <p className="mt-1 text-micro text-muted-ink">
-                            سؤال مقالي — اكتب الحل في ورقة. الملف مفيهوش إجابة.
-                          </p>
+                        {/* سؤال بحساب: الطالب يكتب الرقم، والتصحيح على القيمة
+                            المحسوبة من معطيات السؤال نفسها. */}
+                        {q.num && (
+                          <div className="mt-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                dir="ltr"
+                                inputMode="decimal"
+                                value={numIn[key] ?? ''}
+                                onChange={(e) => {
+                                  setNumIn((p) => ({ ...p, [key]: e.target.value }));
+                                  setNumOk((p) => {
+                                    const next = { ...p };
+                                    delete next[key];
+                                    return next;
+                                  });
+                                }}
+                                placeholder="الرقم"
+                                className="h-9 w-28 rounded-lg border border-hair bg-card px-2 text-start text-micro text-ink tnum"
+                              />
+                              {q.num.unit && (
+                                <span dir="ltr" className="text-micro text-muted-ink">
+                                  {q.num.unit}
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const typed = Number((numIn[key] ?? '').replace(',', '.').trim());
+                                  if (!Number.isFinite(typed)) return;
+                                  const tol = Math.max(Math.abs(q.num!.value) * (q.num!.tol ?? 0.01), 1e-9);
+                                  setNumOk((p) => ({ ...p, [key]: Math.abs(typed - q.num!.value) <= tol }));
+                                }}
+                                className="h-9 rounded-lg bg-brand px-3 text-micro font-bold text-brand-ink cursor-pointer"
+                              >
+                                تحقق
+                              </button>
+                            </div>
+                            {numOk[key] !== undefined && (
+                              <p
+                                className={`mt-1 text-micro font-semibold ${
+                                  numOk[key]
+                                    ? 'text-emerald-700 dark:text-emerald-300'
+                                    : 'text-rose-700 dark:text-rose-300'
+                                }`}
+                              >
+                                {numOk[key]
+                                  ? 'صح'
+                                  : `مش مطابق — الإجابة ${q.num.value.toLocaleString('en-US')}${
+                                      q.num.unit ? ' ' + q.num.unit : ''
+                                    }`}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {/* سؤال مفتوح: الإجابة النموذجية من المادة، والطالب
+                            يدرّج نفسه بعد ما يشوفها. */}
+                        {q.model && (
+                          <div className="mt-1.5">
+                            {!shown[key] ? (
+                              <button
+                                type="button"
+                                onClick={() => setShown((p) => ({ ...p, [key]: true }))}
+                                className="h-8 rounded-lg border border-brand-hair bg-brand-tint px-3 text-micro font-bold text-brand cursor-pointer"
+                              >
+                                شوف الإجابة النموذجية
+                              </button>
+                            ) : (
+                              <div className="rounded-lg border border-hair bg-card px-2.5 py-2">
+                                <p className="mb-1 text-[10px] font-bold text-muted-ink">الإجابة النموذجية</p>
+                                <ul dir="ltr" className="list-disc space-y-1 ps-4 text-start text-micro leading-relaxed text-sub">
+                                  {q.model.map((line, i) => (
+                                    <li key={i}>{line}</li>
+                                  ))}
+                                </ul>
+                                <div className="mt-2 flex items-center gap-1.5">
+                                  <span className="text-[10px] font-semibold text-muted-ink">إجابتك كانت:</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelfOk((p) => ({ ...p, [key]: true }))}
+                                    className={`h-7 rounded-lg border px-2 text-[10px] font-bold cursor-pointer ${
+                                      selfOk[key] === true
+                                        ? 'border-emerald-500/50 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                                        : 'border-hair bg-canvas text-sub'
+                                    }`}
+                                  >
+                                    صح
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelfOk((p) => ({ ...p, [key]: false }))}
+                                    className={`h-7 rounded-lg border px-2 text-[10px] font-bold cursor-pointer ${
+                                      selfOk[key] === false
+                                        ? 'border-rose-500/50 bg-rose-500/12 text-rose-700 dark:text-rose-300'
+                                        : 'border-hair bg-canvas text-sub'
+                                    }`}
+                                  >
+                                    غلط
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         )}
                         <div className="mt-1.5 space-y-1">
                           {q.o.map((o, i) => {

@@ -1,5 +1,16 @@
 // بنك أسئلة مستخرج من ملفات الماتريال في درايف. كل سؤال متسجل من الملف اللي جه منه.
-export type BankQuestion = { n: number; q: string; o: string[]; sec: string; a?: number };
+export type BankQuestion = {
+  n: number;
+  q: string;
+  o: string[];
+  sec: string;
+  /* اختيار من متعدد: رقم الاختيار الصح */
+  a?: number;
+  /* سؤال بحساب: القيمة الصح، ووحدة القياس، ونسبة السماح */
+  num?: { value: number; unit?: string; tol?: number };
+  /* سؤال مفتوح: خطوات/إجابة نموذجية من المادة، والطالب يدرّج نفسه */
+  model?: string[];
+};
 export type BankSubject = {
   id: string;
   name: string;
@@ -1290,259 +1301,302 @@ export const EXAM_BANK: BankSubject[] = [
       "n": 1,
       "q": "Define internal, external, and open-channel flows.",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Internal flow: السائل محبوس جوه ماسورة أو قناة مقفولة.", "External flow: السائل بيتحرك حوالين جسم غاطس فيه.", "Open-channel flow: سطح السائل مكشوف للهوا (زي القناة أو النهر)، والضغط على السطح = الضغط الجوي."]
     },
     {
       "n": 2,
       "q": "What is a fluid? How does it differ from a solid? How does a gas differ from a liquid?",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Fluid: مادة بتتشكّل على شكل الوعا اللي فيها وبتتحرك لو أثرت عليها قوة قص (shear).", "الفرق عن الصلب: الصلب بيقاوم قوة القص بانحراف ثابت، السائل بيستمر في التشكّل.", "الفرق بين الغاز والسائل: الغاز بيتمدد ليملأ أي حجم، والسائل بياخد حجم محدود وبيسيب سطح حر."]
     },
     {
       "n": 3,
       "q": "Define incompressible flow and incompressible fluid. Must the flow of a compressible fluid necessarily be treated as compressible?",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Incompressible flow: الكثافة ثابتة عمليًا مع الحركة (dv = 0).", "Incompressible fluid: مائع الكثافة بتاعته ما بتتغيرش بالضغط.", "لأ — مش لازم: لو سرعة الغاز أقل من 0.3 من سرعة الصوت (Mach < 0.3) بيتعامل كأنه غير قابل للانضغاط."]
     },
     {
       "n": 4,
       "q": "What is forced flow? How does it differ from natural flow? Is flow caused by winds forced or natural flow?",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Forced flow: السائل بيتحرك بفعل مؤثر خارجي (مضخة/مروحة/فرق ضغط).", "Natural flow: بيتحرك بفعل الطفو الناتج عن فرق الكثافة.", "الهوا اللي بتحركة الرياح natural، لأن الحركة ناتجة عن اختلاف الضغط والكثافة في الجو."]
     },
     {
       "n": 5,
       "q": "Consider the flow of air over the wings of an aircraft. Is this flow internal or external? How about the flow of gases through a jet engine?",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["الهوا حوالين جناح الطيارة: external flow، لأن الجناح جسم غاطس في الهوا.", "الغازات جوه محرك نفاث: internal flow، لأنها بتتحرك جوه مجرى مقفول."]
     },
     {
       "n": 6,
       "q": "What is a steady-flow process?",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Steady-flow: خصائص السائل في أي نقطة ما بتتغيرش بمرور الوقت (∂/∂t = 0)، مع إن السائل نفسه بيعدي."]
     },
     {
       "n": 7,
       "q": "Define stress, normal stress, shear stress, and pressure.",
       "o": [],
-      "sec": "مقدمة ومفاهيم أساسية"
+      "sec": "مقدمة ومفاهيم أساسية",
+      "model": ["Stress: قوة على وحدة المساحة.", "Normal stress: القوة عمودية على السطح (شد أو ضغط).", "Shear stress: القوة موازية للسطح.", "Pressure: الضغط العادي في السائل، وبيتأثر بالاتجاه وبيزيد مع العمق."]
     },
     {
       "n": 8,
       "q": "What is the weight, in N, of an object with a mass of 200 kg at a location where g = 9.6 m/s2?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 1920, "unit": "N", "tol": 0.01 }
     },
     {
       "n": 9,
       "q": "A 3 kg plastic tank that has a volume of 0.2 m3 is filled with liquid water. Assuming the density of water is 1000 kg/m3; determine the weight of the combined system.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 1991, "unit": "N", "tol": 0.01 }
     },
     {
       "n": 10,
       "q": "The deep body temperature of a healthy person is 37 °C. What is it in kelvins?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 310.15, "unit": "K", "tol": 0.001 }
     },
     {
       "n": 11,
       "q": "The temperature of a system rises by 70 °C during a heating process. Express this rise in temperature in kelvins.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 70, "unit": "K", "tol": 0.001 }
     },
     {
       "n": 12,
       "q": "The flash point of engine oil is 363 °F. What is the absolute flash-point temperature in K and R?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["°F = 363 → K = (363 − 32) × 5/9 + 273.15 = 457 K.", "R = 363 + 459.67 = 822.7 R."]
     },
     {
       "n": 13,
       "q": "The temperature of ambient air in a certain location is measured to be -40°C. Express this temperature in Fahrenheit (°F), Kelvin (K), and Rankine (R) units.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["−40 °C = −40 °F (نقطة التقاء المقياسين).", "K = −40 + 273.15 = 233.15 K.", "R = −40 + 459.67 = 419.67 R."]
     },
     {
       "n": 14,
       "q": "A vacuum gage connected to a chamber reads 35 kPa at a location where the atmospheric pressure is 92 kPa. Determine the absolute pressure in the chamber.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 57, "unit": "kPa", "tol": 0.01 }
     },
     {
       "n": 15,
       "q": "The pressure in a water line is 1500 kPa. What is the line pressure in (a) lb/ft2 units and (b) lbf/in2 (psi) units?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["1500 kPa × 20.8854 = 31,328 lb/ft².", "1500 kPa × 0.145038 = 217.6 psi."]
     },
     {
       "n": 16,
       "q": "If the pressure inside a rubber balloon is 1500 mmHg, what is this pressure in pounds- force per square inch (psi)?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 29.0, "unit": "psi", "tol": 0.02 }
     },
     {
       "n": 17,
       "q": "A gas is contained in a vertical, frictionless piston–cylinder device. The piston has a mass of 3.2 kg and a cross-sectional area of 35 cm2. A compressed spring above the piston exerts a force of 150 N on the piston. If the atmospheric pressure is 95 kPa, determine the pressure inside the cylinder.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 146.8, "unit": "kPa", "tol": 0.01 }
     },
     {
       "n": 18,
       "q": "Both a gage and a manometer are attached to a gas tank to measure its pressure. If the reading on the pressure gage is 80 kPa, determine the distance between the two fluid levels of the manometer if the fluid is (a) mercury (ρ = 13600 kg/m3) or (b) water (ρ = 1000 kg/m3). (1-64)",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["(a) الزئبق: h = 80,000 / (13,600 × 9.81) = 0.60 m.", "(b) المية: h = 80,000 / (1000 × 9.81) = 8.16 m."]
     },
     {
       "n": 19,
       "q": "A pressure gauge installed in a high pressure boiler reads 18.5 kgf/cm2 gauge and the barometer reads 756 mm.Hg what will be the absolute pressure in the boiler in kgf/cm2 and kPa?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["756 mmHg = 100.8 kPa = 1.028 kgf/cm².", "الضغط المطلق = 18.5 + 1.028 = 19.53 kgf/cm².", "بالكيلوباسكال: 19.53 × 98.0665 = 1915 kPa."]
     },
     {
       "n": 20,
       "q": "The height of a mercury manometer column which is used to measure a vacuum 700 mm, and the barometer reads 97 kPa. Determine the pressure.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 3.7, "unit": "kPa", "tol": 0.05 }
     },
     {
       "n": 21,
       "q": "A vertical cylinder containing Argon gas is fitted with a piston of 40 kg mass and cross- sectional area of 0.25 m2. The atmospheric pressure outside the cylinder is 95 kPa and the local gravitational acceleration is 9.79 m/s2. What is the Argon pressure inside the cylinder?",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 96.6, "unit": "kPa", "tol": 0.01 }
     },
     {
       "n": 22,
       "q": "A hydraulic lift is to be used to lift a 2500 kg weight by putting a weight of 25 kg on a piston with a diameter of 10 cm. Determine the diameter of the piston on which the weight is to be placed.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "num": { "value": 1.0, "unit": "m", "tol": 0.01 }
     },
     {
       "n": 23,
       "q": "A 4-kW resistance heater in a water heater runs for 3 hours to raise the water temperature to the desired level. Determine the amount of electric energy used in both kWh and kJ.",
       "o": [],
-      "sec": "خواص الموائع"
+      "sec": "خواص الموائع",
+      "model": ["الطاقة = 4 kW × 3 h = 12 kWh.", "بالكيلوجول: 12 × 3600 = 43,200 kJ."]
     },
     {
       "n": 24,
       "q": "Define mass and volume flow rates. How are they related to each other?",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["Mass flow rate: كتلة السائل اللي بتعدي في الثانية (kg/s).", "Volume flow rate: حجم السائل اللي بيعدي في الثانية (m³/s).", "العلاقة: mdot = ρ × Q."]
     },
     {
       "n": 25,
       "q": "Consider a device with one inlet and one outlet. If the volume flow rates at the inlet and at the outlet are the same, is the flow through this device necessarily steady? Why?",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["لأ، مش بالضرورة. تساوي التصرف عند المدخل والمخرج معناه إن الكتلة محفوظة، لكن ممكن السرعة أو الكثافة تتغير مع الوقت في نقطة معينة — والاستقرار معناه إن الخصائص ما بتتغيرش بالوقت."]
     },
     {
       "n": 26,
       "q": "Air enters a nozzle steadily at 2.21 kg/m³ and 30 m/s and leaves at 0.762 kg/m³ and 180 m/s. If the inlet area of the nozzle is 80 cm², determine (a) the mass flow rate through the nozzle, and (b) the exit area of the nozzle.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["mdot = ρ₁ A₁ V₁ = 2.21 × 0.008 × 30 = 0.53 kg/s.", "A₂ = mdot / (ρ₂ V₂) = 0.53 / (0.762 × 180) = 0.00387 m² = 38.7 cm²."]
     },
     {
       "n": 27,
       "q": "A double-acting hydraulic cylinder has a bore of 80 mm and a piston rod of 45 mm diameter. It is supplied with 25 L/min of oil. Determine (a) the extension speed, (b) the retraction speed, and (c) the flow rate of the oil leaving the cylinder during extension. Give the speeds in m/min.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["مساحة المكبس = π×0.08²/4 = 50.27 cm² → سرعة الفرد = 25 / 50.27 = 4.97 m/min.", "مساحة حلقة الساق = π(0.08² − 0.045²)/4 = 34.4 cm² → سرعة الرجوع = 25 / 34.4 = 7.28 m/min.", "التصرف الخارج من ناحية الساق أثناء الفرد = 4.97 × 34.4 = 17.1 L/min."]
     },
     {
       "n": 28,
       "q": "Water flows at 40 L/min through a hose of 25 mm inside diameter that ends in a nozzle of 10 mm exit diameter. Determine (a) the mass flow rate, (b) the water velocity in the hose, and (c) the water velocity at the nozzle exit.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["mdot = 40 L/min = 0.667 kg/s.", "سرعة الخرطوم: 6.667×10⁻⁴ / (π×0.025²/4) = 1.36 m/s.", "سرعة فوهة 10 mm: 6.667×10⁻⁴ / (π×0.01²/4) = 8.49 m/s."]
     },
     {
       "n": 29,
       "q": "What is mechanical energy? How does it differ from thermal energy? What are the forms of mechanical energy of a fluid stream?",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["Mechanical energy: طاقة الحركة والوضع والضغط اللي بيحملها السائل.", "بتختلف عن الحرارة إنها طاقة منظمة قابلة للتحويل لشغل بالكامل (مبدئيًا).", "أشكالها في السائل: حركة (V²/2)، وضع (gz)، ضغط (P/ρ)."]
     },
     {
       "n": 30,
       "q": "Consider a river flowing toward a lake at an average velocity of 3 m/s at a rate of 500 m³/s at a location 90 m above the lake surface. Determine the total mechanical energy of the river water per unit mass and the power generation potential of the entire river at that location.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["الطاقة الميكانيكية لكل كجم = gz + V²/2 = 9.81×90 + 3²/2 = 887 J/kg.", "القدرة الممكنة = mdot × e = (500 × 1000) × 887 = 444 MW."]
     },
     {
       "n": 31,
       "q": "Electric power is to be generated by installing a hydraulic turbine–generator at a site 70 m below the free surface of a large water reservoir that can supply water at a rate of 1500 kg/s steadily. If the mechanical power output of the turbine is 800 kW and the electric power generation is 750 kW, determine the turbine efficiency and the combined turbine–generator efficiency of this plant. Neglect losses in the pipes.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["القدرة المتاحة = 1500 × 9.81 × 70 = 1030 kW.", "كفاءة التربينة = 800 / 1030 = 77.7%.", "كفاءة التربينة والمولد مع بعض = 750 / 1030 = 72.8%."]
     },
     {
       "n": 32,
       "q": "At a certain location, wind is blowing steadily at 12 m/s. Determine the mechanical energy of air per unit mass and the power generation potential of a wind turbine with 50 m-diameter blades at that location. Also determine the actual electric power generation assuming an overall efficiency of 30 percent. Take the air density to be 1.25 kg/m³.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["الطاقة لكل كجم = V²/2 = 12²/2 = 72 J/kg.", "مساحة الريشة = π×25² = 1963 m² → mdot = 1.25×1963×12 = 29,450 kg/s.", "القدرة = 29,450 × 72 = 2.12 MW، والفعلي عند 30% = 636 kW."]
     },
     {
       "n": 33,
       "q": "Water is pumped from a lake to a storage tank 20 m above at a rate of 70 L/s while consuming 20.4 kW of electric power. Disregarding any frictional losses in the pipes and any changes in kinetic energy, determine (a) the overall efficiency of the pump–motor unit and (b) the pressure difference between the inlet and the exit of the pump. Pneumatics",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["القدرة المفيدة = ρ Q g H = 1000 × 0.07 × 9.81 × 20 = 13.7 kW.", "الكفاءة = 13.7 / 20.4 = 67.3%.", "فرق الضغط = ρ g H = 196 kPa."]
     },
     {
       "n": 34,
       "q": "A hydraulic pump delivers 50 L/min at a pressure of 140 bar. Its overall efficiency is 0.82. Determine (a) the hydraulic power delivered by the pump, (b) the shaft power required to drive the pump, and (c) the power lost as heat in the pump.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["(a) القدرة الهيدروليكية = p Q = 140×10⁵ × 8.333×10⁻⁴ = 11.67 kW.", "(b) قدرة العمود = 11.67 / 0.82 = 14.23 kW.", "(c) المفقود كحرارة = 14.23 − 11.67 = 2.56 kW."]
     },
     {
       "n": 35,
       "q": "A pressurized tank of water has a 10 cm-diameter orifice at the bottom, where water discharges to the atmosphere. The water level is 3 m above the outlet. The tank air pressure above the water level is 300 kPa (absolute) while the atmospheric pressure is 100 kPa. Neglecting frictional effects, determine the initial discharge rate of water from the tank.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "num": { "value": 168, "unit": "L/s", "tol": 0.03 }
     },
     {
       "n": 36,
       "q": "The water level in a tank is 20 m above the ground. A hose is connected to the bottom of the tank, and the nozzle at the end of the hose is pointed straight up. The tank cover is airtight, and the air pressure above the water surface is 2 atm gage. The system is at sea level. Determine the maximum height to which the water stream could rise.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "num": { "value": 40.7, "unit": "m", "tol": 0.02 }
     },
     {
       "n": 37,
       "q": "The water level in a tank is 20 m above the ground. A hose is connected to the bottom of the tank, and the nozzle at the end of the hose is pointed straight up. The water stream from the nozzle is observed to rise 25 m above the ground. Explain what may cause the water from the hose to rise above the tank level.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["ممكن لو الضغط جوه التانك أعلى من الضغط الجوي (تانك مقفول ومضغوط)، فالمية بتطلع بضغط أعلى من ضغط عمود المية نفسه.", "أو لو فيه مضخة على الخط بتزود الضغط."]
     },
     {
       "n": 38,
       "q": "A hydraulic turbine has 85 m of head available at a flow rate of 0.25 m³/s, and its overall turbine– generator efficiency is 78 percent. Determine the electric power output of this turbine.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "num": { "value": 163, "unit": "kW", "tol": 0.03 }
     },
     {
       "n": 39,
       "q": "A pump delivers 60 L/min of oil to a hydraulic system. Determine the inside diameter required for (a) the pressure line, if the oil velocity must not exceed 4 m/s, and (b) the return line, if the velocity must not exceed 2 m/s. (c) What is the oil velocity in the pressure line if a tube of 16 mm inside diameter is used instead?",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["(a) خط الضغط: A = Q/V = 1×10⁻³/4 = 2.5×10⁻⁴ m² → d = 17.8 mm.", "(b) خط الرجوع: A = 1×10⁻³/2 = 5×10⁻⁴ m² → d = 25.2 mm.", "(c) بقطر 16 mm: A = 2.01×10⁻⁴ m² → V = 4.97 m/s."]
     },
     {
       "n": 40,
       "q": "Hydraulic oil of kinematic viscosity 46 cSt flows at 40 L/min through a tube of 16 mm inside diameter. (a) Determine the average velocity and the Reynolds number. (b) Is the flow laminar or turbulent? (c) What is the largest flow rate, in L/min, that keeps the flow laminar?",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["(a) V = Q/A = 6.667×10⁻⁴ / 2.01×10⁻⁴ = 3.32 m/s، و Re = V d / ν = 3.32×0.016/46×10⁻⁶ = 1153.", "(b) Re < 2000 → laminar.", "(c) أعلى تصرف لaminar: V = 2000×46×10⁻⁶/0.016 = 5.75 m/s → Q = 69 L/min."]
     },
     {
       "n": 41,
       "q": "A hydraulic line loses pressure between the pump and the actuator. (a) Name three places where pressure is lost. (b) What happens to the lost energy, and what are the two main consequences? (c) State two ways of reducing the loss in a line.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["(a) ثلاثة أماكن: الخراطيم نفسها (احتكاك)، الوصلات والكوعات، والصمامات (الاتجاهية وضبط التصرف).", "(b) الطاقة المفقودة بتتحول حرارة، والنتيجة: سخونة الزيت ونقص القدرة المتاحة للمشغّل.", "(c) تقليل الفقد: تكبير قطر الخط وتقصير المسافة، وتقليل عدد الكوعات والوصلات."]
     },
     {
       "n": 42,
       "q": "A directional control valve has a pressure drop of 5 bar at a flow rate of 30 L/min. (a) Estimate the pressure drop at 45 L/min. (b) Determine the power lost as heat in the valve at 45 L/min.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "model": ["(a) الفقد بيتغير مع مربع التصرف: ΔP = 5 × (45/30)² = 11.25 bar.", "(b) القدرة المفقودة = ΔP × Q = 11.25×10⁵ × 7.5×10⁻⁴ = 844 W."]
     },
     {
       "n": 43,
       "q": "Oil of density 870 kg/m³ flows through a valve port that behaves as an orifice of 4 mm diameter with a discharge coefficient of 0.62. The pressure drop across the port is 30 bar. Determine the flow rate in L/min.",
       "o": [],
-      "sec": "معادلات سريان الموائع"
+      "sec": "معادلات سريان الموائع",
+      "num": { "value": 38.8, "unit": "L/min", "tol": 0.05 }
     }
   ]
 }
@@ -1562,6 +1616,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "If the voltage across a charging capacitor is expressed as v(t) = 10(1 - e^(-0.2t)), use MATLAB to plot the voltage for t = 1:50 seconds with an increment of 1 second.",
       "o": [],
       "sec": "شيت (2) ماتلاب",
+      "model": ["t = 1:50;", "v = 10*(1 - exp(-0.2*t));", "plot(t,v), grid on, xlabel('t (s)'), ylabel('v (V)')"],
       "src": "شيت (2) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
     },
@@ -1570,6 +1625,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Plot the voltage across an electric circuit expressed as v(t) = 5e^(-2t) sin(100t). Use MATLAB to obtain a plot of v(t) for a period of 2 seconds.",
       "o": [],
       "sec": "شيت (2) ماتلاب",
+      "model": ["t = 0:0.001:2;", "v = 5*exp(-2*t).*sin(100*t);", "plot(t,v), grid on, xlabel('t (s)'), ylabel('v (V)')"],
       "src": "شيت (2) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
     },
@@ -1578,6 +1634,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "If y = 10(1 - e^(-0.055x)), use MATLAB to plot y versus x for the period 0 to 100.",
       "o": [],
       "sec": "شيت (2) ماتلاب",
+      "model": ["x = 0:1:100;", "y = 10*(1 - exp(-0.055*x));", "plot(x,y), grid on, xlabel('x'), ylabel('y')"],
       "src": "شيت (2) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1FDFAlaMWQGQURvwy2d8AvZxPCGL44hGN/view"
     },
@@ -1586,6 +1643,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use the MATLAB built-in rand function to define a row vector A of size 1x15, then show how to obtain: the greater element, the smaller element, the elements rearranged in ascending order, the summation of the elements, and the product of the elements.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["A = rand(1,15);", "mx = max(A); mn = min(A);", "asc = sort(A);", "s = sum(A); p = prod(A);"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1594,6 +1652,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Repeat the previous operations with the MATLAB built-in rand function on a row vector A of size 1x50.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["A = rand(1,50);", "mx = max(A); mn = min(A);", "asc = sort(A);", "s = sum(A); p = prod(A);"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1602,6 +1661,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use MATLAB to find the solution of the two linear systems of five equations given in the sheet (the coefficient matrices are in the file).",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["A1 = [...]; b1 = [...];  % المصفوفات من الشيت", "x1 = A1\\b1;", "A2 = [...]; b2 = [...];", "x2 = A2\\b2;"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1610,6 +1670,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use MATLAB to calculate: (a) the sum of the series 1, 3, 5, ..., 99; (b) the sum of the series 100, 93, 86, ..., 9, 2; (c) x = 17!/(13! x 14!) + 31!/(19! x 11!).",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["(a) sum(1:2:99)            % = 2500", "(b) sum(100:-7:2)          % = 765", "(c) x = factorial(17)/(factorial(13)*factorial(14)) + factorial(31)/(factorial(19)*factorial(11));  % ≈ 1.6936e9"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1618,6 +1679,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Six resistances are connected in parallel: R1 = 100, R2 = 50, R3 = 150, R4 = 200, R5 = 300, R6 = 250 ohm. Use MATLAB to obtain the equivalent resistance, given 1/Req = 1/R1 + 1/R2 + ...",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["R = [100 50 150 200 300 250];", "Req = 1/sum(1./R)          % = 20.41 ohm"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1626,6 +1688,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [2 4 6 8 10], y = [1 2 3 4 5] and z is the 5x5 matrix given in the sheet.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["x = [2 4 6 8 10]; y = [1 2 3 4 5];", "z = [...];  % المصفوفة 5×5 من الشيت", "mesh(x,y,z)  % أو surf(x,y,z)"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1634,6 +1697,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Using MATLAB, obtain a 3-D plot between x, y and z where x = [1 2 3 4], y = [1 2 3 4] and z is the 4x4 matrix given in the sheet.",
       "o": [],
       "sec": "شيت (3) ماتلاب",
+      "model": ["x = [1 2 3 4]; y = [1 2 3 4];", "z = [...];  % المصفوفة 4×4 من الشيت", "mesh(x,y,z)  % أو surf(x,y,z)"],
       "src": "شيت (3) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1WdYtY5FkWJ6NuGt3SC4WqDnt2nTaPdPZ/view"
     },
@@ -1642,6 +1706,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use the MATLAB for-end statement to calculate the area under the curve y = x^2 for x = 0 to x = 5.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["area = 0;", "for x = 0:0.01:5", "    area = area + x^2*0.01;", "end", "% area ≈ 41.67"],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1650,6 +1715,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use the MATLAB for-end statement to calculate the area under the curve y = x^2 + 1 for x = 2 to x = 7.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["area = 0;", "for x = 2:0.01:7", "    area = area + (x^2+1)*0.01;", "end", "% area ≈ 116.67"],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1658,6 +1724,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use the MATLAB for-end statement to calculate the summation of the series 1, 3, 5, ..., 99.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["s = 0;", "for k = 1:2:99", "    s = s + k;", "end", "% s = 2500"],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1666,6 +1733,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use the MATLAB for-end statement to calculate the product of the series 1, 3, 5, ..., 99.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["p = 1;", "for k = 1:2:99", "    p = p*k;", "end", "% p = حاصل ضرب الأعداد الفردية من 1 لـ99"],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1674,6 +1742,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Use MATLAB SIMULINK to create a model that compares two constants. The model output should be 1 if constant1 is greater than constant2.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Constant + Constant + Relational Operator (>) على الطرفين", "المخرج 1 لو constant1 > constant2، وغير كده 0.", "النتيجة بتتعرض على Display."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1682,6 +1751,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to generate a square wave with an amplitude of 10 from a rectified sinusoidal waveform.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Sine Wave → Abs → Sign → Gain (10)", "أو Sine Wave → Sign → Gain، والمخرج موجة مربعة بمساحة 10.", "Scope للمشاهدة."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1690,6 +1760,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to generate a pulse width modulation signal from a sinusoidal waveform.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Sine Wave → Relational Operator (يقارن مع 0) → Gain", "أو Sine Wave + Repeating Sequence ( sawtooth ) مع Relational Operator → PWM.", "Scope للمشاهدة."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1698,6 +1769,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the integration of a sinusoidal waveform, with the input signal and its integration viewed on the same figure.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Sine Wave → Integrator، والاتنين على Mux → Scope.", "أو Sine Wave → Derivative للتفاضل."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1706,6 +1778,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the differentiation of a sinusoidal waveform, with the input signal and its differentiation viewed on the same figure.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Sine Wave → Derivative، والاتنين على Mux → Scope."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1714,6 +1787,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to build a sinusoidal waveform from the basic SIMULINK blocks.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["Sine Wave block، أو من الأساس: Clock → Trigonometric Function (sin) → Scope.", "وبتتظبط بالـ Amplitude و Frequency و Phase."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1722,6 +1796,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the current through an RL circuit where R = 10 ohm and L = 0.3 H, connected to a DC supply of 100 V.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["DC 100 V → RL Branch (R = 10 Ω، L = 0.3 H) → Current Measurement → Scope.", "أو R و L على التوالي مع Voltage Measurement."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1730,6 +1805,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the current through an RLC circuit where R = 10 ohm, L = 0.3 H and C = 100 uF, connected to a DC supply of 100 V.",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["DC 100 V → R = 10 Ω، L = 0.3 H، C = 100 µF على التوالي → Current Measurement → Scope."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1738,6 +1814,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the current through an RL circuit where R = 10 ohm and L = 0.3 H, connected to a sinusoidal voltage v(t) = 100 sin(314t + 20).",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["AC Voltage Source: Amplitude 100، Frequency 314 rad/s، Phase 20° → RL (10 Ω، 0.3 H) → Current Measurement → Scope."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     },
@@ -1746,6 +1823,7 @@ export const EXAM_BANK: BankSubject[] = [
       "q": "Create a MATLAB SIMULINK model to obtain the current through an RLC circuit where R = 10 ohm, L = 0.3 H and C = 100 uF, connected to a sinusoidal voltage v(t) = 100 sin(314t + 20).",
       "o": [],
       "sec": "شيت (4) ماتلاب",
+      "model": ["AC Voltage Source: Amplitude 100، Frequency 314 rad/s، Phase 20° → R = 10 Ω، L = 0.3 H، C = 100 µF → Current Measurement → Scope."],
       "src": "شيت (4) ماتلاب",
       "srcUrl": "https://drive.google.com/file/d/1ow8ygcz-GP1aBLB5njyad5RjBt2iGIJf/view"
     }
