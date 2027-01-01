@@ -3,6 +3,7 @@ import { NOTIFICATIONS_FEED } from '../data/notificationsFeed';
 import { currentScope, fetchDriveMaterials } from './driveFeed';
 import { KIND_LABELS, fetchActiveTrainings } from './trainings';
 import { getSupabase } from './supabaseLazy';
+import { dueReminders, subscribeReminders } from './reminders';
 
 export type NotificationType = 'training' | 'course' | 'update' | 'material';
 
@@ -137,7 +138,24 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
       };
     });
 
-  return [...fromAdmin, ...drive, ...fromTrainings, ...staticFeed].sort(
+  /* منبّهات الإعلانات اللي الطالب فعّلها: بتظهر في نفس الجرس، مش في نظام
+     تاني. الـid بيبدأ بـrem- عشان «مقروء» يبقى ليه مفتاح مستقل. */
+  const fromReminders: AppNotification[] = dueReminders().map((r) => {
+    const id = `rem-${r.trainingId}-${r.lead}`;
+    const when = r.lead === 'day' ? 'فاضل يوم' : 'فاضل ساعة';
+    const what = r.dueKind === 'deadline' ? 'على آخر ميعاد التقديم' : 'على البداية';
+    return {
+      id,
+      type: 'training' as const,
+      title: `${when} ${what}: ${r.title}`,
+      body: r.dueKind === 'deadline' ? 'آخر ميعاد التقديم قرب.' : 'الإعلان بيبدأ قريب.',
+      link: '/trainings',
+      created_at: r.remindAt,
+      read_at: read.has(id) ? 'read' : null,
+    };
+  });
+
+  return [...fromAdmin, ...drive, ...fromReminders, ...fromTrainings, ...staticFeed].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 }
@@ -166,7 +184,12 @@ export function useNotifications() {
     void refresh();
     const onFocus = () => void refresh();
     window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
+    /* منبّه اتحاد أو اتشال: الجرس يتحدّث فورًا من غير reload. */
+    const unsubscribe = subscribeReminders(() => void refresh());
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      unsubscribe();
+    };
   }, [refresh]);
 
   const markRead = useCallback(async (id: string) => {

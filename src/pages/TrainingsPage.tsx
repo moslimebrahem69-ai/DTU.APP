@@ -1,11 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
+import {
+  clearReminder,
+  hasReminder,
+  reminderAnchor,
+  reminderFor,
+  setReminder,
+  useReminders,
+  type Lead,
+} from '../lib/reminders';
 import creativaMark from '../assets/creativa-tile.png';
 import {
   ArrowUpLeft,
-  CalendarPlus,
+  BellPlus,
+  BellRing,
   CalendarDays,
   ChevronLeft,
   Clock,
@@ -21,7 +32,6 @@ import {
   isPast,
   timeRangeLabel,
   whenLabel,
-  downloadIcs,
   feeStateOf,
   type Training,
   type TrainingKind,
@@ -97,7 +107,17 @@ function KindChip({ kind }: { kind: TrainingKind }) {
   );
 }
 
-function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; muted?: boolean }) {
+function Row({
+  item,
+  onOpen,
+  muted,
+  reminded,
+}: {
+  item: Training;
+  onOpen: () => void;
+  muted?: boolean;
+  reminded?: boolean;
+}) {
   const deadline = deadlineLabel(item);
   return (
     <button
@@ -127,6 +147,12 @@ function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; mute
           {item.notice && (
             <span className="rounded-md bg-brand/12 px-1.5 py-0.5 text-brand">{item.notice}</span>
           )}
+          {/* المنبّه متفعّل: بيتقري على السطر نفسه، مش جوه الشيت. */}
+          {reminded && (
+            <span className="inline-flex items-center gap-0.5 rounded-md bg-brand/12 px-1.5 py-0.5 text-brand">
+              <BellRing className="h-2.5 w-2.5" /> منبّه
+            </span>
+          )}
           {deadline && <span className="text-amber-700 dark:text-amber-400">{deadline}</span>}
           {/* بلا موعد تقديم: الشيب بيقول إنه ميعاد البداية، مش آخر موعد،
               عشان «النهاردة» لوحدها كانت بتتقري كأنها آخر يوم للتقديم. */}
@@ -138,6 +164,13 @@ function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; mute
       <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
     </button>
   );
+}
+
+/** سطر بيقول المنبّه بيتحسب على أنهي تاريخ — عشان مفيش تخمين. */
+function reminderLine(t: Training, kind: 'deadline' | 'start'): string {
+  const iso = kind === 'deadline' ? t.deadline : t.starts_at;
+  const label = kind === 'deadline' ? 'آخر ميعاد التقديم' : 'ميعاد البدء';
+  return iso ? `${label}: ${fullDate(iso)}` : label;
 }
 
 function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
@@ -154,8 +187,13 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
   if (item.supervisor) meta.push(['المشرف', item.supervisor]);
   if (item.prep) meta.push(['جهّز قبل التقديم', item.prep]);
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center" dir="rtl">
+  const anchor = reminderAnchor(item);
+
+  /* الشيت بيترسم على body مباشرة: جوه شجرة الصفحة أي transform بيخلّي
+     position: fixed يتحسب على الأب، والشيت كان بيطلع أطول من الشاشة
+     ويفوّت الزراير تحت. والفوتر مثبّت، والمحتوى هو اللي بيسكرول. */
+  return createPortal(
+    <div className="fixed inset-0 z-[60] flex items-end justify-center" dir="rtl">
       <button
         type="button"
         aria-label="اقفل"
@@ -257,31 +295,56 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-hair px-4 py-3">
-          {item.application_url && (
-            <a
-              href={item.application_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-body-sm font-semibold text-brand-ink"
-            >
-              <ArrowUpLeft className="h-4 w-4" />
-              قدّم من هنا
-            </a>
-          )}
-          {dated && (
-            <button
-              type="button"
-              onClick={() => downloadIcs(item)}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-hair px-3 text-body-sm font-semibold text-sub hover:text-ink cursor-pointer"
-            >
-              <CalendarPlus className="h-4 w-4" />
-              للتقويم
-            </button>
-          )}
+        {/* الفوتر مثبّت: بيتشاف مهما طال الشرح، وفوق شريط التنقل. */}
+        <div className="shrink-0 border-t border-hair bg-card px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+          <div className="flex items-center gap-2">
+            {item.application_url ? (
+              <a
+                href={item.application_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-body-sm font-semibold text-brand-ink"
+              >
+                <ArrowUpLeft className="h-4 w-4" />
+                قدّم من هنا
+              </a>
+            ) : (
+              /* مفيش لينك: بنقولها، مش بنسيب الفوتر فاضي. */
+              <span className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-dashed border-hair px-3 text-micro font-semibold text-muted-ink">
+                مفيش لينك تقديم في الإعلان
+              </span>
+            )}
+            {anchor && (
+              <div className="flex shrink-0 items-center gap-1">
+                {(['day', 'hour'] as Lead[]).map((lead) => {
+                  const on = Boolean(reminderFor(item.id, lead));
+                  return (
+                    <button
+                      key={lead}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => (on ? clearReminder(item.id, lead) : setReminder(item, lead))}
+                      className={`inline-flex h-10 items-center gap-1 rounded-xl border px-2 text-[11px] font-semibold cursor-pointer ${
+                        on ? 'border-brand bg-brand-tint text-brand' : 'border-hair text-sub hover:text-ink'
+                      }`}
+                    >
+                      {on ? <BellRing className="h-3.5 w-3.5" /> : <BellPlus className="h-3.5 w-3.5" />}
+                      {lead === 'day' ? 'قبل يوم' : 'قبل ساعة'}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <p className="mt-1.5 text-[10px] leading-relaxed text-muted-ink">
+            {!anchor
+              ? 'مفيش تاريخ في الإعلان، فمفيش منبّه يتحدد عليه.'
+              : `${reminderLine(item, anchor.dueKind)} — المنبّه بيوصلك في الجرس.`}
+          </p>
         </div>
       </motion.div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -334,6 +397,7 @@ export function TrainingsPage() {
   const [fee, setFee] = useState<FeeFilter>('all');
   const [who, setWho] = useState<WhoFilter>('all');
   const [mode, setMode] = useState<ModeFilter>('all');
+  useReminders();
 
   useEffect(() => {
     let alive = true;
@@ -518,7 +582,12 @@ export function TrainingsPage() {
               <section className="overflow-hidden rounded-2xl border border-hair bg-card">
                 <div className="divide-y divide-hair">
                   {upcoming.map((item) => (
-                    <Row key={item.id} item={item} onOpen={() => setOpen(item)} />
+                    <Row
+                      key={item.id}
+                      item={item}
+                      reminded={hasReminder(item.id)}
+                      onOpen={() => setOpen(item)}
+                    />
                   ))}
                 </div>
               </section>
@@ -531,7 +600,13 @@ export function TrainingsPage() {
                   </summary>
                   <div className="divide-y divide-hair border-t border-hair opacity-80">
                     {past.map((item) => (
-                      <Row key={item.id} item={item} onOpen={() => setOpen(item)} muted />
+                      <Row
+                        key={item.id}
+                        item={item}
+                        muted
+                        reminded={hasReminder(item.id)}
+                        onOpen={() => setOpen(item)}
+                      />
                     ))}
                   </div>
                 </details>
@@ -541,7 +616,9 @@ export function TrainingsPage() {
         </>
       )}
 
-      {open && <Detail item={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <Detail item={open} onClose={() => setOpen(null)} />
+      )}
     </div>
   );
 }
