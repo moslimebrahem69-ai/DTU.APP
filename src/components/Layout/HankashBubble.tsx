@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { hankashVoiceOn, speakHankash, stopHankashSpeech } from '../../lib/hankashSpeak';
 import { HinkishLookLayer } from '../Common/HinkishLook';
+import { LinkText } from '../Common/ChatMarkdown';
 import { useLook } from '../../lib/rewards';
 
 /* بابل حنكش الموحّد: صورة + عنوان + كلام + زرار اختياري.
@@ -82,7 +83,7 @@ export function HankashBubble({ title, lines, shown, onClose, action, footer }: 
             <div className="mt-1 space-y-1">
               {lines.map((line, index) => (
                 <p key={index} className="text-micro leading-relaxed text-sub">
-                  {line}
+                  <LinkText text={line} />
                 </p>
               ))}
             </div>

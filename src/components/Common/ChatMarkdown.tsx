@@ -3,7 +3,7 @@ import React from 'react';
 // Small, safe markdown renderer for chat bubbles. Builds React elements only (no raw HTML).
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   const out: React.ReactNode[] = [];
-  const re = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\s][^*\n]*\*)/g;
+  const re = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\s][^*\n]*\*|https?:\/\/[^\s<>"'`]+)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -13,6 +13,24 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     const key = `${keyPrefix}-${i++}`;
     if (tok.startsWith('**') || tok.startsWith('__')) {
       out.push(<strong key={key} className="font-bold">{tok.slice(2, -2)}</strong>);
+    } else if (/^https?:\/\//.test(tok)) {
+      /* اللينك بيترسم واحد صحيح حتى لو اتكسر على سطرين في العرض، وعلامة
+         الترقيم اللي بعديه (نقطة أو قوس) ما بتدخلش جوه اللينك. */
+      const trail = (tok.match(/[).,;:!?،؛»"'\]]+$/) || [''])[0];
+      const url = trail ? tok.slice(0, -trail.length) : tok;
+      out.push(
+        <a
+          key={key}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          dir="ltr"
+          className="break-all font-medium text-primary underline decoration-primary/40 underline-offset-2"
+        >
+          {url}
+        </a>,
+      );
+      if (trail) out.push(trail);
     } else if (tok.startsWith('`')) {
       out.push(<code key={key} dir="ltr" className="rounded bg-black/10 dark:bg-white/10 px-1 py-0.5 font-mono text-[0.85em]">{tok.slice(1, -1)}</code>);
     } else {
@@ -74,4 +92,35 @@ export function ChatMarkdown({ text }: { text: string }) {
     }
   }
   return <div className="break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{blocks}</div>;
+}
+
+
+/* نص عادي فيه لينكات (زي بابل حنكش): نفس المعالجة، بدون ماركداون. */
+const URL_SPLIT = /(https?:\/\/[^\s<>"'`]+)/g;
+
+export function LinkText({ text, className = '' }: { text: string; className?: string }) {
+  const parts = String(text || '').split(URL_SPLIT);
+  return (
+    <span className={className}>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return <React.Fragment key={i}>{part}</React.Fragment>;
+        const trail = (part.match(/[).,;:!?،؛»"'\]]+$/) || [''])[0];
+        const url = trail ? part.slice(0, -trail.length) : part;
+        return (
+          <React.Fragment key={i}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="break-all font-medium text-primary underline decoration-primary/40 underline-offset-2"
+            >
+              {url}
+            </a>
+            {trail}
+          </React.Fragment>
+        );
+      })}
+    </span>
+  );
 }
