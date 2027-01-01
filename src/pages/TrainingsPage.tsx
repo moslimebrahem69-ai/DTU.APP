@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
+import creativaMark from '../assets/creativa-tile.png';
 import {
   ArrowUpLeft,
   CalendarPlus,
@@ -30,19 +31,21 @@ import {
    دلوقتي السطر فيه العنوان بس وشارة صغيرة، والتفاصيل الكاملة بتفتح في شيت
    من تحت، وفيها زرار التقديم وزرار التقويم زي ما كانوا. */
 
-type Segment = 'trainings' | 'courses' | 'events' | 'creativa';
+type Segment = 'trainings' | 'courses' | 'events' | 'competitions' | 'creativa';
 
 const SEGMENTS: Array<[Segment, string]> = [
   ['trainings', 'تدريبات'],
   ['courses', 'كورسات'],
   ['events', 'إيفنتات'],
+  ['competitions', 'مسابقات'],
   ['creativa', 'كريتيفا'],
 ];
 
 const KINDS_BY_SEGMENT: Record<Exclude<Segment, 'creativa'>, TrainingKind[]> = {
   trainings: ['training', 'internship'],
   courses: ['course'],
-  events: ['event', 'competition'],
+  events: ['event'],
+  competitions: ['competition'],
 };
 
 type FeeFilter = 'all' | 'free' | 'paid' | 'unknown';
@@ -84,10 +87,15 @@ function audienceOf(t: Training): { students: boolean; graduates: boolean } {
   };
 }
 
-function modeOf(t: Training): 'online' | 'onsite' | null {
+/* الحضور: بعض الإعلانات هجين (حضوري وأونلاين مع بعض)، ودي بتتحسب في
+   الفلترين مش في واحد بس. */
+function modeOf(t: Training): 'online' | 'onsite' | 'hybrid' | null {
   const text = `${t.mode ?? ''} ${t.location ?? ''}`;
-  if (matches(text, ['أونلاين', 'اونلاين', 'online', 'عن بعد'])) return 'online';
-  if (matches(text, ['حضوري', 'ميداني', 'في المقر', 'onsite'])) return 'onsite';
+  const online = matches(text, ['أونلاين', 'اونلاين', 'online', 'عن بعد']);
+  const onsite = matches(text, ['حضوري', 'ميداني', 'في المقر', 'onsite', 'هجين']);
+  if (online && onsite) return 'hybrid';
+  if (online) return 'online';
+  if (onsite) return 'onsite';
   return null;
 }
 
@@ -354,8 +362,8 @@ export function TrainingsPage() {
     const unknown = inSegment.filter(isUnknownFee).length;
     const students = inSegment.filter((t) => audienceOf(t).students).length;
     const graduates = inSegment.filter((t) => audienceOf(t).graduates).length;
-    const online = inSegment.filter((t) => modeOf(t) === 'online').length;
-    const onsite = inSegment.filter((t) => modeOf(t) === 'onsite').length;
+    const online = inSegment.filter((t) => ['online', 'hybrid'].includes(modeOf(t) ?? '')).length;
+    const onsite = inSegment.filter((t) => ['onsite', 'hybrid'].includes(modeOf(t) ?? '')).length;
     return { free, paid, unknown, students, graduates, online, onsite };
   }, [inSegment]);
 
@@ -369,7 +377,10 @@ export function TrainingsPage() {
         if (who === 'students' && !a.students) return false;
         if (who === 'graduates' && !a.graduates) return false;
       }
-      if (mode !== 'all' && modeOf(t) !== mode) return false;
+      if (mode !== 'all') {
+        const m = modeOf(t);
+        if (m !== mode && m !== 'hybrid') return false;
+      }
       return true;
     });
   }, [inSegment, fee, who, mode]);
@@ -414,10 +425,19 @@ export function TrainingsPage() {
               setWho('all');
               setMode('all');
             }}
-            className={`h-8 flex-1 rounded-lg text-micro font-semibold transition-colors cursor-pointer ${
+            className={`flex h-8 flex-1 items-center justify-center gap-1 rounded-lg text-micro font-semibold transition-colors cursor-pointer ${
               segment === key ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
             }`}
           >
+            {/* لوجو كريتيفا جنب اسمها زي ما كان قبل إعادة الترتيب. */}
+            {key === 'creativa' && (
+              <img
+                src={creativaMark}
+                alt=""
+                aria-hidden="true"
+                className="h-[18px] w-[18px] shrink-0 rounded-[5px]"
+              />
+            )}
             {label}
           </button>
         ))}

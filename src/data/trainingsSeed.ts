@@ -570,6 +570,120 @@ const CBE_EVOLVE_2027: Training = {
   deadlineNoteTone: 'info',
 };
 
+/* ── كريتيفا بورسعيد — يناير ٢٠٢٧ ────────────────────────────────────
+   الخمسة من بوست واحد للجهة: التدريبات مجانية بالكامل وشهادتها معتمدة من
+   ITIDA و TIEC. البوست مش بيقول مواعيد؛ بيقول إن المواعيد جوه فورم التسجيل،
+   فمفيش تاريخ مخترع هنا. اللينكات المختصرة اتفكّت لأجووب فورمز حقيقية
+   (اتأكدنا إنها شغالة) وحطينا اللينك المباشر. */
+const CREATIVA_PS_JAN2027 = {
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T17:00:00.000Z',
+  provider: 'كريتيفا بورسعيد — مراكز إبداع مصر الرقمية',
+  certificate: 'شهادة معتمدة من ITIDA و TIEC',
+  free: true,
+  dateNote: 'المواعيد جوه فورم التسجيل — مفيش موعد معلن في البوست',
+} as const;
+
+const CREATIVA_PS_AI_AUTOMATION: Training = {
+  ...CREATIVA_PS_JAN2027,
+  id: 'seed-creativa-ps-ai-automation',
+  title: 'AI Automation Bootcamp — كريتيفا بورسعيد',
+  description:
+    'تدريب مجاني من كريتيفا بورسعيد في يناير ٢٠٢٧: تتعلم تبني حلول ذكية وتستخدم الأتمتة في تنفيذ المهام وتطوير المشاريع. المواعيد جوه فورم التسجيل.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'كريتيفا بورسعيد',
+  application_url: 'https://forms.gle/VBMiQCVkYWMBAJoT9',
+  deadline: null,
+};
+
+const CREATIVA_PS_AI_ARCH: Training = {
+  ...CREATIVA_PS_JAN2027,
+  id: 'seed-creativa-ps-ai-architecture',
+  title: 'AI in Architecture — كريتيفا بورسعيد',
+  description:
+    'تدريب مجاني من كريتيفا بورسعيد في يناير ٢٠٢٧: اكتشف إمكانيات الذكاء الاصطناعي في العمارة والتصميم، ووسّع أدواتك الإبداعية. المواعيد جوه فورم التسجيل.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'كريتيفا بورسعيد',
+  application_url: 'https://forms.gle/TREHXc11CUwxsDt67',
+  deadline: null,
+};
+
+const CREATIVA_PS_ML: Training = {
+  ...CREATIVA_PS_JAN2027,
+  id: 'seed-creativa-ps-machine-learning',
+  title: 'Machine Learning — كريتيفا بورسعيد',
+  description:
+    'تدريب مجاني من كريتيفا بورسعيد في يناير ٢٠٢٧: ابدأ رحلتك في عالم تعلّم الآلة وافهم واحدة من أهم تقنيات المستقبل. المواعيد جوه فورم التسجيل.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'كريتيفا بورسعيد',
+  application_url: 'https://forms.gle/rL29zcBz3EKmcn8BA',
+  deadline: null,
+};
+
+const CREATIVA_PS_MANAGEMENT: Training = {
+  ...CREATIVA_PS_JAN2027,
+  id: 'seed-creativa-ps-management-skills',
+  title: 'Management Skills — كريتيفا بورسعيد',
+  description:
+    'تدريب مجاني من كريتيفا بورسعيد في يناير ٢٠٢٧: طوّر طريقة تفكيرك ومهاراتك في الإدارة وحل المشكلات واتخاذ القرارات. المواعيد جوه فورم التسجيل.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'كريتيفا بورسعيد',
+  application_url: 'https://forms.gle/1nB1p6n6VzgtsNjG6',
+  deadline: null,
+};
+
+/* الهاكاثون مسابقة مش تدريب: ليه جزئية في تاب المسابقات، والجايزة مكتوبة. */
+const CREATIVA_PS_HACKATHON: Training = {
+  ...CREATIVA_PS_JAN2027,
+  id: 'seed-creativa-ps-hackathon',
+  title: 'هاكاثون كريتيفا بورسعيد — جوائز تصل لـ ٥٠ ألف جنيه',
+  description:
+    'لو عندك شركة ناشئة جاهزة تشارك في الهاكاثون تقدر تسجل معانا، وتنافس على جوائز تصل إلى ٥٠٬٠٠٠ جنيه. التسجيل من كريتيفا بورسعيد في يناير ٢٠٢٧.',
+  kind: 'competition',
+  starts_at: null,
+  ends_at: null,
+  location: 'كريتيفا بورسعيد',
+  application_url: 'https://forms.gle/wQeQUbon5VgPWbuq5',
+  deadline: null,
+};
+
+/* InnovEgypt شتاء ٢٠٢٧ — TIEC. مجاني بالكامل، ٤٥ ساعة تدريب منها ٢٥
+   ورشة تفاعلية، بنظام هجين (حضوري وأونلاين)، لطلبة وخريجي كل التخصصات. */
+const INNOVEGYPT_WINTER_2027: Training = {
+  id: 'seed-innovegypt-winter-2027',
+  title: 'InnovEgypt — شتاء ٢٠٢٧ (TIEC)',
+  description:
+    'برنامج مجاني بالكامل من مركز الإبداع التكنولوجي وريادة الأعمال (TIEC)، مفتوح لطلبة وخريجي كل التخصصات: ٤٥ ساعة تدريب، منها ٢٥ ساعة ورش تفاعلية وأنشطة عملية. المحتوى: التفكير الإبداعي وحل المشكلات، و Design Thinking، وأساسيات الابتكار وريادة الأعمال، وتحويل الفكرة لمشروع قابل للتنفيذ. التدريب بنظام هجين: حضوري وأونلاين.',
+  kind: 'training',
+  starts_at: null,
+  ends_at: null,
+  location: 'هجين — حضوري وأونلاين',
+  application_url: 'https://forms.gle/KE8AbYjUYK7BYeVJ6',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T17:00:00.000Z',
+  provider: 'TIEC — مركز الإبداع التكنولوجي وريادة الأعمال',
+  duration: '٤٥ ساعة تدريب، منها ٢٥ ساعة ورش تفاعلية وأنشطة عملية',
+  mode: 'هجين — حضوري وأونلاين',
+  certificate: 'شهادة معتمدة من TIEC بعد إتمام البرنامج',
+  eligibility: 'طلبة وخريجو كل التخصصات',
+  fee: 'مجاني بالكامل',
+  free: true,
+  dateNote: 'المواعيد بتتحدد بعد التسجيل — مفيش موعد معلن في الإعلان',
+};
+
 export const SEED_TRAININGS: Training[] = [
   CBE_EVOLVE_2027,
   BUE_AI_WINTER,
@@ -582,4 +696,10 @@ export const SEED_TRAININGS: Training[] = [
   CREATIVA_AI_VIDEO,
   CREATIVA_CYBER_SECURITY,
   MICROSOFT_SPRINTS_SCHOLARSHIP,
+  CREATIVA_PS_AI_AUTOMATION,
+  CREATIVA_PS_AI_ARCH,
+  CREATIVA_PS_ML,
+  CREATIVA_PS_MANAGEMENT,
+  CREATIVA_PS_HACKATHON,
+  INNOVEGYPT_WINTER_2027,
 ];
