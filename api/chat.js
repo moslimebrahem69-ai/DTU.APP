@@ -611,9 +611,12 @@ export default async function handler(req, res) {
   let answerText = plainMath(String(result.text || '').trim());
 
   // سؤال فيه أكتر من مطلب: لو جزء منه مش متغطي، بنقولها صريح بدل ما نسيبها.
+  /* السطر ده بيتحط بس لو الإجابة ماcoveredش ولا مطلب من مطالب السؤال. قبل
+     كده كان بيتحط لو مطلب واحد ناقص، فطلع تناقض: إجابة بتقول «مكان التقديم
+     في مقر الجامعة» وتقفل بـ«مش عندي معلومة موثقة عن: فين أقدم». */
   if (parts.length >= 2) {
     const missing = parts.filter((part) => !addressesPart(answerText, part));
-    if (missing.length) {
+    if (missing.length === parts.length) {
       answerText += `\n\nمش عندي معلومة موثقة عن: ${missing.join(' — ')}.`;
     }
   }
