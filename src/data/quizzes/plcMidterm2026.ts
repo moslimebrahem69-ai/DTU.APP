@@ -13,6 +13,9 @@ export const PLC_MIDTERM_2026: Quiz = {
   subtitle: 'ورقة الميد الحقيقية: ١٠ أسئلة على ٢٠ درجة',
   subtitleEn: 'The real midterm paper: 10 questions, 20 marks',
   course: 'المتحكم المنطقي المبرمج (PLC)',
+  /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
+  courseId: 'plc',
+  kind: 'midterm',
   courseEn: 'Programmable Logic Controller (PLC)',
   source: 'ورقة الميد اللي صوّرتها، ١٥/١١/٢٠٢٦ · د. هيثم عزمي · ٦٠ دقيقة',
   marksPerQuestion: 2,

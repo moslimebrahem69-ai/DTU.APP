@@ -50,6 +50,8 @@ export type Mock = {
   subtitleEn: string;
   course: string;
   courseEn: string;
+  /* id المادة في كتالوج الفرقة/القسم — منه بيتحدد الترم. */
+  courseId: string;
   /* إجمالي درجات الورقة ووقتها */
   marks: number;
   minutes: number;

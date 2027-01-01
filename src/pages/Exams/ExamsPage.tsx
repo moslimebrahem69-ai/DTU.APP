@@ -21,10 +21,9 @@ import { collegeData, Year, Department, Course } from "../../data/collegeData";
 import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
-import { QuizList } from "../../components/Quiz/QuizList";
-import { MockList } from "../../components/Mock/MockList";
-import { ReviewFiles } from "../../components/Quiz/ReviewFiles";
 import { OfficialExamSchedule } from "../../components/Exams/OfficialExamSchedule";
+import { CourseSets } from "../../components/Exams/CourseSets";
+import { setCountForCourse, unassignedSets } from "../../lib/examSets";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -62,6 +61,7 @@ export function ExamsPage() {
   );
 
   const activeCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, selectedSemKey);
+  const unassigned = unassignedSets(selectedYearId, selectedDeptId);
 
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" dir="rtl">
@@ -219,6 +219,9 @@ export function ExamsPage() {
                بدل ما يبقى سطح بيتضغط ومايحصلش حاجة. */
             const termCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, term.key);
             const empty = termCourses.length === 0;
+            /* عدد الاختبارات الإلكترونية في الترم، مش عدد المواد بس:
+               الطالب بيفتح الترم عشان يعرف فيه اختبارات ولا لأ. */
+            const termSets = termCourses.reduce((n, course) => n + setCountForCourse(course.id), 0);
             return (
               <button
                 key={term.key}
@@ -236,8 +239,10 @@ export function ExamsPage() {
                   <h3 className="text-body font-semibold text-ink">{term.label}</h3>
                   <p className="mt-0.5 text-micro text-muted-ink">
                     {empty
-                      ? "مفيش اختبارات متسجلة للترم ده"
-                      : `${termCourses.length.toLocaleString("ar-EG")} ${termCourses.length === 1 ? "مادة" : "مواد"}`}
+                      ? "مفيش مواد متسجلة للترم ده"
+                      : `${termCourses.length.toLocaleString("ar-EG")} ${termCourses.length === 1 ? "مادة" : "مواد"} · ${
+                          termSets > 0 ? `${termSets.toLocaleString("ar-EG")} اختبار` : "مفيش اختبارات لسه"
+                        }`}
                   </p>
                 </div>
               </button>
@@ -266,27 +271,9 @@ export function ExamsPage() {
           </div>
 
           {activeCourses.length > 0 ? (
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="space-y-2">
               {activeCourses.map((course: Course) => (
-                <div
-                  key={course.id}
-                  onClick={() =>
-                    navigate(
-                      `/exams/${selectedDeptId}/${selectedYearId}/${selectedSemKey}/${course.id}`
-                    )
-                  }
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3 transition-colors hover:border-brand/40 cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
-                      <FileCheck2 className="h-4 w-4" />
-                    </span>
-                    <span className="truncate text-body font-medium text-ink">{course.name}</span>
-                  </div>
-                  <span className="shrink-0 rounded-lg border border-brand-hair bg-brand-tint px-2.5 py-1 text-micro font-semibold text-brand">
-                    ابدأ
-                  </span>
-                </div>
+                <CourseSets key={course.id} course={course} />
               ))}
             </div>
           ) : (
@@ -298,11 +285,33 @@ export function ExamsPage() {
           )}
         </motion.div>
       )}
-      {/* الكويزات التفاعلية وملفات المراجعة فوق: دول اللي الطالب بيدخل عشانهم */}
-      <MockList />
-      <QuizList />
-      <ReviewFiles />
 
+      {/* السيتات اللي مادتها مش مسجلة في كتالوج الفرقة والقسم: بتظهر باسمها
+          في مكان واضح، وما بتتحطش في ترم على التخمين. */}
+      {unassigned.length > 0 && (
+        <section className="mt-4 rounded-2xl border border-dashed border-hair bg-card/60 px-3.5 py-3">
+          <h2 className="text-micro font-bold text-muted-ink">اختبارات مش مرتبطة بمادة</h2>
+          <p className="mt-1 text-[11px] leading-relaxed text-muted-ink">
+            مادتها مش مسجلة في كتالوج فرقتك وقسمك، فمش هنحطها في ترم من عندنا.
+          </p>
+          <div className="mt-2 space-y-1">
+            {unassigned.map((set) => (
+              <button
+                key={set.id}
+                type="button"
+                onClick={() => (set.route ? navigate(set.route) : set.url && window.open(set.url, "_blank", "noopener"))}
+                className="flex w-full items-center justify-between gap-2 rounded-xl border border-hair bg-card px-3 py-2 text-start cursor-pointer"
+              >
+                <span className="min-w-0 truncate text-body-sm font-semibold text-ink">{set.title}</span>
+                <span className="shrink-0 text-[10px] font-semibold text-muted-ink">افتح</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* بنك الأسئلة مش اختبار بيتصحح: ده أسئلة متسجلة من شيتات المادة،
+          فمكانه هنا لوحده بعد ما كل اختبار بقى تحت مادته وترمه. */}
       <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
     </div>
   );

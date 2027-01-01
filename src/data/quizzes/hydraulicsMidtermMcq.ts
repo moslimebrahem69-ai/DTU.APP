@@ -17,6 +17,9 @@ export const HYDRAULICS_MIDTERM_MCQ: Quiz = {
   subtitle: 'الجزء الاختياري من الميد لوحده، ١٠ أسئلة بتصحيح فوري',
   subtitleEn: 'The multiple-choice part of the midterm on its own, marked instantly',
   course: 'تطبيقات الهيدروليك والنيوماتيك',
+  /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
+  courseId: 'pneumatics-hydraulics',
+  kind: 'midterm',
   courseEn: 'Applied Hydraulics and Pneumatics',
   source: 'الجزء الاختياري من ميد المادة، ٢٠٢٦/٢٠٢٧',
   marksPerQuestion: 1,

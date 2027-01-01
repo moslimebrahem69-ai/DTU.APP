@@ -38,6 +38,10 @@ export type Quiz = {
   title: string;
   subtitle: string;
   course: string;
+  /* id المادة في كتالوج الفرقة/القسم — منه بيتحدد الترم، مش من الاسم.
+     وkind بيقول السيت ده إيه عشان يترتب في مكانه: كويز، ميد، تدريب محاضرة، فاينل. */
+  courseId: string;
+  kind: 'quiz' | 'midterm' | 'lecture' | 'final';
   source: string;
   /* نفس العنوان والكورس بالإنجليزي، لوضع الإنجليزي في المشغّل */
   titleEn?: string;

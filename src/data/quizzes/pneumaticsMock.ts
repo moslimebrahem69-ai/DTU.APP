@@ -13,6 +13,9 @@ export const PNEUMATICS_MOCK: Quiz = {
   subtitle: '١٠ أسئلة على المنهج، بدرجة لكل سؤال',
   subtitleEn: 'Ten questions across the syllabus, one mark each',
   course: 'تطبيقات النيوماتيك والهيدروليك',
+  /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
+  courseId: 'pneumatics-hydraulics',
+  kind: 'quiz',
   courseEn: 'Applied Hydraulics and Pneumatics',
   source: 'من نماذج الميد وبنك الأسئلة في فولدر المادة، ٢٠٢٦/٢٠٢٧',
   marksPerQuestion: 1,

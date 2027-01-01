@@ -11,6 +11,9 @@ export const HYDRAULICS_QUIZ1: Quiz = {
   subtitle: '١٠ أسئلة اختيار من متعدد، تصحيح فوري ودرجة في الآخر',
   subtitleEn: 'Ten multiple-choice questions, marked instantly',
   course: 'تطبيقات الهيدروليك والنيوماتيك',
+  /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
+  courseId: 'pneumatics-hydraulics',
+  kind: 'quiz',
   courseEn: 'Applied Hydraulics and Pneumatics',
   source: 'أسئلة كويز ١ في المادة، ٢٠٢٦/٢٠٢٧',
   marksPerQuestion: 1,

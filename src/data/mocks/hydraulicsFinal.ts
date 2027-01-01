@@ -16,6 +16,7 @@ export const HYDRAULICS_FINAL_MOCK: Mock = {
   subtitleEn: '30 marks · 10 MCQ + two written questions · same shape as the midterm',
   course: 'تطبيقات الهيدروليك والنيوماتيك',
   courseEn: 'Applied Hydraulics and Pneumatics',
+  courseId: 'pneumatics-hydraulics',
   marks: 30,
   minutes: 60,
   mcqTitle: 'السؤال 1 — اختيار من متعدد',

@@ -17,7 +17,7 @@ import {
   Store,
   PlayCircle,
 } from 'lucide-react';
-import { ExamCountdown, readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
+import { readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
 import { LevelBadge } from '../components/Home/LevelBadge';
 import { computePoints, levelFor } from '../lib/points';
 import { titleFor } from '../lib/rewards';
@@ -161,10 +161,11 @@ export function Home() {
   const navigate = useNavigate();
   const { profile } = useStudentProfile();
 
-  const [examPanelOpen, setExamPanelOpen] = useState(false);
   /* بيتزوّد لما الطالب يضيف أو يحذف امتحان، فكارت «أقرب امتحان» بيتحسب تاني
      على طول بدل ما يستنى reload. */
   const [examsVersion, setExamsVersion] = useState(0);
+  /* دقّة الساعة: الشاشة المفتوحة لازم تعرف إن امتحان خلص من غير ريفريش. */
+  const [nowTick, setNowTick] = useState(0);
   const [focusMinutes, setFocusMinutes] = useState<number>(() => todayFocusMinutes());
   /* إرشاد أول فتح: سطر واحد واختيارين، وبيختفي أول ما الطالب
      يسأل حنكش أو يلمس واحد منهم. */
@@ -180,7 +181,25 @@ export function Home() {
     return () => window.removeEventListener(EXAMS_CHANGED_EVENT, refresh);
   }, []);
 
-  const nextExam = useMemo(() => {
+  /* تكتكة كل دقيقة + كل مرة التطبيق يرجع للشاشة: عدّاد الأيام والامتحان
+     اللي بعدّه بيتحسبوا على اللحظة الحالية، مش على لحظة فتح الصفحة. */
+  useEffect(() => {
+    const tick = () => setNowTick((v) => v + 1);
+    const id = window.setInterval(tick, 60_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') tick();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
+  /* كل الامتحانات الجاية، محسوبة من التواريخ نفسها في لحظة الرسم: الامتحان
+     اللي وقته عدّى بيخرج لوحده، واللي بعده بياخد مكانه من غير أي خطوة من
+     الطالب. مفيش قايمة محفوظة لازم حد يحدّثها. */
+  const upcomingExams = useMemo(() => {
     const today = new Date();
     const fromPlan = FINALS_PLAN.filter(
       (e) => (!e.yearId || e.yearId === profile?.yearId) && (!e.deptId || e.deptId === profile?.deptId)
@@ -206,13 +225,26 @@ export function Home() {
       end: undefined as string | undefined,
       n: daysLeft(e.date, today),
     }));
-    /* امتحان عدّى (ولو النهاردة بعد آخر الفترة) مش «أقرب امتحان» خلاص */
-    return (
-      [...fromPlan, ...fromUser]
-        .filter((e) => e.n >= 0 && !examPassed(e.date, e.end))
-        .sort((a, b) => a.n - b.n)[0] ?? null
-    );
-  }, [profile?.yearId, profile?.deptId, examsVersion]);
+    /* امتحان عدّى (ولو النهاردة بعد آخر الفترة) مش من «الجاي» خلاص */
+    return [...fromPlan, ...fromUser]
+      .filter((e) => e.n >= 0 && !examPassed(e.date, e.end, today))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    // nowTick: الصفحة المفتوحة بتتحدّث كل دقيقة، فالامتحان اللي خلص بيخرج
+    // واللي بعده بيطلع من غير ما الطالب يعمل ريفريش.
+  }, [profile?.yearId, profile?.deptId, examsVersion, nowTick]);
+
+  const nextExam = upcomingExams[0] ?? null;
+  const laterExams = upcomingExams.slice(1, 5);
+  /* في امتحانات متسجلة لفرقته بس كلها عدّت؟ ده مش «مفيش امتحان مسجّل»،
+     ده «خلصت امتحانات الترم». */
+  const termExamsDone = useMemo(
+    () =>
+      upcomingExams.length === 0 &&
+      FINALS_PLAN.some(
+        (e) => (!e.yearId || e.yearId === profile?.yearId) && (!e.deptId || e.deptId === profile?.deptId)
+      ),
+    [upcomingExams.length, profile?.yearId, profile?.deptId]
+  );
 
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 
@@ -361,13 +393,6 @@ export function Home() {
               </span>
             )}
           </span>
-          <button
-            type="button"
-            onClick={() => setExamPanelOpen((v) => !v)}
-            className="text-micro font-medium text-muted-ink cursor-pointer"
-          >
-            {examPanelOpen ? 'إغلاق' : 'كل الامتحانات'}
-          </button>
         </div>
 
         {nextExam ? (
@@ -406,8 +431,14 @@ export function Home() {
         ) : (
           <div className="mt-2 flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-body font-bold text-ink">مفيش امتحان مسجّل</div>
-              <div className="mt-0.5 text-body-sm text-muted-ink">ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.</div>
+              <div className="text-body font-bold text-ink">
+              {termExamsDone ? 'خلصت امتحانات الترم' : 'مفيش امتحان مسجّل'}
+            </div>
+              <div className="mt-0.5 text-body-sm text-muted-ink">
+                {termExamsDone
+                  ? 'مفيش امتحان جاي في الجدول. أول ما ينزل جدول الترم الجديد هيظهر هنا لوحده.'
+                  : 'ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.'}
+              </div>
             </div>
             <button
               type="button"
@@ -419,10 +450,25 @@ export function Home() {
           </div>
         )}
 
-        {examPanelOpen && (
-          <div className="mt-3 border-t border-hair pt-3">
-            <ExamCountdown />
-          </div>
+        {/* سطر لكل امتحان جاي: اسم المادة وفاضل كام يوم. مفيش جدول هنا —
+            الجدول الكامل مكانه صفحة الجدول. */}
+        {laterExams.length > 0 && (
+          <ul className="mt-2 border-t border-hair pt-1">
+            {laterExams.map((exam) => (
+              <li key={exam.id}>
+                <button
+                  type="button"
+                  onClick={() => navigate(exam.route || '/exams')}
+                  className="flex w-full items-baseline justify-between gap-3 py-1.5 text-start cursor-pointer"
+                >
+                  <span className="min-w-0 flex-1 truncate text-body-sm text-sub">{exam.name}</span>
+                  <span className="shrink-0 text-micro font-semibold text-ink tnum">
+                    {exam.n === 0 ? 'النهاردة' : exam.n === 1 ? 'فاضل يوم' : exam.n === 2 ? 'فاضل يومين' : `فاضل ${exam.n.toLocaleString('ar-EG')} أيام`}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

@@ -26,6 +26,9 @@ export const PLC_QUIZ_1: Quiz = {
   subtitle: 'عشرة أسئلة على أساسيات الـ PLC والـ ladder',
   subtitleEn: 'Ten questions on PLC basics and ladder logic',
   course: 'المتحكم المنطقي المبرمج (PLC)',
+  /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
+  courseId: 'plc',
+  kind: 'quiz',
   courseEn: 'Programmable Logic Controller (PLC)',
   source: 'نفس أسئلة الفورم اللي حليتها (٧/١٠)',
   questions: [

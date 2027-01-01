@@ -11,6 +11,9 @@ export type ExamFile = {
   sizeBytes: number;
   addedAt: string;
   note: string;
+  /* المادة اللي الملف بتاعها، وkind بيقول هو سيت ولا ورقة مراجعة. */
+  courseId?: string;
+  kind2?: 'quiz' | 'midterm' | 'lecture' | 'final' | 'review';
 };
 
 export const EXAM_FILES: ExamFile[] = [
@@ -22,6 +25,8 @@ export const EXAM_FILES: ExamFile[] = [
     sizeBytes: 948361,
     addedAt: '2026-12-28',
     note: 'نفس شكل الامتحان: ١٠ اختيار من متعدد (٢٠ درجة)، ونقطة Logic Gates وتلات نقاط Ladder (٤٠ درجة).',
+    courseId: 'plc',
+    kind2: 'final',
   },
   {
     id: 'plc-revision-sheet',
@@ -31,6 +36,8 @@ export const EXAM_FILES: ExamFile[] = [
     sizeBytes: 858001,
     addedAt: '2026-12-28',
     note: 'البوابات المنطقية وإزاي بتترسم في الـ ladder، والمالمسات والكويلز والتايمرات والعدادات.',
+    courseId: 'plc',
+    kind2: 'review',
   },
   {
     id: 'plc-quiz-1-solution',
@@ -40,6 +47,8 @@ export const EXAM_FILES: ExamFile[] = [
     sizeBytes: 231263,
     addedAt: '2026-12-28',
     note: 'نفس الكويز اللي في قسم الاختبارات، نسخة PDF بالتصحيح ودرجتك فيه.',
+    courseId: 'plc',
+    kind2: 'quiz',
   },
 ];
 
