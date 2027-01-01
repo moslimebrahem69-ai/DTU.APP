@@ -6,12 +6,14 @@ import { PNEUMATICS_MOCK } from './pneumaticsMock';
 import { HYDRAULICS_QUIZ } from './hydraulicsQuiz';
 import { HYDRAULICS_QUIZ1 } from './hydraulicsQuiz1';
 import { HYDRAULICS_MIDTERM_MCQ } from './hydraulicsMidtermMcq';
+import { PC_LECTURE_TESTS } from './pcLectureTests';
 
 /* الأحدث فوق: أسئلة الميد الاختياري، وبعده الكويزات.
    «كويز ١» اتشال من الليستة لأنه بقى نفس العشرة بتوع الميد بالحرف (نفس
    الورقة) — مدخلين بنفس الأسئلة تكرار. السيت نفسه موجود في HIDDEN_QUIZZES
    تحت، ويرجع بسطر واحد لو طلبه. */
 export const QUIZZES: Quiz[] = [
+  ...PC_LECTURE_TESTS,
   HYDRAULICS_MIDTERM_MCQ,
   HYDRAULICS_QUIZ,
   PNEUMATICS_MOCK,

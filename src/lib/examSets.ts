@@ -100,8 +100,10 @@ export const SET_SOURCES: SetSource[] = [
   })),
 ];
 
+/* ترتيب ثابت: النوع الأول (كويزات، ميد، تدريبات، فاينل)، وجوه النوع بترتيب
+   الإدخال — فاختبار محاضرة ١ بيجي قبل ٢ وقبل ١٠، مش بترتيب الحروف. */
 const byKind = (a: CourseSet, b: CourseSet) =>
-  KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.title.localeCompare(b.title, 'ar');
+  KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind);
 
 /** سيتات مادة واحدة بترتيبها: كويزات، ميد، تدريبات، فاينل. */
 export function setsForCourse(courseId: string | null | undefined): CourseSet[] {
