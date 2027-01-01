@@ -93,6 +93,10 @@ if ('serviceWorker' in navigator) {
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    /* الـworker بيجهّز ٧ ميجا مقدماً. لو نزّلهم مع أول رسم على شبكة موبايل
+       بطيئة، بياخد البرستة من التحميل نفسه والصفحة بتتعلّق. بنستنى أول
+       لحظة فاضية بعد ما الصفحة تخلص، وبعدها نسجّله. */
+    const start = () => {
     const updateSW = registerSW({
       immediate: true,
       // نسخة جديدة نزلت: بنطبّقها بدل ما الصفحة تفضل شغالة على بندل قديم
@@ -141,5 +145,10 @@ if ('serviceWorker' in navigator) {
         void registration.update();
       }, 15 * 60 * 1000);
     });
+    };
+    /* requestIdleCallback مش موجودة في كل المتصفحات: بنرجع لـtimeout. */
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+    if (idle) idle(start, { timeout: 4000 });
+    else window.setTimeout(start, 2500);
   });
 }

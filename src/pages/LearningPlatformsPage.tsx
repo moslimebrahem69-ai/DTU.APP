@@ -154,10 +154,13 @@ export function LearningPlatformsPage() {
         {filteredPlatforms.map((platform, index) => (
           <motion.article
             key={platform.id}
-            initial={animationsEnabled ? { opacity: 0, y: 8 } : false}
+            initial={animationsEnabled && index < 12 ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={animationsEnabled ? enterTransition(index) : { duration: 0 }}
+            transition={animationsEnabled && index < 12 ? enterTransition(index) : { duration: 0 }}
             className="flex flex-col rounded-2xl border border-hair bg-card p-3"
+            /* الصفحة فيها ٢٦٨ منصة: الكروت اللي بره الشاشة مش بتترسم ولا
+               بتتحسب، فالنزول والفلترة يفضلوا سريعين. */
+            style={{ contentVisibility: 'auto', containIntrinsicSize: '132px' }}
           >
             <div className="flex items-start gap-2.5">
               <SiteLogo url={platform.url} name={platform.name} size={40} />

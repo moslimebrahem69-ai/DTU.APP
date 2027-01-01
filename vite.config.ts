@@ -24,8 +24,13 @@ export default defineConfig({
         importScripts: ['/push-sw.js'],
         /* pfb و ttf بتاعة خطوط pdf.js القياسية: من غيرها الملف اللي مش
            مضمّم خطوطه بيطلع فاضي أو بخط غلط وانت أوفلاين. */
+        /* الصور مش في البرستة: ٢.٤ ميجا صور كانت بتنزل مع أول زيارة عشان
+           تتحفظ للأوفلاين، وده كان بيزاحم التحميل الحقيقي. الصور بقت
+           CacheFirst وقت ما تتعرض، والبرستة فضلت للكود والخطوط والملفات
+           اللي الأوفلاين محتاجها فعلاً. */
         globPatterns: [
-          '**/*.{js,mjs,css,html,ico,png,svg,webp,woff2,json,jpg,jpeg,pfb,ttf,otf,bcmap}',
+          '**/*.{js,mjs,css,html,ico,svg,woff2,json,pfb,ttf,otf,bcmap}',
+          'icons/*.png',
         ],
         // الأيقونة الأصلية 1024 للفن فقط: مش محتاجة تتحمل مع كل تحديث
         globIgnores: ['**/icons/icon.png', '**/youtube-lessons.json'],
@@ -36,6 +41,15 @@ export default defineConfig({
         // من غير كده الـ navigateFallback بيرجّع التطبيق بدل الصفحة نفسها.
         navigateFallbackDenylist: [/^\/diag\.html/, /^\/manifest\.json$/],
         runtimeCaching: [
+          {
+            /* صور الواجهة: تتخزن أول ما تتعرض، وتفضل للأوفلاين بعد كده. */
+            urlPattern: /\.(?:png|jpe?g|webp|avif)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'images',
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
