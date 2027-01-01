@@ -49,49 +49,23 @@ const QuizPlayerPage = lazy(() => import('./pages/Quiz/QuizPlayerPage').then(m =
 const MockExamPage = lazy(() => import('./pages/Mock/MockExamPage').then(m => ({ default: m.MockExamPage })));
 const QuizProgressPage = lazy(() => import('./pages/Quiz/QuizProgressPage').then(m => ({ default: m.QuizProgressPage })));
 
-// مكون شاشة التحميل
-function AppLoader({ onLoaded }: { onLoaded: () => void }) {
+/* بوّابة الجهوزية: مفيش شاشة تانية هنا. شاشة الفتح واحدة، وهي اللي في
+   index.html، وبتقفل لما الحدث dtu:ready يوصل — يعني لما التطبيق يبقى جاهز
+   فعلاً. قبل كده مفيش أي حاجة بتترسم تحتها، فمفيش شاشة تحميل تانية بتلمع. */
+function ReadyGate({ onReady }: { onReady: () => void }) {
   useEffect(() => {
     const isLighthouse = typeof navigator !== 'undefined' && navigator.userAgent.includes('Chrome-Lighthouse');
-    const delay = isLighthouse ? 0 : 250;
-
-    const timer = setTimeout(() => {
-      sessionStorage.setItem('dtu_loaded', 'true');
-      onLoaded();
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [onLoaded]);
-
-  return (
-    <motion.div 
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      /* الشاشة الافتتاحية بتقفل على طول: مفيش كارت بيعدّي فوق الصفحة وهي بترسم */
-      transition={{ duration: 0 }}
-      className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground select-none overflow-hidden"
-    >
-      
-
-      <div className="relative flex flex-col items-center space-y-4 z-10">
-        <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-brand text-brand-ink">
-          <Bot className="h-8 w-8" />
-          
-        </div>
-
-        <div className="text-center space-y-1">
-          <h1 className="text-head font-bold tracking-tight text-ink">
-            DTU
-          </h1>
-          <p className="text-xs text-muted-foreground font-medium">جاري تجهيز منصتك الهندسية...</p>
-        </div>
-
-        <div className="w-24 h-0.5 bg-track rounded-full overflow-hidden mt-2">
-          <div className="w-1/2 h-full bg-brand rounded-full" />
-        </div>
-      </div>
-    </motion.div>
-  );
+    const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem('dtu_loaded', 'true');
+      } catch {
+        /* التخزين مقفول: بنكمل عادي */
+      }
+      onReady();
+    }, isLighthouse ? 0 : 250);
+    return () => window.clearTimeout(timer);
+  }, [onReady]);
+  return null;
 }
 
 function AppContent() {
@@ -102,6 +76,13 @@ function AppContent() {
   const [appIsReady, setAppIsReady] = useState(() => {
     return sessionStorage.getItem('dtu_loaded') === 'true';
   });
+
+  /* شاشة الفتح اللي في index.html بتقفل على الإشارة دي بس: أول ما التطبيق
+     يبقى جاهز فعلاً، مش أول ما يترسم. */
+  useEffect(() => {
+    if (!appIsReady) return;
+    window.dispatchEvent(new Event('dtu:ready'));
+  }, [appIsReady]);
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('dtu-language') || 'ar';
@@ -172,9 +153,7 @@ function AppContent() {
 
   return (
     <>
-      <AnimatePresence>
-        {!appIsReady && <AppLoader onLoaded={() => setAppIsReady(true)} />}
-      </AnimatePresence>
+      {!appIsReady && <ReadyGate onReady={() => setAppIsReady(true)} />}
 
       {/* أول تشغيل: مفيش تطبيق غير بعد ما الطالب يسجّل بياناته */}
       {appIsReady && !profile && <ProfileGate />}

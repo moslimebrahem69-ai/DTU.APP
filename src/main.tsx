@@ -26,40 +26,7 @@ root.render(
   </React.StrictMode>
 );
 
-/* شاشة الفتح بتقفل لما فيه شاشة حقيقية تحت: بنستنى #root يبقى فيه عنصر
-   مرسوم، وبعدها فریمين (commit + paint)، وبعد كده بنقول للماركة تطلع.
-   لو التطبيق اتأخر، السقف اللي في index.html بيفتحها برضه — الشاشة عمرها
-   ما تعلق. */
-function signalSplashReady() {
-  const host = document.getElementById('root');
-  let sent = false;
-  const fire = () => {
-    if (sent) return;
-    sent = true;
-    window.dispatchEvent(new Event('dtu:ready'));
-  };
-  const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(fire));
-  const hasContent = () => Boolean(host && host.childElementCount > 0);
 
-  requestAnimationFrame(() => {
-    if (hasContent()) {
-      afterPaint();
-      return;
-    }
-    if (!host) {
-      fire();
-      return;
-    }
-    const observer = new MutationObserver(() => {
-      if (!hasContent()) return;
-      observer.disconnect();
-      afterPaint();
-    });
-    observer.observe(host, { childList: true });
-  });
-}
-
-signalSplashReady();
 
 /* عقد التحديث: كل نشرة جديدة لازم توصل للطالب من غير ما يعمل حاجة.
    1) الـservice worker بيتسجّل بدري (immediate) وبيسأل عن تحديث كل ربع ساعة
@@ -76,12 +43,30 @@ const paperOpen = () => Boolean(document.querySelector('[data-exam-player]'));
 
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
+
+  /* فحص التحديث من أول ثانية: الـworker الجديد بياخد التحكم على طول
+     (skipWaiting + clientsClaim)، وساعتها الصفحة بتعمل reload مرة واحدة
+     فالإصدار الجديد بيشتغل من أول فتحة، مش من تانية. الفحص نفسه بيجيب
+     sw.js بس (ملف صغير)، مش البرستة. */
+  void navigator.serviceWorker
+    .getRegistration()
+    .then((registration) => (registration ? registration.update() : null))
+    .catch(() => null);
   let reloading = false;
 
   /* نسخة جديدة خدت التحكم. لو فيه ورقة امتحان مفتوحة، مفيش reload دلوقتي:
      بنسجّل إن فيه تحديث مستني، وبيتطبق أول ما الورقة تتقفل. */
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    /* أول زيارة: مفيش worker قديم، فالـcontroller بيتحط لأول مرة — ده مش
+       تحديث، ومفيش سبب لعمل reload. */
     if (!hadController || reloading) return;
+    /* مرة واحدة في الجلسة، عشان ما يحصلش reload loop. */
+    try {
+      if (sessionStorage.getItem('dtu-sw-reloaded') === '1') return;
+      sessionStorage.setItem('dtu-sw-reloaded', '1');
+    } catch {
+      /* التخزين مقفول: بنعمل reload مرة واحدة في الصفحة دي بس */
+    }
     if (paperOpen()) {
       try {
         sessionStorage.setItem(PENDING_UPDATE_KEY, '1');
