@@ -49,6 +49,13 @@ export function QuizPlayerPage() {
   /* بنحفظ الاختيار بس لما الطالب يقلّب بنفسه، عشان كويز عربي ما يغيّرش
      لغة باقي الكويزات من غير ما يطلب. */
   const [langTouched, setLangTouched] = useState(false);
+  /* مسودة الورقة: نفس السؤال ونفس الإجابات بعد أي reload. */
+  const draftKey = quiz ? `quiz:${quiz.id}` : '';
+  const draft = useMemo(() => readPaperDraft<QuizDraft>(draftKey), [draftKey]);
+  const [index, setIndex] = useState(draft?.index ?? 0);
+  const [answers, setAnswers] = useState<Record<number, number>>(draft?.answers ?? {});
+  const [finished, setFinished] = useState(false);
+
   /* كل إجابة بتتكتب على الجهاز فورًا، والورقة المفتوحة محمية من الريلود. */
   useEffect(() => {
     if (!draftKey || finished) return;
@@ -56,12 +63,7 @@ export function QuizPlayerPage() {
   }, [draftKey, index, answers, finished]);
 
   useEffect(() => () => announcePaperClosed(), []);
-  /* مسودة الورقة: نفس السؤال ونفس الإجابات بعد أي reload. */
-  const draftKey = quiz ? `quiz:${quiz.id}` : '';
-  const draft = useMemo(() => readPaperDraft<QuizDraft>(draftKey), [draftKey]);
-  const [index, setIndex] = useState(draft?.index ?? 0);
-  const [answers, setAnswers] = useState<Record<number, number>>(draft?.answers ?? {});
-  const [finished, setFinished] = useState(false);
+
   const [best, setBest] = useState<BestScore | null>(() => (quiz ? getBest(quiz.id) : null));
   const savedRef = useRef(false);
 
