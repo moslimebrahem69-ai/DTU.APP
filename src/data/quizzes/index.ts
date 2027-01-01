@@ -7,7 +7,9 @@ import { HYDRAULICS_QUIZ } from './hydraulicsQuiz';
 import { HYDRAULICS_QUIZ1 } from './hydraulicsQuiz1';
 import { HYDRAULICS_MIDTERM_MCQ } from './hydraulicsMidtermMcq';
 
-/* الأحدث فوق: كويز ١ وأسئلة الميد الاختياري، وبعدهم الكويزات */
+/* الأحدث فوق: كويز ١ وأسئلة الميد الاختياري، وبعدهم الكويزات.
+   الاتنين بيعرضوا أسئلة الورقة نفسها عن قصد — ده قراره: يلاقيها من أي
+   مدخل يدوس عليه. */
 export const QUIZZES: Quiz[] = [
   HYDRAULICS_QUIZ1,
   HYDRAULICS_MIDTERM_MCQ,

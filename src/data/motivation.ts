@@ -24,7 +24,7 @@ export const MOTIVATION_POSTS: MotivationPost[] = [
   {
     id: "essam-fahmy-no-such-thing",
     title: "مفيش حاجة متقدرش تتعلمها",
-    author: { name: "Essam Fahmy", nameAr: "عصام فهمي", role: 'بوست منشور زي ما هو', initials: "EF" },
+    author: { name: "Essam Fahmy", nameAr: "عصام فهمي", role: 'بوست منشور زي ما هو', initials: "EF", avatar: '/authors/essam-fahmy.jpg' },
     site: "LinkedIn",
     url: "https://ae.linkedin.com/posts/essammohamedomran_%D9%85%D9%81%D9%8A%D8%B4-%D8%AD%D8%A7%D8%AC%D8%A9-%D9%85%D8%AA%D9%82%D8%AF%D8%B1%D8%B4-%D8%AA%D8%AA%D8%B9%D9%84%D9%85%D9%87%D8%A7-%D8%A7%D9%86%D8%A7-%D8%A7%D8%AA%D8%AE%D8%B1%D8%AC%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-activity-6995293467002191872-G4dP",
     paragraphs: [
