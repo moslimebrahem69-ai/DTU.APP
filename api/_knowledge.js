@@ -9,6 +9,7 @@
 
 import { UNIVERSITIES_FACTS } from './_universities.js';
 import { STAFF_FACTS } from './_staff.js';
+import { DTU_FACTS } from './_dtu.js';
 
 export const UNIVERSITY_FACTS = `معلومات موثقة عن جامعة الدلتا التكنولوجية (DTU) - آخر مراجعة 2026-12-03:
 - جامعة حكومية تابعة لوزارة التعليم العالي والبحث العلمي، أنشئت بقانون الجامعات التكنولوجية رقم 72 لسنة 2019.
@@ -116,6 +117,8 @@ ${UNIVERSITY_FACTS}
 ${UNIVERSITIES_FACTS}
 
 ${STAFF_FACTS}
+
+${DTU_FACTS}
 
 ${retrieved || ''}
 
