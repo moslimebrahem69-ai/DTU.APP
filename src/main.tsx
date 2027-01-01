@@ -26,6 +26,41 @@ root.render(
   </React.StrictMode>
 );
 
+/* شاشة الفتح بتقفل لما فيه شاشة حقيقية تحت: بنستنى #root يبقى فيه عنصر
+   مرسوم، وبعدها فریمين (commit + paint)، وبعد كده بنقول للماركة تطلع.
+   لو التطبيق اتأخر، السقف اللي في index.html بيفتحها برضه — الشاشة عمرها
+   ما تعلق. */
+function signalSplashReady() {
+  const host = document.getElementById('root');
+  let sent = false;
+  const fire = () => {
+    if (sent) return;
+    sent = true;
+    window.dispatchEvent(new Event('dtu:ready'));
+  };
+  const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(fire));
+  const hasContent = () => Boolean(host && host.childElementCount > 0);
+
+  requestAnimationFrame(() => {
+    if (hasContent()) {
+      afterPaint();
+      return;
+    }
+    if (!host) {
+      fire();
+      return;
+    }
+    const observer = new MutationObserver(() => {
+      if (!hasContent()) return;
+      observer.disconnect();
+      afterPaint();
+    });
+    observer.observe(host, { childList: true });
+  });
+}
+
+signalSplashReady();
+
 /* عقد التحديث: كل نشرة جديدة لازم توصل للطالب من غير ما يعمل حاجة.
    1) الـservice worker بيتسجّل بدري (immediate) وبيسأل عن تحديث كل ربع ساعة
       ولما الطالب يرجع للتطبيق.

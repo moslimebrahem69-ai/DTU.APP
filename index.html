@@ -2,6 +2,36 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- الثيم قبل أول رسم: بنقرا اللي الطالب اختاره ونحطّه على <html> هنا،
+         فالصفحة بتفتح على نفس أرضية التطبيق ونفس الماركة من أول فريم.
+         مفيش فلاش أبيض، ومفيش لحظة بثيم تاني. -->
+    <script>
+      (function () {
+        var el = document.documentElement;
+        var FAMILIES = ['graphite', 'blue', 'teal', 'green', 'olive', 'gold', 'copper', 'crimson', 'magenta', 'violet', 'indigo'];
+        var LEGACY = { yellow: 'gold', royal: 'crimson' };
+        var family = 'neutral';
+        var mode = 'light';
+        try {
+          var raw = localStorage.getItem('dtu-theme');
+          if (raw) {
+            if (raw === 'dark' || raw === 'light') {
+              mode = raw;
+            } else {
+              var parts = raw.split(':');
+              family = LEGACY[parts[0]] || parts[0] || 'neutral';
+              mode = parts[1] === 'dark' ? 'dark' : 'light';
+            }
+          }
+        } catch (e) {}
+        if (FAMILIES.indexOf(family) < 0) family = 'neutral';
+        el.setAttribute('data-direction', 'd');
+        el.setAttribute('data-theme', family === 'neutral' ? mode : family);
+        if (mode === 'dark') el.classList.add('dark');
+      })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>DTU</title>
 
@@ -21,8 +51,8 @@
     <meta name="description" content="مركز تعليمي شامل مع تايمر دراسة احترافي - DTU" />
     <meta name="keywords" content="دراسة, تايمر, تعليم, ذكاء اصطناعي, يوتيوب, منصات تعلم" />
     <meta name="author" content="Moslim Ebrahim" />
-    <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#070F20" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="DTU" />
@@ -45,103 +75,167 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="DTU" />
 
-    <!-- Splash Screen Critical Styles (flat, no animation) -->
+    <!-- شاشة الفتح. نفس أرضية التطبيق ونفس ماركته من أول فريم: كحلي
+         وذهبي على أرضية الاتجاه «مدار»، فمفيش لحظة بلون برّه البراند. -->
     <style>
       #app-splash-screen {
         position: fixed;
         inset: 0;
         z-index: 99999;
+        display: grid;
+        place-items: center;
+        background: var(--canvas, #F5F2EA);
+        font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity;
+      }
+      /* هالة خفيفة من تنت البراند ورا الماركة — مش صورة ومش ظل. */
+      #app-splash-screen::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(58% 42% at 50% 42%, var(--accent-tint, #F0EADA) 0%, rgba(255, 255, 255, 0) 72%);
+        pointer-events: none;
+      }
+      .splash-lockup {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        background-color: #0F1115;
-        color: #ffffff;
-        font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
       }
-      .splash-logo-box {
-        width: 64px;
-        height: 64px;
-        background: #4338CA;
-        border-radius: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .splash-mark {
+        width: 132px;
+        height: 132px;
+        display: block;
+        color: var(--ink, #0A1730);
       }
-      .splash-title {
-        margin-top: 14px;
-        font-size: 19px;
+      .splash-mark svg {
+        width: 132px;
+        height: 132px;
+        display: block;
+        overflow: visible;
+      }
+      /* الحلقة بترسم نفسها من فوق لتحت، والنقطة الذهبية تطلع في آخرها،
+         والقرص بيكبر في نصها. ده دخول الماركة. */
+      .splash-ring {
+        stroke-dasharray: 264;
+        stroke-dashoffset: 264;
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+        animation: splash-ring-draw 560ms cubic-bezier(0.33, 0, 0.2, 1) 40ms forwards;
+      }
+      .splash-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: splash-dot-in 300ms 400ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+      }
+      .splash-core {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: splash-core-in 420ms 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .splash-name {
+        margin-top: 20px;
+        font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        font-size: 34px;
         font-weight: 700;
-        letter-spacing: -0.01em;
-        color: #ffffff;
+        line-height: 1;
+        letter-spacing: 0.14em;
+        text-indent: 0.14em;
+        color: var(--ink, #0A1730);
+        animation: splash-rise 420ms 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .splash-subtitle {
-        margin-top: 4px;
-        font-size: 11.5px;
-        color: #8E95A3;
-        font-weight: 400;
+      .splash-tag {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted-ink, #7A839A);
+        animation: splash-rise 420ms 290ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .splash-loader-bar {
-        width: 96px;
+      .splash-rule {
+        margin-top: 16px;
+        width: 34px;
         height: 2px;
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 9999px;
-        margin-top: 22px;
-        overflow: hidden;
-        position: relative;
+        border-radius: 2px;
+        background: var(--dir-gold, #C6A03C);
+        animation: splash-rule-in 360ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .splash-loader-progress {
-        position: absolute;
-        inset: 0;
-        width: 40%;
-        background: #8B87F5;
-        border-radius: 9999px;
-        animation: loadingSlide 1.2s infinite ease-in-out;
+      @keyframes splash-ring-draw {
+        to { stroke-dashoffset: 0; }
       }
-      @keyframes loadingSlide {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(350%); }
+      @keyframes splash-core-in {
+        from { opacity: 0; transform: scale(0.7); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splash-dot-in {
+        from { opacity: 0; transform: scale(0.2); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splash-rise {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes splash-rule-in {
+        from { opacity: 0; transform: scaleX(0.15); }
+        to { opacity: 1; transform: scaleX(1); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .splash-loader-progress { animation: none; width: 100%; }
+        .splash-ring, .splash-core, .splash-dot, .splash-name, .splash-tag, .splash-rule {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
       }
     </style>
   </head>
   <body class="font-arabic antialiased selection:bg-primary selection:text-primary-foreground bg-canvas text-foreground">
-
-    <!-- App Splash Screen -->
-    <div id="app-splash-screen">
-      <div class="splash-logo-box">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #ffffff;">
-          <path d="M12 8V4H8"></path>
-          <rect width="16" height="12" x="4" y="8" rx="3"></rect>
-          <path d="M2 14h2"></path>
-          <path d="M20 14h2"></path>
-          <path d="M15 13v2"></path>
-          <path d="M9 13v2"></path>
-        </svg>
-      </div>
-      <div class="splash-title">DTU</div>
-      <div class="splash-subtitle">جاري تجهيز منصتك الهندسية...</div>
-      <div class="splash-loader-bar">
-        <div class="splash-loader-progress"></div>
+    <!-- شاشة الفتح -->
+    <div id="app-splash-screen" role="status" aria-live="polite" aria-label="DTU">
+      <div class="splash-lockup">
+        <div class="splash-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle class="splash-ring" cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2.4" opacity="0.55" />
+            <circle class="splash-dot" cx="79.7" cy="20.3" r="6.4" fill="var(--dir-gold, #C6A03C)" />
+            <circle class="splash-core" cx="50" cy="50" r="15.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="splash-name" dir="ltr">DTU</div>
+        <div class="splash-tag">منصتك الهندسية المتكاملة</div>
+        <div class="splash-rule"></div>
       </div>
     </div>
 
     <div id="root"></div>
 
     <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-          const splash = document.getElementById('app-splash-screen');
-          if (splash) {
-            splash.style.opacity = '0';
-            splash.style.visibility = 'hidden';
-            setTimeout(() => splash.remove(), 350);
-          }
-        }, 200);
-      });
+      /* الشاشة بتقعد لحد ما التطبيق يقول إنه جاهز (حدث dtu:ready) وبعدها
+         بتختفي بتلاشي. في سقف ٢٥٠٠ مللي عشان ما تعلقش أبداً، وحد أدنى ٤٥٠
+         مللي عشان دخول الماركة يتشاف من غير وميض. */
+      (function () {
+        var started = Date.now();
+        var MIN = 620;
+        var MAX = 2200;
+        var done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          var splash = document.getElementById('app-splash-screen');
+          if (!splash) return;
+          splash.style.opacity = '0';
+          splash.style.pointerEvents = 'none';
+          setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 340);
+        }
+        window.addEventListener(
+          'dtu:ready',
+          function () {
+            setTimeout(hide, Math.max(0, MIN - (Date.now() - started)));
+          },
+          { once: true }
+        );
+        setTimeout(hide, MAX);
+      })();
     </script>
 
     <script type="module" src="/src/main.tsx"></script>
