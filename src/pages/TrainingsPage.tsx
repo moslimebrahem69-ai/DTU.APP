@@ -101,7 +101,15 @@ function modeOf(t: Training): 'online' | 'onsite' | 'hybrid' | null {
 
 function KindChip({ kind }: { kind: TrainingKind }) {
   const label =
-    kind === 'course' ? 'كورس' : kind === 'event' ? 'إيفنت' : kind === 'competition' ? 'مسابقة' : 'تدريب';
+    kind === 'course'
+      ? 'كورس'
+      : kind === 'event'
+        ? 'إيفنت'
+        : kind === 'competition'
+          ? 'مسابقة'
+          : kind === 'internship'
+            ? 'إنترنشيب'
+            : 'تدريب';
   return (
     <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-semibold text-muted-ink">{label}</span>
   );
@@ -131,6 +139,11 @@ function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; mute
           )}
           {isUnknownFee(item) && (
             <span className="rounded-md bg-canvas px-1.5 py-0.5 text-muted-ink">الرسوم مش معلقة</span>
+          )}
+          {/* شرط زي «الفرقة النهائية بس» لازم يتقري على السطر نفسه: أغلب
+              اللي بيتصفح مش في الفرقة النهائية، والضغطة الفاضية مكلفة. */}
+          {item.notice && (
+            <span className="rounded-md bg-brand/12 px-1.5 py-0.5 text-brand">{item.notice}</span>
           )}
           {deadline && <span className="text-amber-700 dark:text-amber-400">{deadline}</span>}
           {/* بلا موعد تقديم: الشيب بيقول إنه ميعاد البداية، مش آخر موعد،
@@ -190,6 +203,11 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
               {isUnknownFee(item) && (
                 <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-semibold text-muted-ink">
                   الرسوم مش معلقة
+                </span>
+              )}
+              {item.notice && (
+                <span className="rounded-md bg-brand/12 px-1.5 py-0.5 text-[9px] font-semibold text-brand">
+                  {item.notice}
                 </span>
               )}
               {deadline && (

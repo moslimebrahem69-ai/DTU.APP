@@ -764,6 +764,32 @@ const LINKEDIN_CYBER_THREATS: Training = {
   dateNote: 'كورس بيتعلم في وقتك — مفيش موعد بدء',
 };
 
+/* Hitachi Energy — إنترنشيب ميداني في مصنع المحولات بالعاشر من رمضان.
+   اللينك المختصر اتفكّل لصفحة الوظيفة على موقع هيتاشي نفسها (JID3-233951).
+   الإعلان مش بيقول رسوم ولا آخر ميعاد، فالاتنين مش مذكورين هنا. */
+const HITACHI_ENERGY_INTERN: Training = {
+  id: 'seed-hitachi-energy-intern-2027',
+  title: 'Hitachi Energy — إنترنشيب في مصنع المحولات (العاشر من رمضان)',
+  description:
+    'إنترنشيب في قسم المحولات في هيتاشي إنرجي، حضوري في المصنع طول الفترة. بتشتغل على مشاريع ومهام هندسية حقيقية، مع إرشاد من متخصصين، وخبرة عملية جوه مصنع. المطلوب: إنجليزي كلام وكتابة، تواصل وعمل جماعي، مبادرة ورغبة في التعلم، واستعداد للحضور في الموقع طول الفترة.',
+  kind: 'internship',
+  starts_at: null,
+  ends_at: null,
+  location: 'العاشر من رمضان، الشرقية — حضوري في المصنع',
+  application_url: 'https://www.hitachienergy.com/careers/open-jobs/details/JID3-233951',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-01T18:00:00.000Z',
+  provider: 'Hitachi Energy Egypt',
+  eligibility:
+    'طلبة هندسة في الفرقة النهائية بس — كهرباء قوى، ميكانيكا، ميكاترونكس، أو أوتوميشن',
+  mode: 'حضوري في المصنع طول الفترة',
+  notice: 'الفرقة النهائية بس · مصنع',
+  dateNote: 'مفيش موعد بدء معلن في الإعلان',
+};
+
 export const SEED_TRAININGS: Training[] = [
   CBE_EVOLVE_2027,
   BUE_AI_WINTER,
@@ -785,4 +811,5 @@ export const SEED_TRAININGS: Training[] = [
   MCIT_AI_LITERACY,
   LINKEDIN_CYBER_FOUNDATIONS,
   LINKEDIN_CYBER_THREATS,
+  HITACHI_ENERGY_INTERN,
 ];
