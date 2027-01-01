@@ -316,7 +316,8 @@ function stripSources(text) {
     .replace(/^[ \t]*\[[0-9]+\][ \t]*/gm, '')
     .replace(/[ \t]*[\(\[]\s*(?:المصدر|المصادر|Source|Sources)\s*:[^\)\]]*[\)\]]/gi, '')
     .replace(/^[ \t]*[-•*]?[ \t]*(?:المصدر|المصادر|Source|Sources)\s*:.*$/gim, '')
-    .replace(/^[ \t]*(?:https?:\/\/\S+|www\.\S+|[a-z0-9-]+\.(?:gov\.eg|edu\.eg|com|eg|org)(?:\/\S*)?)[ \t]*$/gim, '')
+    /* اللينك لوحده في سطر بقى مقصود: لما حنكش يوجّه الطالب لحاجة، اللينك
+       بيدخل في الرسالة نفسها. اللي بيتشال هو سطر المصدر بس، فوق. */
     .replace(/[ \t]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
@@ -331,8 +332,33 @@ function stripSalah(text) {
     .trim();
 }
 
+/* الزعيق والهزار اللي بيلزقه في آخر رد معلومات: بيتشال من آخر الرد بس،
+   وبمطابقات ضيقة. ده مش جزء من الإجابة، واتكرر معاه كتير إنه بيتضايق منه. */
+const NAG_PATTERNS = [
+  /امتحانك قرب/,
+  /ذاكر شوية/,
+  /يا عم بطل لعب/,
+  /بطل لعب بقا/,
+  /قوم ذاكر/,
+  /سيب الموبايل/,
+  /يعني إيه ده\s*[؟?!]*\s*$/,
+];
+
+function stripNagging(text) {
+  const lines = String(text || '').split('\n');
+  while (lines.length) {
+    const last = lines[lines.length - 1].trim();
+    if (!last) { lines.pop(); continue; }
+    if (NAG_PATTERNS.some((re) => re.test(last))) { lines.pop(); continue; }
+    /* سطر إيموجي بس */
+    if (/^[\p{Extended_Pictographic}\s\uFE0F\u200D]+$/u.test(last)) { lines.pop(); continue; }
+    break;
+  }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function plainMath(text) {
-  return stripSalah(stripSources(brandFix(plainMathRaw(text))));
+  return stripNagging(stripSalah(stripSources(brandFix(plainMathRaw(text)))));
 }
 
 const FAILURE_TEXT = {
