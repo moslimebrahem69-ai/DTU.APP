@@ -310,9 +310,11 @@ export function ExamsPage() {
         </section>
       )}
 
-      {/* بنك الأسئلة مش اختبار بيتصحح: ده أسئلة متسجلة من شيتات المادة،
-          فمكانه هنا لوحده بعد ما كل اختبار بقى تحت مادته وترمه. */}
-      <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
+      {/* بنك الأسئلة جوه الترم الأول: أسئلته من شيتات الترم الأول، فمكانه
+          تحت مواده مش قسم منفصل برّه الترمين. */}
+      {selectedSemKey === "semester1" && (
+        <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
+      )}
     </div>
   );
 }
