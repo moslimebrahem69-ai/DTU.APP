@@ -1,160 +1,199 @@
 import { useEffect, useMemo, useState } from 'react';
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { motion } from 'framer-motion';
-import { enterTransition } from '../lib/motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
-import creativaMark from '../assets/creativa-tile.png';
 import {
   ArrowUpLeft,
   CalendarPlus,
   CalendarDays,
+  ChevronLeft,
   Clock,
-  Loader2,
   MapPin,
-  Sparkles,
+  X,
 } from 'lucide-react';
 import {
-  KIND_LABELS,
   arDigits,
   deadlineLabel,
-  dayNumber,
   fetchActiveTrainings,
   fullDate,
   hasDate,
   isPast,
-  monthName,
   timeRangeLabel,
   whenLabel,
   downloadIcs,
   type Training,
+  type TrainingKind,
 } from '../lib/trainings';
 
-function KindBadge({ kind }: { kind: Training['kind'] }) {
-  const tone =
-    kind === 'training' || kind === 'internship'
-      ? 'bg-brand-tint text-brand border-brand-hair'
-      : kind === 'event'
-      ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400'
-      : 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400';
+/* ── التدريبات والإيفنتس: قايمة قصيرة، والتفاصيل عند الضغط ─────────────────
+   كل حاجة كانت مفتوحة على الصفحة، فالصفحة بقت سكرول طويل ومحدش بيلاقي حاجة.
+   دلوقتي السطر فيه العنوان بس وشارة صغيرة، والتفاصيل الكاملة بتفتح في شيت
+   من تحت، وفيها زرار التقديم وزرار التقويم زي ما كانوا. */
+
+type Segment = 'trainings' | 'courses' | 'events' | 'creativa';
+
+const SEGMENTS: Array<[Segment, string]> = [
+  ['trainings', 'تدريبات'],
+  ['courses', 'كورسات'],
+  ['events', 'إيفنتات'],
+  ['creativa', 'كريتيفا'],
+];
+
+const KINDS_BY_SEGMENT: Record<Exclude<Segment, 'creativa'>, TrainingKind[]> = {
+  trainings: ['training', 'internship'],
+  courses: ['course'],
+  events: ['event', 'competition'],
+};
+
+type FeeFilter = 'all' | 'free' | 'paid';
+type WhoFilter = 'all' | 'students' | 'graduates';
+type ModeFilter = 'all' | 'online' | 'onsite';
+
+const matches = (haystack: string, words: string[]) => words.some((w) => haystack.includes(w));
+
+/** مجاني بس لما البيانات تقول كده صريح. مفيش «مجاني» من غير تأكيد. */
+const isFree = (t: Training) => t.free === true;
+/** مدفوع: رسوم مكتوبة أو علامة إنه مش مجاني. */
+const isPaid = (t: Training) => !isFree(t) && Boolean(t.fee || t.free === false);
+
+function audienceOf(t: Training): { students: boolean; graduates: boolean } {
+  const text = `${t.eligibility ?? ''} ${t.description ?? ''} ${t.title}`;
+  return {
+    students: matches(text, ['طالب', 'طلبة', 'طلاب', 'undergrad', 'student']),
+    graduates: matches(text, ['خريج', 'خريجين', 'حديثي التخرج', 'graduate']),
+  };
+}
+
+function modeOf(t: Training): 'online' | 'onsite' | null {
+  const text = `${t.mode ?? ''} ${t.location ?? ''}`;
+  if (matches(text, ['أونلاين', 'اونلاين', 'online', 'عن بعد'])) return 'online';
+  if (matches(text, ['حضوري', 'ميداني', 'في المقر', 'onsite'])) return 'onsite';
+  return null;
+}
+
+function KindChip({ kind }: { kind: TrainingKind }) {
+  const label =
+    kind === 'course' ? 'كورس' : kind === 'event' ? 'إيفنت' : kind === 'competition' ? 'مسابقة' : 'تدريب';
   return (
-    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-micro font-semibold ${tone}`}>
-      {KIND_LABELS[kind]}
-    </span>
+    <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-semibold text-muted-ink">{label}</span>
   );
 }
 
-function DateBlock({ iso, muted }: { iso: string; muted?: boolean }) {
+function Row({ item, onOpen, muted }: { item: Training; onOpen: () => void; muted?: boolean }) {
+  const deadline = deadlineLabel(item);
   return (
-    <div
-      className={`flex w-[3.75rem] shrink-0 flex-col items-center justify-center rounded-xl border py-2 ${
-        muted ? 'border-hair bg-canvas text-muted-ink' : 'border-brand-hair bg-brand-tint text-brand'
-      }`}
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex w-full items-center gap-2.5 px-3.5 py-3 text-start transition-colors hover:bg-brand-tint/40 cursor-pointer"
     >
-      <span className="tnum whitespace-nowrap text-title font-bold leading-none">{dayNumber(iso)}</span>
-      <span className="mt-1 whitespace-nowrap text-micro font-semibold leading-none">{monthName(iso)}</span>
-    </div>
+      <span className="min-w-0 flex-1">
+        <span className="block text-body-sm font-bold leading-snug text-ink">{item.title}</span>
+        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-semibold text-muted-ink">
+          <KindChip kind={item.kind} />
+          {isFree(item) && (
+            <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-400">
+              مجاني
+            </span>
+          )}
+          {isPaid(item) && (
+            <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-amber-700 dark:text-amber-400">
+              مدفوع
+            </span>
+          )}
+          {deadline && <span className="text-amber-700 dark:text-amber-400">{deadline}</span>}
+          {/* بلا موعد تقديم: الشيب بيقول إنه ميعاد البداية، مش آخر موعد،
+              عشان «النهاردة» لوحدها كانت بتتقري كأنها آخر يوم للتقديم. */}
+          {!deadline && hasDate(item) && (
+            <span>{muted ? whenLabel(item.starts_at) : `يبدأ ${whenLabel(item.starts_at)}`}</span>
+          )}
+        </span>
+      </span>
+      <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
+    </button>
   );
 }
 
-/* الميعاد لسه بيتأكد: بلوك بنفس مقاس بلوك التاريخ، عشان الكروت تفضل مستوية */
-function PendingDateBlock() {
-  return (
-    <div className="flex w-[3.75rem] shrink-0 flex-col items-center justify-center rounded-xl border border-dashed border-hair bg-canvas py-2 text-muted-ink">
-      <CalendarDays className="h-4 w-4" />
-      <span className="mt-1 whitespace-nowrap text-micro font-semibold leading-none">الموعد</span>
-    </div>
-  );
-}
-
-function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
+function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
   const deadline = deadlineLabel(item);
   const dated = hasDate(item);
 
   const meta: Array<[string, string]> = [];
+  if (item.provider) meta.push(['الجهة', item.provider]);
   if (item.duration) meta.push(['المدة', item.duration]);
   if (item.eligibility) meta.push(['متاح لـ', item.eligibility]);
-  if (item.prep) meta.push(['جهّز قبل التقديم', item.prep]);
   if (item.mode) meta.push(['الحضور', item.mode]);
   if (item.fee) meta.push(['الرسوم', item.fee]);
   if (item.certificate) meta.push(['الشهادة', item.certificate]);
   if (item.supervisor) meta.push(['المشرف', item.supervisor]);
+  if (item.prep) meta.push(['جهّز قبل التقديم', item.prep]);
 
   return (
-    <div
-      className={`rounded-2xl border bg-card p-3 ${muted ? 'border-hair opacity-80' : 'border-hair'}`}
-    >
-      <div className="flex items-start gap-3">
-        {dated ? <DateBlock iso={item.starts_at} muted={muted} /> : <PendingDateBlock />}
-
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <KindBadge kind={item.kind} />
-            {/* مجاني: نفس شكل شارات الكارت، وبيتقري قبل ما الطالب يفتح أي حاجة */}
-            {!muted && item.free && (
-              <span className="inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-micro font-semibold text-emerald-600 dark:text-emerald-400">
-                مجاني
-              </span>
-            )}
-            {/* آخر موعد هو أهم حاجة في الإعلان، فبيتقري من أول الكارت */}
-            {!muted && deadline && (
-              <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-micro font-semibold text-amber-700 dark:text-amber-400">
-                {deadline}
-              </span>
-            )}
-            {!muted && !deadline && dated && (
-              <span className="text-micro font-semibold text-muted-ink">{whenLabel(item.starts_at)}</span>
-            )}
-          </div>
-
-          <h3 className="mt-1 text-title font-bold leading-snug text-ink">{item.title}</h3>
-
-          {item.provider && (
-            <p className="mt-0.5 text-label leading-relaxed text-muted-ink">{item.provider}</p>
-          )}
-
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-sub">
-            {dated && timeRangeLabel(item.starts_at, item.ends_at) && (
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3 shrink-0" />
-                {timeRangeLabel(item.starts_at, item.ends_at)}
-              </span>
-            )}
-            {item.location && (
-              <span className="inline-flex min-w-0 items-center gap-1">
-                <MapPin className="h-3 w-3 shrink-0" />
-                <span className="line-clamp-2">{item.location}</span>
-              </span>
-            )}
-          </div>
-
-          {/* الوصف كامل من غير قص: جواه مواعيد التقديم والشروط، وقصّه كان
-              بيخبّي آخر جملة (وآخر ميعاد معاها) من غير ما حد ياخد باله. */}
-          {item.description && (
-            <p className="mt-1.5 whitespace-pre-line text-body-sm leading-relaxed text-sub">{item.description}</p>
-          )}
-
-          {meta.length > 0 && (
-            <dl className="mt-2 space-y-1 rounded-xl border border-hair bg-canvas px-2.5 py-2 text-label">
-              {meta.map(([key, value]) => (
-                <div key={key} className="flex gap-2">
-                  <dt className="w-[3.5rem] shrink-0 text-muted-ink">{key}</dt>
-                  <dd className="min-w-0 flex-1 leading-relaxed text-sub">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {dated ? (
-            <div className="mt-1 text-label text-muted-ink">{fullDate(item.starts_at)}</div>
-          ) : (
-            <div className="mt-1 text-label text-muted-ink">
-              {item.dateNote ?? 'الميعاد لسه بيتأكد، وهننزّله أول ما يتثبت'}
+    <div className="fixed inset-0 z-50 flex items-end justify-center" dir="rtl">
+      <button
+        type="button"
+        aria-label="اقفل"
+        onClick={onClose}
+        className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+      />
+      <motion.div
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="relative flex max-h-[86vh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl border border-hair bg-card"
+      >
+        <div className="flex items-start gap-2 border-b border-hair px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <KindChip kind={item.kind} />
+              {isFree(item) && (
+                <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  مجاني
+                </span>
+              )}
+              {isPaid(item) && (
+                <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-400">
+                  مدفوع
+                </span>
+              )}
+              {deadline && (
+                <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-400">
+                  {deadline}
+                </span>
+              )}
             </div>
-          )}
+            <h2 className="mt-1.5 text-title font-black leading-snug text-ink">{item.title}</h2>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-sub">
+              {dated && timeRangeLabel(item.starts_at, item.ends_at) && (
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3 w-3" /> {timeRangeLabel(item.starts_at, item.ends_at)}
+                </span>
+              )}
+              {item.location && (
+                <span className="inline-flex min-w-0 items-center gap-1">
+                  <MapPin className="h-3 w-3 shrink-0" />
+                  <span className="line-clamp-2">{item.location}</span>
+                </span>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="اقفل"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hair text-muted-ink cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-          {item.deadlineNote && !muted && (
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+          <div className="text-micro font-semibold text-muted-ink">
+            {dated ? fullDate(item.starts_at) : (item.dateNote ?? 'الميعاد لسه بيتأكد، وهننزّله أول ما يتثبت')}
+          </div>
+          {item.deadlineNote && (
             <div
-              className={`mt-1 text-label ${
+              className={`mt-1 text-micro ${
                 item.deadlineNoteTone === 'open'
                   ? 'font-semibold text-emerald-600 dark:text-emerald-400'
                   : 'text-muted-ink'
@@ -164,34 +203,73 @@ function TrainingCard({ item, muted }: { item: Training; muted?: boolean }) {
             </div>
           )}
 
-          <div className="mt-2.5 flex items-center gap-2">
-            {item.application_url && !muted && (
-              <a
-                href={item.application_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-brand px-3 text-body-sm font-semibold text-brand-ink transition-opacity hover:opacity-90"
-              >
-                <ArrowUpLeft className="h-3.5 w-3.5" />
-                قدّم من هنا
-              </a>
-            )}
-            {dated && (
-              <button
-                type="button"
-                onClick={() => downloadIcs(item)}
-                className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-[10px] border border-hair px-3 text-body-sm font-semibold text-sub transition-colors hover:border-brand/40 hover:text-ink cursor-pointer ${
-                  item.application_url && !muted ? '' : 'flex-1'
-                }`}
-              >
-                <CalendarPlus className="h-3.5 w-3.5" />
-                ضيفه للتقويم
-              </button>
-            )}
-          </div>
+          {item.description && (
+            <p className="mt-2.5 whitespace-pre-line text-body-sm leading-relaxed text-sub">
+              {item.description}
+            </p>
+          )}
+
+          {meta.length > 0 && (
+            <dl className="mt-3 space-y-1.5 rounded-xl border border-hair bg-canvas px-3 py-2.5 text-label">
+              {meta.map(([key, value]) => (
+                <div key={key} className="flex gap-2">
+                  <dt className="w-[5rem] shrink-0 text-muted-ink">{key}</dt>
+                  <dd className="min-w-0 flex-1 leading-relaxed text-sub">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-      </div>
+
+        <div className="flex items-center gap-2 border-t border-hair px-4 py-3">
+          {item.application_url && (
+            <a
+              href={item.application_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-body-sm font-semibold text-brand-ink"
+            >
+              <ArrowUpLeft className="h-4 w-4" />
+              قدّم من هنا
+            </a>
+          )}
+          {dated && (
+            <button
+              type="button"
+              onClick={() => downloadIcs(item)}
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-hair px-3 text-body-sm font-semibold text-sub hover:text-ink cursor-pointer"
+            >
+              <CalendarPlus className="h-4 w-4" />
+              للتقويم
+            </button>
+          )}
+        </div>
+      </motion.div>
     </div>
+  );
+}
+
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`inline-flex h-7 shrink-0 items-center rounded-full border px-2.5 text-micro font-semibold transition-colors cursor-pointer ${
+        active
+          ? 'border-brand bg-brand text-brand-ink'
+          : 'border-hair bg-card text-sub hover:text-ink'
+      }`}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -211,13 +289,15 @@ function EmptyState({ missing }: { missing: boolean }) {
   );
 }
 
-type Tab = 'trainings' | 'creativa';
-
 export function TrainingsPage() {
-  const [tab, setTab] = useState<Tab>('trainings');
+  const [segment, setSegment] = useState<Segment>('trainings');
   const [rows, setRows] = useState<Training[]>([]);
   const [missing, setMissing] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState<Training | null>(null);
+  const [fee, setFee] = useState<FeeFilter>('all');
+  const [who, setWho] = useState<WhoFilter>('all');
+  const [mode, setMode] = useState<ModeFilter>('all');
 
   useEffect(() => {
     let alive = true;
@@ -233,13 +313,41 @@ export function TrainingsPage() {
     };
   }, []);
 
+  const inSegment = useMemo(() => {
+    if (segment === 'creativa') return [];
+    const kinds = KINDS_BY_SEGMENT[segment];
+    return rows.filter((r) => kinds.includes(r.kind));
+  }, [rows, segment]);
+
+  /* الفلاتر من البيانات نفسها: بنعرض الفلتر بس لو فيه عناصر بتحققه. */
+  const facets = useMemo(() => {
+    const free = inSegment.filter(isFree).length;
+    const paid = inSegment.filter(isPaid).length;
+    const students = inSegment.filter((t) => audienceOf(t).students).length;
+    const graduates = inSegment.filter((t) => audienceOf(t).graduates).length;
+    const online = inSegment.filter((t) => modeOf(t) === 'online').length;
+    const onsite = inSegment.filter((t) => modeOf(t) === 'onsite').length;
+    return { free, paid, students, graduates, online, onsite };
+  }, [inSegment]);
+
+  const visible = useMemo(() => {
+    return inSegment.filter((t) => {
+      if (fee === 'free' && !isFree(t)) return false;
+      if (fee === 'paid' && !isPaid(t)) return false;
+      if (who !== 'all') {
+        const a = audienceOf(t);
+        if (who === 'students' && !a.students) return false;
+        if (who === 'graduates' && !a.graduates) return false;
+      }
+      if (mode !== 'all' && modeOf(t) !== mode) return false;
+      return true;
+    });
+  }, [inSegment, fee, who, mode]);
+
   const { upcoming, past } = useMemo(() => {
     const up: Training[] = [];
     const old: Training[] = [];
-    for (const item of rows) {
-      (isPast(item) ? old : up).push(item);
-    }
-    /* الأقرب تقديمه الأول: آخر موعد معلن، وبعده ميعاد البدء، وبعده اللي من غير تاريخ */
+    for (const item of visible) (isPast(item) ? old : up).push(item);
     const rank = (t: Training) => {
       if (t.deadline) return new Date(t.deadline).getTime();
       if (t.starts_at) return 9e15 + new Date(t.starts_at).getTime();
@@ -248,94 +356,134 @@ export function TrainingsPage() {
     up.sort((a, b) => rank(a) - rank(b));
     old.sort((a, b) => rank(b) - rank(a));
     return { upcoming: up, past: old };
-  }, [rows]);
+  }, [visible]);
+
+  const activeFilters = (fee !== 'all' ? 1 : 0) + (who !== 'all' ? 1 : 0) + (mode !== 'all' ? 1 : 0);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3 pb-4">
-      <div>
+    <div className="mx-auto max-w-3xl space-y-3 pb-6" dir="rtl">
+      <header>
         <h1 className="text-head font-bold text-ink">التدريبات والإيفنتس</h1>
         <p className="mt-0.5 text-label text-sub">
-          {tab === 'trainings'
-            ? 'تدريبات وإيفنتات وكورسات بتتعلن من الكلية، مع الميعاد والمكان ولينك التقديم.'
-            : 'فروع كريتيفا (مراكز إبداع مصر الرقمية) في كل محافظة، بحساباتها الرسمية.'}
+          {segment === 'creativa'
+            ? 'فروع كريتيفا (مراكز إبداع مصر الرقمية) في كل محافظة، بحساباتها الرسمية.'
+            : `${arDigits(inSegment.length)} إعلان، كل واحد بميعاده ولينك تقديمه.`}
         </p>
-      </div>
+      </header>
 
-      {/* اختيار: تدريبات الكلية، أو فروع كريتيفا */}
-      <div role="tablist" aria-label="التدريبات أو كريتيفا" className="flex gap-1 rounded-xl border border-hair bg-card p-1">
-        {([
-          ['trainings', 'التدريبات'],
-          ['creativa', 'كريتيفا'],
-        ] as const).map(([key, label]) => (
+      <div role="tablist" aria-label="نوع الإعلان" className="flex gap-1 rounded-xl border border-hair bg-card p-1">
+        {SEGMENTS.map(([key, label]) => (
           <button
             key={key}
             role="tab"
-            aria-selected={tab === key}
+            aria-selected={segment === key}
             type="button"
-            onClick={() => setTab(key)}
-            className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg text-label font-semibold transition-colors cursor-pointer ${
-              tab === key ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
+            onClick={() => {
+              setSegment(key);
+              setFee('all');
+              setWho('all');
+              setMode('all');
+            }}
+            className={`h-8 flex-1 rounded-lg text-micro font-semibold transition-colors cursor-pointer ${
+              segment === key ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
             }`}
           >
-            {key === 'creativa' && (
-              <img
-                src={creativaMark}
-                alt=""
-                aria-hidden="true"
-                className="h-[22px] w-[22px] shrink-0 rounded-[6px]"
-              />
-            )}
             {label}
           </button>
         ))}
       </div>
 
-      {tab === 'creativa' ? (
+      {segment === 'creativa' ? (
         <CreativaBranches />
-      ) : loading ? (
-        <RowsSkeleton rows={3} />
-      ) : rows.length === 0 ? (
-        <EmptyState missing={missing} />
       ) : (
         <>
-          {upcoming.length > 0 && (
-            <section className="space-y-2">
-              <div className="flex items-center gap-1.5 px-0.5">
-                <Sparkles className="h-3.5 w-3.5 text-brand" />
-                <span className="text-label font-semibold text-brand">الجاي</span>
-                <span className="tnum text-micro text-muted-ink">({arDigits(upcoming.length)})</span>
-              </div>
-              {upcoming.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={enterTransition(i)}
+          {/* الفلاتر حقيقية: كل شيب بيظهر بس لو فيه إعلان بيحققه */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Chip active={fee === 'all'} onClick={() => setFee('all')}>
+              الكل
+            </Chip>
+            {facets.free > 0 && (
+              <Chip active={fee === 'free'} onClick={() => setFee(fee === 'free' ? 'all' : 'free')}>
+                مجاني {arDigits(facets.free)}
+              </Chip>
+            )}
+            {facets.paid > 0 && (
+              <Chip active={fee === 'paid'} onClick={() => setFee(fee === 'paid' ? 'all' : 'paid')}>
+                مدفوع {arDigits(facets.paid)}
+              </Chip>
+            )}
+            {facets.students > 0 && (
+              <Chip active={who === 'students'} onClick={() => setWho(who === 'students' ? 'all' : 'students')}>
+                للطلبة
+              </Chip>
+            )}
+            {facets.graduates > 0 && (
+              <Chip active={who === 'graduates'} onClick={() => setWho(who === 'graduates' ? 'all' : 'graduates')}>
+                للخريجين
+              </Chip>
+            )}
+            {facets.online > 0 && (
+              <Chip active={mode === 'online'} onClick={() => setMode(mode === 'online' ? 'all' : 'online')}>
+                أونلاين
+              </Chip>
+            )}
+            {facets.onsite > 0 && (
+              <Chip active={mode === 'onsite'} onClick={() => setMode(mode === 'onsite' ? 'all' : 'onsite')}>
+                حضوري
+              </Chip>
+            )}
+          </div>
+
+          {loading ? (
+            <RowsSkeleton rows={4} />
+          ) : visible.length === 0 ? (
+            activeFilters > 0 ? (
+              <div className="rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
+                <p className="text-body-sm font-semibold text-sub">مفيش حاجة مطابقة للفلاتر دي.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFee('all');
+                    setWho('all');
+                    setMode('all');
+                  }}
+                  className="mt-2 text-micro font-bold text-brand cursor-pointer"
                 >
-                  <TrainingCard item={item} />
-                </motion.div>
-              ))}
-            </section>
-          )}
-
-          {past.length > 0 && (
-            <section className="space-y-2 pt-1">
-              <div className="px-0.5 text-label font-semibold text-muted-ink">
-                اللي فات ({arDigits(past.length)})
+                  شيل الفلاتر
+                </button>
               </div>
-              {past.map((item) => (
-                <TrainingCard key={item.id} item={item} muted />
-              ))}
-            </section>
-          )}
+            ) : (
+              <EmptyState missing={missing} />
+            )
+          ) : (
+            <>
+              <section className="overflow-hidden rounded-2xl border border-hair bg-card">
+                <div className="divide-y divide-hair">
+                  {upcoming.map((item) => (
+                    <Row key={item.id} item={item} onOpen={() => setOpen(item)} />
+                  ))}
+                </div>
+              </section>
 
-          {upcoming.length === 0 && past.length > 0 && (
-            <p className="px-1 text-body-sm text-sub">
-              مفيش حاجة جاية دلوقتي. كل اللي فات محفوظ تحت لو حبيت ترجعله.
-            </p>
+              {past.length > 0 && (
+                <details className="rounded-2xl border border-hair bg-card">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-micro font-semibold text-muted-ink">
+                    خلصت ({arDigits(past.length)})
+                    <ChevronLeft className="h-3.5 w-3.5 rotate-[-90deg]" />
+                  </summary>
+                  <div className="divide-y divide-hair border-t border-hair opacity-80">
+                    {past.map((item) => (
+                      <Row key={item.id} item={item} onOpen={() => setOpen(item)} muted />
+                    ))}
+                  </div>
+                </details>
+              )}
+            </>
           )}
         </>
       )}
+
+      {open && <Detail item={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }
