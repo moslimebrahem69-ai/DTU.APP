@@ -56,12 +56,17 @@ export async function batchSave(
   return { saved, skipped, failed };
 }
 
+/* Intl.NumberFormat تقيلة: بنعملها مرة واحدة. قبل كده كانت بتتعمل مع كل
+   نداء، والنداء ده بيحصل في الرسم لكل مادة ولكل ملف — فكانت لوحدها بتاكل
+   أكتر من ثانية على موبايل بطيء. */
+const MB_FORMAT = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 });
+
 /** «٤٠ م.ب» أو نص فاضي لو المقاس لسه مش معروف. */
 export function sizeLabel(bytes: number): string {
   if (!bytes || bytes <= 0) return '';
   const mb = bytes / (1024 * 1024);
   if (mb >= 1) {
-    return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 }).format(mb)} م.ب`;
+    return `${MB_FORMAT.format(mb)} م.ب`;
   }
   const kb = Math.max(1, Math.round(bytes / 1024));
   return `${kb.toLocaleString('ar-EG')} ك.ب`;
