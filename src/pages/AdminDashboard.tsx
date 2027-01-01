@@ -360,6 +360,26 @@ export function AdminDashboard() {
     return () => subscription.unsubscribe();
   }, []);
 
+  /* صلاحية الأدمن: السؤال بيروح للسيرفر (is_admin) اللي بيقارن إيميل الجلسة
+     بجدول الأدمن. أي حساب تاني في المشروع بيقدر يعمل جلسة، فمن غير السؤال
+     ده أي حد يوصل اللوحة. */
+  const [adminState, setAdminState] = useState<"checking" | "admin" | "denied" | "unknown">("checking");
+
+  const checkAdmin = useCallback(async () => {
+    setAdminState("checking");
+    const { data, error } = await supabase.rpc("is_admin");
+    if (error) {
+      setAdminState("unknown");
+      return;
+    }
+    setAdminState(data === true ? "admin" : "denied");
+  }, []);
+
+  useEffect(() => {
+    if (!session || session.user?.is_anonymous) return;
+    void checkAdmin();
+  }, [session, checkAdmin]);
+
   /* عدد الفيدباك اللي لسه ما اتظبطش: بيظهر جنب اسم التبويب كإشعار،
      وبيتحدّث لما الأدمن يعلّم رسالة كمتظبطة. */
   const [newFeedback, setNewFeedback] = useState(0);
@@ -1199,6 +1219,86 @@ export function AdminDashboard() {
             </button>
           </form>
         </motion.div>
+      </div>
+    );
+  }
+
+  /* بنتأكد من الصلاحية قبل ما نعرض أي حاجة من اللوحة. */
+  if (adminState === "checking") {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+        <p className="text-sm font-semibold text-muted-foreground">بنتأكد من صلاحيتك…</p>
+      </div>
+    );
+  }
+
+  /* حساب حقيقي بس مش على قايمة الأدمن: بنقوله صريح بدل ما نعرض لوحة فاضية. */
+  if (adminState === "denied") {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md bg-card p-8 rounded-3xl border border-border/50 text-center"
+        >
+          <div className="flex justify-center mb-5">
+            <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center text-red-500">
+              <Lock className="w-9 h-9" />
+            </div>
+          </div>
+          <h2 className="text-2xl font-black mb-2">مش مسموح</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-1">
+            لوحة الإدارة محجوزة لحساب المسؤول.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+            الحساب اللي داخل بيه دلوقتي:{" "}
+            <span className="font-mono text-foreground" dir="ltr">
+              {session?.user?.email ?? "—"}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full py-3.5 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity"
+          >
+            تسجيل خروج
+          </button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  /* السؤال نفسه ما وصلش للسيرفر: بنقول كده، ومش بنفتح اللوحة على الاحتمال. */
+  if (adminState === "unknown") {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+        <div className="w-full max-w-md bg-card p-8 rounded-3xl border border-border/50 text-center">
+          <div className="flex justify-center mb-5">
+            <div className="w-20 h-20 bg-accent/60 rounded-full flex items-center justify-center text-muted-foreground">
+              <AlertCircle className="w-9 h-9" />
+            </div>
+          </div>
+          <h2 className="text-xl font-black mb-2">مش قادرين نتأكد من صلاحيتك</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+            اتأكد من النت وجرّب تاني.
+          </p>
+          <div className="grid gap-2">
+            <button
+              type="button"
+              onClick={() => void checkAdmin()}
+              className="w-full py-3.5 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity"
+            >
+              جرّب تاني
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full py-3 rounded-xl font-bold text-sm text-muted-foreground hover:text-foreground"
+            >
+              تسجيل خروج
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
