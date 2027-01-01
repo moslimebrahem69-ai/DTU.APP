@@ -65,7 +65,7 @@ export function CourseSets({ course }: { course: Course }) {
                           {chip}
                         </span>
                       ))}
-                      {set.best ? (
+                      {set.url ? null : set.best ? (
                         <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 tnum">
                           <Trophy className="h-2.5 w-2.5" />
                           أحسن نتيجة {set.best}
