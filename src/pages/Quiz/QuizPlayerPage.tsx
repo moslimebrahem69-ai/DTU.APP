@@ -5,17 +5,19 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Clock,
   Languages,
   Lightbulb,
   RotateCcw,
+  Target,
   Trophy,
   X,
   XCircle,
 } from 'lucide-react';
-import { findQuiz } from '../../data/quizzes';
+import { findQuiz, QUIZZES } from '../../data/quizzes';
 import { QuizVisualFigure } from '../../components/Quiz/QuizVisual';
 import { MathExpr } from '../../components/Quiz/MathExpr';
-import { getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
+import { getAllBest, getBest, saveAttempt, type BestScore } from '../../lib/quizProgress';
 import {
   announcePaperClosed,
   clearPaperDraft,
@@ -55,6 +57,15 @@ export function QuizPlayerPage() {
   const [index, setIndex] = useState(draft?.index ?? 0);
   const [answers, setAnswers] = useState<Record<number, number>>(draft?.answers ?? {});
   const [finished, setFinished] = useState(false);
+  /* إعادة الأسئلة الغلط بس: قايمة أرقام الأسئلة الأصلية اللي بتتذاكر دلوقتي.
+     null معناها الورقة كلها. */
+  const [subset, setSubset] = useState<number[] | null>(null);
+  /* المؤقت: دقيقة لكل سؤال (مؤقت تدريبي). لو الورقة محدّد لها وقت من المادة
+     نفسها، بنستخدمه هو. الوقت بيتحسب من لحظة الفتح، مش من عدد النقرات. */
+  const minutesFor = (q: typeof quiz) =>
+    q ? (q.minutes ?? Math.max(1, q.questions.length)) : 1;
+  const [deadline, setDeadline] = useState<number>(() => Date.now() + minutesFor(quiz) * 60_000);
+  const [now, setNow] = useState<number>(() => Date.now());
 
   /* كل إجابة بتتكتب على الجهاز فورًا، والورقة المفتوحة محمية من الريلود. */
   useEffect(() => {
@@ -83,11 +94,27 @@ export function QuizPlayerPage() {
     }
   }, [lang, langTouched]);
 
-  const total = quiz?.questions.length ?? 0;
+  /* الأسئلة اللي بتتعرض دلوقتي: الورقة كلها، أو الغلط بس بعد «جرّب الغلط». */
+  const view = useMemo(
+    () => subset ?? (quiz ? quiz.questions.map((_, i) => i) : []),
+    [subset, quiz]
+  );
+  const total = view.length;
   const score = useMemo(() => {
     if (!quiz) return 0;
-    return quiz.questions.reduce((sum, q, i) => (answers[i] === q.correct ? sum + 1 : sum), 0);
-  }, [answers, quiz]);
+    return view.reduce((sum, qi) => (answers[qi] === quiz.questions[qi].correct ? sum + 1 : sum), 0);
+  }, [answers, quiz, view]);
+
+  /* الساعة: بتتحرك كل ثانية، والوقت الباقي محسوب من الموعد النهائي. */
+  useEffect(() => {
+    if (finished) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [finished]);
+  const remainingMs = Math.max(0, deadline - now);
+  const remainingMin = Math.floor(remainingMs / 60000);
+  const remainingSec = Math.floor((remainingMs % 60000) / 1000);
+  const timeUp = remainingMs === 0;
 
   const t = ar
     ? {
@@ -147,7 +174,8 @@ export function QuizPlayerPage() {
   const course = ar ? quiz.course : (quiz.courseEn ?? quiz.course);
 
   const question = quiz.questions[index];
-  const picked = answers[index];
+  const current = view[index] ?? 0;
+  const picked = answers[current];
   const answered = picked !== undefined;
   const isRight = answered && picked === question.correct;
   const answeredCount = Object.keys(answers).length;
@@ -165,12 +193,34 @@ export function QuizPlayerPage() {
     setFinished(true);
   };
 
-  const restart = () => {
+  /* الوقت خلص: الورقة بتتسلّم لوحدها بالإجابات اللي فيها. */
+  useEffect(() => {
+    if (timeUp && !finished && quiz) finish();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeUp, finished, quiz]);
+
+  /* إعادة الأسئلة اللي غلط فيها بس. */
+  const redoWrong = (indices: number[]) => {
+    if (!indices.length) return;
     savedRef.current = false;
     clearPaperDraft(draftKey);
+    setSubset(indices);
     setAnswers({});
     setIndex(0);
     setFinished(false);
+    setDeadline(Date.now() + Math.max(1, indices.length) * 60_000);
+    setNow(Date.now());
+  };
+
+  const restart = () => {
+    savedRef.current = false;
+    clearPaperDraft(draftKey);
+    setSubset(null);
+    setAnswers({});
+    setIndex(0);
+    setFinished(false);
+    setDeadline(Date.now() + minutesFor(quiz) * 60_000);
+    setNow(Date.now());
   };
 
   const verdict = () => {
@@ -207,6 +257,33 @@ export function QuizPlayerPage() {
   /* ── شاشة النتيجة ─────────────────────────────────────────────────────── */
   if (finished) {
     const pct = Math.round((score / total) * 100);
+    /* الغلط: كل سؤال في الورقة دي ما اتجاوبش صح، بترتيبه. */
+    const wrongQuestions = view
+      .filter((qi) => answers[qi] !== quiz.questions[qi].correct)
+      .map((qi) => ({ qi, q: quiz.questions[qi] }));
+    /* المحاضرات اللي من نفس المادة: نتايجه هو، مرتّبة من الأضعف. */
+    const bestMap = getAllBest();
+    const lectureRows = QUIZZES.filter((q) => q.courseId === quiz.courseId && q.kind === 'lecture')
+      .map((q) => {
+        const b = bestMap[q.id] ?? null;
+        const m = q.title.match(/محاضرة\s*([٠-٩0-9]+)/);
+        const num = m ? Number(m[1].replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))) : 99;
+        return {
+          id: q.id,
+          label: m ? `محاضرة ${m[1]}` : q.title,
+          num,
+          best: b,
+          pct: b && b.total ? Math.round((b.score / b.total) * 100) : -1,
+        };
+      })
+      /* الأضعف الأول (اللي جربها وسجّل أقل)، وبعدها اللي لسه ما جربهاش
+         بترتيب المحاضرات نفسه. */
+      .sort((a, b) => {
+        if (a.best === null && b.best === null) return a.num - b.num;
+        if (a.best === null) return 1;
+        if (b.best === null) return -1;
+        return a.pct - b.pct || a.num - b.num;
+      });
     return (
       <div className="mx-auto w-full max-w-[560px] pb-10" dir="rtl">
         <div className="rounded-2xl border border-hair bg-card p-5 text-center">
@@ -244,24 +321,81 @@ export function QuizPlayerPage() {
             {verdict()}
           </p>
 
-          <div className="mt-3 flex items-center justify-center gap-1.5">
-            {quiz.questions.map((q, i) => {
-              const right = answers[i] === q.correct;
-              return (
-                <span
-                  key={q.id}
-                  title={ar ? `سؤال ${n(i + 1)}` : `Question ${n(i + 1)}`}
-                  className={`grid h-6 w-6 place-items-center rounded-lg border text-[10px] font-bold ${
-                    right
-                      ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                      : 'border-rose-500/40 bg-rose-500/12 text-rose-700 dark:text-rose-300'
-                  }`}
-                >
-                  {right ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
+          {/* الأسئلة اللي غلط فيها، وزر إعادة الغلط بس */}
+          {wrongQuestions.length > 0 && (
+            <div className="mt-4 rounded-2xl border border-rose-500/30 bg-rose-500/6 p-3 text-start">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-label font-bold text-ink">
+                  {ar ? 'الأسئلة اللي غلطت فيها' : 'Questions you missed'}
+                </p>
+                <span className="rounded-full border border-rose-500/40 bg-rose-500/12 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300 tnum">
+                  {n(wrongQuestions.length)}
                 </span>
-              );
-            })}
-          </div>
+              </div>
+              <ol className="space-y-2">
+                {wrongQuestions.map(({ qi, q }) => (
+                  <li key={q.id} className="rounded-xl border border-hair bg-card px-2.5 py-2">
+                    <p dir="ltr" className="text-start text-body-sm font-semibold leading-relaxed text-ink">
+                      {q.promptEn}
+                    </p>
+                    <p className="mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+                      {ar ? 'الصح: ' : 'Correct: '}
+                      <span dir="ltr" className="text-ink">{q.options[q.correct]}</span>
+                    </p>
+                    {q.explanation ? (
+                      <p className="mt-1 text-[11px] leading-relaxed text-sub">{q.explanation}</p>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                onClick={() => redoWrong(wrongQuestions.map((w) => w.qi))}
+                className="mt-2.5 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-brand text-label font-bold text-brand-ink cursor-pointer"
+              >
+                <RotateCcw className="h-4 w-4" />
+                {ar ? `جرّب الغلط بس (${n(wrongQuestions.length)})` : `Redo just these (${n(wrongQuestions.length)})`}
+              </button>
+            </div>
+          )}
+
+          {/* أضعف المحاضرات: من نتايجه هو، مش من تقدير */}
+          {lectureRows.length > 1 && (
+            <div className="mt-3 rounded-2xl border border-hair bg-canvas p-3 text-start">
+              <div className="mb-2 flex items-center gap-1.5">
+                <Target className="h-3.5 w-3.5 text-brand" />
+                <p className="text-label font-bold text-ink">{ar ? 'أضعف المحاضرات' : 'Weakest lectures'}</p>
+              </div>
+              <ul className="space-y-1">
+                {lectureRows.map((row) => (
+                  <li key={row.id}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/exams/quiz/${row.id}`)}
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-1 py-1.5 text-start cursor-pointer"
+                    >
+                      <span className="min-w-0 flex-1 truncate text-body-sm text-ink">{row.label}</span>
+                      <span
+                        className={`shrink-0 text-micro font-bold tnum ${
+                          row.best === null
+                            ? 'text-muted-ink'
+                            : row.pct < 50
+                              ? 'text-rose-700 dark:text-rose-300'
+                              : row.pct < 80
+                                ? 'text-amber-700 dark:text-amber-300'
+                                : 'text-emerald-700 dark:text-emerald-300'
+                        }`}
+                      >
+                        {row.best === null
+                          ? ar ? 'لسه ما جربتهوش' : 'not tried'
+                          : `${n(row.best.score)}/${n(row.best.total)}`}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {best && (
             <p
@@ -323,6 +457,21 @@ export function QuizPlayerPage() {
         <span className="shrink-0 rounded-lg border border-brand-hair bg-brand-tint px-2 py-1 text-micro font-bold text-brand tnum">
           {t.counter(index + 1)}
         </span>
+        {/* المؤقت ظاهر طول الامتحان: دقيقة لكل سؤال، وبيتسلّم لوحده لما يخلص */}
+        <span
+          dir="ltr"
+          aria-label={ar ? 'الوقت الباقي' : 'Time left'}
+          className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-micro font-bold tnum ${
+            remainingMs <= 60_000
+              ? 'border-rose-500/50 bg-rose-500/12 text-rose-700 dark:text-rose-300'
+              : remainingMs <= 180_000
+                ? 'border-amber-500/50 bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                : 'border-hair bg-card text-sub'
+          }`}
+        >
+          <Clock className="h-3 w-3" />
+          {String(remainingMin).padStart(2, '0')}:{String(remainingSec).padStart(2, '0')}
+        </span>
         <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track">
           <div
             className="h-full rounded-full bg-brand transition-[width] duration-300"
@@ -361,7 +510,7 @@ export function QuizPlayerPage() {
                 key={i}
                 type="button"
                 disabled={answered}
-                onClick={() => setAnswers((prev) => ({ ...prev, [index]: i }))}
+                onClick={() => setAnswers((prev) => ({ ...prev, [current]: i }))}
                 aria-pressed={isPicked}
                 className={`tap-44 flex w-full items-center gap-2 rounded-xl border px-2.5 py-2.5 text-start transition-colors ${
                   reveal
@@ -420,10 +569,14 @@ export function QuizPlayerPage() {
                 {isRight ? t.correct : t.wrong(LETTERS[question.correct])}
               </p>
             </div>
-            <div className="mt-2 flex items-start gap-1.5" dir={ar ? 'rtl' : 'ltr'}>
-              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
-              <p className="text-start text-body-sm leading-relaxed text-sub">{explanation}</p>
-            </div>
+            {/* الشرح بس لما المادة نفسها بتدعمه. السؤال اللي مفيش له شرح في
+                الملف بيتصحح من غير شرح، مش بشرح متألّف. */}
+            {explanation ? (
+              <div className="mt-2 flex items-start gap-1.5" dir={ar ? 'rtl' : 'ltr'}>
+                <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
+                <p className="text-start text-body-sm leading-relaxed text-sub">{explanation}</p>
+              </div>
+            ) : null}
           </div>
         )}
       </motion.div>

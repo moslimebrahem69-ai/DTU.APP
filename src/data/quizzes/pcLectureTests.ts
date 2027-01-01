@@ -14,14 +14,17 @@ function build(lectureNo: number, rows: { q: string; o: string[]; a: number }[])
     promptEn: r.q,
     options: r.o,
     correct: r.a,
-    explanation: `الإجابة الصح: ${r.o[r.a]}`,
-    explanationEn: `Correct answer: ${r.o[r.a]}`,
+    /* مفيش شرح هنا: ملف الحل فيه الإجابة الصح بس، من غير تفسير. السؤال
+       بيتصحح من غير شرح بدل ما نكتب شرح من عندنا. */
+    explanation: '',
+    explanationEn: '',
   }));
   return {
     id: `pc-lecture-${lectureNo}`,
     title: `اختبار محاضرة ${lectureNo} — أساسيات التحكم بالحاسبات`,
     titleEn: `Lecture ${lectureNo} test — Fundamentals of PC-based Control`,
     subtitle: `${rows.length} أسئلة اختيار من متعدد من اختبار المحاضرة، بتصحيح فوري`,
+    minutes: Math.max(3, rows.length),
     subtitleEn: `${rows.length} multiple-choice questions, graded instantly`,
     course: 'أساسيات التحكم بالحاسبات (PC)',
     courseEn: 'Fundamentals of PC-based Control',
