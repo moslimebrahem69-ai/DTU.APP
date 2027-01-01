@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
-import { ArrowUpLeft, Bot, ChevronLeft, FileText, PlayCircle } from 'lucide-react';
+import { ArrowUpLeft, Bot, ChevronLeft, FileText, PlayCircle, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { SiteLogo } from '../components/Common/SiteLogo';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { learningPlatformsData, learningPlatformCategories } from '../data/learningPlatforms';
+import { ETH_COURSES } from '../data/ethz';
 import { useTheme } from '../contexts/ThemeContext';
 import { openSmartLink } from '../utils/urlHelper';
 
@@ -16,6 +17,10 @@ const LANGUAGE_LABEL: Record<string, string> = {
   en: 'إنجليزي',
   both: 'عربي وإنجليزي',
 };
+
+/** جمع عربي بسيط: ٣–١٠ جمع، وغيره مفرد. */
+const count = (v: number, singular: string, plural: string) =>
+  `${v.toLocaleString('ar-EG')} ${v >= 3 && v <= 10 ? plural : singular}`;
 
 const categoryName = (key: string) => {
   const category = (learningPlatformCategories as Record<string, { name: string }>)[key];
@@ -57,34 +62,79 @@ export function LearningPlatformsPage() {
         </p>
       </header>
 
-      {/* ── كورس المنصة نفسه: بيدخل صفحة جوه التطبيق، مش زيارة بره ── */}
-      <Link
-        to="/course/robot-learning"
-        className="group mb-3 flex items-center gap-3 rounded-2xl border border-brand-hair bg-brand-tint p-3 transition-colors hover:border-brand/50 sm:p-3.5"
-      >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand text-brand-ink">
-          <Bot className="h-5 w-5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-micro font-semibold text-brand">
-            <span className="rounded-md bg-brand/12 px-1.5 py-0.5">جديد</span>
-            كورس كامل على المنصة
+      {/* ── قسم ETH Zürich: كورسات المجموعة اللي مادتها منشورة، ومفتوحة هنا ── */}
+      <section className="mb-3 overflow-hidden rounded-2xl border border-brand-hair bg-card">
+        <div className="flex items-center justify-between border-b border-hair bg-brand-tint px-3.5 py-2.5">
+          <div>
+            <h2 className="text-label font-bold text-ink">ETH Zürich</h2>
+            <p className="mt-0.5 text-micro text-sub">
+              كورسات المجموعة اللي محاضراتها وسلايداتها منشورة، مفتوحة هنا.
+            </p>
+          </div>
+          <span className="shrink-0 rounded-md bg-brand/12 px-1.5 py-0.5 text-[9px] font-bold text-brand">
+            جديد
           </span>
-          <span className="mt-1 block truncate text-body-sm font-bold text-ink">
-            Robot Learning · ETH Zürich
-          </span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] font-semibold text-sub">
-            <span className="inline-flex items-center gap-0.5">
-              <PlayCircle className="h-3 w-3" /> ١١ محاضرة
+        </div>
+        <div className="divide-y divide-hair">
+          <Link
+            to="/course/robot-learning"
+            className="flex items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-brand-tint/40"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand">
+              <Bot className="h-4 w-4" />
             </span>
-            <span className="inline-flex items-center gap-0.5">
-              <FileText className="h-3 w-3" /> سلايدات وأوراق
+            <span className="min-w-0 flex-1">
+              <span dir="ltr" className="block truncate text-right text-body-sm font-bold text-ink">
+                Robot Learning
+              </span>
+              <span className="mt-0.5 block truncate text-micro text-sub">تعلّم الروبوتات</span>
+              <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-[10px] font-semibold text-muted-ink">
+                <span className="inline-flex items-center gap-0.5">
+                  <PlayCircle className="h-3 w-3" /> ١١ محاضرة
+                </span>
+                <span className="inline-flex items-center gap-0.5">
+                  <FileText className="h-3 w-3" /> سلايدات وأوراق
+                </span>
+                <span>٤ دروس عملية</span>
+              </span>
             </span>
-            <span>٤ دروس عملية</span>
-          </span>
-        </span>
-        <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
-      </Link>
+            <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
+          </Link>
+
+          {ETH_COURSES.map((course) => {
+            const sessions = course.sessions?.length ?? 0;
+            const recorded = course.sessions?.filter((session) => session.video).length ?? 0;
+            const papers = course.papers?.length ?? 0;
+            return (
+              <Link
+                key={course.slug}
+                to={`/course/ethz/${course.slug}`}
+                className="flex items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-brand-tint/40"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-canvas text-sub">
+                  {course.kind === 'seminar' ? <Users className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span dir="ltr" className="block truncate text-right text-body-sm font-bold text-ink">
+                    {course.title}
+                  </span>
+                  <span className="mt-0.5 block truncate text-micro text-sub">{course.titleAr}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-[10px] font-semibold text-muted-ink">
+                    {sessions > 0 && <span>{count(sessions, 'جلسة', 'جلسات')}</span>}
+                    {recorded > 0 && (
+                      <span className="inline-flex items-center gap-0.5 text-brand">
+                        <PlayCircle className="h-3 w-3" /> {count(recorded, 'مسجّلة', 'مسجّلة')}
+                      </span>
+                    )}
+                    {papers > 0 && <span>{count(papers, 'ورقة', 'أوراق')}</span>}
+                  </span>
+                </span>
+                <ChevronLeft className="h-4 w-4 shrink-0 text-muted-ink" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
       <SearchAndFilter
         searchTerm={searchTerm}
