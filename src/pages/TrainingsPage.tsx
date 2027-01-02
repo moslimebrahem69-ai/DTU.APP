@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RowsSkeleton } from '../components/Common/Skeleton';
+import { FilterStrip, FilterPill } from '../components/Common/FilterStrip';
 import { motion } from 'framer-motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
 import {
@@ -348,28 +349,9 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
   );
 }
 
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex h-7 shrink-0 items-center rounded-full border px-2.5 text-micro font-semibold transition-colors cursor-pointer ${
-        active
-          ? 'border-brand bg-brand text-brand-ink'
-          : 'border-hair bg-card text-sub hover:text-ink'
-      }`}
-    >
-      {children}
-    </button>
-  );
+/* الشيب هنا هو نفسه الشيب في أي صفحة فيها فلاتر. */
+function Chip(props: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return <FilterPill active={props.active} onClick={props.onClick}>{props.children}</FilterPill>;
 }
 
 function EmptyState({ missing }: { missing: boolean }) {
@@ -515,8 +497,7 @@ export function TrainingsPage() {
               الشاشة، المختار مليان والغيره خفيف بحد شعرة، والعدد جوه الشيب
               نفسه. الشريط بيفضل ظاهر فوق والليستة بتتحرك تحته، ومفيش لوحة
               فلاتر تانية — دي السطح الوحيد للفلترة. */}
-          <div className="sticky top-14 z-20 -mx-1 bg-canvas/95 px-1 py-1 backdrop-blur">
-            <div className="[-ms-overflow-style:none] [scrollbar-width:none] flex flex-nowrap items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+          <FilterStrip>
               <Chip active={fee === 'all' && who === 'all' && mode === 'all'} onClick={() => { setFee('all'); setWho('all'); setMode('all'); }}>
                 الكل
               </Chip>
@@ -558,8 +539,7 @@ export function TrainingsPage() {
                   حضوري
                 </Chip>
               )}
-            </div>
-          </div>
+          </FilterStrip>
 
           {loading ? (
             <RowsSkeleton rows={4} />

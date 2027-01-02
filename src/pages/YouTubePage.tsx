@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { FilterStrip, FilterPill } from '../components/Common/FilterStrip';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
 import { GraduationCap, Play, Users, Video } from 'lucide-react';
@@ -486,28 +487,23 @@ export function YouTubePage() {
               <span className="w-2 shrink-0" aria-hidden />
             </div>
 
-            {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده. */}
-            <div
-              className="flex mt-1.5 snap-x gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
-            >
-              <span className="w-2 shrink-0" aria-hidden />
-              {courseSubjects.map((subject) => (
-                <button
-                  key={subject}
-                  type="button"
-                  onClick={() => {
-                    setSubjectFilter(subject);
-                    setVisibleCourses(PAGE_SIZE);
-                  }}
-                  className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                    subjectFilter === subject ? 'border-ink bg-ink text-background' : 'border-hair bg-card text-muted-ink'
-                  }`}
-                >
-                  {subject === 'all' ? 'كل المواد' : subject}
-                </button>
-              ))}
-              <span className="w-2 shrink-0" aria-hidden />
+            {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده.
+                نفس شريط الفلاتر اللي في صفحة التدريبات. */}
+            <div className="mt-1.5">
+              <FilterStrip>
+                {courseSubjects.map((subject) => (
+                  <FilterPill
+                    key={subject}
+                    active={subjectFilter === subject}
+                    onClick={() => {
+                      setSubjectFilter(subject);
+                      setVisibleCourses(PAGE_SIZE);
+                    }}
+                  >
+                    {subject === 'all' ? 'كل المواد' : subject}
+                  </FilterPill>
+                ))}
+              </FilterStrip>
             </div>
           </div>
 
