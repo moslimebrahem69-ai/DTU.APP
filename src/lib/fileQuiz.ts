@@ -111,23 +111,25 @@ const PROMPT = (text: string, count: number) => `اقرا النص ده وحوّ
 النص:
 ${text}`;
 
-/* الموديل ساعات بيرجّع JSON ناقص الأقواس، فبنقرا كل كائن لوحده بدل ما
-   نرمي الرد كله. */
+/* الموديل بيرجّع الشكل ده كتير: مصفوفة من غير أقواس كائنات،
+   ["q":"...","options":[...],"correct":1,"q":"...", ...]. فبنقرا كل سؤال
+   بنمطه (السؤال + الاختيارات + رقم الصح) بدل ما نعتمد على أقواس كاملة. */
+const QUESTION_RE =
+  /"(?:q|question)"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"options"\s*:\s*\[((?:[^\[\]\\]|\\.)*)\]\s*,\s*"correct"\s*:\s*(\d)/g;
+
+function unescape(s: string): string {
+  return s.replace(/\\"/g, '"').replace(/\\\\/g, '\\').replace(/\\n/g, ' ');
+}
+
 function parseQuestions(raw: string): { q: string; options: string[]; correct: number }[] {
   const out: { q: string; options: string[]; correct: number }[] = [];
-  const blocks = raw.match(/\{[\s\S]*?\}/g) ?? [];
-  for (const block of blocks) {
-    /* الموديل ساعات بيكتب "q" وساعات "question" — بنقرا الاتنين. */
-    const q = block.match(/"(?:q|question)"\s*:\s*"((?:[^"\\]|\\.)*)"/);
-    const opts = block.match(/"options"\s*:\s*\[([\s\S]*?)\]/);
-    const correct = block.match(/"correct"\s*:\s*(\d+)/);
-    if (!q || !opts || !correct) continue;
-    const options = (opts[1].match(/"(?:[^"\\]|\\.)*"/g) ?? []).map((s) =>
-      s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\')
-    );
-    const idx = Number(correct[1]);
+  QUESTION_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = QUESTION_RE.exec(raw)) !== null) {
+    const options = (m[2].match(/"(?:[^"\\]|\\.)*"/g) ?? []).map((s) => unescape(s.slice(1, -1)));
+    const idx = Number(m[3]);
     if (options.length !== 4 || !Number.isInteger(idx) || idx < 0 || idx > 3) continue;
-    out.push({ q: q[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\'), options, correct: idx });
+    out.push({ q: unescape(m[1]), options, correct: idx });
   }
   return out;
 }
