@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, ChevronDown } from 'lucide-react';
 
 /* ── صف الفلاتر المنسدلة ──────────────────────────────────────────────────
@@ -32,7 +33,9 @@ export function FilterSelect({
   onChange: (value: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -52,8 +55,20 @@ export function FilterSelect({
   return (
     <div ref={box} className="relative shrink-0">
       <button
+        ref={trigger}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          /* اللوحة بتتحط ثابت في الشاشة: الصف نفسه بيتسحب أفقيًا، وأي حاجة
+             جواه بتتقص. فبنقيس الزرار ونرسم اللوحة في البودي. */
+          const rect = trigger.current?.getBoundingClientRect();
+          if (rect) {
+            setPos({
+              top: rect.bottom + 6,
+              left: Math.min(Math.max(8, rect.left), window.innerWidth - 8 - 176),
+            });
+          }
+          setOpen((v) => !v);
+        }}
         aria-expanded={open}
         aria-label={label}
         className={`flex h-7 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-micro font-semibold transition-colors cursor-pointer ${
@@ -67,10 +82,11 @@ export function FilterSelect({
         <ChevronDown className={`h-3 w-3 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
-      {open && (
+      {open && pos && createPortal(
         <div
           role="listbox"
-          className="absolute end-0 top-8 z-30 max-h-[16rem] w-[11rem] overflow-y-auto rounded-xl border border-hair bg-card py-1 shadow-lg"
+          style={{ position: 'fixed', top: pos.top, left: pos.left }}
+          className="z-[60] max-h-[16rem] w-[11rem] overflow-y-auto rounded-xl border border-hair bg-card py-1 shadow-lg"
         >
           {options.map((option) => {
             const active = option.value === value;
@@ -98,7 +114,8 @@ export function FilterSelect({
               </button>
             );
           })}
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
