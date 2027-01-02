@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, RotateCcw } from 'lucide-react';
 
 /* ── صف الفلاتر المنسدلة ──────────────────────────────────────────────────
    الشكل المطلوب: صف واحد فيه فلتر لكل حاجة (الفئة، اللغة، السعر...)، كل واحد
@@ -88,8 +88,11 @@ export function FilterSelect({
           style={{ position: 'fixed', top: pos.top, left: pos.left }}
           className="z-[60] max-h-[16rem] w-[11rem] overflow-y-auto rounded-xl border border-hair bg-card py-1 shadow-lg"
         >
-          {options.map((option) => {
+          {options.map((option, index) => {
             const active = option.value === value;
+            /* أول اختيار هو التصفير («كل ...»)، وبيبقى مفصول بخط عشان ميتلخبطش
+               مع اختيار حقيقي اسمه قريب منه زي «مواد لكل الأقسام». */
+            const isReset = index === 0;
             return (
               <button
                 key={option.value}
@@ -101,12 +104,12 @@ export function FilterSelect({
                   setOpen(false);
                 }}
                 className={`mx-1 flex w-[calc(100%-0.5rem)] items-center gap-1.5 rounded-lg px-2 py-1.5 text-start text-micro cursor-pointer ${
-                  active ? 'bg-brand-tint font-bold text-brand' : 'text-sub hover:bg-canvas hover:text-ink'
-                }`}
+                  isReset ? 'mb-1 border-b border-hair pb-2' : ''
+                } ${active ? 'bg-brand-tint font-bold text-brand' : 'text-sub hover:bg-canvas hover:text-ink'}`}
               >
                 {/* أيقونة صغيرة خفيفة كإشارة، مش عمود تاني */}
                 <span className={`grid h-4 w-4 shrink-0 place-items-center ${active ? 'text-brand' : 'text-muted-ink/80'}`}>
-                  {option.icon ?? null}
+                  {isReset ? <RotateCcw className="h-3.5 w-3.5" /> : (option.icon ?? null)}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
                 {typeof option.count === 'number' && option.count > 0 && (

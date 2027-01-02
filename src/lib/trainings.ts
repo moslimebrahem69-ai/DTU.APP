@@ -85,7 +85,7 @@ export const DEPARTMENT_OPTIONS = [
   { id: 'manufacturing', label: 'اسطمبات وتصنيع' },
   { id: 'renewable', label: 'طاقة متجددة' },
   { id: 'it', label: 'تكنولوجيا المعلومات' },
-  { id: 'general', label: 'لكل الأقسام' },
+  { id: 'general', label: 'مواد لكل الأقسام' },
 ];
 
 export function yearLabel(id: string): string {

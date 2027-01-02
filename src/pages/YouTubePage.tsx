@@ -94,7 +94,7 @@ const DEPARTMENTS = [
   { id: 'manufacturing', name: 'اسطمبات وتصنيع' },
   { id: 'renewable', name: 'طاقة متجددة' },
   { id: 'it', name: 'تكنولوجيا المعلومات' },
-  { id: 'general', name: 'لكل الأقسام' },
+  { id: 'general', name: 'مواد لكل الأقسام' },
 ];
 
 /* صورة الكورس من يوتيوب؛ لو مش موجودة أو فشلت، بنرجع لعلامة القناة
