@@ -24,6 +24,7 @@ import {
   Settings,
   UserRound,
   CalendarDays,
+  Info,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -402,9 +403,9 @@ export function Header() {
     },
     {
       path: "/about",
-      label: "عن اللي عمل المنصة",
-      icon: UserRound,
-      desc: "مسلم إبراهيم: طالب ميكاترونكس وبنى المنصة لزمايله",
+      label: "عن المنصة",
+      icon: Info,
+      desc: "فكرة المنصة ومين بناها وإزاي تقترح عليها",
     },
   ];
 
