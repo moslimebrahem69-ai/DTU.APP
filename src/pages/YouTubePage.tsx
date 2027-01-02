@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FilterRow, FilterSelect } from '../components/Common/FilterSelect';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
-import { GraduationCap, Play, Users, Video, Building2, BookOpen, Tag, Infinity as AllIcon } from 'lucide-react';
+import { GraduationCap, Play, Users, Video, Building2, BookOpen, Tag, Infinity as AllIcon, Cog, Sparkles, Brain, Mic } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { youtubeCategories } from '../data/youtubeChannels';
@@ -265,7 +265,7 @@ export function YouTubePage() {
       const byArabic = Number(isArabicCourse(b)) - Number(isArabicCourse(a));
       return byArabic || a.title.localeCompare(b.title, 'ar');
     });
-  }, [searchTerm, deptFilter, subjectFilter, section]);
+  }, [searchTerm, deptFilter, subjectFilter, topicFilter, section]);
 
   const shownCourses = courses.slice(0, visibleCourses);
 
@@ -454,7 +454,12 @@ export function YouTubePage() {
       ) : tab === 'courses' ? (
         <>
           <div className="mb-3 flex gap-1 rounded-full border border-hair bg-card p-1">
-            {([['engineering', 'الهندسة'], ['skills', 'مهارات'], ['selfdev', 'تطوير ذات'], ['podcast', 'بودكاست']] as const).map(([id, name]) => (
+            {([
+              { id: 'engineering' as const, name: 'الهندسة', Icon: Cog, count: COURSES.length },
+              { id: 'skills' as const, name: 'مهارات', Icon: Sparkles, count: SKILLS.length },
+              { id: 'selfdev' as const, name: 'تطوير ذات', Icon: Brain, count: SELFDEV.length },
+              { id: 'podcast' as const, name: 'بودكاست', Icon: Mic, count: PODCAST.length },
+            ]).map(({ id, name, Icon, count }) => (
               <button
                 key={id}
                 type="button"
@@ -463,11 +468,16 @@ export function YouTubePage() {
                   setSubjectFilter('all');
                   setVisibleCourses(PAGE_SIZE);
                 }}
-                className={`flex-1 rounded-full px-3 py-1.5 text-micro font-semibold transition-colors ${
-                  section === id ? 'bg-brand text-brand-ink' : 'text-sub'
+                aria-pressed={section === id}
+                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full px-2 text-micro font-semibold transition-colors cursor-pointer ${
+                  section === id ? 'bg-brand text-brand-ink' : 'text-sub hover:text-ink'
                 }`}
               >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
                 {name}
+                <span className={`tnum text-[10px] font-bold ${section === id ? 'text-brand-ink/80' : 'text-muted-ink'}`}>
+                  {count}
+                </span>
               </button>
             ))}
           </div>

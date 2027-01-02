@@ -100,12 +100,12 @@ export function FilterSelect({
                   onChange(option.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center gap-1.5 px-2.5 py-1.5 text-start text-micro cursor-pointer ${
-                  active ? 'font-bold text-brand' : 'text-sub hover:text-ink'
+                className={`mx-1 flex w-[calc(100%-0.5rem)] items-center gap-1.5 rounded-lg px-2 py-1.5 text-start text-micro cursor-pointer ${
+                  active ? 'bg-brand-tint font-bold text-brand' : 'text-sub hover:bg-canvas hover:text-ink'
                 }`}
               >
                 {/* أيقونة صغيرة خفيفة كإشارة، مش عمود تاني */}
-                <span className="grid h-4 w-4 shrink-0 place-items-center text-muted-ink/80">
+                <span className={`grid h-4 w-4 shrink-0 place-items-center ${active ? 'text-brand' : 'text-muted-ink/80'}`}>
                   {option.icon ?? null}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
