@@ -5,6 +5,8 @@ import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
 import { AnalyticsAdmin } from "../components/Admin/AnalyticsAdmin";
 import { AcademicAdmin } from "../components/Admin/AcademicAdmin";
+import { AuditAdmin } from "../components/Admin/AuditAdmin";
+import { logAdminAction } from "../lib/auditLog";
 import { MaterialRow } from "../components/Admin/MaterialRow";
 import { CATEGORY_LABELS, DEPT_LABELS, SEMESTER_LABELS, YEAR_LABELS } from "../lib/adminLabels";
 
@@ -52,6 +54,7 @@ import {
   CalendarDays,
   Radio,
   Bell,
+  History,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Session } from "@supabase/supabase-js";
@@ -132,7 +135,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "academic" | "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
+type ActiveTab = "academic" | "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback" | "audit";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -288,6 +291,10 @@ export function AdminDashboard() {
       });
       return;
     }
+    void logAdminAction("notify_send", notifForm.title.trim(), {
+      year: notifForm.year,
+      dept: notifForm.dept,
+    });
     setNotifNote({ type: "success", text: "الإشعار اتحط في الطابور وبيتبعت للطلبة دلوقتي." });
     setNotifForm({ title: "", body: "", url: "", year: "all", dept: "all" });
     void loadOutbox();
@@ -1629,6 +1636,18 @@ export function AdminDashboard() {
           >
             <Bell className="w-4 h-4 shrink-0" /> إشعار للطلبة
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("audit")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "audit"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <History className="w-4 h-4 shrink-0" /> سجل التغييرات
+          </button>
         </div>
 
         {/* ========================================================= */}
@@ -1794,6 +1813,7 @@ export function AdminDashboard() {
         {/* TAB: TRAININGS & EVENTS */}
         {/* ========================================================= */}
         {activeTab === "academic" && <AcademicAdmin />}
+        {activeTab === "audit" && <AuditAdmin />}
         {activeTab === "analytics" && <AnalyticsAdmin />}
 
         {activeTab === "feedback" && <FeedbackAdmin />}
