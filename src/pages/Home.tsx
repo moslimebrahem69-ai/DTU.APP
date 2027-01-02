@@ -256,19 +256,11 @@ export function Home() {
 
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 
-  const studentFirstName = useMemo(() => profileFirstName(profile?.fullName ?? ''), [profile?.fullName]);
   const heroTitle = useMemo(() => titleFor(levelFor(computePoints().total).index).title, []);
 
-  const greeting = useMemo(() => {
-    /* الساعة بتتقرأ بتوقيت القاهرة مهما كان توقيت الجهاز. */
-    const cairoHour = Number(
-      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date())
-    );
-    if (cairoHour >= 5 && cairoHour < 12) return 'صباح الخير';
-    if (cairoHour >= 12 && cairoHour < 18) return 'نهارك سعيد';
-    if (cairoHour >= 18 && cairoHour < 24) return 'مساء الخير';
-    return 'سهران لسه';
-  }, []);
+  /* الترحيب من البروفايل نفسه: صيغة المخاطبة والاسم، وبيتغير لو البروفايل
+     اتغير. مش سطر ثابت في الصفحة. */
+  const greeting = useMemo(() => greetEngineer(profile), [profile]);
 
   /* بوست اليوم: نفس الاختيار لكل الناس في نفس اليوم، وبيتغيّر مع نص الليل. */
   const motivation = useMemo(() => postOfDay(), []);
@@ -335,10 +327,7 @@ export function Home() {
       {/* ── الهيرو: أول حاجة المستخدم بيشوفها، وبتوقيع كل اتجاه ─────── */}
       <section className="dir-hero">
         <div className="dir-hero-main">
-          <h1>
-            {greeting}
-            {studentFirstName ? `، ${studentFirstName}` : ''}
-          </h1>
+          <h1>{greeting}</h1>
           <p className="dir-title">
             <span aria-hidden="true" className="dir-title-dot" />
             {heroTitle}

@@ -461,6 +461,56 @@ const CREATIVA_AI_VIDEO: Training = {
   deadlineNoteTone: 'open',
 };
 
+/* كريتيفا الفيوم: برنامج تعريفية أربعة أيام، بدأ 2 يناير. اللي مش مذكور على
+   صفحة البرنامج (رسوم، شهادة، شروط) مش مكتوب هنا. */
+const CREATIVA_FAYOUM_AI_CAREER: Training = {
+  id: 'seed-creativa-fayoum-ai-career-2027',
+  title: 'برنامج الاستعداد الوظيفي بالذكاء الاصطناعي – كريتيفا الفيوم (الدفعة الثالثة)',
+  description:
+    'برنامج تعريفي من أربعة أيام في أساسيات الذكاء الاصطناعي وريادة الأعمال والتطوير المهني والعمل الحر، من 2 إلى 10 يناير 2027. ينتهي بوضع خطة تعلم شخصية للمشارك.',
+  kind: 'training',
+  starts_at: '2027-01-02T10:00:00+02:00',
+  ends_at: '2027-01-10T13:30:00+02:00',
+  location: 'الفيوم',
+  application_url: 'https://athareg.com/CreativaProject/r/AICR-Fayoum-or?group=946&hub=1',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-02T11:00:00.000Z',
+  provider: 'مركز إبداع مصر الرقمية (كريتيفا) – الفيوم، وزارة الاتصالات وتكنولوجيا المعلومات',
+  duration: 'أربعة أيام (2 و3 و9 و10 يناير)، من 10:00 إلى 1:30',
+  mode: 'حضوري في مركز كريتيفا الفيوم',
+  dateNote: 'بدأ 2 يناير، فالدخول متاح من اليوم التاني.',
+  deadlineNote: 'مفيش آخر ميعاد معلن.',
+  deadlineNoteTone: 'open',
+};
+
+/* كريتيفا المنيا: سلسلة احترف، جلستان في الأسبوع. المدة بالتواريخ زي ما هي
+   على الصفحة — الصفحة بتقول «تمانية أسابيع» والتواريخ 3–26 يناير، والتواريخ
+   هي اللي مكتوبة. */
+const CREATIVA_MINYA_DIGITAL_MARKETING: Training = {
+  id: 'seed-creativa-minya-digital-marketing-2027',
+  title: 'برنامج التسويق الرقمي المتقدم – كريتيفا المنيا (سلسلة احترف)',
+  description:
+    'برنامج في التسويق الرقمي، جلستان أسبوعيًا، من 3 إلى 26 يناير 2027، ضمن سلسلة احترف بمنحة من وزارة الاتصالات. يعمل المشاركون على حالة عمل حقيقية ويبنون دراسة حالة لمحفظتهم.',
+  kind: 'training',
+  starts_at: '2027-01-03T00:00:00+02:00',
+  ends_at: '2027-01-26T00:00:00+02:00',
+  location: 'المنيا',
+  application_url: 'https://athareg.com/CreativaProject/r/Advanced-Digital-FB?hub=2',
+  deadline: null,
+  academic_year: 'all',
+  department: 'all',
+  is_active: true,
+  created_at: '2027-01-02T11:05:00.000Z',
+  provider: 'مركز إبداع مصر الرقمية (كريتيفا) – المنيا، وزارة الاتصالات وتكنولوجيا المعلومات',
+  duration: 'جلستان أسبوعيًا، من 3 إلى 26 يناير 2027',
+  mode: 'حضوري في مركز كريتيفا المنيا',
+  deadlineNote: 'مفيش آخر ميعاد معلن.',
+  deadlineNoteTone: 'open',
+};
+
 const CREATIVA_CYBER_SECURITY: Training = {
   id: 'seed-creativa-cyber-security-2027',
   title: 'تدريب Cyber Security مع مسار Freelancing من كريتيفا هب المنوفية',
@@ -777,6 +827,8 @@ export const SEED_TRAININGS: Training[] = [
   BUE_WINTER,
   ...RESEARCHED,
   CREATIVA_AI_VIDEO,
+  CREATIVA_FAYOUM_AI_CAREER,
+  CREATIVA_MINYA_DIGITAL_MARKETING,
   CREATIVA_CYBER_SECURITY,
   MICROSOFT_SPRINTS_SCHOLARSHIP,
   CREATIVA_PS_AI_AUTOMATION,

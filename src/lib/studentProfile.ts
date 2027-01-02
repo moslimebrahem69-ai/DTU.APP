@@ -20,6 +20,8 @@ export interface StudentProfile {
   deptId: string;
   section: number;
   savedAt: string;
+  /** ذكر/أنثى — مش موجود = بنكلمه بصيغة المذكر زي باقي نصوص التطبيق */
+  gender?: 'male' | 'female' | null;
 }
 
 export function nameWords(fullName: string): string[] {
