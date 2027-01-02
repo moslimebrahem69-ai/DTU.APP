@@ -14,6 +14,7 @@ import {
   Droplets,
   GraduationCap,
   Layers,
+  FileUp,
   FileCheck2,
   LucideIcon,
 } from "lucide-react";
@@ -309,6 +310,26 @@ export function ExamsPage() {
           </div>
         </section>
       )}
+
+      {/* مدخل: حوّل ملفك لاختبار */}
+      <section className="mt-4">
+        <button
+          type="button"
+          onClick={() => navigate("/exams/from-file")}
+          className="flex w-full items-center gap-3 rounded-2xl border border-brand-hair bg-brand-tint px-3.5 py-3 text-start cursor-pointer"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand text-brand-ink">
+            <FileUp className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-body font-semibold text-ink">حوّل ملفك لاختبار</span>
+            <span className="mt-0.5 block text-micro text-muted-ink">
+              اختار PDF من تليفونك، وإحنا نبني منه أسئلة من محتواه.
+            </span>
+          </span>
+          <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
+        </button>
+      </section>
 
       {/* بنك الأسئلة جوه الترم الأول: أسئلته من شيتات الترم الأول، فمكانه
           تحت مواده مش قسم منفصل برّه الترمين. */}
