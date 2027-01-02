@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { BrandMark } from "./BrandMark";
 import {
-  Bot,
   Sparkles,
   Home,
   Cpu,
@@ -434,9 +434,7 @@ export function Header() {
               whileHover={animationsEnabled ? { scale: 1.02 } : {}}
               whileTap={animationsEnabled ? { scale: 0.97 } : {}}
             >
-              <div className="relative flex items-center justify-center w-8 h-8 rounded-[10px] bg-brand text-brand-ink">
-                <Bot className="h-[18px] w-[18px]" />
-              </div>
+              <BrandMark />
               <h1 className="text-title font-bold text-ink tracking-tight">
                 DTU
               </h1>
@@ -612,9 +610,7 @@ export function Header() {
               <div>
                 <div className="flex items-center justify-between p-4 border-b border-border/40 bg-primary/5">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-primary-foreground">
-                      <Bot className="h-[18px] w-[18px]" />
-                    </div>
+                    <BrandMark />
                     <div>
                       <h2 className="text-xs sm:text-sm font-bold text-foreground">
                         DTU
