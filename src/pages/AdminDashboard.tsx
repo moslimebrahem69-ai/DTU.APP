@@ -4,6 +4,7 @@ import { usePresenceState } from "../lib/presence";
 import { TrainingsAdmin } from "../components/Admin/TrainingsAdmin";
 import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
 import { AnalyticsAdmin } from "../components/Admin/AnalyticsAdmin";
+import { AcademicAdmin } from "../components/Admin/AcademicAdmin";
 import { MaterialRow } from "../components/Admin/MaterialRow";
 import { CATEGORY_LABELS, DEPT_LABELS, SEMESTER_LABELS, YEAR_LABELS } from "../lib/adminLabels";
 
@@ -131,7 +132,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
+type ActiveTab = "academic" | "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -1518,6 +1519,18 @@ export function AdminDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-6 p-1.5 bg-card rounded-2xl border border-border/50 gap-2">
           <button
             type="button"
+            onClick={() => setActiveTab("academic")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "academic"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <GraduationCap className="w-4 h-4 shrink-0" /> الهيكل الأكاديمي
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("analytics")}
             className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               activeTab === "analytics"
@@ -1780,6 +1793,7 @@ export function AdminDashboard() {
         {/* ========================================================= */}
         {/* TAB: TRAININGS & EVENTS */}
         {/* ========================================================= */}
+        {activeTab === "academic" && <AcademicAdmin />}
         {activeTab === "analytics" && <AnalyticsAdmin />}
 
         {activeTab === "feedback" && <FeedbackAdmin />}
