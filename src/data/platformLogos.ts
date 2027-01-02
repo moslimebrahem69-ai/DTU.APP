@@ -1,11 +1,13 @@
 /* شعارات المنصات: صور حقيقية اتاخدت من مواقعها نفسها واتخزنت جوه التطبيق،
    فبتظهر من غير نت. اللي ملهوش شعار نضيف بيفضل بحرف أول اسمه. */
 export const PLATFORM_LOGOS: Record<string, string> = {
+  alignerr: '/platforms/alignerr.png',
   appen: '/platforms/appen.png',
   baaeed: '/platforms/baaeed.png',
   braintrust: '/platforms/braintrust.png',
   bugcrowd: '/platforms/bugcrowd.png',
   clickworker: '/platforms/clickworker.png',
+  crowdgen: '/platforms/crowdgen.png',
   dataannotation: '/platforms/dataannotation.png',
   freelancer: '/platforms/freelancer.png',
   freelanceyard: '/platforms/freelanceyard.ico',
@@ -22,4 +24,5 @@ export const PLATFORM_LOGOS: Record<string, string> = {
   upwork: '/platforms/upwork.ico',
   userlytics: '/platforms/userlytics.png',
   utest: '/platforms/utest.png',
+  welocalize: '/platforms/welocalize.png',
 };
