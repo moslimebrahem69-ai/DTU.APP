@@ -435,7 +435,7 @@ export function YouTubePage() {
                     className="w-64 shrink-0 snap-start"
                     avatar={channel.avatar}
                     name={channel.name}
-                    meta={`${nf.format(channel.videos.length)} فيديو`}
+                    meta={channel.videos.length > 0 ? `${nf.format(channel.videos.length)} فيديو` : ''}
                     onOpen={() => openInNewTab(channel.url)}
                     index={index}
                   />

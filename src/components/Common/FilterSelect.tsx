@@ -62,7 +62,8 @@ export function FilterSelect({
             : 'border-hair bg-card text-sub'
         }`}
       >
-        <span className="max-w-[7.5rem] truncate">{current?.label ?? label}</span>
+        {/* لو الفلتر على «الكل» بنكتب اسمه عشان صف فيه أكتر من «الكل» يبقى مفهوم */}
+        <span className="max-w-[7.5rem] truncate">{value === options[0]?.value ? label : (current?.label ?? label)}</span>
         <ChevronDown className={`h-3 w-3 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
