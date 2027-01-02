@@ -62,6 +62,8 @@ export function ExamsPage() {
 
   const activeCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, selectedSemKey);
   const unassigned = unassignedSets(selectedYearId, selectedDeptId);
+  const coursesWithSets = activeCourses.filter((course) => setCountForCourse(course.id) > 0);
+  const coursesEmpty = activeCourses.filter((course) => setCountForCourse(course.id) === 0);
 
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" dir="rtl">
@@ -271,10 +273,18 @@ export function ExamsPage() {
           </div>
 
           {activeCourses.length > 0 ? (
-            <div className="space-y-2">
-              {activeCourses.map((course: Course) => (
+            <div className="space-y-1.5">
+              {/* المواد اللي فيها اختبارات الأول، واللي مالهاش تتحط في سطر
+                  واحد قصير في الآخر بدل ما تاخد كارت كامل كل واحدة. */}
+              {coursesWithSets.map((course: Course) => (
                 <CourseSets key={course.id} course={course} />
               ))}
+              {coursesEmpty.length > 0 && (
+                <p className="px-1 pt-1 text-[11px] leading-relaxed text-muted-ink">
+                  {coursesEmpty.length.toLocaleString("ar-EG")} مواد لسه مفيش لها اختبارات إلكترونية:{" "}
+                  {coursesEmpty.map((c) => c.name).join("، ")}
+                </p>
+              )}
             </div>
           ) : (
             <div className="rounded-2xl border border-hair bg-card py-8 text-center">
