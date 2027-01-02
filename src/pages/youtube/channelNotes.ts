@@ -45,4 +45,6 @@ export const CHANNEL_NOTES: Record<string, ChannelNote> = {
   'UCqhJzaTDO1TvaTlKsznXYKw': { what: 'أردوينو وتينكركاد: مشاريع اتزان وحساسات', use: 'مشاريع صغيرة تفهم بيها التحكم' },
   'UCo-Vu2AgHE3VWOj_CMOJgZg': { what: 'ميكانيكا وتحكم بالعربي: إنكودر، فيدباك، رد فعل', use: 'تفهم الفيدباك والتحكم' },
   'UCJTu1SEiYdY6HaSdsXmAlOQ': { what: 'ESP32 ومحركات خطوية بالعربي', use: 'مشاريع تحكم عملي' },
+  'UCDytBt_qyPXxAgAb4HYkNhw': { what: 'حل شيتات وأسكشنات بالعربي لمواد القسم، ورقة ورقة', use: 'تراجع حل الشيت قبل السكشن' },
+  'UCVmfWIeBCMXf1JgkiERjiiA': { what: 'ماتلاب وسيميولينك بالعربي: تكامل، Convolution، ومحاكاة', use: 'تمارين عملي على ماتلاب لمادة البرمجة' },
 };
