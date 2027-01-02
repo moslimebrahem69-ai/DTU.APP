@@ -191,8 +191,8 @@ export const EXAMS_DATA: CourseExamsMap = {
   'materials-selection': [
     {
       id: 'materials-lec1-exam',
-      title: 'اختبار المحاضرة 1: إختيار المواد',
-      description: 'اختبار على المحاضرة الأولى لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 1: اختيار المواد',
+      description: 'اختبار على المحاضرة الأولى لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 1,
       url: 'https://materialsselection-1.vercel.app/',
@@ -200,8 +200,8 @@ export const EXAMS_DATA: CourseExamsMap = {
     },
     {
       id: 'materials-lec2-exam',
-      title: 'اختبار المحاضرة 2: إختيار المواد',
-      description: 'اختبار على المحاضرة الثانية لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 2: اختيار المواد',
+      description: 'اختبار على المحاضرة الثانية لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 2,
       url: 'https://lec-2-azure.vercel.app/',
@@ -209,8 +209,8 @@ export const EXAMS_DATA: CourseExamsMap = {
     },
     {
       id: 'materials-lec3-exam',
-      title: 'اختبار المحاضرة 3: إختيار المواد',
-      description: 'اختبار على المحاضرة الثالثة لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 3: اختيار المواد',
+      description: 'اختبار على المحاضرة الثالثة لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 3,
       url: 'https://lec-3-mu.vercel.app/',
@@ -218,8 +218,8 @@ export const EXAMS_DATA: CourseExamsMap = {
     },
     {
       id: 'materials-lec4-exam',
-      title: 'اختبار المحاضرة 4: إختيار المواد',
-      description: 'اختبار على المحاضرة الرابعة لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 4: اختيار المواد',
+      description: 'اختبار على المحاضرة الرابعة لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 4,
       url: 'https://lec-4-nine.vercel.app/',
@@ -227,8 +227,8 @@ export const EXAMS_DATA: CourseExamsMap = {
     },
     {
       id: 'materials-lec5-exam',
-      title: 'اختبار المحاضرة 5: إختيار المواد',
-      description: 'اختبار على المحاضرة الخامسة لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 5: اختيار المواد',
+      description: 'اختبار على المحاضرة الخامسة لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 5,
       url: 'https://lec-5-beta.vercel.app/',
@@ -236,8 +236,8 @@ export const EXAMS_DATA: CourseExamsMap = {
     },
     {
       id: 'materials-lec6-exam',
-      title: 'اختبار المحاضرة 6: إختيار المواد',
-      description: 'اختبار على المحاضرة السادسة لمادة إختيار المواد',
+      title: 'اختبار المحاضرة 6: اختيار المواد',
+      description: 'اختبار على المحاضرة السادسة لمادة اختيار المواد',
       type: 'lecture',
       lectureNumber: 6,
       url: 'https://lec-6-nine.vercel.app/',

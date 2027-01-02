@@ -58,7 +58,7 @@ export const FINALS_PLAN: FinalExam[] = [
   {
     id: 'material-selection-final',
     courseId: 'material-selection',
-    course: 'إختيار المواد',
+    course: 'اختيار المواد',
     date: '2027-01-10',
     ...FINAL_TIME,
     route: '/exams',
