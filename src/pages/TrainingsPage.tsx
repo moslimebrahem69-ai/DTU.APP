@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useBackToClose } from '../hooks/useBackToClose';
 import { createPortal } from 'react-dom';
 import { RowsSkeleton } from '../components/Common/Skeleton';
 import { FilterRow, FilterSelect } from '../components/Common/FilterSelect';
@@ -174,6 +175,8 @@ function reminderLine(t: Training, kind: 'deadline' | 'start'): string {
 }
 
 function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
+  /* الرجوع في الموبايل يقفل الشيت، مش الصفحة. */
+  useBackToClose(!!item, onClose);
   const deadline = deadlineLabel(item);
   const dated = hasDate(item);
 
