@@ -47,7 +47,17 @@ export function ReviewAdmin() {
       supabase.from('exams').select('id, title, course_name, created_at').order('created_at', { ascending: false }),
     ]);
     const missingStatus = !!materials.error;
-    const materialRows: Row[] = (materials.data ?? []).map((item) => ({
+    /* لو عمود الحالة لسه مش متعمل، النداء الأول بيفشل كله. بنعيده من غير
+       العمود عشان الماتريال تفضل ظاهرة في الطابور، مش تختفي من الشاشة. */
+    let materialList = materials.data;
+    if (missingStatus) {
+      const fallback = await supabase
+        .from('materials')
+        .select('id, title, course_name, created_at')
+        .order('created_at', { ascending: false });
+      materialList = fallback.data;
+    }
+    const materialRows: Row[] = (materialList ?? []).map((item) => ({
       id: String(item.id),
       kind: 'material' as const,
       title: String(item.title ?? ''),
