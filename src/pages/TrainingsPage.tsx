@@ -458,7 +458,9 @@ export function TrainingsPage() {
         <p className="mt-0.5 text-label text-sub">
           {segment === 'creativa'
             ? 'فروع كريتيفا (مراكز إبداع مصر الرقمية) في كل محافظة، بحساباتها الرسمية.'
-            : `${arDigits(inSegment.length)} إعلان، كل واحد بميعاده ولينك تقديمه.`}
+            : `${arDigits(visible.length)} إعلان${
+                activeFilters ? ` من ${arDigits(inSegment.length)}` : ''
+              }، كل واحد بميعاده ولينك تقديمه.`}
         </p>
       </header>
 
