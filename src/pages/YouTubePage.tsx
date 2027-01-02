@@ -9,7 +9,7 @@ import { youtubeCategories } from '../data/youtubeChannels';
 import { ChannelsList } from './youtube/ChannelsList';
 import { ChannelCard } from './youtube/ChannelCard';
 import { CourseMark } from './youtube/CourseMark';
-import { subjectIcon } from './youtube/subjectIcon';
+import { deptIcon, subjectIcon } from './youtube/subjectIcon';
 import { CourseSheet } from './youtube/CourseSheet';
 import { LessonPlayer } from './youtube/LessonPlayer';
 import { loadLessons, type Lesson } from './youtube/courseLessons';
@@ -217,6 +217,14 @@ export function YouTubePage() {
       return new Date(b.video.published).getTime() - new Date(a.video.published).getTime();
     });
   }, [filteredChannels, searchTerm]);
+
+  /* مادة → قسمها: أيقونة المادة بتحتاج القسم كاحتياطي لو المادة مش معروفة. */
+  const subjectDept = useMemo(() => {
+    const source = section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : section === 'podcast' ? PODCAST : COURSES;
+    const map = new Map<string, string>();
+    for (const course of source) if (!map.has(course.subject)) map.set(course.subject, course.dept);
+    return map;
+  }, [section]);
 
   const courseSubjects = useMemo(() => {
     const source = section === 'skills' ? SKILLS : section === 'selfdev' ? SELFDEV : section === 'podcast' ? PODCAST : COURSES;
@@ -477,11 +485,10 @@ export function YouTubePage() {
                   }}
                   options={[
                     { value: 'all', label: 'كل الأقسام', icon: <AllIcon className="h-3.5 w-3.5" /> },
-                    ...DEPARTMENTS.map((dept) => ({
-                      value: dept.id,
-                      label: dept.name,
-                      icon: <Building2 className="h-3.5 w-3.5" />,
-                    })),
+                    ...DEPARTMENTS.map((dept) => {
+                      const DeptIcon = deptIcon(dept.id);
+                      return { value: dept.id, label: dept.name, icon: <DeptIcon className="h-3.5 w-3.5" /> };
+                    }),
                   ]}
                 />
                 <FilterSelect
@@ -496,7 +503,10 @@ export function YouTubePage() {
                     { value: 'all', label: 'كل المواد', icon: <AllIcon className="h-3.5 w-3.5" /> },
                     ...courseSubjects
                       .filter((subject) => subject !== 'all')
-                      .map((subject) => ({ value: subject, label: subject, icon: <BookOpen className="h-3.5 w-3.5" /> })),
+                      .map((subject) => {
+                        const SubjectIcon = subjectIcon(subject, subjectDept.get(subject) ?? '');
+                        return { value: subject, label: subject, icon: <SubjectIcon className="h-3.5 w-3.5" /> };
+                      }),
                   ]}
                 />
                 {subjectFilter === 'محتوى ديني' && (
@@ -540,7 +550,10 @@ export function YouTubePage() {
                     { value: 'all', label: 'كل التصنيفات', icon: <AllIcon className="h-3.5 w-3.5" /> },
                     ...courseSubjects
                       .filter((subject) => subject !== 'all')
-                      .map((subject) => ({ value: subject, label: subject, icon: <BookOpen className="h-3.5 w-3.5" /> })),
+                      .map((subject) => {
+                        const SubjectIcon = subjectIcon(subject, subjectDept.get(subject) ?? '');
+                        return { value: subject, label: subject, icon: <SubjectIcon className="h-3.5 w-3.5" /> };
+                      }),
                   ]}
                 />
                 {subjectFilter === 'محتوى ديني' && (
