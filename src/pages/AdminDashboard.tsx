@@ -6,6 +6,7 @@ import { FeedbackAdmin } from "../components/Admin/FeedbackAdmin";
 import { AnalyticsAdmin } from "../components/Admin/AnalyticsAdmin";
 import { AcademicAdmin } from "../components/Admin/AcademicAdmin";
 import { AuditAdmin } from "../components/Admin/AuditAdmin";
+import { ReviewAdmin } from "../components/Admin/ReviewAdmin";
 import { logAdminAction } from "../lib/auditLog";
 import { MaterialRow } from "../components/Admin/MaterialRow";
 import { CATEGORY_LABELS, DEPT_LABELS, SEMESTER_LABELS, YEAR_LABELS } from "../lib/adminLabels";
@@ -55,6 +56,7 @@ import {
   Radio,
   Bell,
   History,
+  ShieldCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Session } from "@supabase/supabase-js";
@@ -135,7 +137,7 @@ interface AnnouncementComment {
 type MediaKind = "video" | "image" | "document" | "link";
 type UploadMode = "file" | "video" | "image" | "link";
 type ExamSourceMode = "html_paste" | "html_file" | "link";
-type ActiveTab = "academic" | "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback" | "audit";
+type ActiveTab = "academic" | "analytics" | "manage_materials" | "manage_exams" | "announcements" | "manage_trainings" | "upload_material" | "notify" | "feedback" | "audit" | "review";
 type SortMode = "newest" | "most_viewed";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -1648,6 +1650,18 @@ export function AdminDashboard() {
           >
             <History className="w-4 h-4 shrink-0" /> سجل التغييرات
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("review")}
+            className={`py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              activeTab === "review"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4 shrink-0" /> المراجعة والاعتماد
+          </button>
         </div>
 
         {/* ========================================================= */}
@@ -1814,6 +1828,7 @@ export function AdminDashboard() {
         {/* ========================================================= */}
         {activeTab === "academic" && <AcademicAdmin />}
         {activeTab === "audit" && <AuditAdmin />}
+        {activeTab === "review" && <ReviewAdmin />}
         {activeTab === "analytics" && <AnalyticsAdmin />}
 
         {activeTab === "feedback" && <FeedbackAdmin />}
