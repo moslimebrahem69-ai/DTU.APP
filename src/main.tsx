@@ -45,6 +45,42 @@ root.render(
    (مفيش worker قديم أصلاً) ولا وسط امتحان مفتوح. */
 const PENDING_UPDATE_KEY = 'dtu-update-pending';
 
+/* شريط التحديث: صغير، فوق، بيتقفل، وما بيغطيش أي زرار ولا بيمنع أي حاجة. */
+function showUpdateBar(onUpdate: () => void) {
+  if (typeof document === 'undefined') return;
+  if (document.getElementById('dtu-update-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'dtu-update-bar';
+  bar.setAttribute('role', 'status');
+  bar.dir = 'rtl';
+  bar.style.cssText = [
+    'position:fixed', 'inset-inline:0', 'top:0', 'z-index:80',
+    'display:flex', 'align-items:center', 'gap:8px',
+    'padding:calc(6px + env(safe-area-inset-top)) 12px 6px',
+    'background:var(--brand-tint, #eef2ff)', 'border-bottom:1px solid var(--brand-hair, #c7d2fe)',
+    'font:600 12px/1.4 system-ui, sans-serif', 'color:var(--ink, #111827)',
+  ].join(';');
+  const text = document.createElement('span');
+  text.style.cssText = 'flex:1;min-width:0';
+  text.textContent = 'فيه نسخة جديدة من التطبيق.';
+  const go = document.createElement('button');
+  go.type = 'button';
+  go.textContent = 'حدّث';
+  go.style.cssText = 'height:28px;padding:0 12px;border:0;border-radius:8px;background:var(--brand,#1e3a8a);color:#fff;font-weight:700;cursor:pointer';
+  go.onclick = () => {
+    bar.remove();
+    onUpdate();
+  };
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'إغلاق');
+  close.textContent = '✕';
+  close.style.cssText = 'height:28px;width:28px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer';
+  close.onclick = () => bar.remove();
+  bar.append(text, go, close);
+  document.body.appendChild(bar);
+}
+
 /* فحص التحديث بيسأل الشبكة عن sw.js. لو النت وقع أو السيرفر رجّع خطأ،
    الـpromise بيترفض، والرفض من غير catch بيتسجل في لوج الأخطاء كأن التطبيق
    بايظ. بنفحص بس وإحنا متصلين، وبنمسك أي رفض. */
@@ -136,28 +172,10 @@ if ('serviceWorker' in navigator) {
       // نسخة جديدة نزلت: بنطبّقها بدل ما الصفحة تفضل شغالة على بندل قديم
       // لحد ما حد يعمل هارد ريفريش. بنستنى لحظة آمنة، ومش بنقطع امتحان مفتوح.
       onNeedRefresh() {
-        const apply = () => {
-          /* ورقة مفتوحة: التحديث يستنى لما تقفل. */
-          if (document.querySelector('[data-exam-player]')) {
-            try {
-              sessionStorage.setItem(PENDING_UPDATE_KEY, '1');
-            } catch {
-              /* مش مشكلة */
-            }
-            return;
-          }
-          void updateSW(true);
-        };
-        if (document.visibilityState === 'visible') {
-          window.setTimeout(apply, 1200);
-        } else {
-          document.addEventListener('visibilitychange', function once() {
-            if (document.visibilityState === 'visible') {
-              document.removeEventListener('visibilitychange', once);
-              apply();
-            }
-          });
-        }
+        /* نسخة جديدة موجودة؟ بنقولها في شريط صغير فوق، والصفحة اللي الطالب
+           فيها بتكمل شغالة على النسخة اللي معاها. مفيش reload من عندنا
+           ومفيش شاشة فاضية: هو اللي يدوس «حدّث» وقت ما يحب. */
+        showUpdateBar(() => void updateSW(true));
       },
       onOfflineReady() {},
     });

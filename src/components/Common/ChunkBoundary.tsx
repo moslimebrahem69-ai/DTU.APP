@@ -23,21 +23,19 @@ export class ChunkBoundary extends Component<Props, State> {
 
   render() {
     if (!this.state.failed) return this.props.children;
+    /* شريط صغير في أول المحتوى، مش شاشة فاضية: الصفحة اللي كان فيها الطالب
+       بتفضل زي ما هي حواليه، والتحديث اختياره هو. */
     return (
-      <div className="mx-auto w-full max-w-[420px] px-4 py-16 text-center" dir="rtl">
-        <p className="text-body font-bold text-ink">الصفحة محتاجة تحديث</p>
-        <p className="mt-1 text-micro leading-relaxed text-muted-ink">
-          نزّلنا نسخة جديدة من التطبيق، والصفحة دي كانت لسه على النسخة القديمة.
+      <div className="mx-auto mb-3 flex w-full max-w-3xl items-center gap-2 rounded-xl border border-brand-hair bg-brand-tint px-3 py-2" dir="rtl">
+        <p className="min-w-0 flex-1 text-micro font-semibold text-ink">
+          فيه نسخة جديدة من التطبيق. حدّث الصفحة عشان تكمّل.
         </p>
         <button
           type="button"
-          onClick={() => {
-            this.setState({ failed: false });
-            window.location.reload();
-          }}
-          className="mt-3 h-10 cursor-pointer rounded-xl bg-brand px-4 text-label font-bold text-brand-ink"
+          onClick={() => window.location.reload()}
+          className="h-8 shrink-0 cursor-pointer rounded-lg bg-brand px-3 text-micro font-bold text-brand-ink"
         >
-          حدّث الصفحة
+          حدّث
         </button>
       </div>
     );
