@@ -140,9 +140,8 @@ function Row({
               مدفوع
             </span>
           )}
-          {isUnknownFee(item) && (
-            <span className="rounded-md bg-canvas px-1.5 py-0.5 text-muted-ink">الرسوم مش معلقة</span>
-          )}
+          {/* الرسوم: بنكتب حالة بس لو الإعلان قالها. ساكت = مفيش شارة خالص،
+              مش «مدفوع» ومش «الرسوم مش معلقة». */}
           {/* شرط زي «الفرقة النهائية بس» لازم يتقري على السطر نفسه: أغلب
               اللي بيتصفح مش في الفرقة النهائية، والضغطة الفاضية مكلفة. */}
           {item.notice && (
@@ -219,11 +218,6 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
               {isPaid(item) && (
                 <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-400">
                   مدفوع
-                </span>
-              )}
-              {isUnknownFee(item) && (
-                <span className="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-semibold text-muted-ink">
-                  الرسوم مش معلقة
                 </span>
               )}
               {item.notice && (

@@ -16,7 +16,7 @@ export const FEE_STATES: Record<string, FeeState> = {
   'seed-nti-digital-youth': 'free', // مجاني بالكامل — تمويل 100%
   'seed-nestle-production': 'free', // لا توجد رسوم، والبرنامج وظيفة مدفوعة
   'seed-engineers-house-students-initiative-2027': 'free', // التدريب مجاني، الشهادة برسوم
-  'seed-egypt-ai-iot-challenge-2027': 'free', // مفيش رسوم تسجيل
+  'seed-egypt-ai-iot-challenge-2027': 'unknown', // صفحة تسجيل 2027 مش بتقول حاجة عن الرسوم
   'seed-microsoft-sprints-launchpad-2027': 'free', // مجاني بالكامل
   'seed-creativa-ps-ai-automation': 'free', // البوست قال مجاني بالكامل
   'seed-creativa-ps-ai-architecture': 'free', // البوست قال مجاني بالكامل
@@ -35,7 +35,7 @@ export const FEE_STATES: Record<string, FeeState> = {
   'seed-robocupjunior-2027': 'paid', // 8000 جنيه للفريق
   'seed-itc-egypt-2027': 'paid', // 2500 جنيه للمشارك
   'seed-creativa-ai-video-2027': 'paid', // تدريب مدفوع، الرسوم مش معلنة
-  'seed-creativa-cyber-security-2027': 'paid', // تدريب مدفوع، الرسوم مش معلنة
+  'seed-creativa-cyber-security-2027': 'unknown', // الإعلان ساكت عن الرسوم — مفيش ادعاء إنه مدفوع ولا مجاني
 
   /* ── الرسوم مش معلنة ── */
   'seed-hitachi-energy-intern-2027': 'unknown', // مش مذكورة في الإعلان
