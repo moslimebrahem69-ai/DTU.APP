@@ -117,7 +117,8 @@ function parseQuestions(raw: string): { q: string; options: string[]; correct: n
   const out: { q: string; options: string[]; correct: number }[] = [];
   const blocks = raw.match(/\{[\s\S]*?\}/g) ?? [];
   for (const block of blocks) {
-    const q = block.match(/"q"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    /* الموديل ساعات بيكتب "q" وساعات "question" — بنقرا الاتنين. */
+    const q = block.match(/"(?:q|question)"\s*:\s*"((?:[^"\\]|\\.)*)"/);
     const opts = block.match(/"options"\s*:\s*\[([\s\S]*?)\]/);
     const correct = block.match(/"correct"\s*:\s*(\d+)/);
     if (!q || !opts || !correct) continue;
