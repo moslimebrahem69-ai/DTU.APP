@@ -27,6 +27,7 @@ import {
   arDigits,
   deadlineLabel,
   fetchActiveTrainings,
+  hasStarted,
   fullDate,
   hasDate,
   isPast,
@@ -386,7 +387,8 @@ export function TrainingsPage() {
   const inSegment = useMemo(() => {
     if (segment === 'creativa') return [];
     const kinds = KINDS_BY_SEGMENT[segment];
-    return rows.filter((r) => kinds.includes(r.kind));
+    /* اللي بدأ خلاص مابيتعرضش: بيتخفي مش بيتمسح، والقاعدة من التاريخ. */
+    return rows.filter((r) => kinds.includes(r.kind) && !hasStarted(r));
   }, [rows, segment]);
 
   /* الفلاتر من البيانات نفسها: بنعرض الفلتر بس لو فيه عناصر بتحققه. */

@@ -221,6 +221,17 @@ export function isPast(t: Training): boolean {
   return new Date(end).getTime() < Date.now();
 }
 
+/** بدأ خلاص؟ الحاجة اللي بدأت مش بتظهر في القوايم. القاعدة بتتحسب من
+ *  التاريخ كل تحميل، مش بتتطبق بإيد مرة واحدة، فبكرة بتنتهي لوحدها.
+ *  اللي مالوش تاريخ بداية بيفضل ظاهر — مفيش إخفاء على المجهول. */
+export function hasStarted(t: Training, now = new Date()): boolean {
+  if (!hasDate(t)) return false;
+  const start = new Date(t.starts_at).getTime();
+  if (Number.isNaN(start)) return false;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return start < today;
+}
+
 export function deadlineLabel(t: Training): string | null {
   if (!t.deadline) return null;
   const d = daysUntil(t.deadline);
