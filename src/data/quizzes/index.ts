@@ -1,4 +1,5 @@
 import type { Quiz } from './types';
+import { readFileQuizzes } from '../../lib/fileQuiz';
 import { PLC_QUIZ_1 } from './plcQuiz1';
 import { PLC_QUIZ_2 } from './plcQuiz2';
 import { PLC_MIDTERM_2026 } from './plcMidterm2026';
@@ -27,7 +28,10 @@ export const HIDDEN_QUIZZES: Quiz[] = [HYDRAULICS_QUIZ1];
 
 export function findQuiz(id?: string): Quiz | undefined {
   if (!id) return undefined;
-  return QUIZZES.find((q) => q.id === id);
+  const built = QUIZZES.find((q) => q.id === id);
+  if (built) return built;
+  /* اختبارات الطالب من ملفاته: محفوظة على جهازه هو بس */
+  return readFileQuizzes()[id];
 }
 
 export type { Quiz, QuizQuestion, QuizVisual, MathNode } from './types';

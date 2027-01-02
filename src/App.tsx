@@ -48,6 +48,7 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ defa
 const QuizPlayerPage = lazy(() => import('./pages/Quiz/QuizPlayerPage').then(m => ({ default: m.QuizPlayerPage })));
 const MockExamPage = lazy(() => import('./pages/Mock/MockExamPage').then(m => ({ default: m.MockExamPage })));
 const QuizProgressPage = lazy(() => import('./pages/Quiz/QuizProgressPage').then(m => ({ default: m.QuizProgressPage })));
+const FileQuizPage = lazy(() => import('./pages/Quiz/FileQuizPage').then(m => ({ default: m.FileQuizPage })));
 
 /* بوّابة الجهوزية: مفيش شاشة تانية هنا. شاشة الفتح واحدة، وهي اللي في
    index.html، وبتقفل لما الحدث dtu:ready يوصل — يعني لما التطبيق يبقى جاهز
@@ -196,6 +197,8 @@ function AppContent() {
               <Route path="/exams/mock/:mockId" element={<MockExamPage />} />
               {/* لوحة تقدمي: كل كويز وكل امتحان ونتيجتك فيهم */}
               <Route path="/exams/progress" element={<QuizProgressPage />} />
+              {/* اختبار من ملف الطالب: PDF من تليفونه يتحول لأسئلة */}
+              <Route path="/exams/from-file" element={<FileQuizPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
               <Route path="*" element={<Navigate to="/" replace />} />
