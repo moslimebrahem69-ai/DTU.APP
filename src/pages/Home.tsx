@@ -33,6 +33,7 @@ import { slotKind, placeAddsInfo } from '../data/slotKind';
 import { todayFocusMinutes } from '../lib/focusLog';
 import { allSubjectsFor } from '../lib/subjectScope';
 import { Stagger } from '../components/Common/Stagger';
+import { greetEngineer } from '../lib/greeting';
 
 
 interface HomeTool {
