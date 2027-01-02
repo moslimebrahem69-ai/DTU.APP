@@ -465,6 +465,7 @@ const CREATIVA_AI_VIDEO: Training = {
    صفحة البرنامج (رسوم، شهادة، شروط) مش مكتوب هنا. */
 const CREATIVA_FAYOUM_AI_CAREER: Training = {
   id: 'seed-creativa-fayoum-ai-career-2027',
+  priority: 2,
   title: 'برنامج الاستعداد الوظيفي بالذكاء الاصطناعي – كريتيفا الفيوم (الدفعة الثالثة)',
   description:
     'برنامج تعريفي من أربعة أيام في أساسيات الذكاء الاصطناعي وريادة الأعمال والتطوير المهني والعمل الحر، من 2 إلى 10 يناير 2027. ينتهي بوضع خطة تعلم شخصية للمشارك.',
@@ -491,6 +492,7 @@ const CREATIVA_FAYOUM_AI_CAREER: Training = {
    هي اللي مكتوبة. */
 const CREATIVA_MINYA_DIGITAL_MARKETING: Training = {
   id: 'seed-creativa-minya-digital-marketing-2027',
+  priority: 1,
   title: 'برنامج التسويق الرقمي المتقدم – كريتيفا المنيا (سلسلة احترف)',
   description:
     'برنامج في التسويق الرقمي، جلستان أسبوعيًا، من 3 إلى 26 يناير 2027، ضمن سلسلة احترف بمنحة من وزارة الاتصالات. يعمل المشاركون على حالة عمل حقيقية ويبنون دراسة حالة لمحفظتهم.',
@@ -513,6 +515,7 @@ const CREATIVA_MINYA_DIGITAL_MARKETING: Training = {
 
 const CREATIVA_CYBER_SECURITY: Training = {
   id: 'seed-creativa-cyber-security-2027',
+  priority: 0,
   title: 'تدريب Cyber Security مع مسار Freelancing من كريتيفا هب المنوفية',
   description:
     'تدريب أونلاين في الأمن السيبراني: أساسيات الأمن والشبكات، ولينكس ونظم التشغيل، وتحليل الشبكات وتقييم الثغرات، والاختراق الأخلاقي واختبار الاختراق، وأمن تطبيقات الويب وOWASP Top 10، ومركز عمليات الأمن والاستجابة للحوادث، مع لابز عملية ومشروع نهائي يتحط على GitHub والبورتفوليو. وبعده مسار فريلانس في تحديد الخدمات ومنصات العمل الحر وتجهيز البورتفوليو والتقديم على المشاريع والتعامل مع العملاء.',

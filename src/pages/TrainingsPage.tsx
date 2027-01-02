@@ -446,8 +446,11 @@ export function TrainingsPage() {
       const pastDeadline = deadline !== null && deadline < NOW;
       const pastEvent = deadline === null && end !== null && end < NOW;
       if (pastDeadline || pastEvent) return 4e14 + (deadline ?? start ?? 0);
-      const home = /المنوفية/.test(`${t.location ?? ''} ${t.provider ?? ''}`) ? 1 : 0;
       const started = start !== null && start <= NOW;
+      /* إعلان متظبّط يدويًا (priority) بياخد مكانه المحدد له فوق أي ترتيب
+         تلقائي — ده اللي بيمشي على «الحاجة دي تبان فوق دلوقتي». */
+      if (typeof t.priority === 'number') return -1e15 + t.priority * 1e12;
+      const home = /المنوفية/.test(`${t.location ?? ''} ${t.provider ?? ''}`) ? 1 : 0;
       const bucket = home ? (started ? 1 : 0) : started ? 3 : 2;
       return bucket * 1e14 + (start ?? deadline ?? 1e13);
     };

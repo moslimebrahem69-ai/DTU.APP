@@ -47,6 +47,9 @@ export interface Training {
   dateNote?: string | null;
   /** بديل شارة آخر موعد لو مفيش موعد معلن، أو تفاصيل موعد موجود */
   deadlineNote?: string | null;
+  /** ترتيب يدوي في القايمة: الأصغر يطلع الأول. بيتحط للإعلان اللي لازم
+   *  يبان فوق دلوقتي (زي برنامج مبداش ولسه بيقدم). اللي مالوش قيمة عادي. */
+  priority?: number | null;
   /** 'open' = التقديم مفتوح (أخضر)، 'info' = معلومة عادية (رمادي) */
   deadlineNoteTone?: 'open' | 'info' | null;
 }
