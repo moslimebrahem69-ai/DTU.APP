@@ -184,9 +184,17 @@ async function main() {
     }
   }
 
-  const payload = { generatedAt: new Date().toISOString(), source: 'scripts/refresh-courses.mjs', courses, skipped };
+  /* نفس البلاي ليست ممكن تيجي من أكتر من مادة: من غير الفلتر ده الكارت بيتكرر في الشبكة. */
+  const unique = [];
+  const seenIds = new Set();
+  for (const course of courses) {
+    if (seenIds.has(course.id)) continue;
+    seenIds.add(course.id);
+    unique.push(course);
+  }
+  const payload = { generatedAt: new Date().toISOString(), source: 'scripts/refresh-courses.mjs', courses: unique, skipped };
   await writeFile(OUTPUT, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  console.log(`${courses.length} courses -> ${OUTPUT}`);
+  console.log(`${unique.length} courses -> ${OUTPUT}`);
   const byDept = courses.reduce((acc, course) => ({ ...acc, [course.dept]: (acc[course.dept] ?? 0) + 1 }), {});
   console.log('by department:', JSON.stringify(byDept));
   for (const s of skipped) console.log(`  skipped ${s.handle} ${s.playlistId ?? ''} - ${s.reason}`);
