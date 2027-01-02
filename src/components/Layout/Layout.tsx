@@ -43,10 +43,15 @@ export function Layout({ children }: LayoutProps) {
       {/* الشريط السفلي: ثابت فوق المحتوى، وبمساحة أمان تحت للـ iPhone */}
       <BottomNav />
       <RatingPrompt />
-      {/* حنكش: جولة أول مرة، وتذكير الصلاة، وشرح الصفحة اللي الطالب واقف عليها */}
-      <HankashTour />
+      {/* حنكش في الرئيسية بس: الجولة وشرح الصفحات مكانهم هناك، وأي صفحة
+          تانية بيبقى ساكت تمامًا — لا كلام ولا صوت ولا بابل. */}
+      {location.pathname === '/' && (
+        <>
+          <HankashTour />
+          <PageGuide />
+        </>
+      )}
       <PrayerNudge />
-      <PageGuide />
 
       {/* The floating tutor button is gone: the tutor is a row on the home screen. */}
     </div>

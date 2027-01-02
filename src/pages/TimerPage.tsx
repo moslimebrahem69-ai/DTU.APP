@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { StudyTimer } from '../components/Timer/StudyTimer';
-import { HinkishTimer } from '../components/Timer/HinkishTimer';
 
 export function TimerPage() {
   const { t } = useTranslation();
@@ -15,7 +14,6 @@ export function TimerPage() {
       </div>
 
       <StudyTimer />
-      <HinkishTimer />
     </div>
   );
 }
