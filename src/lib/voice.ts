@@ -223,12 +223,18 @@ export function speak(text: string, callbacks: SpeakCallbacks = {}): SpeakHandle
   let utterance: SpeechSynthesisUtterance;
   try {
     utterance = new SpeechSynthesisUtterance(clean.slice(0, 3000));
-    /* الإسناد لوحده في try: لو الكائن قديم أو غريب، المتصفح بيرفضه،
-       فبنكمل بالصوت الافتراضي بدل ما النطق كله يفشل. */
-    try {
-      utterance.voice = voice;
-    } catch {
-      /* الصوت الافتراضي هو اللي هينطق */
+    /* الصوت بيتحط بس لو لسه موجود في قايمة الجهاز دلوقتي: القايمة بتتغير
+       (صوت اتشال، نظام اتحدّث)، والإسناد لكائن قديم بيرمي
+       «Failed to set the 'voice' property». لو مش موجود بنكمل بالافتراضي. */
+    const live = window.speechSynthesis
+      .getVoices()
+      .some((v) => v.voiceURI === voice.voiceURI || v.name === voice.name);
+    if (live) {
+      try {
+        utterance.voice = voice;
+      } catch {
+        /* الصوت الافتراضي هو اللي هينطق */
+      }
     }
     utterance.lang = voice.lang || 'ar-EG';
     utterance.rate = 1.03;

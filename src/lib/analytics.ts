@@ -162,16 +162,65 @@ export function trackGate(step: 'gate_view' | 'gate_submit') {
   enqueue({ kind: step, path: currentPath() });
 }
 
+/* تكرار نفس الخطأ في نفس الجلسة بيتحسب، مش بيتبعت تاني: السجل يفضل
+   مقروء، والعدد بيتبعت مع أول صف. */
+const errorSignatures = new Map<string, number>();
+
+/** بنبني رسالة من أي حاجة اترمت: Error، نص، كائن، أو حتى undefined. */
+function describeThrown(value: unknown): { message: string; stack: string | null; raw: string } {
+  try {
+    if (value instanceof Error) {
+      return {
+        message: value.message || value.name || 'Error',
+        stack: value.stack ? String(value.stack).slice(0, 600) : null,
+        raw: `${value.name}`.slice(0, 80),
+      };
+    }
+    if (typeof value === 'string') return { message: value, stack: null, raw: 'string' };
+    if (value === undefined) return { message: 'undefined thrown', stack: null, raw: 'undefined' };
+    if (value === null) return { message: 'null thrown', stack: null, raw: 'null' };
+    const json = JSON.stringify(value);
+    return {
+      message: (json && json !== '{}' ? json : Object.prototype.toString.call(value)).slice(0, 400),
+      stack: null,
+      raw: typeof value,
+    };
+  } catch {
+    return { message: 'unserialisable thrown value', stack: null, raw: typeof value };
+  }
+}
+
+/** نسخة البندل اللي الطالب شغّال عليها: أهم حاجة عشان نعرف الخطأ قديم ولا لسه. */
+function bundleName(): string | null {
+  try {
+    const script = document.querySelector('script[src*="/assets/index-"]') as HTMLScriptElement | null;
+    const src = script?.src ?? '';
+    const match = /assets\/(index-[A-Za-z0-9_-]+\.js)/.exec(src);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 /** خطأ في المتصفح. محدود بعدد عشان ما يغرقش الجدول. */
-export function trackError(message: string, source?: string) {
+export function trackError(thrown: unknown, source?: string) {
   if (errorsSent >= MAX_ERRORS_PER_SESSION) return;
+  const { message, stack, raw } = describeThrown(thrown);
+  const signature = `${message}|${source ?? ''}`;
+  const repeat = errorSignatures.get(signature) ?? 0;
+  errorSignatures.set(signature, repeat + 1);
+  if (repeat > 0) return;
   errorsSent += 1;
   enqueue({
     kind: 'error',
     path: currentPath(),
     meta: {
-      message: String(message).slice(0, 400),
+      message: message.slice(0, 400),
+      stack,
+      raw,
       source: source ? String(source).slice(0, 200) : null,
+      route: currentPath().slice(0, 200),
+      bundle: bundleName(),
       ua: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 160) : null,
     },
   });
@@ -183,11 +232,11 @@ export function startAnalytics() {
   started = true;
 
   window.addEventListener('error', (event) => {
-    trackError(event.message || 'error', event.filename);
+    trackError(event.error ?? event.message ?? 'error', event.filename);
   });
   window.addEventListener('unhandledrejection', (event) => {
-    const reason = event.reason;
-    trackError(reason instanceof Error ? reason.message : String(reason), 'promise');
+    /* سبب الرفض ممكن يكون أي حاجة: Error، كائن، أو مفيش سبب خالص. */
+    trackError(event.reason, 'promise');
   });
   window.addEventListener('pagehide', () => void flush());
   document.addEventListener('visibilitychange', () => {
