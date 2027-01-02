@@ -116,7 +116,7 @@ export function computePoints(): PointsState {
     {
       id: 'focus',
       label: 'التركيز',
-      rule: `كل ${ar(FOCUS_MINUTES_PER_POINT)} دقايق تركيز = ١ نقطة`,
+      rule: `كل ${ar(FOCUS_MINUTES_PER_POINT)} دقايق تركيز = 1 نقطة`,
       count: minutes,
       countLabel: countText(minutes, `${ar(minutes)} دقيقة`),
       points: Math.floor(minutes / FOCUS_MINUTES_PER_POINT),

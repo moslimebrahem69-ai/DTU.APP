@@ -104,7 +104,7 @@ SPECIALS.forEach((sp) => {
   SRC[sp] = `/hinkish/v2/${sp}.webp`;
 });
 
-/* الزوايا على دايرة: ٠ قدام، ٤٥ تلات أرباع، ٩٠ جانبي، ١٨٠ ضهر. */
+/* الزوايا على دايرة: 0 قدام، 45 تلات أرباع، 90 جانبي، 180 ضهر. */
 const ANGLE_DEG: Record<Angle, number> = { front: 0, q34: 45, side: 90, back: 180 };
 const DEG_ANGLE: Array<[number, Angle]> = [[0, 'front'], [45, 'q34'], [90, 'side'], [180, 'back']];
 const TURN_MS = 105;
@@ -125,7 +125,7 @@ function mirrorFor(angle: Angle, dx: number): 1 | -1 {
   return dx >= 0 ? 1 : -1;
 }
 
-/* تحميل على حسب الزاوية: مفيش ٢٧ صورة على المسار الحرج. */
+/* تحميل على حسب الزاوية: مفيش 27 صورة على المسار الحرج. */
 const loaded = new Set<string>();
 const ready = new Set<string>();
 function preloadPose(pose: Pose) {
@@ -155,7 +155,7 @@ const LINES = [
   'لو تعبت، اقفل كل حاجة ونام بدري',
   'حمّلت الماتريال على جهازك؟ بتفتح من غير نت',
   'أنا مش بزعجك، أنا بس بمر',
-  'مذاكرة ٢٥ دقيقة وراحة ٥، مش كلامي ده',
+  'مذاكرة 25 دقيقة وراحة 5، مش كلامي ده',
   'الشيتات اللي في الفولدر مش هتحل نفسها',
   'خد نفس… وابدأ من أول صفحة',
   'أنا هنا لو احتجت حاجة، ومش هقعد كتير',
@@ -199,7 +199,7 @@ const SPRITE_H = 116;
 const SPRITE_W = 93;
 const MOBILE_W = 64;
 const MOBILE_H = 80;
-/* خطوة واحدة = ٣٠ بكسل تقريبًا. سرعة إطار المشي بتتحسب من السرعة الحقيقية
+/* خطوة واحدة = 30 بكسل تقريبًا. سرعة إطار المشي بتتحسب من السرعة الحقيقية
    عشان رجله ما تتزحلقش على الأرض. */
 const STEP_PX = 30;
 const PACE = 150;      /* بكسل/ثانية في المشي العادي */
@@ -208,7 +208,7 @@ const PACE_OUT = 190;  /* وهو خارج */
 const HEADER_H = 68;
 const NAV_H = 64;
 
-/** جهاز ضعيف؟ ذاكرة أقل من ٤ جيجا أو معالج أقل من ٤ أنوية. */
+/** جهاز ضعيف؟ ذاكرة أقل من 4 جيجا أو معالج أقل من 4 أنوية. */
 function lowPower(): boolean {
   const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory;
   const cores = navigator.hardwareConcurrency || 4;
@@ -826,8 +826,8 @@ export function Hinkish() {
     return () => window.clearInterval(id);
   }, [isFreeSpot, spotNear, walkTo]);
 
-  /* «صلّي على النبي ﷺ» كل ٥ دقايق. التوقيت من التطبيق مش من الموديل:
-     بنبص كل نص دقيقة، ولو فات ٥ دقايق من آخر مرة بيقولها مرة واحدة.
+  /* «صلّي على النبي ﷺ» كل 5 دقايق. التوقيت من التطبيق مش من الموديل:
+     بنبص كل نص دقيقة، ولو فات 5 دقايق من آخر مرة بيقولها مرة واحدة.
      لو الصفحة في الخلفية أو فيه ديالوج/فورم مفتوح، بنستنى — عشان ما يتكدّسش
      وما يقطعش حاجة الطالب بيعملها. */
   useEffect(() => {
@@ -859,8 +859,8 @@ export function Hinkish() {
     if (!el) return;
     const bw = el.offsetWidth;
     const center = pos.x + size.current.w / 2;
-    /* زرار الإخفاء بيقعد ٨px برة حد البابل الشمال، فلو البابل لزق في
-       حرف الشاشة الزرار بيتقص. على الموبايل بنسيب ٢٢px من الشمال. */
+    /* زرار الإخفاء بيقعد 8px برة حد البابل الشمال، فلو البابل لزق في
+       حرف الشاشة الزرار بيتقص. على الموبايل بنسيب 22px من الشمال. */
     const pad = narrow ? 22 : 8;
     const want = Math.min(Math.max(pad, center - bw / 2), Math.max(pad, window.innerWidth - bw - 8));
     setBubbleShift(want - (center - bw / 2));
@@ -881,7 +881,7 @@ export function Hinkish() {
 
     /* الخط العربي بيتحمّل بعد أول رسم، فسطر الكارت بيتمدد شمال بعد كده
        والبابل يبقى فوقه من غير ما حد يقيس تاني. بنعيد القياس بعد ما
-       الخطوط تجهز، وكمان بعد ٦٠٠ مللي للأمان. */
+       الخطوط تجهز، وكمان بعد 600 مللي للأمان. */
     let alive = true;
     const remeasure = () => {
       if (!alive) return;
@@ -940,7 +940,7 @@ export function Hinkish() {
      - ساكت → بيقول جملة بصوته (والبابل بيكتبها زي ما هو).
      - بيتكلم → بيسكت ويسمعك.
      - بيسمع → بيسكت.
-     السحب زي ما هو: أي حركة أكتر من ٥٥ بكسل بتبقى سحب مش لمسة. */
+     السحب زي ما هو: أي حركة أكتر من 55 بكسل بتبقى سحب مش لمسة. */
   const handleTap = useCallback(() => {
     if (!voiceOnRef.current) {
       /* الصوت مقفول: البابل بس، زي ما كان */
@@ -1058,7 +1058,7 @@ export function Hinkish() {
       setDragging(false);
       swing.current.target = 0;
 
-      /* مسافة أقل من ٥٥ بكسل = لمسة، مش سحب: بنرجّعه مكانه وبنشغّل الصوت */
+      /* مسافة أقل من 55 بكسل = لمسة، مش سحب: بنرجّعه مكانه وبنشغّل الصوت */
       if (!d.moved) {
         const stayed = clampPos(posRef.current);
         posRef.current = stayed;
@@ -1132,7 +1132,7 @@ export function Hinkish() {
           onPointerCancel={onPointerUp}
           className={`block w-auto select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
           style={{
-            /* على الموبايل حنكش أصغر من الديسكتوب بس باين كشخصية: ٧٢px
+            /* على الموبايل حنكش أصغر من الديسكتوب بس باين كشخصية: 72px
                عرض، مش نقطة. البابل بيتقلب فوق راسه لو مكانه تحت فوق كلام. */
             height: narrow ? MOBILE_H : SPRITE_H,
             width: narrow ? MOBILE_W : undefined,
@@ -1141,7 +1141,7 @@ export function Hinkish() {
             /* بيتكلم: نُطّة خفيفة مع الصوت، مش صورة ساكتة */
             animation: voice === 'speaking' ? 'hinkish-talk 360ms ease-in-out infinite' : undefined,
             /* الرسمة وشها شمال، فبنعكسها لما يمشي يمين. الانعكاس بيتحرك
-               في ١٥٠ مللي عشان ما يعملش پوپ. */
+               في 150 مللي عشان ما يعملش پوپ. */
             transform: `rotate(${tilt * facing}deg) scaleX(${facing})`,
             transition: dragging ? 'none' : 'transform 120ms ease-out',
             filter: dragging ? 'drop-shadow(0 6px 10px rgba(0,0,0,0.18))' : undefined,
@@ -1183,8 +1183,8 @@ export function Hinkish() {
           <div
             ref={bubbleRef}
             dir="rtl"
-            /* على الموبايل بابل صغير جوّه الكارت نفسه: ١٠٨px أقصى عرض ونص
-               ٩.٥px، عشان يقف في العمود الفاضي جنب جسم حنكش من غير ما يغطي
+            /* على الموبايل بابل صغير جوّه الكارت نفسه: 108px أقصى عرض ونص
+               9.5px، عشان يقف في العمود الفاضي جنب جسم حنكش من غير ما يغطي
                سطر التاريخ. ومابيتخفيش على التليفون — ده الجهاز الأساسي. */
             className={`absolute left-1/2 z-10 w-max whitespace-normal break-words rounded-xl border border-hair bg-card text-center font-semibold text-ink shadow-sm ${
               narrow ? 'max-w-[108px] px-1.5 py-1 text-[9.5px] leading-tight' : 'max-w-[150px] px-2 py-1.5 text-[11px] leading-snug sm:max-w-[190px] sm:px-2.5 sm:text-[11.5px]'

@@ -1,3 +1,4 @@
+import { toLatinDigits } from '../lib/numbers';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -883,7 +884,7 @@ function ExamCard({ exam, onPrep }: { exam: UpcomingExam; onPrep: () => void }) 
           <div className="mt-0.5 text-micro text-sub">
             {dayName(exam.date)} {dayNumberAr(exam.date)} {monthName(exam.date)}
             {exam.start ? ` · ${examTimeLabel(exam)}` : ''}
-            {exam.halls ? ` · قاعات ${exam.halls.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])}` : exam.hall ? ` · ${exam.hall}` : ''}
+            {exam.halls ? ` · قاعات ${toLatinDigits(exam.halls)}` : exam.hall ? ` · ${exam.hall}` : ''}
           </div>
         </div>
         <div className="shrink-0 text-center">
@@ -1066,7 +1067,7 @@ function ProgressView({
 
       <section className="rounded-2xl border border-hair bg-card p-3.5">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-label font-semibold text-ink">آخر ١٤ يوم</h2>
+          <h2 className="text-label font-semibold text-ink">آخر 14 يوم</h2>
           <span className="text-micro text-muted-ink">دقايق مذاكرة اتقفلت</span>
         </div>
         <div className="mt-2.5 flex h-16 items-end gap-1">

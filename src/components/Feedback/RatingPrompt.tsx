@@ -5,7 +5,7 @@ import { useStudentProfile } from '../../contexts/StudentProfileContext';
 
 /* تقييم داخل التطبيق: بيظهر بعد ما الطالب يكون استخدم التطبيق فعلاً كام مرة
    على مدى أيام، مش أول ما يفتح. التقييم بيتخزن في app_feedback، ولوحة الأدمن
-   بتعرض المتوسط والأحدث. لو قال «مش دلوقتي» ما بنسألوش تاني ١٢٠ يوم. */
+   بتعرض المتوسط والأحدث. لو قال «مش دلوقتي» ما بنسألوش تاني 120 يوم. */
 
 const KEY = 'dtu-rating-state-v1';
 const MIN_OPENS = 6;
@@ -136,7 +136,7 @@ export function RatingPrompt() {
                   key={n}
                   type="button"
                   onClick={() => setStars(n)}
-                  aria-label={`${n} من ٥`}
+                  aria-label={`${n} من 5`}
                   aria-pressed={stars === n}
                   className="tap-44 grid h-10 w-10 place-items-center cursor-pointer"
                 >

@@ -1,23 +1,23 @@
 import type { Quiz } from './types';
 
-/* ── ميد PLC: ورقة الترم الأول ٢٠٢٦/٢٠٢٧ ────────────────────────────────────
-   الورقة الحقيقية اللي الطالب صوّرها (١٥/١١/٢٠٢٦، د. هيثم عزمي، ٦٠ دقيقة).
-   عشرة أسئلة اختيار من متعدد على ٢٠ درجة، درجتين للسؤال.
+/* ── ميد PLC: ورقة الترم الأول 2026/2027 ────────────────────────────────────
+   الورقة الحقيقية اللي الطالب صوّرها (15/11/2026، د. هيثم عزمي، 60 دقيقة).
+   عشرة أسئلة اختيار من متعدد على 20 درجة، درجتين للسؤال.
    نص السؤال بالإنجليزي زي الورقة بالظبط، والشرح بالمصري، ومفتاح الإجابة
    متطابق مع الورقة نفسها: ب / ب / ب / أ / أ / ج / أ / ج / ج / ج. */
 
 export const PLC_MIDTERM_2026: Quiz = {
   id: 'plc-midterm-2026-t1',
-  title: 'ميد PLC، ترم أول ٢٠٢٦/٢٠٢٧',
+  title: 'ميد PLC، ترم أول 2026/2027',
   titleEn: 'PLC Midterm, Fall 2026/2027',
-  subtitle: 'ورقة الميد الحقيقية: ١٠ أسئلة على ٢٠ درجة',
+  subtitle: 'ورقة الميد الحقيقية: 10 أسئلة على 20 درجة',
   subtitleEn: 'The real midterm paper: 10 questions, 20 marks',
   course: 'المتحكم المنطقي المبرمج (PLC)',
   /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
   courseId: 'plc',
   kind: 'midterm',
   courseEn: 'Programmable Logic Controller (PLC)',
-  source: 'ورقة الميد اللي صوّرتها، ١٥/١١/٢٠٢٦ · د. هيثم عزمي · ٦٠ دقيقة',
+  source: 'ورقة الميد اللي صوّرتها، 15/11/2026 · د. هيثم عزمي · 60 دقيقة',
   marksPerQuestion: 2,
   questions: [
     {
@@ -95,7 +95,7 @@ export const PLC_MIDTERM_2026: Quiz = {
       ],
       correct: 2,
       explanation:
-        'ON Delay معناها: التوقيت يبدأ لما الإشارة توصل، والنقاط بتتغيّر بعد ما الوقت المظبوط يخلص. مش فوراً (ده شغل Instantaneous)، ومش بتفضل مفتوحة للأبد. مثالها في الورقة: تشغيل موتور تاني بعد ٥ ثواني من الأول.',
+        'ON Delay معناها: التوقيت يبدأ لما الإشارة توصل، والنقاط بتتغيّر بعد ما الوقت المظبوط يخلص. مش فوراً (ده شغل Instantaneous)، ومش بتفضل مفتوحة للأبد. مثالها في الورقة: تشغيل موتور تاني بعد 5 ثواني من الأول.',
       explanationEn:
         'ON delay means the timer starts when the signal arrives and the contacts change only after the set time has elapsed. Not immediate (that is instantaneous), and not open forever. The example in the paper: start a second motor five seconds after the first.',
     },

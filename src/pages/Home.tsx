@@ -148,7 +148,7 @@ function askedHanakshBefore(): boolean {
   }
 }
 
-/** امتحان النهاردة بيتقفل بعد آخر الفترة (٣:٠٠ م)، مش بعد نص الليل. */
+/** امتحان النهاردة بيتقفل بعد آخر الفترة (3:00 م)، مش بعد نص الليل. */
 function examPassed(date: string, end?: string, now = new Date()): boolean {
   const [y, m, d] = date.split('-').map(Number);
   const [h, min] = (end || '23:59').split(':').map(Number);
@@ -375,7 +375,7 @@ export function Home() {
             </button>
             <button
               type="button"
-              onClick={() => askHanaksh('اعملي ٥ أسئلة قصيرة على محاضرة في مادتي، وصححلي إجاباتي')}
+              onClick={() => askHanaksh('اعملي 5 أسئلة قصيرة على محاضرة في مادتي، وصححلي إجاباتي')}
               className="rounded-xl bg-brand-tint px-3 py-2 text-micro font-semibold text-brand cursor-pointer"
             >
               اختبرني في مادة
@@ -480,7 +480,7 @@ export function Home() {
         )}
       </section>
 
-      {/* ── خطة النهاردة: ٣ بنود بالكتير، من مواعيد الامتحانات والنتايج ── */}
+      {/* ── خطة النهاردة: 3 بنود بالكتير، من مواعيد الامتحانات والنتايج ── */}
       {planItems.length > 0 && (
         <section>
           <div className="flex items-baseline justify-between gap-2 px-1">
@@ -608,7 +608,7 @@ export function Home() {
         )}
       </section>
 
-      {/* ── الأدوات: دوك ٣×٣، سطح واحد ونصف قطر واحد ─────────────── */}
+      {/* ── الأدوات: دوك 3×3، سطح واحد ونصف قطر واحد ─────────────── */}
       <section>
         <div className="flex items-baseline justify-between gap-2 px-1">
           <h2 className="text-micro font-semibold text-muted-ink">الأدوات</h2>
@@ -626,8 +626,8 @@ export function Home() {
           </button>
     </div>
 
-        {/* ٨ أدوات = شبكة متوازنة في الاتجاهين: ٤×٢ على الشاشة الكبيرة،
-            ٢×٤ على الموبايل. مفيش خانة فاضية في آخر صف. */}
+        {/* 8 أدوات = شبكة متوازنة في الاتجاهين: 4×2 على الشاشة الكبيرة،
+            2×4 على الموبايل. مفيش خانة فاضية في آخر صف. */}
         <Stagger name="dock" className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {tools.map((tool) => (
             <button

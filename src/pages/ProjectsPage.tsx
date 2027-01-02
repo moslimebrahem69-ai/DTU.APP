@@ -335,7 +335,7 @@ function AddProjectForm({ onClose, onCreated }: { onClose: () => void; onCreated
               value={due}
               onChange={(e) => setDue(e.target.value)}
               inputMode="numeric"
-              placeholder="١٥/١/٢٠٢٧"
+              placeholder="15/1/2027"
               className={`${inputCls} tnum`}
             />
           </div>

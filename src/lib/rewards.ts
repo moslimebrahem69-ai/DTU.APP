@@ -7,7 +7,7 @@ import { LEVELS } from './points';
    حنكش بيلبسه في كل مكان بيظهر فيه. */
 
 export type RewardLevel = {
-  /** رقم المستوى (١ = مبتدئ) */
+  /** رقم المستوى (1 = مبتدئ) */
   level: number;
   levelName: string;
   points: number;
@@ -33,7 +33,7 @@ export const titleFor = (levelIndex: number): RewardLevel => TITLES[Math.min(lev
 
 /* ── أشكال حنكش ────────────────────────────────────────────────────────
    مفيش رسم جديد: الشكل زينة بتتركب على الرسمة الموجودة (نظارة، كاب،
-   سمّاعات، تاج، هالة) وبتتقري على ٦٤ بكسل. */
+   سمّاعات، تاج، هالة) وبتتقري على 64 بكسل. */
 
 export type LookId = 'classic' | 'glasses' | 'cap' | 'headphones' | 'crown' | 'halo';
 

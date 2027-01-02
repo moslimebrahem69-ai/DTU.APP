@@ -1,5 +1,5 @@
 /* ── Robot Learning · ETH Zürich ──────────────────────────────────────────
-   بيانات الكورس كما هي على صفحته الرسمية: ١١ محاضرة، سلايدات كل محاضرة،
+   بيانات الكورس كما هي على صفحته الرسمية: 11 محاضرة، سلايدات كل محاضرة،
    الأوراق اللي بتتناقش، والجلسات الضيفة، وواجبات الكود الأربعة.
    المحتوى إنجليزي زي ما هو، والشرح حواليه عربي. التواريخ مش معروضة:
    الكورس بيتقرا بالترتيب مش بالتقويم. */
@@ -44,7 +44,7 @@ export const ROBOT_LEARNING = {
   ] as string[],
   tutorialNote:
     'قبل التمرين، مساعد التدريس بيلخّص المحتوى ويشرح التمارين، وبعدها بيفضل في القاعة يساعد الطلاب.',
-  /* أسبوع ١٢ جلسة ضيف لوحدها، من غير تسجيل ولا أوراق. */
+  /* أسبوع 12 جلسة ضيف لوحدها، من غير تسجيل ولا أوراق. */
   guestSession: { week: 12, name: 'Dieter Fox', role: 'Prof. University of Washington & Director AI2' } as GuestSession,
   lectures: [
   {
@@ -111,7 +111,7 @@ export const ROBOT_LEARNING = {
   {
     "n": 4,
     "title": "Reinforcement Learning I",
-    "titleAr": "التعلّم بالتعزيز ١",
+    "titleAr": "التعلّم بالتعزيز 1",
     "videoId": "90raNpc11tQ",
     "slides": "https://cvg.ethz.ch/lectures/Robot-Learning/lectures/lecture4_rl_I.pdf",
     "papers": [
@@ -137,7 +137,7 @@ export const ROBOT_LEARNING = {
   {
     "n": 5,
     "title": "Reinforcement Learning II",
-    "titleAr": "التعلّم بالتعزيز ٢",
+    "titleAr": "التعلّم بالتعزيز 2",
     "videoId": "AdTGz8YnnlE",
     "slides": "https://cvg.ethz.ch/lectures/Robot-Learning/lectures/lecture5_rl_II.pdf",
     "papers": [

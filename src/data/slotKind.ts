@@ -39,7 +39,7 @@ export function slotKind(item: Pick<ScheduleItem, 'type' | 'location'>): SlotKin
   };
 }
 
-/** المكان بيتعرض بس لو بيضيف معلومة: «معمل PLC» جوه حصة PLC تكرار، «معمل ت حاسب ١» مش تكرار. */
+/** المكان بيتعرض بس لو بيضيف معلومة: «معمل PLC» جوه حصة PLC تكرار، «معمل ت حاسب 1» مش تكرار. */
 export function placeAddsInfo(item: Pick<ScheduleItem, 'course' | 'location'>): boolean {
   const loc = (item.location ?? '').trim();
   if (!loc) return false;

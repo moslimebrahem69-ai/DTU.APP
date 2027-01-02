@@ -1,3 +1,5 @@
+import { percent } from './numbers';
+
 /* ── أفضل نتيجة لكل كويز، على الجهاز ───────────────────────────────────────
    النتيجة بتتحفظ في localStorage لأن ده رقم الطالب الشخصي على تليفونه؛
    مفيش حساب على السيرفر، والـ localStorage هو اللي بيعيش بين الجلسات. */
@@ -50,6 +52,5 @@ export function saveAttempt(quizId: string, score: number, total: number): BestS
 }
 
 export function formatPercent(score: number, total: number): string {
-  if (!total) return '٠٪';
-  return `${Math.round((score / total) * 100).toLocaleString('ar-EG')}٪`;
+  return percent(score, total);
 }

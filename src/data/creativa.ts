@@ -155,7 +155,7 @@ export const CREATIVA_BRANCHES: CreativaBranch[] = [
     pageLabel: 'صفحة الفرع على موقع كريتيفا',
     linkedin: 'https://www.linkedin.com/company/creativa-hub-alexandria',
     facebookPage: 'https://www.facebook.com/profile.php?id=100717223117494',
-    address: '١ شارع محمود سلامة، كوم الدكة غرب، العطارين، الإسكندرية',
+    address: '1 شارع محمود سلامة، كوم الدكة غرب، العطارين، الإسكندرية',
   },
   {
     id: 'ismailia',

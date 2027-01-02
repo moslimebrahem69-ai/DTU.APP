@@ -297,7 +297,7 @@ export function CollegeSubjectPage() {
 
     /* عدد الملفات الحقيقي: كل ملفات فولدرات المادة (محاضرات + مترجمة + شيتات +
        مراجعات + امتحانات) زي ما اتحمّلت من درايف، + أي رابط ملف مباشر مش فولدر.
-       الرقم ده بيبدأ مخفي وبيظهر لما البيانات توصل، عشان مفيش «٠» غلط. */
+       الرقم ده بيبدأ مخفي وبيظهر لما البيانات توصل، عشان مفيش «0» غلط. */
     const knownFiles = filesRef.current[courseKey]?.length ?? 0;
     const directLinks = [...files, ...exams].filter(
       (material) => !/\/folders\//.test(material.url || '')

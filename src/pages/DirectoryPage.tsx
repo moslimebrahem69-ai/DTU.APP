@@ -201,7 +201,7 @@ export function DirectoryPage() {
     });
   }, [query, category, governorate, city]);
 
-  // مع دليل كبير (١٠٠+ مورد) بنعرض أول ٢٤ وبعدين «اعرض المزيد»، والقايمة بتبدأ من الأول مع أي فلتر
+  // مع دليل كبير (100+ مورد) بنعرض أول 24 وبعدين «اعرض المزيد»، والقايمة بتبدأ من الأول مع أي فلتر
   useEffect(() => {
     setVisible(24);
   }, [query, category, governorate, city]);

@@ -10,7 +10,7 @@ import { HYDRAULICS_MIDTERM_MCQ } from './hydraulicsMidtermMcq';
 import { PC_LECTURE_TESTS } from './pcLectureTests';
 
 /* الأحدث فوق: أسئلة الميد الاختياري، وبعده الكويزات.
-   «كويز ١» اتشال من الليستة لأنه بقى نفس العشرة بتوع الميد بالحرف (نفس
+   «كويز 1» اتشال من الليستة لأنه بقى نفس العشرة بتوع الميد بالحرف (نفس
    الورقة) — مدخلين بنفس الأسئلة تكرار. السيت نفسه موجود في HIDDEN_QUIZZES
    تحت، ويرجع بسطر واحد لو طلبه. */
 export const QUIZZES: Quiz[] = [
@@ -23,7 +23,7 @@ export const QUIZZES: Quiz[] = [
   PLC_QUIZ_2,
 ];
 
-/* سيت موجود بس مش ظاهر في الليستة: كويز ١ (نفس أسئلة الميد) */
+/* سيت موجود بس مش ظاهر في الليستة: كويز 1 (نفس أسئلة الميد) */
 export const HIDDEN_QUIZZES: Quiz[] = [HYDRAULICS_QUIZ1];
 
 export function findQuiz(id?: string): Quiz | undefined {

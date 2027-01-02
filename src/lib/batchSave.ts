@@ -61,7 +61,7 @@ export async function batchSave(
    أكتر من ثانية على موبايل بطيء. */
 const MB_FORMAT = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 });
 
-/** «٤٠ م.ب» أو نص فاضي لو المقاس لسه مش معروف. */
+/** «40 م.ب» أو نص فاضي لو المقاس لسه مش معروف. */
 export function sizeLabel(bytes: number): string {
   if (!bytes || bytes <= 0) return '';
   const mb = bytes / (1024 * 1024);

@@ -1,6 +1,6 @@
 /* مواقيت الصلاة — حساب محلي على الجهاز، من غير أي طلب نت.
-   الطريقة: الهيئة المصرية العامة للمساحة (الفجر ١٩.٥°، العشاء ١٧.٥°)،
-   والعصر على مذهب الإمام الشافعي (ظل = ١).
+   الطريقة: الهيئة المصرية العامة للمساحة (الفجر 19.5°، العشاء 17.5°)،
+   والعصر على مذهب الإمام الشافعي (ظل = 1).
 
    الحساب بيرجّع لحظات UTC، والعرض بيتحول لتوقيت الجهاز — عشان التوقيت الصيفي
    المصري (اللي بيتغيّر على مدار السنة) يتحسب لوحده من غير ما نكتبه. */
@@ -79,7 +79,7 @@ function hourAngle(angle: number, lat: number, dec: number): number {
 
 /**
  * مواقيت اليوم لمدينة معيّنة. بيرجّع خمس صلوات (الفجر والظهر والعصر والمغرب والعشاء).
- * الظهر هو منتصف النهار الشمسي، والعصر على ظل = ١.
+ * الظهر هو منتصف النهار الشمسي، والعصر على ظل = 1.
  */
 export function prayerTimesFor(city: PrayerCity, date: Date = new Date()): PrayerTime[] {
   const year = date.getFullYear();
@@ -94,7 +94,7 @@ export function prayerTimesFor(city: PrayerCity, date: Date = new Date()): Praye
   const maghrib = noon + hourAngle(0.833, city.lat, declination);
   const isha = noon + hourAngle(17.5, city.lat, declination);
 
-  /* العصر: طول الظل = ١ + ظل الفرق بين خط العرض وميل الشمس */
+  /* العصر: طول الظل = 1 + ظل الفرق بين خط العرض وميل الشمس */
   const shadow = 1;
   /* ارتفاع الشمس وقت العصر = arccot(طول الظل + ظل فرق خط العرض عن ميل الشمس) */
   const asrAngle = atan2(1, shadow + tan(Math.abs(city.lat - declination)));
@@ -113,7 +113,7 @@ export function prayerTimesFor(city: PrayerCity, date: Date = new Date()): Praye
   ];
 }
 
-/** «١٢:٣٤ م» بتوقيت الجهاز. */
+/** «12:34 م» بتوقيت الجهاز. */
 export function formatTime(date: Date): string {
   return date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
 }

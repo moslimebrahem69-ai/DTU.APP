@@ -132,7 +132,7 @@ export function CourseSheet({ course, channelName, avatar, done, onToggle, onRes
                 <span className="text-micro text-muted-ink">
                   {total ? `${nf.format(finished)} من ${nf.format(total)} درس` : 'الدروس لسه بتتحمّل'}
                 </span>
-                <span className="text-micro font-semibold tabular-nums text-brand">{`${nf.format(percent)}٪`}</span>
+                <span className="text-micro font-semibold tabular-nums text-brand">{`${nf.format(percent)}%`}</span>
               </div>
               <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-track">
                 <div

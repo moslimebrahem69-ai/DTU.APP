@@ -3,21 +3,21 @@ import type { Quiz } from './types';
 /* ── ميد الهيدروليك والنيوماتيك: نموذج تدريبي ──────────────────────────────
    مبني من مادة الدكتور نفسه: نماذج الميد اللي في فولدر «امتحانات سابقه»
    (Model 1 → 9 + ميد 23)، وبنك الـMCQ اللي في «مراجعات»، ونفس شكل الورقة
-   (١٠ اختيار من متعدد، درجة لكل سؤال). الأسئلة والأرقام هنا جديدة، لكن
+   (10 اختيار من متعدد، درجة لكل سؤال). الأسئلة والأرقام هنا جديدة، لكن
    كلها من نفس المنهج وبنفس أسلوب الورقة. */
 
 export const PNEUMATICS_MOCK: Quiz = {
   id: 'pneumatics-mock-2027',
   title: 'هيدروليك ونيوماتيك، نموذج تدريبي',
   titleEn: 'Hydraulics and Pneumatics, Practice Model',
-  subtitle: '١٠ أسئلة على المنهج، بدرجة لكل سؤال',
+  subtitle: '10 أسئلة على المنهج، بدرجة لكل سؤال',
   subtitleEn: 'Ten questions across the syllabus, one mark each',
   course: 'تطبيقات النيوماتيك والهيدروليك',
   /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
   courseId: 'pneumatics-hydraulics',
   kind: 'quiz',
   courseEn: 'Applied Hydraulics and Pneumatics',
-  source: 'من نماذج الميد وبنك الأسئلة في فولدر المادة، ٢٠٢٦/٢٠٢٧',
+  source: 'من نماذج الميد وبنك الأسئلة في فولدر المادة، 2026/2027',
   marksPerQuestion: 1,
   questions: [
     {
@@ -85,7 +85,7 @@ export const PNEUMATICS_MOCK: Quiz = {
       options: ['half of V1', 'twice V1', 'four times V1', 'unchanged'],
       correct: 2,
       explanation:
-        'من معادلة الاستمرارية Q = A·V ثابت. المساحة بتتناسب مع مربع القطر، فلما القطر يبقى نص، المساحة تبقى الربع، والسرعة تبقى ٤ أمثال عشان Q يفضل ثابت.',
+        'من معادلة الاستمرارية Q = A·V ثابت. المساحة بتتناسب مع مربع القطر، فلما القطر يبقى نص، المساحة تبقى الربع، والسرعة تبقى 4 أمثال عشان Q يفضل ثابت.',
       explanationEn:
         'Continuity gives Q = A·V constant. Area scales with the square of diameter, so halving the diameter quarters the area and the velocity becomes four times V1 to keep Q the same.',
     },

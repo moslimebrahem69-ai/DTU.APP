@@ -4,8 +4,12 @@ import App from './App.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { OfflineNotifier } from './components/Common/OfflineNotifier';
 import { installPreloadGuard } from './lib/preloadGuard';
+import { installNumberRule } from './lib/numbers';
 import './index.css';
 import './directions.css';
+
+// قاعدة الأرقام: كل رقم في التطبيق بأرقام إنجليزي، قبل أي رسم.
+installNumberRule();
 
 // ديبلوي جديد شال chunk قديم؟ ريفريش واحد بدل ما التنقل يقع.
 installPreloadGuard();
@@ -122,7 +126,7 @@ if ('serviceWorker' in navigator) {
 // Deferred Service Worker registration to prevent blocking initial render (Eliminates Workbox Latency)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    /* الـworker بيجهّز ٧ ميجا مقدماً. لو نزّلهم مع أول رسم على شبكة موبايل
+    /* الـworker بيجهّز 7 ميجا مقدماً. لو نزّلهم مع أول رسم على شبكة موبايل
        بطيئة، بياخد البرستة من التحميل نفسه والصفحة بتتعلّق. بنستنى أول
        لحظة فاضية بعد ما الصفحة تخلص، وبعدها نسجّله. */
     const start = () => {

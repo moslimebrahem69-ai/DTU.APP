@@ -269,7 +269,7 @@ export function MockExamPage() {
           </div>
           <div dir="ltr" className="mt-1 flex items-baseline justify-center text-title font-semibold text-brand">
             <span className="tnum">{n(pct)}</span>
-            <span>{ar ? '٪' : '%'}</span>
+            <span>{ar ? '%' : '%'}</span>
           </div>
 
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-track">

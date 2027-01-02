@@ -236,7 +236,7 @@ export function AITutorPage() {
       const kind = classifyFile(raw);
       try {
         if (kind === 'image') {
-          if (images.length >= 3) problems.push('أقصى حاجة ٣ صور في المرة');
+          if (images.length >= 3) problems.push('أقصى حاجة 3 صور في المرة');
           else images.push(await imageToDataUrl(raw));
         } else if (kind === 'pdf') {
           /* الـPDF بيتقرا صور صفحات، فالعربي والسكانر بيشتغلوا */

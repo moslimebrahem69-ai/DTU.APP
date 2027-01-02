@@ -12,7 +12,7 @@ export interface TimerSettings {
   breakDuration: number;
 }
 
-/** خمس نغمات مختلفة الطابع، كل واحدة ١٢ ثانية، مرفوعة الصوت من غير قص. */
+/** خمس نغمات مختلفة الطابع، كل واحدة 12 ثانية، مرفوعة الصوت من غير قص. */
 export const TIMER_SOUNDS = [
   { id: 'classic', file: '/sounds/classic.mp3' },
   { id: 'digital', file: '/sounds/digital.mp3' },

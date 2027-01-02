@@ -162,9 +162,9 @@ export async function askPersistentStorage(): Promise<void> {
   }
 }
 
-/** المساحة الكبيرة بالجيجا، والصغيرة بالميجا — للسلاسل زي «٢.١ ج.ب». */
+/** المساحة الكبيرة بالجيجا، والصغيرة بالميجا — للسلاسل زي «2.1 ج.ب». */
 export function formatSpace(bytes: number): string {
-  if (!bytes) return '٠';
+  if (!bytes) return '0';
   const gb = bytes / (1024 * 1024 * 1024);
   if (gb >= 1) {
     return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 }).format(gb)} ج.ب`;
@@ -182,7 +182,7 @@ export function announceSavedChange(): void {
 }
 
 export function formatBytes(bytes: number): string {
-  if (!bytes) return '٠';
+  if (!bytes) return '0';
   const mb = bytes / (1024 * 1024);
   if (mb >= 1) return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 }).format(mb)} م.ب`;
   const kb = bytes / 1024;

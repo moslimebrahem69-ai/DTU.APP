@@ -62,7 +62,7 @@ export function QuizProgressPage() {
 
   const stats = [
     { icon: ListChecks, label: 'كويزات اتحلّت', value: `${ar(taken.length)} من ${ar(rows.length)}` },
-    { icon: Target, label: 'متوسط نسبتك', value: taken.length ? `${ar(avgPct)}٪` : '—' },
+    { icon: Target, label: 'متوسط نسبتك', value: taken.length ? `${ar(avgPct)}%` : '—' },
     { icon: Trophy, label: 'إجمالي المحاولات', value: ar(attempts) },
   ];
 
@@ -133,7 +133,7 @@ export function QuizProgressPage() {
                       <span className="font-bold text-ink tnum">
                         {ar(record.score)} من {ar(record.total)}
                       </span>
-                      <span className="tnum">{ar(pct)}٪</span>
+                      <span className="tnum">{ar(pct)}%</span>
                       {marks ? (
                         <span className="tnum">
                           {ar(marksEarned)} من {ar(marksTotal)} درجة

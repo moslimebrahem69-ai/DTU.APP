@@ -104,7 +104,7 @@ export function RobotLearningPage() {
                   dir="ltr"
                   className="shrink-0 text-body-sm font-black tabular-nums text-brand"
                 >
-                  {n(part.percent)}٪
+                  {n(part.percent)}%
                 </span>
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-canvas" dir="ltr">
@@ -160,7 +160,7 @@ export function RobotLearningPage() {
             </Link>
           ))}
 
-          {/* ── أسبوع ١٢: جلسة ضيف لوحدها، من غير تسجيل منشور ───── */}
+          {/* ── أسبوع 12: جلسة ضيف لوحدها، من غير تسجيل منشور ───── */}
           <div className="flex items-center gap-3 px-3.5 py-2.5">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-canvas text-micro font-black tabular-nums text-muted-ink">
               {n(course.guestSession.week)}

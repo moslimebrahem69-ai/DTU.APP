@@ -1,3 +1,4 @@
+import { toLatinDigits } from '../lib/numbers';
 import { UNIVERSITIES_FACTS } from '../../api/_universities.js';
 import { retrievalBlock } from '../../api/_retrieval.js';
 import { PROFILE_KEY, firstName } from '../lib/studentProfile';
@@ -68,7 +69,7 @@ ${retrieved}
 ${calculation ? `الحساب ده متحقق منه برمجيًا؛ انقله زي ما هو واشرحه بالمصري:\n${calculation.steps.join('\n')}\n${calculation.result}` : 'في أي حساب، اطلب القيم والوحدات الناقصة بدل ما تفترضها.'}`;
 }
 
-function latinDigits(value: string) { return value.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))); }
+const latinDigits = (value: string) => toLatinDigits(value);
 function numberWithUnit(text: string, units: string[]) {
   const match = latinDigits(text).replace(/,/g, '.').match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${units.join('|')})`, 'i'));
   return match ? { value: Number(match[1]), unit: match[2].toLowerCase() } : null;

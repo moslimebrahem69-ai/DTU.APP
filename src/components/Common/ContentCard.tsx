@@ -201,7 +201,7 @@ export function ContentCard({
           </button>
         </div>
 
-        {/* قنوات المشاركة: لينكات حقيقية لكل قناة، شبكة ٤ في السطر عشان مايبقاش حيطة أيقونات على الموبايل */}
+        {/* قنوات المشاركة: لينكات حقيقية لكل قناة، شبكة 4 في السطر عشان مايبقاش حيطة أيقونات على الموبايل */}
         {shareOpen && (
           <div className="relative z-10 mt-1.5 grid grid-cols-4 gap-1.5">
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} title={t('whatsapp')} onClick={() => setShareOpen(false)} className={shareBtn}>

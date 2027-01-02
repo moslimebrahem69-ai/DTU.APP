@@ -135,7 +135,10 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 }
 
 body {
-  font-feature-settings: "rlig" 1, "calt" 1;
+  /* الأرقام في التطبيق كله بعرض ثابت (tabular) وبارتفاع واحد (lining):
+     العداد والنسبة والدرجة ما بيرقصوش لما الرقم يتغير. */
+  font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1, "lnum" 1;
+  font-variant-numeric: tabular-nums lining-nums;
   font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   text-rendering: optimizeLegibility;
   background-color: var(--canvas);
@@ -439,7 +442,7 @@ body, html {
 
 /* ── Direction D utilities ─────────────────────────────────────────── */
 .tnum {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Every separation in the app is a hairline, never a shadow. */
@@ -734,7 +737,7 @@ body, html {
 }
 
 /* المفصلة: ثنية في الكارت، مش خط. مفيش أي حاجة معتمة بتترسم على وش الكارت:
-   تظليل ناعم ٣ بكسل من غير أي حرف حاد، فالرقم بيفضل رقم مطبوع واحد،
+   تظليل ناعم 3 بكسل من غير أي حرف حاد، فالرقم بيفضل رقم مطبوع واحد،
    والثنية بتغمق شوية وقت الحركة بس. */
 .fc-seam {
   position: absolute;
@@ -896,7 +899,7 @@ body, html {
   --fc-face-shadow: rgba(0, 0, 0, 0.55);
 }
 
-/* مساحة لمس ٤٤ بكسل من غير ما الشكل البصري يتغيّر: الطبقة دي شفافة
+/* مساحة لمس 44 بكسل من غير ما الشكل البصري يتغيّر: الطبقة دي شفافة
    وبتوسّع المنطقة اللي الأصبع بيلاقيها، مش حجم العنصر. */
 .tap-44 { position: relative; }
 .tap-44::after {
@@ -991,7 +994,7 @@ body, html {
   100% { transform: translateY(0) scale(1) rotate(0deg); }
 }
 
-/* اللمسة: زغط خفيف، طلوع، وبعدها يستقر — ٥٦٠ مللي وبس */
+/* اللمسة: زغط خفيف، طلوع، وبعدها يستقر — 560 مللي وبس */
 .hk-dock[data-react="1"] .hk-dock-inner {
   animation: hk-react 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

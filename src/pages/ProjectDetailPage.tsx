@@ -165,7 +165,7 @@ function AddPartForm({
   onAdded: (row: ProjectPart) => void;
 }) {
   const [name, setName] = useState('');
-  const [qty, setQty] = useState('١');
+  const [qty, setQty] = useState('1');
   const [price, setPrice] = useState('');
   const [store, setStore] = useState('');
   const [url, setUrl] = useState('');
@@ -187,7 +187,7 @@ function AddPartForm({
       return;
     }
     if (parsedPrice === null) {
-      setError('اكتب السعر بالجنيه، مثال ١٤٥٫٥٠');
+      setError('اكتب السعر بالجنيه، مثال 145.50');
       return;
     }
     setSaving(true);
@@ -205,7 +205,7 @@ function AddPartForm({
     }
     onAdded(res.row);
     setName('');
-    setQty('١');
+    setQty('1');
     setPrice('');
     setStore('');
     setUrl('');
@@ -231,7 +231,7 @@ function AddPartForm({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               inputMode="decimal"
-              placeholder="١٤٥٫٥٠"
+              placeholder="145.50"
               className={`${inputCls} tnum`}
             />
           </div>
@@ -589,7 +589,7 @@ export function ProjectDetailPage() {
             <div className="h-1 flex-1 overflow-hidden rounded-full bg-track">
               <i className="block h-full rounded-full bg-brand" style={{ width: `${progress.percent}%` }} />
             </div>
-            <span className="text-micro font-semibold text-muted-ink tnum">{arNum(progress.percent)}٪</span>
+            <span className="text-micro font-semibold text-muted-ink tnum">{arNum(progress.percent)}%</span>
           </div>
         )}
 
@@ -629,7 +629,7 @@ export function ProjectDetailPage() {
             value={newTaskDue}
             onChange={(e) => setNewTaskDue(e.target.value)}
             inputMode="numeric"
-            placeholder="ميعاد المهمة (اختياري) ٢٠/١/٢٠٢٧"
+            placeholder="ميعاد المهمة (اختياري) 20/1/2027"
             className={`${inputCls} mt-2 tnum`}
           />
           {taskError && <p className="mt-1 text-label font-semibold text-rose-600 dark:text-rose-400">{taskError}</p>}
@@ -657,7 +657,7 @@ export function ProjectDetailPage() {
               value={dueInput}
               onChange={(e) => setDueInput(e.target.value)}
               inputMode="numeric"
-              placeholder="١٥/١/٢٠٢٧"
+              placeholder="15/1/2027"
               className={`${inputCls} tnum`}
             />
           </div>

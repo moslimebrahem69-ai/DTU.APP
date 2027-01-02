@@ -54,7 +54,7 @@ export function getFileQuiz(id?: string): FileQuiz | undefined {
   return read()[id];
 }
 
-/** نص الملف: أول ١٢ صفحة، وبنوقف لو النص عدّى حد معقول. */
+/** نص الملف: أول 12 صفحة، وبنوقف لو النص عدّى حد معقول. */
 export async function extractPdfText(file: File): Promise<{ text: string; pages: number }> {
   const data = await file.arrayBuffer();
   const doc = await pdfjs.getDocument({ data, disableFontFace: true }).promise;
@@ -74,7 +74,7 @@ export async function extractPdfText(file: File): Promise<{ text: string; pages:
   return { text: parts.join('\n\n'), pages: doc.numPages };
 }
 
-/* سقف طول الرسالة على السيرفر: أي رسالة أطول من ~٤٠٠٠ حرف بترجع too_long.
+/* سقف طول الرسالة على السيرفر: أي رسالة أطول من ~4000 حرف بترجع too_long.
    فبنقسّم النص لأجزاء صغيرة، وكل جزء بيطلب منه أسئلته، وبنضم الناتج. */
 const CHUNK = 2600;
 const MAX_CHUNKS = 3;

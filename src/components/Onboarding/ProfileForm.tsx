@@ -82,7 +82,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         <p className={`mt-1 text-micro leading-relaxed ${nameError ? 'text-destructive' : 'text-muted-ink'}`}>
           {nameError
             ? 'الاسم لازم يكون ثلاثي — تلات كلمات على الأقل.'
-            : `${nameWords(fullName).length.toLocaleString('ar-EG')} من ٣ كلمات · الاسم واسم الأب واسم الجد.`}
+            : `${nameWords(fullName).length.toLocaleString('ar-EG')} من 3 كلمات · الاسم واسم الأب واسم الجد.`}
         </p>
       </div>
 
@@ -143,7 +143,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
       <fieldset>
         <legend className="mb-1.5 flex w-full items-baseline justify-between text-label font-semibold text-ink">
           <span>السكشن</span>
-          <span className="text-micro font-normal text-muted-ink">١ – ١٣ زي جدول الكلية</span>
+          <span className="text-micro font-normal text-muted-ink">1 – 13 زي جدول الكلية</span>
         </legend>
         <div className="grid grid-cols-7 gap-1.5">
           {SECTION_NUMBERS.map((number) => (

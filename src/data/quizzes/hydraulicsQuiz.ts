@@ -1,22 +1,22 @@
 import type { Quiz } from './types';
 
-/* ── كويز الهيدروليك السريع: ١٠ اختيار من متعدد ───────────────────────────
+/* ── كويز الهيدروليك السريع: 10 اختيار من متعدد ───────────────────────────
    تمرين خفيف على نفس المنهج، مختلف عن أسئلة الامتحان التدريبي الكامل عشان
    يبقى عنده حاجتين: امتحان بالشكل الكامل، وكويز سريع للمراجعة.
-   المصدر: محاضرات ١–٧ وبنك الأسئلة الشفوي (الجزء اللي بعد الميد). */
+   المصدر: محاضرات 1–7 وبنك الأسئلة الشفوي (الجزء اللي بعد الميد). */
 
 export const HYDRAULICS_QUIZ: Quiz = {
   id: 'hydraulics-mock-2027',
   title: 'مراجعة سريعة على المنهج — هيدروليك',
   titleEn: 'Hydraulics, Quick Syllabus Review',
-  subtitle: '١٠ أسئلة على المنهج، بدرجة لكل سؤال',
+  subtitle: '10 أسئلة على المنهج، بدرجة لكل سؤال',
   subtitleEn: 'Ten questions across the syllabus, one mark each',
   course: 'تطبيقات الهيدروليك والنيوماتيك',
   /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
   courseId: 'pneumatics-hydraulics',
   kind: 'quiz',
   courseEn: 'Applied Hydraulics and Pneumatics',
-  source: 'من المحاضرات وبنك الأسئلة في فولدر المادة، ٢٠٢٦/٢٠٢٧',
+  source: 'من المحاضرات وبنك الأسئلة في فولدر المادة، 2026/2027',
   marksPerQuestion: 1,
   questions: [
     {
@@ -31,7 +31,7 @@ export const HYDRAULICS_QUIZ: Quiz = {
       ],
       correct: 1,
       explanation:
-        'نصف الدوار معناه دوران بزاوية محدودة (أقل من لفة كاملة): مشغل بالريشة (vane) بيدور حاجة زي ٢٧٠–٣٠٠°، ومشغل بالترس والجريدة (rack and pinion) بيحوّل حركة الجريدة المستقيمة لدوران. الأسطوانة خطية، والموتور دوّار مستمر.',
+        'نصف الدوار معناه دوران بزاوية محدودة (أقل من لفة كاملة): مشغل بالريشة (vane) بيدور حاجة زي 270–300°، ومشغل بالترس والجريدة (rack and pinion) بيحوّل حركة الجريدة المستقيمة لدوران. الأسطوانة خطية، والموتور دوّار مستمر.',
       explanationEn:
         'Semi-rotary means rotation through a limited angle, less than one full turn: the vane actuator gives roughly 270–300°, and the rack-and-pinion turns a straight piston movement into rotation. A cylinder is linear and a motor is continuous rotary.',
     },

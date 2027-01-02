@@ -28,7 +28,7 @@ export function FileRow({
 }) {
   const saving = progress !== undefined;
 
-  /* الأيقونات ٣٦px على الموبايل (مساحة إصبع) و٢٨px على الديسكتوب. */
+  /* الأيقونات 36px على الموبايل (مساحة إصبع) و28px على الديسكتوب. */
   const iconAction =
     'grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sub transition-colors hover:bg-accent hover:text-brand cursor-pointer sm:h-7 sm:w-7';
 

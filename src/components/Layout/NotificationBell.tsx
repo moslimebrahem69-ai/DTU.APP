@@ -60,7 +60,7 @@ export function NotificationBell() {
         <Bell className="h-4 w-4" />
         {unread > 0 && (
           <span className="absolute -end-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-bold text-brand-ink">
-            {unread > 9 ? '+٩' : ar(unread)}
+            {unread > 9 ? '+9' : ar(unread)}
           </span>
         )}
       </button>

@@ -19,12 +19,12 @@ export type ExamFile = {
 export const EXAM_FILES: ExamFile[] = [
   {
     id: 'plc-mock-final',
-    title: 'امتحان تجريبي — PLC فاينل (٦٠ درجة) + نموذج الإجابة',
+    title: 'امتحان تجريبي — PLC فاينل (60 درجة) + نموذج الإجابة',
     kind: 'pdf',
     url: '/files/plc-mock-final-exam.pdf',
     sizeBytes: 948361,
     addedAt: '2026-12-28',
-    note: 'نفس شكل الامتحان: ١٠ اختيار من متعدد (٢٠ درجة)، ونقطة Logic Gates وتلات نقاط Ladder (٤٠ درجة).',
+    note: 'نفس شكل الامتحان: 10 اختيار من متعدد (20 درجة)، ونقطة Logic Gates وتلات نقاط Ladder (40 درجة).',
     courseId: 'plc',
     kind2: 'final',
   },
@@ -41,7 +41,7 @@ export const EXAM_FILES: ExamFile[] = [
   },
   {
     id: 'plc-quiz-1-solution',
-    title: 'كويز PLC — بالحل (١٠ أسئلة)',
+    title: 'كويز PLC — بالحل (10 أسئلة)',
     kind: 'pdf',
     url: '/files/plc-quiz-1-solution.pdf',
     sizeBytes: 231263,

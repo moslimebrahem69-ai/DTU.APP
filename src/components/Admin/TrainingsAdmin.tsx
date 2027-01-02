@@ -1,3 +1,4 @@
+import { toLatinDigits } from '../../lib/numbers';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -58,22 +59,15 @@ const EMPTY_FORM: FormState = {
    (mm/dd/yyyy في الإنجليزي) ومش بيتأثر بـ lang، فبنكتب التاريخ بنفس ترتيب
    اليوم/الشهر/السنة وبالأرقام اللي بنحسبها هنا. الأرقام العربية مقبولة. */
 
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const normalizeDigits = (value: string) => toLatinDigits(value);
 
-function normalizeDigits(value: string): string {
-  return value
-    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
-    .replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)));
-}
-
-/** «٢٦/١٢/٢٠٢٦ ١٠:٠٠» → ISO. الساعة اختيارية وبتتحسب 00:00. */
+/** «26/12/2026 10:00» → ISO. الساعة اختيارية وبتتحسب 00:00. */
 export function parseArabicDateTime(value: string): { iso: string | null; error: string | null } {
   const raw = normalizeDigits(value).trim().replace(/[.,\-]/g, '/').replace(/\s+/g, ' ');
   if (!raw) return { iso: null, error: null };
 
   const m = raw.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})(?:\s+(\d{1,2}):(\d{2}))?$/);
-  if (!m) return { iso: null, error: 'اكتب التاريخ كده: ٢٦/١٢/٢٠٢٦ ١٠:٠٠' };
+  if (!m) return { iso: null, error: 'اكتب التاريخ كده: 26/12/2026 10:00' };
 
   const day = Number(m[1]);
   const month = Number(m[2]);
@@ -93,7 +87,7 @@ export function parseArabicDateTime(value: string): { iso: string | null; error:
   return { iso: d.toISOString(), error: null };
 }
 
-/** ISO → «٢٦/١٢/٢٠٢٦ ١٠:٠٠» للتعديل. */
+/** ISO → «26/12/2026 10:00» للتعديل. */
 export function toArabicDateTimeInput(iso: string | null): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -118,12 +112,12 @@ function DateTimeField({
         inputMode="numeric"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="٢٦/١٢/٢٠٢٦ ١٠:٠٠"
+        placeholder="26/12/2026 10:00"
         className={`${inputClasses} tnum text-start`}
         dir="ltr"
       />
       <p className="mt-1 px-1 text-[11px] text-muted-foreground">
-        يوم/شهر/سنة وساعة بصيغة ٢٤ ساعة. الأرقام العربية أو الإنجليزية مقبولة.
+        يوم/شهر/سنة وساعة بصيغة 24 ساعة. الأرقام العربية أو الإنجليزية مقبولة.
       </p>
     </div>
   );

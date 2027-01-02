@@ -376,7 +376,7 @@ export const ETH_COURSES: EthCourse[] = [
       {
         "n": 5,
         "title": "Generative Models Pt. I: Latent Variable Models Variational Autoencoders, etc.",
-        "titleAr": "النماذج التوليدية ١: المتغيرات الكامنة",
+        "titleAr": "النماذج التوليدية 1: المتغيرات الكامنة",
         "video": null,
         "materials": [
           {
@@ -409,7 +409,7 @@ export const ETH_COURSES: EthCourse[] = [
       {
         "n": 6,
         "title": "Generative Models Pt. II: Autoregressive Models Nade, Made, PixelCNN, PixelRNN, WaveNet",
-        "titleAr": "النماذج التوليدية ٢: النماذج الانحدارية الذاتية",
+        "titleAr": "النماذج التوليدية 2: النماذج الانحدارية الذاتية",
         "video": null,
         "materials": [
           {
@@ -442,7 +442,7 @@ export const ETH_COURSES: EthCourse[] = [
       {
         "n": 7,
         "title": "Generative Models Pt. III: Implicit Models Generative Adversarial Networks & Co",
-        "titleAr": "النماذج التوليدية ٣: الشبكات الخصومية",
+        "titleAr": "النماذج التوليدية 3: الشبكات الخصومية",
         "video": null,
         "materials": [
           {
@@ -475,7 +475,7 @@ export const ETH_COURSES: EthCourse[] = [
       {
         "n": 8,
         "title": "Generative Models Pt. IV: Normalizing Flows and Invertible Neural Networks",
-        "titleAr": "النماذج التوليدية ٤: التدفقات المعيارية",
+        "titleAr": "النماذج التوليدية 4: التدفقات المعيارية",
         "video": null,
         "materials": [
           {
@@ -508,7 +508,7 @@ export const ETH_COURSES: EthCourse[] = [
       {
         "n": 9,
         "title": "Generative Models Pt. V: Diffusion Models and Foundation Models",
-        "titleAr": "النماذج التوليدية ٥: نماذج الانتشار",
+        "titleAr": "النماذج التوليدية 5: نماذج الانتشار",
         "video": null,
         "materials": [
           {

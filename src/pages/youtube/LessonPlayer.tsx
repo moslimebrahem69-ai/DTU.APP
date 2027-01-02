@@ -89,7 +89,7 @@ export function LessonPlayer({ videoId, title, mode, onExpand, onStop }: Props) 
     };
   }, [videoId]);
 
-  /* الشيت على الديسكتوب بانل ٥٦٠ في وسط الشاشة، فالمشغّل بيقعد على نفس حدوده
+  /* الشيت على الديسكتوب بانل 560 في وسط الشاشة، فالمشغّل بيقعد على نفس حدوده
      بالظبط: نفس العرض ونفس المسافة من فوق. مفيش حاجة عايمة بره الشيت. */
   const frame = docked
     ? 'fixed z-[70] end-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] w-[168px] overflow-hidden rounded-xl border border-white/25 bg-black shadow-[0_10px_30px_rgba(0,0,0,.35)] md:end-6 md:bottom-6 md:w-[220px]'

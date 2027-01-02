@@ -92,7 +92,7 @@ function migrate(raw: unknown): StudentProfile | null {
   return validateProfile(candidate) ? null : candidate;
 }
 
-/** الترحيل من v0: الاسم والسنة والسكشن كانوا متفرقين في ٣ مفاتيح ومفيش قسم. */
+/** الترحيل من v0: الاسم والسنة والسكشن كانوا متفرقين في 3 مفاتيح ومفيش قسم. */
 function fromLegacyKeys(): StudentProfile | null {
   try {
     const fullName = localStorage.getItem('dtu-student-name') ?? '';

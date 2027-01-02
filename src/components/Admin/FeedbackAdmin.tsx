@@ -82,7 +82,7 @@ export function FeedbackAdmin() {
           <h2 className="text-lg font-bold text-ink">الفيدباك</h2>
           {count > 0 ? (
             <p className="mt-0.5 text-xs text-sub">
-              متوسط التقييم {nf.format(Number(average.toFixed(1)))} من ٥ · {nf.format(count)} رسالة
+              متوسط التقييم {nf.format(Number(average.toFixed(1)))} من 5 · {nf.format(count)} رسالة
             </p>
           ) : (
             <p className="mt-0.5 text-xs text-sub">لسه مفيش رسائل.</p>
@@ -127,7 +127,7 @@ export function FeedbackAdmin() {
                     strokeWidth={v <= row.rating ? 1.5 : 1.75}
                   />
                 ))}
-                <span className="ms-1.5 text-xs font-semibold text-sub">{nf.format(row.rating)} من ٥</span>
+                <span className="ms-1.5 text-xs font-semibold text-sub">{nf.format(row.rating)} من 5</span>
               </div>
               <span className="shrink-0 text-[11px] text-muted-ink">{when(row.created_at)}</span>
             </div>

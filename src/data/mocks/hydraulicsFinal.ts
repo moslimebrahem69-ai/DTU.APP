@@ -45,7 +45,7 @@ export const HYDRAULICS_FINAL_MOCK: Mock = {
       id: 'q2',
       promptEn:
         'The real force of a pneumatic cylinder is taken as about 60–70 % of the theoretical force because',
-      prompt: 'القوة الحقيقية للأسطوانة النيوماتيكية بتتحسب حوالي 60–70٪ من القوة النظرية لأن',
+      prompt: 'القوة الحقيقية للأسطوانة النيوماتيكية بتتحسب حوالي 60–70% من القوة النظرية لأن',
       options: [
         'air is incompressible',
         'part of the force is lost in friction, and part must be kept as a reserve so the cylinder does not stall',
@@ -56,7 +56,7 @@ export const HYDRAULICS_FINAL_MOCK: Mock = {
       explanationEn:
         'The theoretical force p·A assumes no losses. In practice the seal and gland friction eat part of it, and the working load is chosen well below the theoretical force so the cylinder still moves when the load rises or the pressure drops. The usual figure is a working load of about 60–70 % of the theoretical force.',
       explanation:
-        'القوة النظرية p·A مفترضة مفيش فيها فقد. عملياً احتكاك الحشوات بياكل جزء، والحمل الشغّال بيتختار أقل من القوة النظرية بكتير عشان الأسطوانة تفضل ماشية لو الحمل زاد أو الضغط قل. الرقم المتعارف عليه إن الحمل الشغّال حوالي 60–70٪ من القوة النظرية.',
+        'القوة النظرية p·A مفترضة مفيش فيها فقد. عملياً احتكاك الحشوات بياكل جزء، والحمل الشغّال بيتختار أقل من القوة النظرية بكتير عشان الأسطوانة تفضل ماشية لو الحمل زاد أو الضغط قل. الرقم المتعارف عليه إن الحمل الشغّال حوالي 60–70% من القوة النظرية.',
     },
     {
       id: 'q3',

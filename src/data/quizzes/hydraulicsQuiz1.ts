@@ -1,21 +1,21 @@
 import type { Quiz } from './types';
 
-/* ── كويز ١: عشر أسئلة اختيار من متعدد ─────────────────────────────────────
-   نفس أسئلة كويز ١ اللي في المادة، بنفس ترتيب الاختيارات اللي كان على الشاشة،
+/* ── كويز 1: عشر أسئلة اختيار من متعدد ─────────────────────────────────────
+   نفس أسئلة كويز 1 اللي في المادة، بنفس ترتيب الاختيارات اللي كان على الشاشة،
    والإجابة الصح هي اللي الدكتور علّمها. التصحيح فوري والدرجة بتظهر في الآخر. */
 
 export const HYDRAULICS_QUIZ1: Quiz = {
   id: 'hydraulics-quiz-1-2027',
-  title: 'كويز ١ — هيدروليك',
+  title: 'كويز 1 — هيدروليك',
   titleEn: 'Hydraulics, Quiz 1',
-  subtitle: '١٠ أسئلة اختيار من متعدد، تصحيح فوري ودرجة في الآخر',
+  subtitle: '10 أسئلة اختيار من متعدد، تصحيح فوري ودرجة في الآخر',
   subtitleEn: 'Ten multiple-choice questions, marked instantly',
   course: 'تطبيقات الهيدروليك والنيوماتيك',
   /* المادة والترم من كتالوج الفرقة والقسم، مش من الاسم. */
   courseId: 'pneumatics-hydraulics',
   kind: 'quiz',
   courseEn: 'Applied Hydraulics and Pneumatics',
-  source: 'أسئلة كويز ١ في المادة، ٢٠٢٦/٢٠٢٧',
+  source: 'أسئلة كويز 1 في المادة، 2026/2027',
   marksPerQuestion: 1,
   defaultLang: 'ar',
   questions: [

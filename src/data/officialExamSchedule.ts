@@ -50,8 +50,8 @@ export function officialScheduleFor(
 
   return {
     term: 'الترم الأول',
-    year: '٢٠٢٦/٢٠٢٧',
-    window: { start: '١٠:٠٠ ص', end: '٣:٠٠ م' },
+    year: '2026/2027',
+    window: { start: '10:00 ص', end: '3:00 م' },
     durationMinutes: 120,
     exams,
   };

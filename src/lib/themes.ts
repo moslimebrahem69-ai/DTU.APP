@@ -13,7 +13,7 @@ export type ThemeMode = 'light' | 'dark';
 export type FamilyInfo = {
   id: ThemeFamily;
   name: string;
-  /** أقل مستوى بيفتح العيلة (١ = متاح للكل) */
+  /** أقل مستوى بيفتح العيلة (1 = متاح للكل) */
   level: number;
   /** نقطة بداية المستوى ده */
   points: number;

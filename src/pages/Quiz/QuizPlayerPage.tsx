@@ -1,3 +1,4 @@
+import { toLatinDigits } from '../../lib/numbers';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -266,8 +267,8 @@ export function QuizPlayerPage() {
     const lectureRows = QUIZZES.filter((q) => q.courseId === quiz.courseId && q.kind === 'lecture')
       .map((q) => {
         const b = bestMap[q.id] ?? null;
-        const m = q.title.match(/محاضرة\s*([٠-٩0-9]+)/);
-        const num = m ? Number(m[1].replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))) : 99;
+        const m = q.title.match(/محاضرة\s*([\u0660-\u06690-9]+)/);
+        const num = m ? Number(toLatinDigits(m[1])) : 99;
         return {
           id: q.id,
           label: m ? `محاضرة ${m[1]}` : q.title,
@@ -301,7 +302,7 @@ export function QuizPlayerPage() {
           </div>
           <div dir="ltr" className="mt-1 flex items-baseline justify-center text-title font-semibold text-brand">
             <span className="tnum">{n(pct)}</span>
-            <span>{ar ? '٪' : '%'}</span>
+            <span>{ar ? '%' : '%'}</span>
           </div>
 
           {marksPerQuestion ? (

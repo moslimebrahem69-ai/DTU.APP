@@ -4,7 +4,7 @@ import { ETH_COURSES, findEthCourse } from '../../data/ethz';
 
 const n = (v: number) => v.toLocaleString('ar-EG');
 
-/** جمع عربي بسيط: ٣–١٠ جمع، وغيره مفرد. */
+/** جمع عربي بسيط: 3–10 جمع، وغيره مفرد. */
 const count = (v: number, singular: string, plural: string) =>
   `${v.toLocaleString('ar-EG')} ${v >= 3 && v <= 10 ? plural : singular}`;
 

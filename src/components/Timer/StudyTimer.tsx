@@ -130,7 +130,7 @@ export function StudyTimer() {
   const clockDigits = getClockDigits(currentTime);
 
   /* مقاس ساعة شاشة التركيز: بيتحسب من العرض المتاح والارتفاع المتاح مع بعض.
-     vw لوحدها كانت بتسيب الساعة ٦٢px على الموبايل — نفس مقاس الساعة الصغيرة جوه الصفحة.
+     vw لوحدها كانت بتسيب الساعة 62px على الموبايل — نفس مقاس الساعة الصغيرة جوه الصفحة.
      كل رقم عرضه 0.68 من المقاس، والفواصل بينهم 0.14em، فبنقسم المساحة على مجموعهم. */
   const focusDigits = mode === 'clock' || timerDigits.hasHours ? 6 : 4;
   const focusFactor = focusDigits * 0.68 + (focusDigits - 2) * 0.112 + 0.08;
@@ -273,7 +273,7 @@ export function StudyTimer() {
                 style={
                   {
                     /* الحجم بيعتمد على عدد الخانات: ساعتين ودقيقتين وثواني
-                       محتاجة أصغر من ٠١:٠٠ عشان ماتطلعش برة الكارت. */
+                       محتاجة أصغر من 01:00 عشان ماتطلعش برة الكارت. */
                     '--fc-size':
                       mode === 'clock'
                         ? 'clamp(56px, 17vw, 92px)'
@@ -490,7 +490,7 @@ export function StudyTimer() {
                     aria-label={t('volume')}
                   />
                   <span className="w-11 shrink-0 text-left text-[12.5px] font-bold tabular-nums text-muted-ink">
-                    {Math.round((settings.soundVolume ?? 1) * 100)}٪
+                    {Math.round((settings.soundVolume ?? 1) * 100)}%
                   </span>
                 </div>
               </div>

@@ -329,7 +329,7 @@ export function YouTubePage() {
             }}
           />
 
-          {/* زي يوتيوب: عمود واحد على الموبايل، وبعدين ٢ و٣ و٤ كل ما العرض يزيد. */}
+          {/* زي يوتيوب: عمود واحد على الموبايل، وبعدين 2 و3 و4 كل ما العرض يزيد. */}
           <div className="mt-3 grid w-full grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map(({ video, channel }, index) => (
               <motion.button
@@ -553,7 +553,7 @@ export function YouTubePage() {
                         </span>
                         <span className="mt-1 flex items-baseline justify-between gap-2 text-[10px] text-muted-ink">
                           <span>{finished === 0 ? 'لسه ما بدأتش' : `${nf.format(finished)} من ${nf.format(total)} درس`}</span>
-                          {finished > 0 && <span className="tabular-nums font-semibold text-brand">{`${nf.format(percent)}٪`}</span>}
+                          {finished > 0 && <span className="tabular-nums font-semibold text-brand">{`${nf.format(percent)}%`}</span>}
                         </span>
                       </span>
                     )}

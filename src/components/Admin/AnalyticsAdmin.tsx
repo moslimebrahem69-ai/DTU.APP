@@ -25,7 +25,7 @@ import { InstallStatsCard } from './InstallStatsCard';
    قبلها عشان أسهم الاتجاه.
 
    كل الرسومات SVG مكتوبة بإيدنا: مفيش مكتبة رسومات على تليفون ضعيف، ومفيش
-   حاجة بتتقص على ٣٦٠ بكسل. */
+   حاجة بتتقص على 360 بكسل. */
 
 const nf = new Intl.NumberFormat('ar-EG');
 
@@ -63,8 +63,8 @@ type Report = {
 
 const RANGES: { key: RangeKey; label: string; group: GroupKey }[] = [
   { key: 'today', label: 'اليوم', group: 'day' },
-  { key: '7d', label: '٧ أيام', group: 'day' },
-  { key: '30d', label: '٣٠ يوم', group: 'day' },
+  { key: '7d', label: '7 أيام', group: 'day' },
+  { key: '30d', label: '30 يوم', group: 'day' },
   { key: 'month', label: 'الشهر', group: 'day' },
   { key: 'year', label: 'السنة', group: 'month' },
   { key: 'all', label: 'الكل', group: 'month' },
@@ -346,7 +346,7 @@ function TrendChart({ rows, group }: { rows: Bucket[]; group: GroupKey }) {
         <div className="flex h-[132px] w-9 shrink-0 flex-col justify-between py-0.5 text-micro tabular-nums text-muted-ink sm:h-[176px]">
           <span>{nf.format(max)}</span>
           <span>{nf.format(Math.round(max / 2))}</span>
-          <span>٠</span>
+          <span>0</span>
         </div>
         <div className="min-w-0 flex-1">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-[132px] w-full text-brand sm:h-[176px]" preserveAspectRatio="none" role="img" aria-label="الزيارات">
@@ -395,7 +395,7 @@ function BarList({ rows }: { rows: { label: string; value: number; sub?: string 
           </div>
         ))}
       </div>
-      <p className="mt-2.5 text-micro text-muted-ink">المقياس من ٠ لـ {nf.format(max)}</p>
+      <p className="mt-2.5 text-micro text-muted-ink">المقياس من 0 لـ {nf.format(max)}</p>
     </div>
   );
 }
@@ -429,7 +429,7 @@ function SplitDonut({ app, browser }: { app: number; browser: number }) {
           </svg>
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
             <span className="text-label font-bold tabular-nums text-ink">
-              {total > 0 ? `${nf.format(Math.round(share * 100))}٪` : '—'}
+              {total > 0 ? `${nf.format(Math.round(share * 100))}%` : '—'}
             </span>
           </div>
         </div>
@@ -482,7 +482,7 @@ function Funnel({ shown, submitted }: { shown: number; submitted: number }) {
         </div>
       ))}
       <p className="text-micro text-muted-ink">
-        {shown > 0 ? `${nf.format(rate)}٪ كمّلوا التسجيل` : 'لسه محدش شاف البوابة في الفترة دي'}
+        {shown > 0 ? `${nf.format(rate)}% كمّلوا التسجيل` : 'لسه محدش شاف البوابة في الفترة دي'}
       </p>
     </div>
   );
@@ -539,7 +539,7 @@ export function AnalyticsAdmin() {
   }
 
   /* الفترات اللي مفيها أحداث بترجع ناقصة من السيرفر، فبنكمّلها بأصفار عشان
-     «٧ أيام» ترسم ٧ نقط مش نقطتين. */
+     «7 أيام» ترسم 7 نقط مش نقطتين. */
   const series = useMemo(
     () =>
       fillSeries(
@@ -583,7 +583,7 @@ export function AnalyticsAdmin() {
       if (previous === 0) return current > 0 ? { direction: 'up' as const, text: 'جديد' } : { direction: 'none' as const, text: '' };
       const value = Math.round(((current - previous) / previous) * 100);
       if (value === 0) return { direction: 'flat' as const, text: 'زي اللي قبلها' };
-      return { direction: value > 0 ? ('up' as const) : ('down' as const), text: `${nf.format(Math.abs(value))}٪` };
+      return { direction: value > 0 ? ('up' as const) : ('down' as const), text: `${nf.format(Math.abs(value))}%` };
     };
     const pts = (current: number, previous: number | null | undefined) => {
       if (previous === null || previous === undefined) return { direction: 'none' as const, text: '' };
@@ -625,7 +625,7 @@ export function AnalyticsAdmin() {
       },
       {
         label: 'زائر صفحة واحدة',
-        value: `${nf.format(Math.round(singleRate))}٪`,
+        value: `${nf.format(Math.round(singleRate))}%`,
         Icon: FileWarning,
         ...singleTrend,
         good: singleTrend.direction === 'down',
@@ -633,7 +633,7 @@ export function AnalyticsAdmin() {
       },
       {
         label: 'رجوع تاني يوم',
-        value: `${nf.format(Math.round(returnRate))}٪`,
+        value: `${nf.format(Math.round(returnRate))}%`,
         Icon: Repeat,
         ...returnTrend,
         good: returnTrend.direction === 'up',
@@ -641,7 +641,7 @@ export function AnalyticsAdmin() {
       },
       {
         label: 'إكمال التسجيل',
-        value: `${nf.format(gate.shown > 0 ? Math.round((gate.submitted / gate.shown) * 100) : 0)}٪`,
+        value: `${nf.format(gate.shown > 0 ? Math.round((gate.submitted / gate.shown) * 100) : 0)}%`,
         Icon: UserCheck,
         direction: 'none' as const,
         text: '',
@@ -774,7 +774,7 @@ export function AnalyticsAdmin() {
               {showAll ? 'أقل' : `عرض ${nf.format(series.length - SERIES_PREVIEW)} فترة كمان`}
             </button>
           ) : null}
-          {report?.series_truncated ? <p className="mt-1 text-micro text-muted-ink">الرسم بيوضّح آخر ٤٠٠ فترة.</p> : null}
+          {report?.series_truncated ? <p className="mt-1 text-micro text-muted-ink">الرسم بيوضّح آخر 400 فترة.</p> : null}
         </Card>
 
         </div>

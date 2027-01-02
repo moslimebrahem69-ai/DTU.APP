@@ -13,7 +13,7 @@ export type FeeState = 'free' | 'paid' | 'unknown';
 export const FEE_STATES: Record<string, FeeState> = {
   /* ── مجاني ── */
   'seed-depi-round6': 'free', // مجاني بالكامل
-  'seed-nti-digital-youth': 'free', // مجاني بالكامل — تمويل ١٠٠٪
+  'seed-nti-digital-youth': 'free', // مجاني بالكامل — تمويل 100%
   'seed-nestle-production': 'free', // لا توجد رسوم، والبرنامج وظيفة مدفوعة
   'seed-engineers-house-students-initiative-2027': 'free', // التدريب مجاني، الشهادة برسوم
   'seed-egypt-ai-iot-challenge-2027': 'free', // مفيش رسوم تسجيل

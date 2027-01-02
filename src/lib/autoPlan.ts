@@ -43,7 +43,7 @@ function daysText(n: number): string {
   return `فاضل ${ar(n)} أيام على امتحانها`;
 }
 
-/** خطة النهاردة: ٣ بنود بالكتير، من أقرب امتحان لحد ما يكمّل. */
+/** خطة النهاردة: 3 بنود بالكتير، من أقرب امتحان لحد ما يكمّل. */
 export function dailyPlanItems(
   yearId: string | null | undefined,
   deptId: string | null | undefined,
@@ -92,7 +92,7 @@ export function dailyPlanItems(
         id: set.id,
         kind: 'test',
         title: set.title,
-        why: pct === -1 ? daysText(exam.n) : `${daysText(exam.n)} · نتيجتك ${ar(pct)}٪`,
+        why: pct === -1 ? daysText(exam.n) : `${daysText(exam.n)} · نتيجتك ${ar(pct)}%`,
         courseName: course.name,
         route: set.route ?? `/college#course-${course.id}`,
         daysLeft: exam.n,

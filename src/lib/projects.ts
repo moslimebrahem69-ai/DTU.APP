@@ -1,3 +1,4 @@
+import { toLatinDigits } from './numbers';
 import { createClient } from '@supabase/supabase-js';
 
 /* ── مشروعي: مشاريع الطالب ومكوناتها ومهامها ──────────────────────────────
@@ -15,15 +16,6 @@ const PHONE_STORAGE = 'dtu-projects-phone-v1';
    في المتصفح، وبيتبعت في هيدر x-student-key. اللي يعرف الرقم بيشوف مشاريع
    صاحبه — ده متفق عليه. */
 
-const AR_DIGITS_PHONE = '٠١٢٣٤٥٦٧٨٩';
-const FA_DIGITS_PHONE = '۰۱۲۳۴۵۶۷۸۹';
-
-function latinDigits(value: string): string {
-  return value
-    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS_PHONE.indexOf(d)))
-    .replace(/[۰-۹]/g, (d) => String(FA_DIGITS_PHONE.indexOf(d)));
-}
-
 /** أي شكل مصري مقبول → «+201012345678»، أو رسالة عربية لو الرقم مش موبايل مصري. */
 export function normalizeEgyptPhone(input: string): { value: string | null; error: string | null } {
   const raw = latinDigits(input).replace(/[\s\-()]/g, '').trim();
@@ -36,7 +28,7 @@ export function normalizeEgyptPhone(input: string): { value: string | null; erro
   if (digits.startsWith('0')) digits = digits.slice(1);
 
   if (!/^1[0125]\d{8}$/.test(digits)) {
-    return { value: null, error: 'اكتب رقم موبايل مصري صحيح، زي ٠١٠١٢٣٤٥٦٧٨' };
+    return { value: null, error: 'اكتب رقم موبايل مصري صحيح، زي 01012345678' };
   }
   return { value: `+20${digits}`, error: null };
 }
@@ -144,16 +136,11 @@ export const STATUS_ORDER: ProjectStatus[] = ['idea', 'active', 'paused', 'done'
 
 /* ── الفلوس ──────────────────────────────────────────────────────────────── */
 
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-
-/** أي أرقام (عربية أو إنجليزية) و«٫» أو «.» أو «,» → رقم عشري، أو null. */
+/** أي أرقام (عربية أو إنجليزية) و«.» أو «.» أو «,» → رقم عشري، أو null. */
 export function parseMoney(input: string): number | null {
-  const cleaned = input
-    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
-    .replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)))
-    .replace(/[٬\s]/g, '')
-    .replace(/٫/g, '.')
+  const cleaned = toLatinDigits(input)
+    .replace(/[,\s]/g, '')
+    .replace(/\u066B/g, '.')
     .trim();
   if (!cleaned) return null;
 
@@ -184,7 +171,7 @@ const moneyFmt = new Intl.NumberFormat('ar-EG', {
   maximumFractionDigits: 2,
 });
 
-/** 1527.5 → «١٬٥٢٧٫٥ ج.م» */
+/** 1527.5 → «1,527.5 ج.م» */
 export function egp(value: number): string {
   return `${moneyFmt.format(value)} ج.م`;
 }
@@ -227,7 +214,7 @@ export function partsTotals(parts: Array<Pick<ProjectPart, 'qty' | 'unit_price' 
 const shortFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' });
 const longMonthFmt = new Intl.DateTimeFormat('ar-EG', { month: 'long' });
 
-/** «٢٥ ديسمبر ٢٠٢٦» — مبنية بالترتيب بإيدينا عشان اليوم والسنة ميتقلبوش في RTL. */
+/** «25 ديسمبر 2026» — مبنية بالترتيب بإيدينا عشان اليوم والسنة ميتقلبوش في RTL. */
 export function longDate(iso: string | null): string {
   if (!iso) return '';
   const d = new Date(`${iso.slice(0, 10)}T00:00:00`);
@@ -248,7 +235,7 @@ export function daysUntilDate(iso: string | null): number | null {
   return Math.round((target.getTime() - today.getTime()) / 86_400_000);
 }
 
-/** «باقي ٢١ يوم» / «بكرة» / «متأخر ٣ أيام». */
+/** «باقي 21 يوم» / «بكرة» / «متأخر 3 أيام». */
 export function dueLabel(iso: string | null): string | null {
   const d = daysUntilDate(iso);
   if (d === null) return null;
@@ -277,7 +264,7 @@ export const PART_FORMS: ArForms = { one: 'مكون', two: 'مكونين', few: 
 export const TASK_FORMS: ArForms = { one: 'مهمة', two: 'مهمتين', few: 'مهام', many: 'مهمة' };
 export const DAY_FORMS: ArForms = { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يوم' };
 
-/** الكلمة بس، من غير الرقم: ١ مكون، ٢ مكونين، ٣ مكونات، ١١ مكون. */
+/** الكلمة بس، من غير الرقم: 1 مكون، 2 مكونين، 3 مكونات، 11 مكون. */
 export function countWord(n: number, forms: ArForms): string {
   const abs = Math.abs(n);
   if (abs === 1) return forms.one;
@@ -286,7 +273,7 @@ export function countWord(n: number, forms: ArForms): string {
   return forms.many;
 }
 
-/** الرقم والكلمة مع بعض: «٦ مكونات»، «٢ مهمتين»، «١٤ يوم». */
+/** الرقم والكلمة مع بعض: «6 مكونات»، «2 مهمتين»، «14 يوم». */
 export function countLabel(n: number, forms: ArForms): string {
   return `${arNum(n)} ${countWord(n, forms)}`;
 }
@@ -448,13 +435,11 @@ export async function deleteTask(id: string): Promise<string | null> {
   return error ? error.message : null;
 }
 
-/* ── تواريخ الإدخال: «١٥/١/٢٠٢٧» ─────────────────────────────────────────── */
+/* ── تواريخ الإدخال: «15/1/2027» ─────────────────────────────────────────── */
 
-/** «١٥/١/٢٠٢٧» أو «15/1/2027» → «2027-01-15». فاضي = null. */
+/** «15/1/2027» أو «15/1/2027» → «2027-01-15». فاضي = null. */
 export function parseArabicDate(value: string): { iso: string | null; error: string | null } {
-  const raw = value
-    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
-    .replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)))
+  const raw = toLatinDigits(value)
     .trim()
     .replace(/[.\-]/g, '/')
     .replace(/\s+/g, '');
@@ -462,7 +447,7 @@ export function parseArabicDate(value: string): { iso: string | null; error: str
   if (!raw) return { iso: null, error: null };
 
   const m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (!m) return { iso: null, error: 'اكتب التاريخ كده: ١٥/١/٢٠٢٧' };
+  if (!m) return { iso: null, error: 'اكتب التاريخ كده: 15/1/2027' };
 
   const day = Number(m[1]);
   const month = Number(m[2]);
@@ -480,7 +465,7 @@ export function parseArabicDate(value: string): { iso: string | null; error: str
   return { iso: `${year}-${pad(month)}-${pad(day)}`, error: null };
 }
 
-/** «2027-01-15» → «١٥/١/٢٠٢٧» للتعديل (أرقام عربية زي باقي الصفحة). */
+/** «2027-01-15» → «15/1/2027» للتعديل (أرقام عربية زي باقي الصفحة). */
 export function toArabicDateInput(iso: string | null): string {
   if (!iso) return '';
   const [y, m, d] = iso.slice(0, 10).split('-');

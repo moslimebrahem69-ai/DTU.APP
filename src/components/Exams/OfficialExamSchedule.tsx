@@ -30,7 +30,7 @@ function buildRows(schedule: OfficialSchedule, now: Date): Row[] {
     })
     .sort((a, b) => a.day.getTime() - b.day.getTime());
 
-  /* الامتحان بيتقفل بعد آخر الفترة (٣:٠٠ م) مش بعد نص الليل */
+  /* الامتحان بيتقفل بعد آخر الفترة (3:00 م) مش بعد نص الليل */
   const endOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 15, 0).getTime();
 
   const firstOpen = exams.findIndex(({ day }) => endOf(day) >= now.getTime());

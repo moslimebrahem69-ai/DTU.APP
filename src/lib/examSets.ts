@@ -40,7 +40,7 @@ export interface CourseSet {
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 
-/* الكويزات المخفية (زي كويز ١ اللي بقى نفس أسئلة الميد) مش بتتحسب هنا:
+/* الكويزات المخفية (زي كويز 1 اللي بقى نفس أسئلة الميد) مش بتتحسب هنا:
    مش ظاهرة في القسم أصلاً، فما تظهرش في خطة ولا في كارت مادة. */
 const allQuizzes = [...QUIZZES];
 
@@ -107,7 +107,7 @@ export const SET_SOURCES: SetSource[] = [
 ];
 
 /* ترتيب ثابت: النوع الأول (كويزات، ميد، تدريبات، فاينل)، وجوه النوع بترتيب
-   الإدخال — فاختبار محاضرة ١ بيجي قبل ٢ وقبل ١٠، مش بترتيب الحروف. */
+   الإدخال — فاختبار محاضرة 1 بيجي قبل 2 وقبل 10، مش بترتيب الحروف. */
 const byKind = (a: CourseSet, b: CourseSet) =>
   KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind);
 

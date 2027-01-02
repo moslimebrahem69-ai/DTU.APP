@@ -18,7 +18,7 @@ const LANGUAGE_LABEL: Record<string, string> = {
   both: 'عربي وإنجليزي',
 };
 
-/** جمع عربي بسيط: ٣–١٠ جمع، وغيره مفرد. */
+/** جمع عربي بسيط: 3–10 جمع، وغيره مفرد. */
 const count = (v: number, singular: string, plural: string) =>
   `${v.toLocaleString('ar-EG')} ${v >= 3 && v <= 10 ? plural : singular}`;
 
@@ -90,12 +90,12 @@ export function LearningPlatformsPage() {
               <span className="mt-0.5 block truncate text-micro text-sub">تعلّم الروبوتات</span>
               <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-[10px] font-semibold text-muted-ink">
                 <span className="inline-flex items-center gap-0.5">
-                  <PlayCircle className="h-3 w-3" /> ١١ محاضرة
+                  <PlayCircle className="h-3 w-3" /> 11 محاضرة
                 </span>
                 <span className="inline-flex items-center gap-0.5">
                   <FileText className="h-3 w-3" /> سلايدات وأوراق
                 </span>
-                <span>٤ دروس عملية</span>
+                <span>4 دروس عملية</span>
               </span>
             </span>
             <ChevronLeft className="h-4 w-4 shrink-0 text-brand" />
@@ -158,7 +158,7 @@ export function LearningPlatformsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={animationsEnabled && index < 12 ? enterTransition(index) : { duration: 0 }}
             className="flex flex-col rounded-2xl border border-hair bg-card p-3"
-            /* الصفحة فيها ٢٦٨ منصة: الكروت اللي بره الشاشة مش بتترسم ولا
+            /* الصفحة فيها 268 منصة: الكروت اللي بره الشاشة مش بتترسم ولا
                بتتحسب، فالنزول والفلترة يفضلوا سريعين. */
             style={{ contentVisibility: 'auto', containIntrinsicSize: '132px' }}
           >

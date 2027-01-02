@@ -40,7 +40,7 @@ const coverageLine = () => {
     year.departments.forEach((dept) => {
       if (countCourses(courseSet(year.id, dept.id)) === 0) return;
       const list = byDept.get(dept.name) ?? [];
-      list.push(yearNumber === '1' ? '١' : yearNumber === '2' ? '٢' : '٣');
+      list.push(yearNumber === '1' ? '1' : yearNumber === '2' ? '2' : '3');
       byDept.set(dept.name, list);
     });
   });

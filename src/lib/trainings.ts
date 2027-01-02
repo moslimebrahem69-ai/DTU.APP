@@ -106,7 +106,7 @@ function looksMissing(message: string, code?: string): boolean {
 /** الصفوف الظاهرة للطلاب: المفعّلة بس، مرتبة بالأقرب أولاً. */
 export async function fetchActiveTrainings(): Promise<FetchResult> {
   const supabase = await getSupabase();
-  /* البذرة (~٣٩ كيلو) في ملف لوحده: بتتحمّل مع النداء ده، مش مع أول رسم.
+  /* البذرة (~39 كيلو) في ملف لوحده: بتتحمّل مع النداء ده، مش مع أول رسم.
      ولو الملف ده مش موجود على السيرفر (ديبلوي جديد والطالب على نسخة قديمة)
      بنكمل بالصفوف اللي في قاعدة البيانات بدل ما الصفحة تقع. */
   let SEED_TRAININGS: Training[] = [];
@@ -179,8 +179,8 @@ export function daysUntil(iso: string): number {
   return Math.round((target - today) / 86_400_000);
 }
 
-/* أرقام عربية-هندية: عدّ الأيام لازم يشبه شارة التاريخ اللي جنبه (٢٩ يناير) */
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+/* أرقام عربية-هندية: عدّ الأيام لازم يشبه شارة التاريخ اللي جنبه (29 يناير) */
+const AR_DIGITS = '0123456789';
 export const arDigits = (value: number | string): string =>
   String(value).replace(/\d/g, (digit) => AR_DIGITS[Number(digit)]);
 
