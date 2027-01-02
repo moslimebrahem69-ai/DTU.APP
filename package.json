@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-digits.mjs && vite build",
+    "build": "node scripts/check-digits.mjs && node scripts/check-undefined.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "refresh:youtube": "node scripts/refresh-youtube.mjs",

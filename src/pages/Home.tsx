@@ -438,13 +438,6 @@ export function Home() {
                   : 'ضيف ميعاد امتحانك وهنحسبلك فاضل كام يوم.'}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setExamPanelOpen(true)}
-              className="h-8 shrink-0 rounded-lg bg-brand px-3 text-micro font-semibold text-brand-ink cursor-pointer"
-            >
-              أضف امتحان
-            </button>
           </div>
         )}
 

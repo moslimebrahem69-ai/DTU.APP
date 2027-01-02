@@ -43,12 +43,12 @@ export function AboutPage() {
           <div className="min-w-0 flex-1">
             <div className="text-title font-bold leading-snug text-ink">{t('aboutBuilder')}</div>
             <div className="mt-0.5 text-micro text-muted-ink">طالب ميكاترونكس</div>
-            <p className="mt-2 text-micro text-muted-ink sm:hidden">لو عجبتك أو استفدت منها، دعوة لأخوكم مسلم.</p>
+            <p className="mt-2 text-micro text-muted-ink sm:hidden">لو المنصة عجبتك أو استفدت منها، دعوة حلوة لأخوكم مسلم.</p>
           </div>
 
           {/* على الديسكتوب الكارت بيستخدم عرضه زي صفوف الإعدادات: الكلام في الأول والملاحظة في الآخر */}
           <p className="hidden shrink-0 self-end pb-1 text-micro text-muted-ink sm:block">
-            لو عجبتك أو استفدت منها، دعوة لأخوكم مسلم.
+            لو المنصة عجبتك أو استفدت منها، دعوة حلوة لأخوكم مسلم.
           </p>
         </div>
       </section>

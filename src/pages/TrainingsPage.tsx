@@ -343,11 +343,6 @@ function Detail({ item, onClose }: { item: Training; onClose: () => void }) {
   );
 }
 
-/* الشيب هنا هو نفسه الشيب في أي صفحة فيها فلاتر. */
-function Chip(props: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <FilterPill active={props.active} onClick={props.onClick}>{props.children}</FilterPill>;
-}
-
 function EmptyState({ missing }: { missing: boolean }) {
   return (
     <div className="rounded-2xl border border-dashed border-hair bg-card px-4 py-8 text-center">
