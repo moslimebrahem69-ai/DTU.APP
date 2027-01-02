@@ -180,6 +180,26 @@ if ('serviceWorker' in navigator) {
       onOfflineReady() {},
     });
 
+    /* مخرج طوارئ للعميل المثبّت اللي عنده قشرة قديمة: يمسح الكاشات، يفعّل
+       الـworker الجديد فورًا، وبعدها الصفحة تعمل reload على النسخة الحالية.
+       ده اللي بيطلّع أي حد عالق على بندل قديم من غير ما يعمل حاجة. */
+    (window as unknown as { __dtuForceUpdate?: () => Promise<void> }).__dtuForceUpdate = async () => {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((key) => caches.delete(key)));
+        }
+      } catch {
+        /* الكاش مقفول: بنكمل */
+      }
+      try {
+        await updateSW(true);
+      } catch {
+        /* الـworker مش متاح: الريفريش لوحده كفاية */
+      }
+      window.location.reload();
+    };
+
     /* التطبيق المثبّت ممكن يفضل مفتوح أيام من غير تنقّل، وساعتها مفيش
        فحص لتحديث الـservice worker: الطالب يقعد على بندل قديم. بنفحص لما
        يرجع للتطبيق — ومن غير ما نقاطع امتحان مفتوح. */

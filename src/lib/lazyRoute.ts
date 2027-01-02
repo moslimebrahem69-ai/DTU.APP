@@ -32,6 +32,13 @@ export function reloadForNewBuild(): boolean {
   } catch {
     /* التخزين مقفول (تصفح خاص): بنعمل ريفريش مرة واحدة في الصفحة دي */
   }
+  /* لو فيه hook بيقدر يمسح الكاشات ويفعّل الـworker الجديد، بنستخدمه:
+     الريفريش لوحده بيرجع نفس القشرة القديمة من الكاش. */
+  const force = (window as unknown as { __dtuForceUpdate?: () => void }).__dtuForceUpdate;
+  if (force) {
+    force();
+    return true;
+  }
   window.location.reload();
   return true;
 }
