@@ -22,6 +22,13 @@ const BATCH = 12;
    بيسحب الدفعة بالدور من drive_watch. ده محتاج مفتاح الخدمة، ولو مش موجود
    بنرجع للمسار القديم اللي pg_cron بيستخدمه. */
 const SERVICE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+/* مفتاح الخدمة ممكن ييجي مع الطلب من الجدولة (GitHub Actions) بدل ما يتخزن
+   في إعدادات Vercel — الطلب ده سيرفر لسيرفر، والمفتاح نفسه هو التصريح. */
+const keyFromRequest = (req) => {
+  const header = req.headers['x-watch-key'];
+  const value = Array.isArray(header) ? header[0] : header;
+  return typeof value === 'string' ? value.trim() : '';
+};
 const CRON_SECRET = (process.env.CRON_SECRET || '').trim();
 /* نفس شكل معرّف فولدر Drive اللي /api/drive-folder بيتأكد منه: أي حاجة تانية
    بتتخطى بدل ما نعمل طلب لـGoogle على معرّف بايظ. */
@@ -63,13 +70,13 @@ function adminConfig() {
   };
 }
 
-async function serviceCall(path, init = {}) {
+async function serviceCall(path, init = {}, key = SERVICE_KEY) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
-      apikey: SERVICE_KEY,
-      Authorization: `Bearer ${SERVICE_KEY}`,
+      apikey: key,
+      Authorization: `Bearer ${key}`,
       ...(init.headers || {}),
     },
   });
@@ -100,25 +107,32 @@ export default async function handler(req, res) {
   /* ── المسار الجديد: السيرفر بيسحب الدفعة بنفسه ───────────────────────────
      بيشتغل من جدولة Vercel (هيدر الكرون) أو من نداء التطبيق عند الفتح
      (mode=client، ٣ فولدرات بس عشان ما يبقاش حمل على Google). */
+  const suppliedKey = keyFromRequest(req);
+  const dbKey = suppliedKey || SERVICE_KEY;
   const wantsClaim = body.mode === 'cron' || body.mode === 'client' || !claimed.length;
   if (wantsClaim) {
-    if (!SERVICE_KEY) {
+    if (!dbKey) {
       return res.status(503).json({ ok: false, error: 'no_service_key', ...adminConfig() });
     }
-    const isCron = Boolean(req.headers['x-vercel-cron']) || (CRON_SECRET && token === CRON_SECRET);
+    const isCron =
+      Boolean(req.headers['x-vercel-cron']) ||
+      (CRON_SECRET && token === CRON_SECRET) ||
+      Boolean(suppliedKey);
     const isClient = body.mode === 'client';
     if (!isCron && !isClient) {
       return res.status(401).json({ ok: false, error: 'not_authorized', ...adminConfig() });
     }
     try {
-      const secret = await serviceCall('drive_watch_secret?select=token&limit=1');
+      const secret = await serviceCall('drive_watch_secret?select=token&limit=1', {}, dbKey);
       token = Array.isArray(secret) && secret[0] ? secret[0].token : '';
       if (!token) return res.status(503).json({ ok: false, error: 'no_secret_row' });
-      const limit = isClient ? 3 : 24;
-      const batch = await serviceCall('rpc/drive_watch_claim', {
-        method: 'POST',
-        body: JSON.stringify({ p_limit: limit }),
-      });
+      const asked = Number(body.limit);
+      const limit = isClient ? 3 : Number.isFinite(asked) && asked > 0 ? Math.min(30, asked) : 24;
+      const batch = await serviceCall(
+        'rpc/drive_watch_claim',
+        { method: 'POST', body: JSON.stringify({ p_limit: limit }) },
+        dbKey
+      );
       claimed = Array.isArray(batch) ? batch : [];
     } catch (err) {
       return res.status(500).json({ ok: false, error: String(err.message || err).slice(0, 200) });
