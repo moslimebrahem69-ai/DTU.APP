@@ -12,13 +12,24 @@ export interface TimerSettings {
   breakDuration: number;
 }
 
-/** خمس نغمات مختلفة الطابع، كل واحدة 12 ثانية، مرفوعة الصوت من غير قص. */
+/** خمسة عشر نغمة حقيقية، كل واحدة ملف صوتي مختلف في الطبقة والإيقاع والظرف —
+ *  مش نفس الصفارة باسم تاني. */
 export const TIMER_SOUNDS = [
   { id: 'classic', file: '/sounds/classic.mp3' },
   { id: 'digital', file: '/sounds/digital.mp3' },
   { id: 'chime', file: '/sounds/chime.mp3' },
   { id: 'sweep', file: '/sounds/sweep.mp3' },
   { id: 'pulse', file: '/sounds/pulse.mp3' },
+  { id: 'bell', file: '/sounds/bell.mp3' },
+  { id: 'marimba', file: '/sounds/marimba.mp3' },
+  { id: 'arpeggio', file: '/sounds/arpeggio.mp3' },
+  { id: 'gong', file: '/sounds/gong.mp3' },
+  { id: 'tick', file: '/sounds/tick.mp3' },
+  { id: 'fall', file: '/sounds/fall.mp3' },
+  { id: 'wood', file: '/sounds/wood.mp3' },
+  { id: 'glass', file: '/sounds/glass.mp3' },
+  { id: 'thump', file: '/sounds/thump.mp3' },
+  { id: 'bird', file: '/sounds/bird.mp3' },
 ] as const;
 
 const SOUND_FILE: Record<string, string> = Object.fromEntries(

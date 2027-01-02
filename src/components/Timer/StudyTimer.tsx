@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, Square, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft, Check } from 'lucide-react';
+import { Play, Pause, Square, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft, Check, ChevronDown } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
@@ -17,6 +17,11 @@ export function StudyTimer() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   
   const [mode, setMode] = useState<'timer' | 'clock'>('timer');
+  /* مكتبة النغمات مقفولة على خمس سطور، والزرار اللي تحت بيفتح الباقي في مكانه. */
+  const [soundsOpen, setSoundsOpen] = useState(false);
+  const soundListRef = useRef<HTMLDivElement | null>(null);
+  const soundCardRef = useRef<HTMLDivElement | null>(null);
+  const savedScrollRef = useRef(0);
   const [currentTime, setCurrentTime] = useState(new Date());
 
   const {
@@ -34,6 +39,33 @@ export function StudyTimer() {
     stopSound,
     isRinging,
   } = useTimer();
+
+  /* المختارة لازم تفضل باينة وهي مقفولة: لو مكانها بعد الخمسة بنجيبها ونحطها
+     مكان الخامسة، عشان تفضل ظاهرة من غير ما الطالب يفتح القايمة. */
+  const visibleSounds = useMemo(() => {
+    const head = TIMER_SOUNDS.slice(0, 5) as unknown as { id: string; file: string }[];
+    if (soundsOpen) return TIMER_SOUNDS as unknown as { id: string; file: string }[];
+    const selIdx = TIMER_SOUNDS.findIndex((snd) => snd.id === settings.soundType);
+    if (selIdx < 5) return head;
+    return [...head.slice(0, 4), TIMER_SOUNDS[selIdx] as unknown as { id: string; file: string }];
+  }, [soundsOpen, settings.soundType]);
+
+  /* مفيش صوت يفضل شغال بعد ما الكارت يخرج من الشاشة أو الصفحة تتقفل. */
+  useEffect(() => {
+    const node = soundCardRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.every((entry) => !entry.isIntersecting)) stopSound();
+      },
+      { threshold: 0 }
+    );
+    io.observe(node);
+    return () => {
+      io.disconnect();
+      stopSound();
+    };
+  }, [stopSound]);
 
   useEffect(() => {
     const event = new CustomEvent('dtu_timer_fullscreen', { detail: { isFullscreen } });
@@ -430,7 +462,7 @@ export function StudyTimer() {
               )}
 
               {/* مكتبة النغمات */}
-              <div className="px-4 py-4 sm:px-6">
+              <div className="px-4 py-4 sm:px-6" ref={soundCardRef}>
                 <div className="mb-2.5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-ink">
                     <Volume2 className="h-3.5 w-3.5 text-muted-ink" />
@@ -445,10 +477,14 @@ export function StudyTimer() {
                   </button>
                 </div>
 
-                {/* سطر رفيع لكل نغمة: اللمس بيشغّلها ويختارها في نفس الوقت،
-                    والمختارة عليها علامة صح. مفيش زرار «معاينة» في كل سطر. */}
-                <div className="grid gap-1">
-                  {TIMER_SOUNDS.map((sound) => {
+                {/* سطر لكل نغمة: اللمس بيشغّلها ويختارها في نفس الوقت،
+                    والمختارة عليها علامة صح. القايمة كلها في سكرول جوّه الكارت
+                    عشان الصفحة ماتنطش وهي بتفتح. */}
+                <div
+                  ref={soundListRef}
+                  className={`grid gap-1 ${soundsOpen ? 'max-h-[288px] overflow-y-auto pe-1' : ''}`}
+                >
+                  {visibleSounds.map((sound) => {
                     const active = settings.soundType === sound.id;
                     return (
                       <button
@@ -459,7 +495,7 @@ export function StudyTimer() {
                           updateSettings('soundType', sound.id);
                           playSound({ soundId: sound.id });
                         }}
-                        className={`flex h-9 w-full items-center gap-2 rounded-lg border px-2.5 text-start transition-colors cursor-pointer ${
+                        className={`flex h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-start transition-colors cursor-pointer ${
                           active
                             ? 'border-brand/40 bg-brand-tint'
                             : 'border-hair bg-transparent hover:border-brand/30'
@@ -479,6 +515,28 @@ export function StudyTimer() {
                     );
                   })}
                 </div>
+
+                <button
+                  type="button"
+                  aria-expanded={soundsOpen}
+                  onClick={() => {
+                    savedScrollRef.current = soundListRef.current?.scrollTop ?? 0;
+                    setSoundsOpen((open) => !open);
+                    requestAnimationFrame(() => {
+                      if (soundListRef.current) soundListRef.current.scrollTop = savedScrollRef.current;
+                    });
+                  }}
+                  className="mt-2 flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-hair bg-canvas px-3 text-start transition-colors hover:border-brand/40 active:bg-brand-tint cursor-pointer"
+                >
+                  <span className="text-[11.5px] font-bold text-ink tnum">
+                    {t('allTones')} · {TIMER_SOUNDS.length}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-muted-ink transition-transform duration-200 ${
+                      soundsOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
                 <div className="mt-3 flex items-center gap-3">
                   <span className="shrink-0 text-[10px] font-semibold text-muted-ink">{t('volume')}</span>
