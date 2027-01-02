@@ -364,6 +364,20 @@ export function Hinkish() {
     const maxX = Math.max(minX, vw - w - 8);
     const minY = HEADER_H + 6;
     const maxY = Math.max(minY, vh - NAV_H - h - 10);
+    /* حنكش بيمشي في الهوامش مش فوق المحتوى: على الشاشات الواسعة بيفضل في
+       الجناب بره عمود المحتوى (وعشان كده البابل بتاعه ما بيغطيش كروت)،
+       وعلى الضيق بيفضل في الشريط اللي تحت آخر الكروت. */
+    const COLUMN = 1120;
+    const gutter = Math.max(0, Math.floor((vw - COLUMN) / 2));
+    const wide = gutter >= 90 + w;
+    const bands: Array<[number, number]> = wide
+      ? [
+          [minX, gutter - 8],
+          [vw - gutter + 8, maxX],
+        ].filter(([a, b]) => b > a) as Array<[number, number]>
+      : [[minX, maxX]];
+    const pickBand = (x: number) => bands.some(([a, b]) => x >= a && x <= b);
+    const bottomBand = vh - NAV_H - h - 96;
     /* مش واقف على كلام: النقطة اللي جسمه هيغطي فيها نص بنرفضها ونجرب غيرها،
        فما ينتهيش بيه الأمر واقف فوق سطر أو عنوان. */
     const free = (x: number, y: number) => isFreeSpot(x, y);
@@ -372,14 +386,17 @@ export function Hinkish() {
       const dist = legMax * (0.45 + Math.random() * 0.55);
       const x = from.x + Math.cos(angle) * dist;
       const y = from.y + Math.sin(angle) * dist * 0.7;
-      if (x >= minX && x <= maxX && y >= minY && y <= maxY && free(x, y)) return { x, y };
+      const yOk = wide ? y >= minY && y <= maxY : y >= Math.max(minY, bottomBand - 40) && y <= maxY;
+      if (x >= minX && x <= maxX && pickBand(x) && yOk && free(x, y)) return { x, y };
     }
     for (let i = 0; i < 10; i += 1) {
-      const x = minX + Math.random() * (maxX - minX);
-      const y = minY + Math.random() * (maxY - minY);
+      const band = bands[Math.floor(Math.random() * bands.length)];
+      const x = band[0] + Math.random() * (band[1] - band[0]);
+      const y = wide ? minY + Math.random() * (maxY - minY) : Math.max(minY, bottomBand) + Math.random() * Math.max(0, maxY - Math.max(minY, bottomBand));
       if (free(x, y)) return { x, y };
     }
-    return { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) };
+    const band = bands[Math.floor(Math.random() * bands.length)];
+    return { x: band[0] + Math.random() * (band[1] - band[0]), y: wide ? minY : Math.max(minY, bottomBand) };
   }, [isFreeSpot]);
 
   /* حد الشاشة اللي بيطلع أو يدخل منه. */

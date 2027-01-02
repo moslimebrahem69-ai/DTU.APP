@@ -71,7 +71,7 @@ export function ChannelsList({ search, category }: { search: string; category: s
   return (
     <div>
       <p className="mb-2 text-micro text-muted-ink">
-        {ar(list.length)} قناة، وكل واحدة ليها فيديوهاتها هنا
+        {ar(list.length)} قناة
       </p>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -103,7 +103,7 @@ export function ChannelsList({ search, category }: { search: string; category: s
                 <span className="mt-0.5 line-clamp-1 block text-[11px] text-muted-ink">{note.use}</span>
                 <span className="mt-1 flex items-center gap-1 text-[10.5px] font-semibold text-brand">
                   <Play className="h-2.5 w-2.5 fill-brand text-brand" />
-                  {ar(c.videos.length)} فيديو هنا
+                  افتح القناة
                 </span>
               </span>
             </button>
@@ -122,7 +122,9 @@ export function ChannelsList({ search, category }: { search: string; category: s
             <div className="mb-2 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="truncate text-body font-bold text-ink">{open.name}</div>
-                <div className="mt-0.5 text-[11px] text-muted-ink">{CHANNEL_NOTES[open.channelId].what}</div>
+                <div className="mt-0.5 text-[11px] text-muted-ink">
+                  {CHANNEL_NOTES[open.channelId].what} · {ar(open.videos.length)} فيديو متاح هنا
+                </div>
               </div>
               <button type="button" onClick={() => { setOpen(null); setPlaying(null); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-hair text-muted-ink cursor-pointer">
                 <X className="h-4 w-4" />
