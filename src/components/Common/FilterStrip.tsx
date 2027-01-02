@@ -6,13 +6,22 @@ import type { ReactNode } from 'react';
    شعرة، والشريط بيفضل ظاهر فوق والليستة بتتحرك تحته. مفيش لوحة فلاتر
    تانية جانبها — دي السطح الوحيد للفلترة في الصفحة. */
 
-export function FilterStrip({ children }: { children: ReactNode }) {
-  return (
-    <div className="sticky top-14 z-20 -mx-1 bg-canvas/95 px-1 py-1 backdrop-blur">
-      <div className="[-ms-overflow-style:none] [scrollbar-width:none] flex flex-nowrap items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden">
-        {children}
-      </div>
+export function FilterStrip({
+  children,
+  sticky = true,
+}: {
+  children: ReactNode;
+  /** لما يبقى فيه أكتر من شريط في الصفحة، واحد بس بيثبت فوق. */
+  sticky?: boolean;
+}) {
+  const row = (
+    <div className="[-ms-overflow-style:none] [scrollbar-width:none] flex flex-nowrap items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+      {children}
     </div>
+  );
+  if (!sticky) return <div className="-mx-1 px-1 py-1">{row}</div>;
+  return (
+    <div className="sticky top-14 z-20 -mx-1 bg-canvas/95 px-1 py-1 backdrop-blur">{row}</div>
   );
 }
 

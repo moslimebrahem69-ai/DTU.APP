@@ -463,29 +463,24 @@ export function YouTubePage() {
           </div>
 
           <div className="mb-3">
-            <div
-              className={`${section === 'engineering' ? 'flex' : 'hidden'} snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1`}
-              style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%)' }}
-            >
-              <span className="w-2 shrink-0" aria-hidden />
-              {DEPARTMENTS.map((dept) => (
-              <button
-                key={dept.id}
-                type="button"
-                onClick={() => {
-                  setDeptFilter(dept.id);
-                  setVisibleCourses(PAGE_SIZE);
-                }}
-                className={`shrink-0 snap-start rounded-full border px-3 py-1.5 text-micro font-semibold ${
-                  deptFilter === dept.id ? 'border-brand bg-brand-tint text-brand' : 'border-hair bg-card text-sub'
-                }`}
-              >
-                {dept.name}
-                {profile?.deptId === dept.id ? ' •' : ''}
-              </button>
-            ))}
-              <span className="w-2 shrink-0" aria-hidden />
-            </div>
+            {/* الأقسام بنفس شكل شريط الفلاتر، فالصفحة تبقى ليها لغة واحدة. */}
+            {section === 'engineering' && (
+              <FilterStrip sticky={false}>
+                {DEPARTMENTS.map((dept) => (
+                  <FilterPill
+                    key={dept.id}
+                    active={deptFilter === dept.id}
+                    onClick={() => {
+                      setDeptFilter(dept.id);
+                      setVisibleCourses(PAGE_SIZE);
+                    }}
+                  >
+                    {dept.name}
+                    {profile?.deptId === dept.id ? ' •' : ''}
+                  </FilterPill>
+                ))}
+              </FilterStrip>
+            )}
 
             {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده.
                 نفس شريط الفلاتر اللي في صفحة التدريبات. */}
