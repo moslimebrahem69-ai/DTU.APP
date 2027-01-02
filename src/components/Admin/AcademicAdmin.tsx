@@ -136,10 +136,12 @@ export function AcademicAdmin() {
                                   <tr key={`${sem.id}-${subject.name}`} className="border-t border-border/40">
                                     <td className="py-1 pe-2 text-foreground">{subject.name}</td>
                                     <td className="py-1 text-center tabular-nums">
-                                      <span className={subject.folders === 5 ? 'text-emerald-600' : 'text-amber-600'}>
+                                      {/* العدد ممكن يزيد عن خمسة: بعض المواد ليها فولدر
+                                          زيادة (ملاحظات أو شيتات منفصلة)، فبنكتب الرقم
+                                          نفسه بدل نسبة من خمسة. */}
+                                      <span className={subject.missing.length === 0 ? 'text-emerald-600' : 'text-amber-600'}>
                                         {nf.format(subject.folders)}
                                       </span>
-                                      <span className="text-muted-foreground">/5</span>
                                     </td>
                                     <td className="py-1 text-muted-foreground">
                                       {subject.missing.length === 0 ? '—' : subject.missing.join('، ')}
