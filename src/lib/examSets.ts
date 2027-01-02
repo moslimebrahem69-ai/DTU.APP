@@ -1,6 +1,7 @@
 import { QUIZZES } from '../data/quizzes';
 import { MOCKS } from '../data/mocks';
 import { EXAM_FILES } from '../data/examFiles';
+import { EXAM_BANK } from '../data/examBank';
 import { getBest, formatPercent } from './quizProgress';
 import { allSubjectsFor } from './subjectScope';
 
@@ -10,15 +11,18 @@ import { allSubjectsFor } from './subjectScope';
    مسجلة فيه، فالسيت اللي مادته مش في الكتالوج ما بيتحطش في ترم واحد
    غلط — بيروح في بلوك «مش مرتبط بمادة» بدل التخمين. */
 
-export type SetKind = 'quiz' | 'midterm' | 'lecture' | 'final';
+export type SetKind = 'quiz' | 'midterm' | 'lecture' | 'final' | 'bank';
 
-export const KIND_ORDER: SetKind[] = ['quiz', 'midterm', 'lecture', 'final'];
+/* البنك في الآخر: الطالب بيدور على اختبار المادة الأول، وبعدها أسئلة
+   الماتريال للتدريب. */
+export const KIND_ORDER: SetKind[] = ['quiz', 'midterm', 'lecture', 'final', 'bank'];
 
 export const KIND_LABEL: Record<SetKind, string> = {
   quiz: 'كويزات',
   midterm: 'ميد',
   lecture: 'تدريبات المحاضرات',
   final: 'فاينل',
+  bank: 'بنك الأسئلة',
 };
 
 export interface CourseSet {
@@ -123,6 +127,20 @@ export function groupedSetsForCourse(courseId: string | null | undefined) {
     label: KIND_LABEL[kind],
     sets: sets.filter((s) => s.kind === kind),
   })).filter((group) => group.sets.length > 0);
+}
+
+/** سيتات بنك الأسئلة لمادة: أسئلة الماتريال بتتحط جوه مادتها جنب
+ *  اختباراتها، مش في قسم منفصل في آخر الصفحة. */
+export function bankSetsForCourse(courseId: string | null | undefined): CourseSet[] {
+  if (!courseId) return [];
+  return EXAM_BANK.filter((subject) => subject.courseId === courseId).map((subject) => ({
+    id: `bank-${subject.id}`,
+    kind: 'bank' as SetKind,
+    title: subject.name,
+    subtitle: subject.source,
+    chips: [`${ar(subject.count)} سؤال`],
+    route: `/exams/bank/${subject.id}`,
+  }));
 }
 
 /** عدد السيتات الإلكترونية لكل مادة، للعرض في كارت المادة. */

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { RowsSkeleton } from '../../components/Common/Skeleton';
 import { useParams, useNavigate } from "react-router-dom";
@@ -11,14 +11,14 @@ import {
   CheckCircle2,
   Play,
   Code2,
-  X,
   Loader2,
   Eye,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { EXAMS_DATA, ExamItem } from "../../data/examsData";
 import { QUIZZES } from "../../data/quizzes";
 import { ReviewFiles } from "../../components/Quiz/ReviewFiles";
+import { HtmlExamPlayer } from "../../components/Exams/HtmlExamPlayer";
 import { isDriveUrl, openInNewTab } from "../../utils/urlHelper";
 import {
   collegeData,
@@ -92,7 +92,6 @@ export function CourseExamsPage() {
   const [dynamicExams, setDynamicExams] = useState<UnifiedExamItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeHtmlExam, setActiveHtmlExam] = useState<UnifiedExamItem | null>(null);
-  const examFrameRef = useRef<HTMLIFrameElement | null>(null);
 
   /**
    * الاختبار نفسه بيتعرض جوه iframe. الاختبارات اللي فيها لينكات Google Drive
@@ -105,84 +104,6 @@ export function CourseExamsPage() {
    * ستايل صغير جوه الفريم بيشيل بانر البراند ويخلي صف الأقسام سطر واحد رفيع
    * بيتسحب أفقيًا، فالاختبار ياخد الشاشة كلها.
    */
-  const EXAM_FRAME_CSS = `
-    .topbar .brand, header.topbar .brand, .topbar-inner .brand { display: none !important; }
-    header.topbar, .topbar {
-      position: sticky !important; top: 0 !important;
-      box-shadow: none !important;
-      border-bottom: 1px solid var(--border, #e5e7eb) !important;
-    }
-    .topbar-inner {
-      padding: 6px 10px !important;
-      gap: 6px !important;
-      flex-wrap: nowrap !important;
-      max-width: none !important;
-    }
-    .nav-pills {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      gap: 6px !important;
-      width: 100% !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .nav-pills::-webkit-scrollbar { display: none; height: 0; }
-    .nav-btn, .subtab {
-      font-size: 12px !important;
-      padding: 5px 10px !important;
-      white-space: nowrap !important;
-      flex: 0 0 auto !important;
-    }
-    .container { padding-top: 10px !important; }
-    .toast { bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
-  `;
-
-  const handleExamFrameLoad = useCallback(() => {
-    const doc = examFrameRef.current?.contentDocument;
-    if (!doc) return;
-
-    if (!doc.getElementById("dtu-exam-player-css")) {
-      const style = doc.createElement("style");
-      style.id = "dtu-exam-player-css";
-      style.textContent = EXAM_FRAME_CSS;
-      (doc.head || doc.documentElement).appendChild(style);
-    }
-
-    /**
-     * كل اختبار بيجي بهيدر بتاعه. لو الهيدر طالع تخين (أكتر من 72px) بنسيب
-     * شريط الأقسام بس ونشيل بلوك البراند اللي جنبه، عشان الاختبار ياخد الشاشة.
-     */
-    const header = doc.querySelector("header");
-    if (header && header.getBoundingClientRect().height > 72) {
-      const nav = header.querySelector("nav, .nav-pills");
-      const parent = nav?.parentElement;
-      if (nav && parent) {
-        Array.from(parent.children).forEach((child) => {
-          if (child !== nav && !child.contains(nav)) {
-            (child as HTMLElement).style.display = "none";
-          }
-        });
-        (parent as HTMLElement).style.padding = "4px 10px";
-        (parent as HTMLElement).style.flexWrap = "nowrap";
-      }
-    }
-
-    doc.addEventListener(
-      "click",
-      (event) => {
-        const anchor = (event.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-        if (!anchor) return;
-        const href = anchor.getAttribute("href") || "";
-        if (!isDriveUrl(href)) return;
-        event.preventDefault();
-        openInNewTab(href);
-      },
-      true
-    );
-  }, []);
-
   const yearObj = collegeData.find((y: Year) => y.id === yearId);
   const deptObj = yearObj?.departments.find((d: Department) => d.id === deptId);
   const courseObj = findCourseInfo(yearId, deptId, semesterId, courseId);
@@ -435,49 +356,12 @@ export function CourseExamsPage() {
       {createPortal(
       <AnimatePresence>
         {activeHtmlExam && activeHtmlExam.htmlCode && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-background flex flex-col overflow-hidden"
-            style={{ height: "100dvh" }}
-            data-exam-player
-          >
-            {/* شريط واحد رفيع: عنوان الاختبار + إنهاء وإغلاق. مفيش أي حاجة تانية ثابتة. */}
-            <div
-              className="shrink-0 bg-card border-b border-border flex items-center justify-between gap-3 px-3 sm:px-4"
-              style={{
-                paddingTop: "env(safe-area-inset-top)",
-                minHeight: "calc(3rem + env(safe-area-inset-top))",
-              }}
-            >
-              <h2 className="font-bold text-[13px] sm:text-sm truncate min-w-0">
-                {activeHtmlExam.title}
-                <span className="hidden sm:inline text-muted-foreground font-medium">
-                  {" · "}
-                  {courseObj?.name || "نظام الاختبارات التفاعلية"}
-                </span>
-              </h2>
-              <button
-                type="button"
-                onClick={() => setActiveHtmlExam(null)}
-                className="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" /> إنهاء وإغلاق
-              </button>
-            </div>
-
-            <div className="flex-1 min-h-0 bg-white overflow-hidden">
-              <iframe
-                srcDoc={activeHtmlExam.htmlCode}
-                title={activeHtmlExam.title}
-                sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin"
-                ref={examFrameRef}
-                onLoad={handleExamFrameLoad}
-                className="w-full h-full border-0 block"
-              />
-            </div>
-          </motion.div>
+          <HtmlExamPlayer
+            title={activeHtmlExam.title}
+            subtitle={courseObj?.name}
+            html={activeHtmlExam.htmlCode}
+            onClose={() => setActiveHtmlExam(null)}
+          />
         )}
       </AnimatePresence>,
       document.body

@@ -39,6 +39,15 @@ root.render(
    الجديدة تظهر من غير ما الطالب يعمل أي حاجة. مش بنعملها في أول زيارة
    (مفيش worker قديم أصلاً) ولا وسط امتحان مفتوح. */
 const PENDING_UPDATE_KEY = 'dtu-update-pending';
+
+/* فحص التحديث بيسأل الشبكة عن sw.js. لو النت وقع أو السيرفر رجّع خطأ،
+   الـpromise بيترفض، والرفض من غير catch بيتسجل في لوج الأخطاء كأن التطبيق
+   بايظ. بنفحص بس وإحنا متصلين، وبنمسك أي رفض. */
+function safeUpdate(registration: ServiceWorkerRegistration | null | undefined) {
+  if (!registration) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  void registration.update().catch(() => null);
+}
 const paperOpen = () => Boolean(document.querySelector('[data-exam-player]'));
 
 if ('serviceWorker' in navigator) {
@@ -50,7 +59,7 @@ if ('serviceWorker' in navigator) {
      sw.js بس (ملف صغير)، مش البرستة. */
   void navigator.serviceWorker
     .getRegistration()
-    .then((registration) => (registration ? registration.update() : null))
+    .then((registration) => safeUpdate(registration))
     .catch(() => null);
   let reloading = false;
 
@@ -151,18 +160,19 @@ if ('serviceWorker' in navigator) {
     /* التطبيق المثبّت ممكن يفضل مفتوح أيام من غير تنقّل، وساعتها مفيش
        فحص لتحديث الـservice worker: الطالب يقعد على بندل قديم. بنفحص لما
        يرجع للتطبيق — ومن غير ما نقاطع امتحان مفتوح. */
-    void navigator.serviceWorker.ready.then((registration) => {
+    void navigator.serviceWorker.ready.catch(() => null).then((registration) => {
+      if (!registration) return;
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
         if (document.querySelector('[data-exam-player]')) return;
-        void registration.update();
+        safeUpdate(registration);
       });
       /* التطبيق المثبّت ممكن يفضل مفتوح ساعات من غير ما يترجعله، ومفيش
          تنقّل يعني مفيش فحص. كل ربع ساعة بنسأل لو فيه نسخة جديدة. */
       window.setInterval(() => {
         if (document.visibilityState !== 'visible') return;
         if (document.querySelector('[data-exam-player]')) return;
-        void registration.update();
+        safeUpdate(registration);
       }, 15 * 60 * 1000);
     });
     };

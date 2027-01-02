@@ -120,10 +120,39 @@ export function createRecognizer({ lang = 'ar-EG', onFinal, onEnd, onError }: Re
 
 const ARABIC = /^ar([-_]|$)/i;
 
+/* الصوت بيتخزن بالاسم مش بالكائن. كائن الصوت بيبوظ لما قايمة الأصوات تتغير
+   أو الصفحة ترجع من الكاش: إسناده لـutterance بيرمي
+   «Failed to convert value to 'SpeechSynthesisVoice'». الاسم بيفضل صالح،
+   وبنطابقه على قايمة الأصوات الحالية في لحظة النطق. */
+const VOICE_NAME_KEY = 'dtu-voice-name';
+
+export function saveVoiceName(name: string | null) {
+  try {
+    if (name) localStorage.setItem(VOICE_NAME_KEY, name);
+    else localStorage.removeItem(VOICE_NAME_KEY);
+  } catch {
+    /* التخزين مقفول: بنكمل بالصوت الافتراضي */
+  }
+}
+
+export function savedVoiceName(): string | null {
+  try {
+    return localStorage.getItem(VOICE_NAME_KEY);
+  } catch {
+    return null;
+  }
+}
+
 /** صوت عربي من اللي على الجهاز. ar-EG الأول، وبعده أي عربي، ومفيش عربي = null. */
-export function pickArabicVoice(): SpeechSynthesisVoice | null {
+export function pickArabicVoice(preferredName?: string | null): SpeechSynthesisVoice | null {
   if (!speechSynthesisAvailable()) return null;
   const voices = window.speechSynthesis.getVoices() ?? [];
+  /* الاسم المحفوظ الأول — بس لو لسه موجود في القايمة الحالية */
+  const name = preferredName ?? savedVoiceName();
+  if (name) {
+    const match = voices.find((v) => v.name === name);
+    if (match) return match;
+  }
   const arabic = voices.filter((v) => ARABIC.test(v.lang));
   if (!arabic.length) return null;
   return arabic.find((v) => /^ar[-_]EG/i.test(v.lang)) ?? arabic[0];
@@ -194,8 +223,14 @@ export function speak(text: string, callbacks: SpeakCallbacks = {}): SpeakHandle
   let utterance: SpeechSynthesisUtterance;
   try {
     utterance = new SpeechSynthesisUtterance(clean.slice(0, 3000));
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
+    /* الإسناد لوحده في try: لو الكائن قديم أو غريب، المتصفح بيرفضه،
+       فبنكمل بالصوت الافتراضي بدل ما النطق كله يفشل. */
+    try {
+      utterance.voice = voice;
+    } catch {
+      /* الصوت الافتراضي هو اللي هينطق */
+    }
+    utterance.lang = voice.lang || 'ar-EG';
     utterance.rate = 1.03;
     utterance.pitch = 1;
   } catch {

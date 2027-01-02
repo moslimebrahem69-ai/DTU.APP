@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -21,9 +21,10 @@ import {
 import { collegeData, Year, Department, Course } from "../../data/collegeData";
 import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
-import { ExamBank } from "./ExamBank";
 import { CourseSets } from "../../components/Exams/CourseSets";
-import { setCountForCourse, unassignedSets } from "../../lib/examSets";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/tabs";
+import { setCountForCourse, unassignedSets, bankSetsForCourse, type CourseSet } from "../../lib/examSets";
+import { fetchDynamicExams } from "../../lib/dynamicExams";
 
 const DEPARTMENT_ICONS: Record<string, LucideIcon> = {
   mechatronics: Bot,
@@ -52,6 +53,11 @@ export function ExamsPage() {
   const [selectedYearId, setSelectedYearId] = useState<string | null>(profile?.yearId ?? null);
   const [selectedDeptId, setSelectedDeptId] = useState<string | null>(profile?.deptId ?? null);
   const [selectedSemKey, setSelectedSemKey] = useState<"semester1" | "semester2" | null>(null);
+  /* اختبارات لوحة الإدارة بتيجي من السيرفر، مقسومة على الترم وعلى المادة. */
+  const [dynamicExams, setDynamicExams] = useState<Record<"first" | "second", Record<string, CourseSet[]>>>({
+    first: {},
+    second: {},
+  });
 
   const selectedYear = collegeData.find((y: Year) => y.id === selectedYearId);
   const selectedDept = selectedYear?.departments.find((d: Department) => d.id === selectedDeptId);
@@ -60,10 +66,40 @@ export function ExamsPage() {
     a.id.localeCompare(b.id, undefined, { numeric: true })
   );
 
-  const activeCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, selectedSemKey);
   const unassigned = unassignedSets(selectedYearId, selectedDeptId);
-  const coursesWithSets = activeCourses.filter((course) => setCountForCourse(course.id) > 0);
-  const coursesEmpty = activeCourses.filter((course) => setCountForCourse(course.id) === 0);
+
+  /* اختبارات لوحة الإدارة بتتقرا مرة واحدة لكل فرقة وقسم: الترمين مع بعض،
+     عشان عدّاد الترم يعرف كل اختباراته قبل ما الطالب يفتحه. */
+  useEffect(() => {
+    if (!selectedYearId || !selectedDeptId) {
+      setDynamicExams({ first: {}, second: {} });
+      return;
+    }
+    const courseIds = Array.from(
+      new Set([
+        ...getCoursesForYearAndDept(selectedYearId, selectedDeptId, "semester1").map((c) => c.id),
+        ...getCoursesForYearAndDept(selectedYearId, selectedDeptId, "semester2").map((c) => c.id),
+      ])
+    );
+    let alive = true;
+    void Promise.all([fetchDynamicExams(courseIds, "first"), fetchDynamicExams(courseIds, "second")]).then(
+      ([first, second]) => {
+        if (alive) setDynamicExams({ first, second });
+      }
+    );
+    return () => {
+      alive = false;
+    };
+  }, [selectedYearId, selectedDeptId]);
+
+  /* كل اللي المادة بتفتحه: سيتات الكود + اختبارات لوحة الإدارة + بنك أسئلة
+     الماتريال. العدد المعروض هو عدد الصفوف اللي المادة بتفتحها فعلاً. */
+  const extrasFor = (courseId: string, sem: "semester1" | "semester2"): CourseSet[] => [
+    ...(dynamicExams[sem === "semester1" ? "first" : "second"][courseId] ?? []),
+    ...bankSetsForCourse(courseId),
+  ];
+  const countFor = (courseId: string, sem: "semester1" | "semester2") =>
+    setCountForCourse(courseId) + extrasFor(courseId, sem).length;
 
   return (
     <div className="mx-auto w-full max-w-5xl pb-10" dir="rtl">
@@ -206,94 +242,63 @@ export function ExamsPage() {
         </motion.div>
       )}
 
-      {/* الخطوة 3: اختيار الترم */}
-      {selectedYearId && selectedDeptId && !selectedSemKey && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-2 sm:gap-3"
+      {/* الخطوة 3: الترم الأول/التاني زي صفحة الماتريال، والمواد تحته
+          مباشرة. اختيار الترم أول حاجة، والقايمة مضغوطة. */}
+      {selectedYearId && selectedDeptId && (
+        <Tabs
+          value={selectedSemKey ?? "semester1"}
+          onValueChange={(v) => setSelectedSemKey(v as "semester1" | "semester2")}
+          dir="rtl"
+          className="w-full"
         >
-          {[
-            { key: "semester1" as const, label: "الترم الأول" },
-            { key: "semester2" as const, label: "الترم الثاني" },
-          ].map((term) => {
-            /* الترم اللي مفيش وراه مواد بيبان مقفول ومكتوب عليه السبب،
-               بدل ما يبقى سطح بيتضغط ومايحصلش حاجة. */
-            const termCourses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, term.key);
-            const empty = termCourses.length === 0;
-            /* عدد الاختبارات الإلكترونية في الترم، مش عدد المواد بس:
-               الطالب بيفتح الترم عشان يعرف فيه اختبارات ولا لأ. */
-            const termSets = termCourses.reduce((n, course) => n + setCountForCourse(course.id), 0);
+          <TabsList className="mb-2.5 grid h-9 w-full grid-cols-2 rounded-xl border border-hair bg-accent/40 p-0.5">
+            {(["semester1", "semester2"] as const).map((key) => {
+              const courses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, key);
+              const sets = courses.reduce((n, course) => n + countFor(course.id, key), 0);
+              return (
+                <TabsTrigger
+                  key={key}
+                  value={key}
+                  className="tap-44 rounded-lg text-[11.5px] font-semibold text-sub data-[state=active]:bg-brand data-[state=active]:text-brand-ink data-[state=active]:shadow-sm"
+                >
+                  {key === "semester1" ? "الترم الأول" : "الترم الثاني"}
+                  {sets > 0 && (
+                    <span className="ms-1.5 text-[10px] font-bold opacity-80 tnum">
+                      {sets.toLocaleString("ar-EG")}
+                    </span>
+                  )}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+
+          {(["semester1", "semester2"] as const).map((key) => {
+            const courses = getCoursesForYearAndDept(selectedYearId, selectedDeptId, key);
+            const withSets = courses.filter((course) => countFor(course.id, key) > 0);
+            const empty = courses.filter((course) => countFor(course.id, key) === 0);
             return (
-              <button
-                key={term.key}
-                type="button"
-                disabled={empty}
-                onClick={() => setSelectedSemKey(term.key)}
-                className={`flex items-center gap-3 rounded-2xl border border-hair bg-card px-3.5 py-3.5 text-start transition-colors ${
-                  empty ? "cursor-not-allowed opacity-55" : "hover:border-brand/40 cursor-pointer"
-                }`}
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-tint text-brand">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <div className="min-w-0 text-right">
-                  <h3 className="text-body font-semibold text-ink">{term.label}</h3>
-                  <p className="mt-0.5 text-micro text-muted-ink">
-                    {empty
-                      ? "مفيش مواد متسجلة للترم ده"
-                      : `${termCourses.length.toLocaleString("ar-EG")} ${termCourses.length === 1 ? "مادة" : "مواد"} · ${
-                          termSets > 0 ? `${termSets.toLocaleString("ar-EG")} اختبار` : "مفيش اختبارات لسه"
-                        }`}
-                  </p>
-                </div>
-              </button>
+              <TabsContent key={key} value={key}>
+                {courses.length === 0 ? (
+                  <div className="rounded-2xl border border-hair bg-card py-6 text-center">
+                    <p className="text-label text-muted-ink">لا توجد مواد مضافة حالياً لهذا الترم.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    {withSets.map((course: Course) => (
+                      <CourseSets key={course.id} course={course} extra={extrasFor(course.id, key)} />
+                    ))}
+                    {empty.length > 0 && (
+                      <p className="px-1 pt-1 text-[11px] leading-relaxed text-muted-ink">
+                        {empty.length.toLocaleString("ar-EG")} مواد لسه مفيش لها اختبارات إلكترونية:{" "}
+                        {empty.map((c) => c.name).join("، ")}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </TabsContent>
             );
           })}
-        </motion.div>
-      )}
-
-      {/* الخطوة 4: عرض كروت المواد */}
-      {selectedYearId && selectedDeptId && selectedSemKey && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-3"
-        >
-          <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-hair pb-2">
-            <h2 className="min-w-0 truncate text-body font-semibold text-ink">
-              مواد {selectedSemKey === "semester1" ? "الترم الأول" : "الترم الثاني"} · {selectedYear?.name}
-            </h2>
-            <button
-              onClick={() => setSelectedSemKey(null)}
-              className="shrink-0 text-micro font-semibold text-brand"
-            >
-              تغيير الترم
-            </button>
-          </div>
-
-          {activeCourses.length > 0 ? (
-            <div className="space-y-1.5">
-              {/* المواد اللي فيها اختبارات الأول، واللي مالهاش تتحط في سطر
-                  واحد قصير في الآخر بدل ما تاخد كارت كامل كل واحدة. */}
-              {coursesWithSets.map((course: Course) => (
-                <CourseSets key={course.id} course={course} />
-              ))}
-              {coursesEmpty.length > 0 && (
-                <p className="px-1 pt-1 text-[11px] leading-relaxed text-muted-ink">
-                  {coursesEmpty.length.toLocaleString("ar-EG")} مواد لسه مفيش لها اختبارات إلكترونية:{" "}
-                  {coursesEmpty.map((c) => c.name).join("، ")}
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-hair bg-card py-8 text-center">
-              <p className="text-label text-muted-ink">
-                لا توجد مواد مضافة حالياً لهذا الترم.
-              </p>
-            </div>
-          )}
-        </motion.div>
+        </Tabs>
       )}
 
       {/* السيتات اللي مادتها مش مسجلة في كتالوج الفرقة والقسم: بتظهر باسمها
@@ -340,11 +345,6 @@ export function ExamsPage() {
         </button>
       </section>
 
-      {/* بنك الأسئلة جوه الترم الأول: أسئلته من شيتات الترم الأول، فمكانه
-          تحت مواده مش قسم منفصل برّه الترمين. */}
-      {selectedSemKey === "semester1" && (
-        <ExamBank yearId={selectedYearId} deptId={selectedDeptId} />
-      )}
     </div>
   );
 }

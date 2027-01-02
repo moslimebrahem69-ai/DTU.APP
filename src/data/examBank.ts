@@ -14,6 +14,9 @@ export type BankQuestion = {
 export type BankSubject = {
   id: string;
   name: string;
+  /* المادة اللي البنك ده بتاعها في كتالوج الفرقة والقسم: البنك بيتعرض جوه
+     المادة نفسها جنب اختباراتها، مش في قسم منفصل في آخر صفحة الاختبارات. */
+  courseId: string;
   /* الفرقة والقسم اللي المادة دي بتاعتهم: البنك ما بيتعرضش لطالب في فرقة
      تانية، لأن الأسئلة نفسها من شيتات فرقة معينة. */
   yearId: string;
@@ -28,6 +31,7 @@ export type BankSubject = {
 export const EXAM_BANK: BankSubject[] = [
   {
     "id": "plc-mcq",
+    "courseId": "plc",
     "name": "PLC والكلاسيك كنترول",
     "yearId": "year2",
     "deptId": "mechatronics",
@@ -1001,6 +1005,7 @@ export const EXAM_BANK: BankSubject[] = [
 ,
 {
   "id": "materials-sheet1",
+  "courseId": "material-selection",
   "name": "اختيار المواد — شيت عمليات التصنيع",
   "yearId": "year2",
   "deptId": "mechatronics",
@@ -1172,6 +1177,7 @@ export const EXAM_BANK: BankSubject[] = [
 ,
 {
   "id": "materials-quiz",
+  "courseId": "material-selection",
   "name": "اختيار المواد — كويز بالإجابات",
   "yearId": "year2",
   "deptId": "mechatronics",
@@ -1289,6 +1295,7 @@ export const EXAM_BANK: BankSubject[] = [
 ,
 {
   "id": "hydraulics-sheets",
+  "courseId": "pneumatics-hydraulics",
   "name": "هيدروليك ونيوماتيك — أسئلة الشيتات",
   "yearId": "year2",
   "deptId": "mechatronics",
@@ -1603,6 +1610,7 @@ export const EXAM_BANK: BankSubject[] = [
 ,
 {
   "id": "matlab-sheets",
+  "courseId": "matlab-mechatronics",
   "name": "برمجة ماتلاب — أسئلة الشيتات",
   "yearId": "year2",
   "deptId": "mechatronics",
@@ -1832,6 +1840,7 @@ export const EXAM_BANK: BankSubject[] = [
 ,
 {
   "id": "pc-control",
+  "courseId": "pc-control-basics",
   "name": "أساسيات التحكم بالحاسبات — اختبارات المحاضرات",
   "yearId": "year2",
   "deptId": "mechatronics",

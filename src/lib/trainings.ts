@@ -106,8 +106,16 @@ function looksMissing(message: string, code?: string): boolean {
 /** الصفوف الظاهرة للطلاب: المفعّلة بس، مرتبة بالأقرب أولاً. */
 export async function fetchActiveTrainings(): Promise<FetchResult> {
   const supabase = await getSupabase();
-  /* البذرة (~٣٩ كيلو) في ملف لوحده: بتتحمّل مع النداء ده، مش مع أول رسم. */
-  const { SEED_TRAININGS } = await import('../data/trainingsSeed');
+  /* البذرة (~٣٩ كيلو) في ملف لوحده: بتتحمّل مع النداء ده، مش مع أول رسم.
+     ولو الملف ده مش موجود على السيرفر (ديبلوي جديد والطالب على نسخة قديمة)
+     بنكمل بالصفوف اللي في قاعدة البيانات بدل ما الصفحة تقع. */
+  let SEED_TRAININGS: Training[] = [];
+  try {
+    const seed = await import('../data/trainingsSeed');
+    SEED_TRAININGS = seed.SEED_TRAININGS ?? [];
+  } catch {
+    SEED_TRAININGS = [];
+  }
   const { data, error } = await supabase
     .from('trainings')
     .select('*')

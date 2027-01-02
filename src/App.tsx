@@ -1,4 +1,4 @@
-import { useEffect, useState, Suspense, lazy } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MOTION, EASE_IN } from './lib/motion';
@@ -9,6 +9,8 @@ import { StudentProfileProvider, useStudentProfile } from './contexts/StudentPro
 import { ProfileGate } from './components/Onboarding/ProfileGate';
 import { Home } from './pages/Home';
 import { PageSkeleton } from './components/Common/Skeleton';
+import { ChunkBoundary } from './components/Common/ChunkBoundary';
+import { lazyWithReload } from './lib/lazyRoute';
 import { getSupabase } from './lib/supabaseLazy';
 import { ensureSession } from './lib/courseProgress';
 import { usePresenceHeartbeat } from './lib/presence';
@@ -16,39 +18,41 @@ import { useInstallTracking } from './lib/installs';
 import { refreshPushSubscription, showPlatformNotification } from './lib/notifications';
 import './lib/i18n';
 
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
-const AIToolsPage = lazy(() => import('./pages/AIToolsPage').then(m => ({ default: m.AIToolsPage })));
-const YouTubePage = lazy(() => import('./pages/YouTubePage').then(m => ({ default: m.YouTubePage })));
-const LearningPlatformsPage = lazy(() => import('./pages/LearningPlatformsPage').then(m => ({ default: m.LearningPlatformsPage })));
-const CollegePage = lazy(() => import('./pages/CollegePage').then(m => ({ default: m.CollegePage })));
-const CollegeSubjectPage = lazy(() => import('./pages/CollegeSubjectPage').then(m => ({ default: m.CollegeSubjectPage })));
-const RobotLearningPage = lazy(() => import('./pages/robotLearning/RobotLearningPage').then(m => ({ default: m.RobotLearningPage })));
-const RobotLecturePage = lazy(() => import('./pages/robotLearning/LecturePage').then(m => ({ default: m.LecturePage })));
-const EthzCoursePage = lazy(() => import('./pages/ethz/EthzCoursePage').then(m => ({ default: m.EthzCoursePage })));
-const EthzSessionPage = lazy(() => import('./pages/ethz/EthzSessionPage').then(m => ({ default: m.EthzSessionPage })));
-const TimerPage = lazy(() => import('./pages/TimerPage').then(m => ({ default: m.TimerPage })));
-const StudyPlanPage = lazy(() => import('./pages/StudyPlanPage').then(m => ({ default: m.StudyPlanPage })));
-const SchedulePage = lazy(() => import('./pages/SchedulePage').then(m => ({ default: m.SchedulePage })));
-const TrainingsPage = lazy(() => import('./pages/TrainingsPage').then(m => ({ default: m.TrainingsPage })));
-const UpdatesPage = lazy(() => import('./pages/UpdatesPage').then(m => ({ default: m.UpdatesPage })));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
-const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
-const DirectoryPage = lazy(() => import('./pages/DirectoryPage').then(m => ({ default: m.DirectoryPage })));
-const FreelancePage = lazy(() => import('./pages/FreelancePage').then(m => ({ default: m.FreelancePage })));
-const PromptsPage = lazy(() => import('./pages/PromptsPage').then(m => ({ default: m.PromptsPage })));
-const CoursePage = lazy(() => import('./pages/CoursePage').then(m => ({ default: m.CoursePage })));
-const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const AdminDashboard = lazyWithReload(() => import('./pages/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const AIToolsPage = lazyWithReload(() => import('./pages/AIToolsPage').then(m => ({ default: m.AIToolsPage })));
+const YouTubePage = lazyWithReload(() => import('./pages/YouTubePage').then(m => ({ default: m.YouTubePage })));
+const LearningPlatformsPage = lazyWithReload(() => import('./pages/LearningPlatformsPage').then(m => ({ default: m.LearningPlatformsPage })));
+const CollegePage = lazyWithReload(() => import('./pages/CollegePage').then(m => ({ default: m.CollegePage })));
+const CollegeSubjectPage = lazyWithReload(() => import('./pages/CollegeSubjectPage').then(m => ({ default: m.CollegeSubjectPage })));
+const RobotLearningPage = lazyWithReload(() => import('./pages/robotLearning/RobotLearningPage').then(m => ({ default: m.RobotLearningPage })));
+const RobotLecturePage = lazyWithReload(() => import('./pages/robotLearning/LecturePage').then(m => ({ default: m.LecturePage })));
+const EthzCoursePage = lazyWithReload(() => import('./pages/ethz/EthzCoursePage').then(m => ({ default: m.EthzCoursePage })));
+const EthzSessionPage = lazyWithReload(() => import('./pages/ethz/EthzSessionPage').then(m => ({ default: m.EthzSessionPage })));
+const TimerPage = lazyWithReload(() => import('./pages/TimerPage').then(m => ({ default: m.TimerPage })));
+const StudyPlanPage = lazyWithReload(() => import('./pages/StudyPlanPage').then(m => ({ default: m.StudyPlanPage })));
+const SchedulePage = lazyWithReload(() => import('./pages/SchedulePage').then(m => ({ default: m.SchedulePage })));
+const TrainingsPage = lazyWithReload(() => import('./pages/TrainingsPage').then(m => ({ default: m.TrainingsPage })));
+const UpdatesPage = lazyWithReload(() => import('./pages/UpdatesPage').then(m => ({ default: m.UpdatesPage })));
+const ProjectsPage = lazyWithReload(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
+const ProjectDetailPage = lazyWithReload(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
+const DirectoryPage = lazyWithReload(() => import('./pages/DirectoryPage').then(m => ({ default: m.DirectoryPage })));
+const FreelancePage = lazyWithReload(() => import('./pages/FreelancePage').then(m => ({ default: m.FreelancePage })));
+const PromptsPage = lazyWithReload(() => import('./pages/PromptsPage').then(m => ({ default: m.PromptsPage })));
+const CoursePage = lazyWithReload(() => import('./pages/CoursePage').then(m => ({ default: m.CoursePage })));
+const AboutPage = lazyWithReload(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
 
 // Lazy Loading لصفحات قسم الاختبارات الإلكترونية
-const ExamsPage = lazy(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
-const CourseExamsPage = lazy(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
-const AITutorPage = lazy(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
-const MotivationPage = lazy(() => import('./pages/MotivationPage').then(m => ({ default: m.MotivationPage })));
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
-const QuizPlayerPage = lazy(() => import('./pages/Quiz/QuizPlayerPage').then(m => ({ default: m.QuizPlayerPage })));
-const MockExamPage = lazy(() => import('./pages/Mock/MockExamPage').then(m => ({ default: m.MockExamPage })));
-const QuizProgressPage = lazy(() => import('./pages/Quiz/QuizProgressPage').then(m => ({ default: m.QuizProgressPage })));
-const FileQuizPage = lazy(() => import('./pages/Quiz/FileQuizPage').then(m => ({ default: m.FileQuizPage })));
+const ExamsPage = lazyWithReload(() => import('./pages/Exams/ExamsPage').then(m => ({ default: m.ExamsPage })));
+const CourseExamsPage = lazyWithReload(() => import('./pages/Exams/CourseExamsPage').then(m => ({ default: m.CourseExamsPage })));
+const AITutorPage = lazyWithReload(() => import('./pages/AITutorPage').then(m => ({ default: m.AITutorPage })));
+const MotivationPage = lazyWithReload(() => import('./pages/MotivationPage').then(m => ({ default: m.MotivationPage })));
+const SettingsPage = lazyWithReload(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
+const QuizPlayerPage = lazyWithReload(() => import('./pages/Quiz/QuizPlayerPage').then(m => ({ default: m.QuizPlayerPage })));
+const MockExamPage = lazyWithReload(() => import('./pages/Mock/MockExamPage').then(m => ({ default: m.MockExamPage })));
+const QuizProgressPage = lazyWithReload(() => import('./pages/Quiz/QuizProgressPage').then(m => ({ default: m.QuizProgressPage })));
+const FileQuizPage = lazyWithReload(() => import('./pages/Quiz/FileQuizPage').then(m => ({ default: m.FileQuizPage })));
+const DynamicExamPage = lazyWithReload(() => import('./pages/Exams/DynamicExamPage').then(m => ({ default: m.DynamicExamPage })));
+const BankSetPage = lazyWithReload(() => import('./pages/Exams/BankSetPage').then(m => ({ default: m.BankSetPage })));
 
 /* بوّابة الجهوزية: مفيش شاشة تانية هنا. شاشة الفتح واحدة، وهي اللي في
    index.html، وبتقفل لما الحدث dtu:ready يوصل — يعني لما التطبيق يبقى جاهز
@@ -163,6 +167,7 @@ function AppContent() {
       <Router>
         <Layout>
           <Suspense fallback={<PageSkeleton />}>
+            <ChunkBoundary>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/ai-tools" element={<AIToolsPage />} />
@@ -199,10 +204,15 @@ function AppContent() {
               <Route path="/exams/progress" element={<QuizProgressPage />} />
               {/* اختبار من ملف الطالب: PDF من تليفونه يتحول لأسئلة */}
               <Route path="/exams/from-file" element={<FileQuizPage />} />
+              {/* اختبار معمول من لوحة الإدارة */}
+              <Route path="/exams/embed/:examId" element={<DynamicExamPage />} />
+              {/* بنك أسئلة مادة */}
+              <Route path="/exams/bank/:setId" element={<BankSetPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               {/* أي مسار قديم أو غير معروف يرجع للرئيسية بدل شاشة فاضية */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </ChunkBoundary>
           </Suspense>
         </Layout>
       </Router>
