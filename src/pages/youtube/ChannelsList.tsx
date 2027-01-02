@@ -70,8 +70,8 @@ export function ChannelsList({ search, category }: { search: string; category: s
 
   return (
     <div>
-      <p className="mb-2 text-micro text-muted-ink">
-        {ar(list.length)} قناة
+      <p className="mb-2 text-label font-semibold text-ink">
+        {ar(list.length)} قناة في الدليل
       </p>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
