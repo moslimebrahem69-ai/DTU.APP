@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpLeft, BadgeCheck, CircleSlash, HelpCircle, Info, Wallet } from 'lucide-react';
 import raw from '../../data/freelancePlatforms.json';
+import { PLATFORM_LOGOS } from '../../data/platformLogos';
 import { openSmartLink } from '../../utils/urlHelper';
 
 type P = {
@@ -34,6 +35,35 @@ const STATUS: Record<P['status'], { label: string; cls: string; Icon: typeof Bad
   unverified: { label: 'لم يتم التحقق', cls: 'border-amber-500/30 bg-amber-500/12 text-amber-800 dark:text-amber-200', Icon: HelpCircle },
 };
 
+/* شعار المنصة: الصورة الحقيقية من موقعها. لو مش موجودة أو فشلت في التحميل،
+   حرف أول الاسم في مربع — مفيش صورة مكسورة. */
+function PlatformLogo({ p }: { p: P }) {
+  const [failed, setFailed] = useState(false);
+  const src = PLATFORM_LOGOS[p.id];
+  const initial = (p.name || '?').trim().charAt(0).toUpperCase();
+  if (!src || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-hair bg-canvas text-body font-bold text-sub"
+      >
+        {initial}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="h-9 w-9 shrink-0 rounded-[10px] border border-hair bg-white object-contain p-1"
+    />
+  );
+}
+
 function Card({ p }: { p: P }) {
   const s = STATUS[p.status];
   const Icon = s.Icon;
@@ -41,9 +71,12 @@ function Card({ p }: { p: P }) {
   return (
     <article className="rounded-2xl border border-hair bg-card p-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h3 className="text-body font-bold text-ink">{p.name_ar}</h3>
-          <p className="mt-0.5 text-micro text-muted-ink">{p.type}</p>
+        <div className="flex min-w-0 items-center gap-2">
+          <PlatformLogo p={p} />
+          <div className="min-w-0">
+            <h3 className="text-body font-bold text-ink">{p.name_ar}</h3>
+            <p className="mt-0.5 text-micro text-muted-ink">{p.type}</p>
+          </div>
         </div>
         <span className={`flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${s.cls}`}>
           <Icon className="h-2.5 w-2.5" />

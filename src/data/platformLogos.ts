@@ -1,0 +1,25 @@
+/* شعارات المنصات: صور حقيقية اتاخدت من مواقعها نفسها واتخزنت جوه التطبيق،
+   فبتظهر من غير نت. اللي ملهوش شعار نضيف بيفضل بحرف أول اسمه. */
+export const PLATFORM_LOGOS: Record<string, string> = {
+  appen: '/platforms/appen.png',
+  baaeed: '/platforms/baaeed.png',
+  braintrust: '/platforms/braintrust.png',
+  bugcrowd: '/platforms/bugcrowd.png',
+  clickworker: '/platforms/clickworker.png',
+  dataannotation: '/platforms/dataannotation.png',
+  freelancer: '/platforms/freelancer.png',
+  freelanceyard: '/platforms/freelanceyard.ico',
+  kafiil: '/platforms/kafiil.svg',
+  khamsat: '/platforms/khamsat.png',
+  mellow: '/platforms/mellow.ico',
+  mostaql: '/platforms/mostaql.png',
+  outlier: '/platforms/outlier.svg',
+  peopleperhour: '/platforms/peopleperhour.ico',
+  scale: '/platforms/scale.ico',
+  sproutgigs: '/platforms/sproutgigs.png',
+  toloka: '/platforms/toloka.png',
+  uhrs: '/platforms/uhrs.ico',
+  upwork: '/platforms/upwork.ico',
+  userlytics: '/platforms/userlytics.png',
+  utest: '/platforms/utest.png',
+};
