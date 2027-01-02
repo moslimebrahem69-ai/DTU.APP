@@ -137,12 +137,15 @@ select uni.id, seed.name, seed.slug, seed.slug in ('mechatronics', 'renewable'),
 from seed cross join uni
 on conflict (slug) do nothing;
 
--- الفرق اللي عليها مواد فعلًا في الكتالوج
+-- الأربع فرق لكل قسم عنده كتالوج، بما فيها الفرقة الرابعة: بندخلها فاضية
+-- بدل ما نسيبها مش موجودة. الفرقة من غير مواد حقيقة، مش صف بيتشال من الشاشة.
 insert into public.academic_years (faculty_id, name, ordinal)
-select f.id, v.name, v.ord
-from (values ('mechatronics', 'الفرقة الأولى', 1), ('mechatronics', 'الفرقة الثانية', 2), ('mechatronics', 'الفرقة الثالثة', 3),
-             ('renewable',    'الفرقة الأولى', 1)) as v(slug, name, ord)
-join public.faculties f on f.slug = v.slug
+select f.id,
+       (array['الفرقة الأولى', 'الفرقة الثانية', 'الفرقة الثالثة', 'الفرقة الرابعة'])[ord],
+       ord
+from public.faculties f
+cross join generate_series(1, 4) as ord
+where f.has_catalogue
 on conflict (faculty_id, ordinal) do nothing;
 
 insert into public.semesters (year_id, name, ordinal)
