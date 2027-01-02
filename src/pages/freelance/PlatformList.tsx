@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpLeft, BadgeCheck, CircleSlash, HelpCircle, Info, Wallet } from 'lucide-react';
+import { ArrowUpLeft, BadgeCheck, ChevronDown, CircleSlash, HelpCircle, Info, Wallet } from 'lucide-react';
 import raw from '../../data/freelancePlatforms.json';
 import { PLATFORM_LOGOS } from '../../data/platformLogos';
 import { openSmartLink } from '../../utils/urlHelper';
@@ -28,6 +28,12 @@ const TASKS = data.platforms.filter((p) => !SELL.includes(p.id)).map((p) => p.id
 const FAST = ['khamsat', 'nafezly', 'kafiil'];
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
+
+const SHORT: Record<P['status'], string> = {
+  open: 'متاحة',
+  closed: 'مقفولة',
+  unverified: 'للتحقق',
+};
 
 const STATUS: Record<P['status'], { label: string; cls: string; Icon: typeof BadgeCheck }> = {
   open: { label: 'متاحة لمصر', cls: 'border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300', Icon: BadgeCheck },
@@ -65,66 +71,85 @@ function PlatformLogo({ p }: { p: P }) {
 }
 
 function Card({ p }: { p: P }) {
+  /* سطر مقفول لكل منصة زي سطور المواد في صفحة الاختبارات: شعار + اسم +
+     حالة قصيرة. التفاصيل بتتفتح باللمس في مكانها، فالصفحة تبقى ليستة
+     منصات مش كروت مفرودة كلها. */
+  const [open, setOpen] = useState(false);
   const s = STATUS[p.status];
   const Icon = s.Icon;
   const fast = FAST.includes(p.id);
+
   return (
-    <article className="rounded-2xl border border-hair bg-card p-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <PlatformLogo p={p} />
-          <div className="min-w-0">
-            <h3 className="text-body font-bold text-ink">{p.name_ar}</h3>
-            <p className="mt-0.5 text-micro text-muted-ink">{p.type}</p>
+    <section className="overflow-hidden rounded-xl border border-hair bg-card">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 px-2.5 py-2 text-start cursor-pointer"
+      >
+        <PlatformLogo p={p} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-body-sm font-semibold text-ink">{p.name_ar}</span>
+          <span className="mt-0.5 block truncate text-[11px] text-muted-ink">{p.type}</span>
+        </span>
+        <span className={`flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold ${s.cls}`}>
+          <Icon className="h-2.5 w-2.5" />
+          {SHORT[p.status]}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-muted-ink/70 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {open && (
+        <div className="border-t border-hair/70 px-2.5 py-2">
+          <p className="text-label leading-relaxed text-sub">{p.work_ar}</p>
+
+          <div className="mt-1.5 rounded-lg bg-canvas px-2 py-1.5">
+            <p className="text-micro leading-relaxed text-muted-ink">
+              <span className="font-semibold text-ink">مصر: </span>
+              {p.egypt}
+              {p.egypt_note && <span className="text-muted-ink"> — {p.egypt_note}</span>}
+            </p>
+            <p className="mt-1 text-micro leading-relaxed text-muted-ink">
+              <span className="font-semibold text-ink">السحب: </span>
+              {p.payout_ar}
+            </p>
+          </div>
+
+          <p className="mt-1.5 text-micro leading-relaxed text-muted-ink">
+            <span className="font-semibold text-ink">مبتدئ من مصر: </span>
+            {p.beginner_ar}
+          </p>
+
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => openSmartLink(p.url, p.name, () => window.open(p.url, '_blank', 'noopener'))}
+              className="tap-44 flex h-8 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
+            >
+              زيارة
+              <ArrowUpLeft className="h-3 w-3" />
+            </button>
+            <span className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${s.cls}`}>
+              <Icon className="h-2.5 w-2.5" />
+              {s.label}
+            </span>
+            {fast && (
+              <span className="flex items-center gap-1 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand">
+                <Wallet className="h-2.5 w-2.5" />
+                أسرع أول دفعة
+              </span>
+            )}
+            {p.verified !== 'verified' && (
+              <span className="rounded-full border border-hair px-2 py-0.5 text-[10px] text-muted-ink">
+                {p.verified === 'partly' ? 'تحقق جزئي' : 'لم أتحقق'}
+              </span>
+            )}
           </div>
         </div>
-        <span className={`flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${s.cls}`}>
-          <Icon className="h-2.5 w-2.5" />
-          {s.label}
-        </span>
-      </div>
-
-      <p className="mt-1.5 text-label leading-relaxed text-sub">{p.work_ar}</p>
-
-      <div className="mt-1.5 rounded-lg bg-canvas px-2 py-1.5">
-        <p className="text-micro text-muted-ink">
-          <span className="font-semibold text-ink">مصر: </span>
-          {p.egypt}
-          {p.egypt_note && <span className="text-muted-ink"> — {p.egypt_note}</span>}
-        </p>
-        <p className="mt-1 text-micro leading-relaxed text-muted-ink">
-          <span className="font-semibold text-ink">السحب: </span>
-          {p.payout_ar}
-        </p>
-      </div>
-
-      <p className="mt-1.5 text-micro leading-relaxed text-muted-ink">
-        <span className="font-semibold text-ink">مبتدئ من مصر: </span>
-        {p.beginner_ar}
-      </p>
-
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => openSmartLink(p.url, p.name, () => window.open(p.url, '_blank', 'noopener'))}
-          className="tap-44 flex h-8 items-center gap-1 rounded-lg bg-brand px-2.5 text-micro font-semibold text-brand-ink cursor-pointer"
-        >
-          زيارة
-          <ArrowUpLeft className="h-3 w-3" />
-        </button>
-        {fast && (
-          <span className="flex items-center gap-1 rounded-full border border-brand-hair bg-brand-tint px-2 py-0.5 text-[10px] font-semibold text-brand">
-            <Wallet className="h-2.5 w-2.5" />
-            أسرع أول دفعة
-          </span>
-        )}
-        {p.verified !== 'verified' && (
-          <span className="rounded-full border border-hair px-2 py-0.5 text-[10px] text-muted-ink">
-            {p.verified === 'partly' ? 'تحقق جزئي' : 'لم أتحقق'}
-          </span>
-        )}
-      </div>
-    </article>
+      )}
+    </section>
   );
 }
 
@@ -147,7 +172,7 @@ function Group({ title, note, ids, filter }: { title: string; note: string; ids:
       {list.length === 0 ? (
         <p className="rounded-xl border border-hair bg-card p-3 text-label text-muted-ink">مفيش منصات بالحالة دي في المجموعة.</p>
       ) : (
-        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+        <div className="space-y-1.5">
           {list.map((p) => (
             <Card key={p.id} p={p} />
           ))}
