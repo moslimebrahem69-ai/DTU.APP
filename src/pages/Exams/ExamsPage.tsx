@@ -22,7 +22,6 @@ import { collegeData, Year, Department, Course } from "../../data/collegeData";
 import { subjectsFor, type SemesterKey } from "../../lib/subjectScope";
 import { useStudentProfile } from "../../contexts/StudentProfileContext";
 import { ExamBank } from "./ExamBank";
-import { OfficialExamSchedule } from "../../components/Exams/OfficialExamSchedule";
 import { CourseSets } from "../../components/Exams/CourseSets";
 import { setCountForCourse, unassignedSets } from "../../lib/examSets";
 
@@ -135,8 +134,8 @@ export function ExamsPage() {
         )}
       </nav>
 
-      {/* جدول الامتحانات الرسمي — بيظهر أول ما تتحدد الفرقة والقسم */}
-      <OfficialExamSchedule yearId={selectedYearId} deptId={selectedDeptId} />
+      {/* جدول الامتحانات اتشال من هنا بقراره: المواعيد فضلت بيانات
+          (الرئيسية وخطة النهاردة بيقروا منها)، بس الجدول نفسه مش معروض. */}
 
       {/* الخطوة 1: اختيار السنة */}
       {!selectedYearId && (
