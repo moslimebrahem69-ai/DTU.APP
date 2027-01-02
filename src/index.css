@@ -1072,8 +1072,8 @@ body.hankash-bubble-open .hk-dock {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.125rem;
+  height: 2.125rem;
   flex: none;
 }
 .brand-mark__ring {
@@ -1081,6 +1081,9 @@ body.hankash-bubble-open .hk-dock {
   inset: 0;
   border-radius: 50%;
   background: conic-gradient(from 210deg, var(--brand) 0deg, var(--brand) 88deg, color-mix(in oklab, var(--brand) 16%, transparent) 88deg 360deg);
+  /* الحلقة بتتقص من النص، عشان تبقى حلقة حوالين الدايرة مش مثلث ذهبي فوق الحروف. */
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 54%, #000 56%);
+  mask: radial-gradient(circle at 50% 50%, transparent 0 54%, #000 56%);
   animation: brand-sweep 1150ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 .brand-mark__core {
@@ -1092,9 +1095,9 @@ body.hankash-bubble-open .hk-dock {
   border-radius: 50%;
   background: var(--background);
   color: var(--brand);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1;
 }
 @keyframes brand-sweep {
