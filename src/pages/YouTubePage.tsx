@@ -179,6 +179,8 @@ export function YouTubePage() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [visibleCourses, setVisibleCourses] = useState(PAGE_SIZE);
   const [subjectFilter, setSubjectFilter] = useState('all');
+  /* محتوى ديني فيه مواضيع كتير، فبيتفرّع لشيبس فرعية تحت نفس الشريط. */
+  const [topicFilter, setTopicFilter] = useState('all');
   const [selectedItem, setSelectedItem] = useState<{ url: string; title: string; vertical: boolean } | null>(null);
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   /* الدرس الشغال بيعيش بره الشيت عشان الصوت ما يتقطعش لما يتقفل. */
@@ -230,6 +232,7 @@ export function YouTubePage() {
       const matchesDept = section !== 'engineering' || deptFilter === 'all' || depts.includes(deptFilter);
       if (!matchesDept) return false;
       if (subjectFilter !== 'all' && course.subject !== subjectFilter) return false;
+      if (subjectFilter === 'محتوى ديني' && topicFilter !== 'all' && (course as { topic?: string }).topic !== topicFilter) return false;
       if (!term) return true;
       return (
         course.title.toLowerCase().includes(term) ||
@@ -492,6 +495,7 @@ export function YouTubePage() {
                     active={subjectFilter === subject}
                     onClick={() => {
                       setSubjectFilter(subject);
+                      setTopicFilter('all');
                       setVisibleCourses(PAGE_SIZE);
                     }}
                   >
@@ -500,6 +504,26 @@ export function YouTubePage() {
                 ))}
               </FilterStrip>
             </div>
+
+            {/* شيبس المواضيع تحت محتوى ديني: نفس الشريط، مش شريط تاني من نوع تاني. */}
+            {subjectFilter === 'محتوى ديني' && (
+              <div className="mt-1.5">
+                <FilterStrip sticky={false}>
+                  <FilterPill active={topicFilter === 'all'} onClick={() => { setTopicFilter('all'); setVisibleCourses(PAGE_SIZE); }}>
+                    كل المواضيع
+                  </FilterPill>
+                  {Array.from(new Set(SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? ''))).filter(Boolean).map((topic) => (
+                    <FilterPill
+                      key={topic}
+                      active={topicFilter === topic}
+                      onClick={() => { setTopicFilter(topic); setVisibleCourses(PAGE_SIZE); }}
+                    >
+                      {topic}
+                    </FilterPill>
+                  ))}
+                </FilterStrip>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
