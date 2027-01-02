@@ -421,7 +421,7 @@ export const year2MechatronicsCourses: Record<string, Course[]> = {
     },
     {
       id: 'material-selection',
-      name: 'إختيار المواد',
+      name: 'اختيار المواد',
       nameKey: 'materialSelection',
       materials: [
         { name: 'محاضرات', url: 'https://drive.google.com/drive/folders/1SxIEMBVS0L2ktKEjr6-exWm0n7Ziv5mL?usp=drive_link', type: 'lectures' },
@@ -506,7 +506,7 @@ export const year2MechatronicsCourses: Record<string, Course[]> = {
     },
     {
       id: 'manufacturing-technology-elective',
-      name: 'مقرر إختياري (تكنولوجيا التصنيع)',
+      name: 'مقرر اختياري (تكنولوجيا التصنيع)',
       nameKey: 'manufacturingTechnology',
       materials: [
         { name: 'محاضرات', url: 'https://drive.google.com/drive/folders/1RDO_3JSSg3SymP4y2qqH41FwNqoklTf1?usp=drive_link', type: 'lectures' },
