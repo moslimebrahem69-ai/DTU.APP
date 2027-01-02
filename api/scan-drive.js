@@ -18,6 +18,11 @@ const SUPABASE_URL = 'https://plludqwzpgzkrdbdpslb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_DxlXuiO0PXSc32i5L5UMzA_SzeWmnGy';
 
 const BATCH = 12;
+/* الجدولة في Vercel (أو نداء التطبيق) مش بتبعث دفعة جاهزة، فالسيرفر نفسه
+   بيسحب الدفعة بالدور من drive_watch. ده محتاج مفتاح الخدمة، ولو مش موجود
+   بنرجع للمسار القديم اللي pg_cron بيستخدمه. */
+const SERVICE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+const CRON_SECRET = (process.env.CRON_SECRET || '').trim();
 /* نفس شكل معرّف فولدر Drive اللي /api/drive-folder بيتأكد منه: أي حاجة تانية
    بتتخطى بدل ما نعمل طلب لـGoogle على معرّف بايظ. */
 const FOLDER_ID = /^[A-Za-z0-9_-]{10,80}$/;
@@ -50,18 +55,79 @@ async function rpc(name, body) {
   return text ? JSON.parse(text) : null;
 }
 
+/* نداء إداري: بيقيس الإعداد من غير ما يكشف أي مفتاح. */
+function adminConfig() {
+  return {
+    service_role: Boolean(SERVICE_KEY),
+    cron_secret: Boolean(CRON_SECRET),
+  };
+}
+
+async function serviceCall(path, init = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SERVICE_KEY,
+      Authorization: `Bearer ${SERVICE_KEY}`,
+      ...(init.headers || {}),
+    },
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${path} ${res.status}: ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : null;
+}
+
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
+  /* جدولة Vercel بتضرب GET ومعاها هيدر x-vercel-cron، فبندخل من هنا على
+     نفس مسار الفحص بدل ما يبقى فيه إندبوينت تاني. */
+  const isCronGet = req.method === 'GET' && Boolean(req.headers['x-vercel-cron']);
+  if (req.method === 'GET' && !isCronGet) {
+    return res.status(200).json({ ok: true, ...adminConfig() });
+  }
+  if (req.method !== 'POST' && !isCronGet) {
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
   }
 
-  const body = typeof req.body === 'string' ? safeJson(req.body) : req.body || {};
-  const token = typeof body.token === 'string' ? body.token : '';
+  const body = isCronGet
+    ? { mode: 'cron' }
+    : typeof req.body === 'string'
+      ? safeJson(req.body)
+      : req.body || {};
+  let token = typeof body.token === 'string' ? body.token : '';
+  let claimed = Array.isArray(body.folders) ? body.folders : [];
+
+  /* ── المسار الجديد: السيرفر بيسحب الدفعة بنفسه ───────────────────────────
+     بيشتغل من جدولة Vercel (هيدر الكرون) أو من نداء التطبيق عند الفتح
+     (mode=client، ٣ فولدرات بس عشان ما يبقاش حمل على Google). */
+  const wantsClaim = body.mode === 'cron' || body.mode === 'client' || !claimed.length;
+  if (wantsClaim) {
+    if (!SERVICE_KEY) {
+      return res.status(503).json({ ok: false, error: 'no_service_key', ...adminConfig() });
+    }
+    const isCron = Boolean(req.headers['x-vercel-cron']) || (CRON_SECRET && token === CRON_SECRET);
+    const isClient = body.mode === 'client';
+    if (!isCron && !isClient) {
+      return res.status(401).json({ ok: false, error: 'not_authorized', ...adminConfig() });
+    }
+    try {
+      const secret = await serviceCall('drive_watch_secret?select=token&limit=1');
+      token = Array.isArray(secret) && secret[0] ? secret[0].token : '';
+      if (!token) return res.status(503).json({ ok: false, error: 'no_secret_row' });
+      const limit = isClient ? 3 : 24;
+      const batch = await serviceCall('rpc/drive_watch_claim', {
+        method: 'POST',
+        body: JSON.stringify({ p_limit: limit }),
+      });
+      claimed = Array.isArray(batch) ? batch : [];
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: String(err.message || err).slice(0, 200) });
+    }
+  }
+
   if (!token) {
     return res.status(401).json({ ok: false, error: 'missing_token' });
   }
-
-  const claimed = Array.isArray(body.folders) ? body.folders : [];
   const folders = claimed
     .filter((folder) => folder && typeof folder.folder_id === 'string' && FOLDER_ID.test(folder.folder_id))
     .slice(0, BATCH);

@@ -76,6 +76,31 @@ export async function fetchDriveMaterials(scope: {
 
 /** الفرقة والقسم من ملف الطالب المحفوظ على الجهاز. بنقرا الملف مباشرة بدل
  *  الـcontext عشان الهيدر (فيه جرس الإشعارات) يشتغل في أي مكان في التطبيق. */
+/* ── دفعة فحص عند فتح التطبيق ──────────────────────────────────────────────
+   الجدولة على Vercel يومية بس (خطة Hobby)، فلو استنيناها الإشعار ممكن يتأخر
+   يوم. كل فتح للتطبيق بيدفع ثلاث فولدرات بالدور — نفس الطابور اللي الجدولة
+   بتستخدمه — وأول ما ملف جديد يتشاف، الصف بيتكتب في drive_seen_files
+   والإشعار بيظهر في الجرس على طول. مفيش نداء أكتر من مرة كل عشر دقايق
+   على نفس الجهاز، والفشل بيسكت. */
+const KICK_KEY = 'dtu-drive-kick-at';
+const KICK_EVERY_MS = 10 * 60 * 1000;
+
+export function kickDriveScan(): void {
+  try {
+    const last = Number(localStorage.getItem(KICK_KEY) || 0);
+    if (Date.now() - last < KICK_EVERY_MS) return;
+    localStorage.setItem(KICK_KEY, String(Date.now()));
+    void fetch('/api/scan-drive', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'client' }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    /* التخزين مقفول؟ بنسكت ومش بنكسر الصفحة */
+  }
+}
+
 export function currentScope() {
   const profile = loadProfile();
   return { yearId: profile?.yearId ?? null, deptId: profile?.deptId ?? null };
@@ -92,10 +117,15 @@ export function useDriveMaterials() {
   }, []);
 
   useEffect(() => {
-    void refresh();
+    /* الفحص الأول، وبعدين القراءة — عشان لو فيه ملف جديد يبان في نفس الفتح. */
+    kickDriveScan();
+    const timer = window.setTimeout(() => void refresh(), 2500);
     const onFocus = () => void refresh();
     window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', onFocus);
+    };
   }, [refresh]);
 
   return { items, loading, refresh };
