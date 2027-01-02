@@ -552,7 +552,11 @@ export function YouTubePage() {
                         {course.subject}
                       </span>
                       <span className="shrink-0 text-[10px] text-muted-ink">
-                        {total > 0 ? `${nf.format(total)} درس` : `${nf.format(course.videos)} فيديو`}
+                        {total > 0
+                          ? `${nf.format(total)} درس`
+                          : course.videos > 0
+                            ? `${nf.format(course.videos)} فيديو`
+                            : ''}
                       </span>
                     </div>
                     <span className="mt-1 line-clamp-2 block text-body font-semibold leading-snug text-ink" dir="auto">
