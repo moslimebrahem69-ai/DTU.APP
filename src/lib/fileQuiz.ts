@@ -74,6 +74,30 @@ export async function extractPdfText(file: File): Promise<{ text: string; pages:
   return { text: parts.join('\n\n'), pages: doc.numPages };
 }
 
+/* سقف طول الرسالة على السيرفر: أي رسالة أطول من ~٤٠٠٠ حرف بترجع too_long.
+   فبنقسّم النص لأجزاء صغيرة، وكل جزء بيطلب منه أسئلته، وبنضم الناتج. */
+const CHUNK = 2600;
+const MAX_CHUNKS = 3;
+
+function chunkText(text: string): string[] {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= CHUNK) return [clean];
+  const parts: string[] = [];
+  let rest = clean;
+  while (rest.length > 0 && parts.length < MAX_CHUNKS) {
+    if (rest.length <= CHUNK) {
+      parts.push(rest);
+      break;
+    }
+    let cut = rest.lastIndexOf('. ', CHUNK);
+    if (cut < CHUNK * 0.5) cut = rest.lastIndexOf(' ', CHUNK);
+    if (cut < CHUNK * 0.5) cut = CHUNK;
+    parts.push(rest.slice(0, cut + 1).trim());
+    rest = rest.slice(cut + 1).trim();
+  }
+  return parts;
+}
+
 const PROMPT = (text: string, count: number) => `اقرا النص ده وحوّله لأسئلة اختيار من متعدد.
 
 قواعد صارمة:
@@ -117,15 +141,29 @@ export async function buildQuizFromFile(file: File): Promise<FileQuiz> {
     throw new NoTextError();
   }
 
-  const wanted = Math.min(10, Math.max(5, Math.round(text.length / 1200)));
-  const res = await fetch('/api/chat', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ message: PROMPT(text.slice(0, 12000), wanted), mode: 'chat', university: 'delta' }),
-  });
-  if (!res.ok) throw new Error('provider');
-  const data = (await res.json()) as { text?: string };
-  const parsed = parseQuestions(data.text ?? '');
+  const chunks = chunkText(text);
+  const perChunk = Math.max(3, Math.round(9 / chunks.length));
+  const collected: { q: string; options: string[]; correct: number }[] = [];
+  const seenQ = new Set<string>();
+
+  for (const chunk of chunks) {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: PROMPT(chunk, perChunk), mode: 'chat', university: 'delta' }),
+    });
+    if (!res.ok) continue;
+    const data = (await res.json()) as { text?: string };
+    for (const item of parseQuestions(data.text ?? '')) {
+      const key = item.q.trim().toLowerCase();
+      if (seenQ.has(key)) continue;
+      seenQ.add(key);
+      collected.push(item);
+    }
+    if (collected.length >= 10) break;
+  }
+
+  const parsed = collected.slice(0, 10);
   if (parsed.length < 3) throw new NoQuestionsError();
 
   const questions: QuizQuestion[] = parsed.map((p, i) => ({
