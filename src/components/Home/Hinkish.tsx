@@ -399,6 +399,31 @@ export function Hinkish() {
     return { x: band[0] + Math.random() * (band[1] - band[0]), y: wide ? minY : Math.max(minY, bottomBand) };
   }, [isFreeSpot]);
 
+  /* قفل المكان: أي حركة بتحط حنكش في هامش الشاشة، مش فوق المحتوى.
+     بيشتغل على كل المسارات (المشي، الظهور، السحب) عشان البابل ما يغطيش كروت. */
+  useEffect(() => {
+    const clamp = () => {
+      const vw = window.innerWidth;
+      const w = size.current.w || 80;
+      const COLUMN = 1120;
+      const gutter = Math.floor((vw - COLUMN) / 2);
+      if (gutter < 90 + w) return;
+      setPos((p) => {
+        const leftBand = [8, gutter - 8];
+        const rightBand = [vw - gutter + 8, vw - w - 8];
+        const inLeft = p.x >= leftBand[0] && p.x <= leftBand[1];
+        const inRight = p.x >= rightBand[0] && p.x <= rightBand[1];
+        if (inLeft || inRight) return p;
+        const mid = p.x + w / 2;
+        const target = mid < vw / 2 ? leftBand[0] + Math.random() * (leftBand[1] - leftBand[0]) : rightBand[0] + Math.random() * (rightBand[1] - rightBand[0]);
+        return { x: target, y: p.y };
+      });
+    };
+    clamp();
+    window.addEventListener('resize', clamp);
+    return () => window.removeEventListener('resize', clamp);
+  }, [pos.x, pos.y]);
+
   /* حد الشاشة اللي بيطلع أو يدخل منه. */
   const edgePoint = useCallback((side: 'bottom' | 'top' | 'left' | 'right'): Pos => {
     const w = size.current.w;
