@@ -511,49 +511,54 @@ export function TrainingsPage() {
         <CreativaBranches />
       ) : (
         <>
-          {/* الفلاتر حقيقية: كل شيب بيظهر بس لو فيه إعلان بيحققه */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Chip active={fee === 'all'} onClick={() => setFee('all')}>
-              الكل
-            </Chip>
-            {facets.free > 0 && (
-              <Chip active={fee === 'free'} onClick={() => setFee(fee === 'free' ? 'all' : 'free')}>
-                مجاني {arDigits(facets.free)}
+          {/* شريط فلاتر واحد زي يوتيوب: صف شيب بيتسحب أفقيًا لما يزيد عن
+              الشاشة، المختار مليان والغيره خفيف بحد شعرة، والعدد جوه الشيب
+              نفسه. الشريط بيفضل ظاهر فوق والليستة بتتحرك تحته، ومفيش لوحة
+              فلاتر تانية — دي السطح الوحيد للفلترة. */}
+          <div className="sticky top-14 z-20 -mx-1 bg-canvas/95 px-1 py-1 backdrop-blur">
+            <div className="[-ms-overflow-style:none] [scrollbar-width:none] flex flex-nowrap items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+              <Chip active={fee === 'all' && who === 'all' && mode === 'all'} onClick={() => { setFee('all'); setWho('all'); setMode('all'); }}>
+                الكل
               </Chip>
-            )}
-            {facets.paid > 0 && (
-              <Chip active={fee === 'paid'} onClick={() => setFee(fee === 'paid' ? 'all' : 'paid')}>
-                مدفوع {arDigits(facets.paid)}
-              </Chip>
-            )}
-            {facets.unknown > 0 && (
-              <Chip
-                active={fee === 'unknown'}
-                onClick={() => setFee(fee === 'unknown' ? 'all' : 'unknown')}
-              >
-                الرسوم مش معلقة {arDigits(facets.unknown)}
-              </Chip>
-            )}
-            {facets.students > 0 && (
-              <Chip active={who === 'students'} onClick={() => setWho(who === 'students' ? 'all' : 'students')}>
-                للطلبة
-              </Chip>
-            )}
-            {facets.graduates > 0 && (
-              <Chip active={who === 'graduates'} onClick={() => setWho(who === 'graduates' ? 'all' : 'graduates')}>
-                للخريجين
-              </Chip>
-            )}
-            {facets.online > 0 && (
-              <Chip active={mode === 'online'} onClick={() => setMode(mode === 'online' ? 'all' : 'online')}>
-                أونلاين
-              </Chip>
-            )}
-            {facets.onsite > 0 && (
-              <Chip active={mode === 'onsite'} onClick={() => setMode(mode === 'onsite' ? 'all' : 'onsite')}>
-                حضوري
-              </Chip>
-            )}
+              {facets.free > 0 && (
+                <Chip active={fee === 'free'} onClick={() => setFee(fee === 'free' ? 'all' : 'free')}>
+                  مجاني {arDigits(facets.free)}
+                </Chip>
+              )}
+              {facets.paid > 0 && (
+                <Chip active={fee === 'paid'} onClick={() => setFee(fee === 'paid' ? 'all' : 'paid')}>
+                  مدفوع {arDigits(facets.paid)}
+                </Chip>
+              )}
+              {facets.unknown > 0 && (
+                <Chip
+                  active={fee === 'unknown'}
+                  onClick={() => setFee(fee === 'unknown' ? 'all' : 'unknown')}
+                >
+                  الرسوم مش معلقة {arDigits(facets.unknown)}
+                </Chip>
+              )}
+              {facets.students > 0 && (
+                <Chip active={who === 'students'} onClick={() => setWho(who === 'students' ? 'all' : 'students')}>
+                  للطلبة
+                </Chip>
+              )}
+              {facets.graduates > 0 && (
+                <Chip active={who === 'graduates'} onClick={() => setWho(who === 'graduates' ? 'all' : 'graduates')}>
+                  للخريجين
+                </Chip>
+              )}
+              {facets.online > 0 && (
+                <Chip active={mode === 'online'} onClick={() => setMode(mode === 'online' ? 'all' : 'online')}>
+                  أونلاين
+                </Chip>
+              )}
+              {facets.onsite > 0 && (
+                <Chip active={mode === 'onsite'} onClick={() => setMode(mode === 'onsite' ? 'all' : 'onsite')}>
+                  حضوري
+                </Chip>
+              )}
+            </div>
           </div>
 
           {loading ? (

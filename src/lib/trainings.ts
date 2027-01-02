@@ -1,3 +1,4 @@
+import { toLatinDigits } from './numbers';
 import { getSupabase } from './supabaseLazy';
 import { clockLabel, isMidnight } from './clock';
 import { FEE_STATES, type FeeState } from '../data/feeStates';
@@ -92,6 +93,20 @@ export function departmentLabel(id: string): string {
   return DEPARTMENT_OPTIONS.find((d) => d.id === id)?.label ?? id;
 }
 
+/* نص الإعلانات جاي من قاعدة البيانات، وصاحبه بيكتب أرقام عربي ساعات.
+   بنعدّي الصفوف على قاعدة الأرقام قبل ما تتعرض، فالرقم العربي ما بيوصلش
+   للشاشة حتى لو جاي من السيرفر. */
+function latinizeDeep<T>(value: T): T {
+  if (typeof value === 'string') return toLatinDigits(value) as unknown as T;
+  if (Array.isArray(value)) return value.map((item) => latinizeDeep(item)) as unknown as T;
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) out[key] = latinizeDeep(item);
+    return out as T;
+  }
+  return value;
+}
+
 interface FetchResult {
   rows: Training[];
   missing: boolean;
@@ -125,7 +140,7 @@ export async function fetchActiveTrainings(): Promise<FetchResult> {
   /* الصفوف المنزّلة مع التطبيق بتظهر حتى لو الجدول لسه مش متعمل */
   if (error) {
     return {
-      rows: SEED_TRAININGS,
+      rows: latinizeDeep(SEED_TRAININGS),
       missing: looksMissing(error.message, error.code),
       error: error.message,
     };
@@ -134,7 +149,7 @@ export async function fetchActiveTrainings(): Promise<FetchResult> {
   const dbRows = (data as Training[]) ?? [];
   const seen = new Set(dbRows.map((row) => row.id));
   return {
-    rows: [...SEED_TRAININGS.filter((row) => !seen.has(row.id)), ...dbRows],
+    rows: latinizeDeep([...SEED_TRAININGS.filter((row) => !seen.has(row.id)), ...dbRows]),
     missing: false,
     error: null,
   };
