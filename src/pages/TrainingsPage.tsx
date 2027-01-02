@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RowsSkeleton } from '../components/Common/Skeleton';
-import { FilterStrip, FilterPill } from '../components/Common/FilterStrip';
+import { FilterRow, FilterSelect } from '../components/Common/FilterSelect';
 import { motion } from 'framer-motion';
 import { CreativaBranches } from '../components/Trainings/CreativaBranches';
 import {
@@ -493,53 +493,45 @@ export function TrainingsPage() {
         <CreativaBranches />
       ) : (
         <>
-          {/* شريط فلاتر واحد زي يوتيوب: صف شيب بيتسحب أفقيًا لما يزيد عن
-              الشاشة، المختار مليان والغيره خفيف بحد شعرة، والعدد جوه الشيب
-              نفسه. الشريط بيفضل ظاهر فوق والليستة بتتحرك تحته، ومفيش لوحة
-              فلاتر تانية — دي السطح الوحيد للفلترة. */}
-          <FilterStrip>
-              <Chip active={fee === 'all' && who === 'all' && mode === 'all'} onClick={() => { setFee('all'); setWho('all'); setMode('all'); }}>
-                الكل
-              </Chip>
-              {facets.free > 0 && (
-                <Chip active={fee === 'free'} onClick={() => setFee(fee === 'free' ? 'all' : 'free')}>
-                  مجاني {arDigits(facets.free)}
-                </Chip>
-              )}
-              {facets.paid > 0 && (
-                <Chip active={fee === 'paid'} onClick={() => setFee(fee === 'paid' ? 'all' : 'paid')}>
-                  مدفوع {arDigits(facets.paid)}
-                </Chip>
-              )}
-              {facets.unknown > 0 && (
-                <Chip
-                  active={fee === 'unknown'}
-                  onClick={() => setFee(fee === 'unknown' ? 'all' : 'unknown')}
-                >
-                  الرسوم مش معلقة {arDigits(facets.unknown)}
-                </Chip>
-              )}
-              {facets.students > 0 && (
-                <Chip active={who === 'students'} onClick={() => setWho(who === 'students' ? 'all' : 'students')}>
-                  للطلبة
-                </Chip>
-              )}
-              {facets.graduates > 0 && (
-                <Chip active={who === 'graduates'} onClick={() => setWho(who === 'graduates' ? 'all' : 'graduates')}>
-                  للخريجين
-                </Chip>
-              )}
-              {facets.online > 0 && (
-                <Chip active={mode === 'online'} onClick={() => setMode(mode === 'online' ? 'all' : 'online')}>
-                  أونلاين
-                </Chip>
-              )}
-              {facets.onsite > 0 && (
-                <Chip active={mode === 'onsite'} onClick={() => setMode(mode === 'onsite' ? 'all' : 'onsite')}>
-                  حضوري
-                </Chip>
-              )}
-          </FilterStrip>
+          {/* فلاتر منسدلة في صف واحد: السعر، الجمهور، المكان. كل واحد مقفول
+              وبيبان عليه اختياره، والعدد جوه الاختيار نفسه. */}
+          <FilterRow>
+            <FilterSelect
+              label="السعر"
+              value={fee}
+              onChange={(v) => setFee(v as FeeFilter)}
+              options={[
+                { value: 'all', label: 'الكل' },
+                ...(facets.free > 0 ? [{ value: 'free', label: 'مجاني', count: facets.free }] : []),
+                ...(facets.paid > 0 ? [{ value: 'paid', label: 'مدفوع', count: facets.paid }] : []),
+                ...(facets.unknown > 0 ? [{ value: 'unknown', label: 'الرسوم مش معلقة', count: facets.unknown }] : []),
+              ]}
+            />
+            {(facets.students > 0 || facets.graduates > 0) && (
+              <FilterSelect
+                label="لمين"
+                value={who}
+                onChange={(v) => setWho(v as WhoFilter)}
+                options={[
+                  { value: 'all', label: 'الكل' },
+                  ...(facets.students > 0 ? [{ value: 'students', label: 'للطلبة', count: facets.students }] : []),
+                  ...(facets.graduates > 0 ? [{ value: 'graduates', label: 'للخريجين', count: facets.graduates }] : []),
+                ]}
+              />
+            )}
+            {(facets.online > 0 || facets.onsite > 0) && (
+              <FilterSelect
+                label="المكان"
+                value={mode}
+                onChange={(v) => setMode(v as ModeFilter)}
+                options={[
+                  { value: 'all', label: 'الكل' },
+                  ...(facets.online > 0 ? [{ value: 'online', label: 'أونلاين', count: facets.online }] : []),
+                  ...(facets.onsite > 0 ? [{ value: 'onsite', label: 'حضوري', count: facets.onsite }] : []),
+                ]}
+              />
+            )}
+          </FilterRow>
 
           {loading ? (
             <RowsSkeleton rows={4} />

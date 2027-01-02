@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FilterStrip, FilterPill } from '../components/Common/FilterStrip';
+import { FilterRow, FilterSelect } from '../components/Common/FilterSelect';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
 import { GraduationCap, Play, Users, Video } from 'lucide-react';
@@ -466,63 +466,94 @@ export function YouTubePage() {
           </div>
 
           <div className="mb-3">
-            {/* الأقسام بنفس شكل شريط الفلاتر، فالصفحة تبقى ليها لغة واحدة. */}
+            {/* الأقسام والمواد والمواضيع: فلاتر منسدلة في صف واحد. */}
             {section === 'engineering' && (
-              <FilterStrip sticky={false}>
-                {DEPARTMENTS.map((dept) => (
-                  <FilterPill
-                    key={dept.id}
-                    active={deptFilter === dept.id}
-                    onClick={() => {
-                      setDeptFilter(dept.id);
+              <FilterRow>
+                <FilterSelect
+                  label="القسم"
+                  value={deptFilter}
+                  onChange={(v) => {
+                    setDeptFilter(v);
+                    setVisibleCourses(PAGE_SIZE);
+                  }}
+                  options={[
+                    { value: 'all', label: 'كل الأقسام' },
+                    ...DEPARTMENTS.map((dept) => ({ value: dept.id, label: dept.name })),
+                  ]}
+                />
+                <FilterSelect
+                  label="المادة"
+                  value={subjectFilter}
+                  onChange={(v) => {
+                    setSubjectFilter(v);
+                    setTopicFilter('all');
+                    setVisibleCourses(PAGE_SIZE);
+                  }}
+                  options={[
+                    { value: 'all', label: 'كل المواد' },
+                    ...courseSubjects.filter((subject) => subject !== 'all').map((subject) => ({ value: subject, label: subject })),
+                  ]}
+                />
+                {subjectFilter === 'محتوى ديني' && (
+                  <FilterSelect
+                    label="الموضوع"
+                    value={topicFilter}
+                    onChange={(v) => {
+                      setTopicFilter(v);
                       setVisibleCourses(PAGE_SIZE);
                     }}
-                  >
-                    {dept.name}
-                    {profile?.deptId === dept.id ? ' •' : ''}
-                  </FilterPill>
-                ))}
-              </FilterStrip>
+                    options={[
+                      { value: 'all', label: 'كل المواضيع' },
+                      ...Array.from(
+                        new Set(
+                          SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? '')
+                        )
+                      )
+                        .filter(Boolean)
+                        .map((topic) => ({ value: topic as string, label: topic as string })),
+                    ]}
+                  />
+                )}
+              </FilterRow>
             )}
 
-            {/* المواد بتيجي من الكتالوج نفسه، فاللي يتضاف جديد بيظهر هنا لوحده.
-                نفس شريط الفلاتر اللي في صفحة التدريبات. */}
-            <div className="mt-1.5">
-              <FilterStrip>
-                {courseSubjects.map((subject) => (
-                  <FilterPill
-                    key={subject}
-                    active={subjectFilter === subject}
-                    onClick={() => {
-                      setSubjectFilter(subject);
-                      setTopicFilter('all');
+            {/* المواد (والمواضيع الدينية) بنفس شكل الفلاتر المنسدلة. */}
+            {section !== 'engineering' && (
+              <FilterRow>
+                <FilterSelect
+                  label="المادة"
+                  value={subjectFilter}
+                  onChange={(v) => {
+                    setSubjectFilter(v);
+                    setTopicFilter('all');
+                    setVisibleCourses(PAGE_SIZE);
+                  }}
+                  options={[
+                    { value: 'all', label: 'كل المواد' },
+                    ...courseSubjects.filter((subject) => subject !== 'all').map((subject) => ({ value: subject, label: subject })),
+                  ]}
+                />
+                {subjectFilter === 'محتوى ديني' && (
+                  <FilterSelect
+                    label="الموضوع"
+                    value={topicFilter}
+                    onChange={(v) => {
+                      setTopicFilter(v);
                       setVisibleCourses(PAGE_SIZE);
                     }}
-                  >
-                    {subject === 'all' ? 'كل المواد' : subject}
-                  </FilterPill>
-                ))}
-              </FilterStrip>
-            </div>
-
-            {/* شيبس المواضيع تحت محتوى ديني: نفس الشريط، مش شريط تاني من نوع تاني. */}
-            {subjectFilter === 'محتوى ديني' && (
-              <div className="mt-1.5">
-                <FilterStrip sticky={false}>
-                  <FilterPill active={topicFilter === 'all'} onClick={() => { setTopicFilter('all'); setVisibleCourses(PAGE_SIZE); }}>
-                    كل المواضيع
-                  </FilterPill>
-                  {Array.from(new Set(SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? ''))).filter(Boolean).map((topic) => (
-                    <FilterPill
-                      key={topic}
-                      active={topicFilter === topic}
-                      onClick={() => { setTopicFilter(topic); setVisibleCourses(PAGE_SIZE); }}
-                    >
-                      {topic}
-                    </FilterPill>
-                  ))}
-                </FilterStrip>
-              </div>
+                    options={[
+                      { value: 'all', label: 'كل المواضيع' },
+                      ...Array.from(
+                        new Set(
+                          SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? '')
+                        )
+                      )
+                        .filter(Boolean)
+                        .map((topic) => ({ value: topic as string, label: topic as string })),
+                    ]}
+                  />
+                )}
+              </FilterRow>
             )}
           </div>
 
