@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, Square, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft } from 'lucide-react';
+import { Play, Pause, Square, RotateCcw, Clock, Volume2, Target, Maximize2, Timer as TimerIcon, ArrowLeft, Check } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
@@ -445,34 +445,37 @@ export function StudyTimer() {
                   </button>
                 </div>
 
-                <div className="grid gap-1.5">
+                {/* سطر رفيع لكل نغمة: اللمس بيشغّلها ويختارها في نفس الوقت،
+                    والمختارة عليها علامة صح. مفيش زرار «معاينة» في كل سطر. */}
+                <div className="grid gap-1">
                   {TIMER_SOUNDS.map((sound) => {
                     const active = settings.soundType === sound.id;
                     return (
-                      <div
+                      <button
                         key={sound.id}
-                        className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 transition-colors ${
-                          active ? 'border-brand/40 bg-brand-tint' : 'border-hair bg-transparent'
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          updateSettings('soundType', sound.id);
+                          playSound({ soundId: sound.id });
+                        }}
+                        className={`flex h-9 w-full items-center gap-2 rounded-lg border px-2.5 text-start transition-colors cursor-pointer ${
+                          active
+                            ? 'border-brand/40 bg-brand-tint'
+                            : 'border-hair bg-transparent hover:border-brand/30'
                         }`}
                       >
-                        <button
-                          type="button"
-                          onClick={() => updateSettings('soundType', sound.id)}
-                          className="flex-1 text-right text-[12px] font-semibold text-ink cursor-pointer"
+                        <span
+                          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
+                            active ? 'border-brand bg-brand text-brand-ink' : 'border-hair'
+                          }`}
                         >
+                          {active && <Check className="h-2.5 w-2.5" />}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink">
                           {t(`sound_${sound.id}`)}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            updateSettings('soundType', sound.id);
-                            playSound();
-                          }}
-                          className="rounded-md border border-hair px-2 py-0.5 text-[11px] font-semibold text-sub hover:border-brand/40 hover:text-brand cursor-pointer"
-                        >
-                          {t('preview')}
-                        </button>
-                      </div>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>

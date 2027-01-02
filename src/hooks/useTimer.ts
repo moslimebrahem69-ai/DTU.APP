@@ -89,8 +89,8 @@ export function useTimer() {
   /** بيشغّل نغمة من الملفات: صوت حقيقي مسجّل، بمستوى الصوت اللي اختاره،
    *  وبيعيد من غير ما يقصّ. المعاينة مرة واحدة، والمنبّه بيفضل يرن. */
   const playSound = useCallback(
-    (options?: { loop?: boolean }) => {
-      const src = SOUND_FILE[settings.soundType] || SOUND_FILE.classic;
+    (options?: { loop?: boolean; soundId?: string }) => {
+      const src = SOUND_FILE[options?.soundId ?? settings.soundType] || SOUND_FILE.classic;
       try {
         if (audioRef.current) {
           audioRef.current.pause();
