@@ -21,7 +21,8 @@ export function BrandMark({ variant = BRAND_VARIANT }: { variant?: Variant }) {
   return (
     <span className="brand-mark" aria-hidden>
       <span className="brand-mark__ring" />
-      <span className="brand-mark__core">DTU</span>
+      <span className="brand-mark__sweep" />
+      <span className="brand-mark__core">D</span>
     </span>
   );
 }
