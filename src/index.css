@@ -173,6 +173,25 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+/* سكرول رفيع جوّه الكروت: مفيش مسار رمادي يبان كأنه حد مكسور */
+.tone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+.tone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.tone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tone-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+.tone-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

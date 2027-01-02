@@ -74,7 +74,7 @@ const resources = {
       sound_chime: "أجراس صاعدة",
       sound_sweep: "موجة إنذار",
       sound_pulse: "نبض خشبي",
-      sound_bell: "جرس بنغمتين",
+      sound_bell: "جرس نغمتين",
       sound_marimba: "ماريمبا",
       sound_arpeggio: "أربع نغمات صاعدة",
       sound_gong: "جونج غامق",

@@ -482,7 +482,7 @@ export function StudyTimer() {
                     عشان الصفحة ماتنطش وهي بتفتح. */}
                 <div
                   ref={soundListRef}
-                  className={`grid gap-1 ${soundsOpen ? 'max-h-[260px] overflow-y-auto overflow-x-hidden overscroll-contain pe-1' : ''}`}
+                  className={`tone-scroll grid gap-1 ${soundsOpen ? 'max-h-[260px] overflow-y-auto overflow-x-hidden overscroll-contain pe-1' : ''}`}
                 >
                   {visibleSounds.map((sound) => {
                     const active = settings.soundType === sound.id;
@@ -508,7 +508,7 @@ export function StudyTimer() {
                         >
                           {active && <Check className="h-2.5 w-2.5" />}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink">
+                        <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">
                           {t(`sound_${sound.id}`)}
                         </span>
                         <Volume2
