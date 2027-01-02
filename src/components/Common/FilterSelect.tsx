@@ -8,7 +8,7 @@ import { Check, ChevronDown } from 'lucide-react';
    واحد. «الكل» هو التصفير في كل فلتر، والعدد بيتكتب جوه الاختيار نفسه مش
    على الزرار. الصف بيلزق تحت الهيدر والليستة بتتحرك تحته. */
 
-export type FilterOption = { value: string; label: string; count?: number };
+export type FilterOption = { value: string; label: string; count?: number; icon?: ReactNode };
 
 export function FilterRow({ children }: { children: ReactNode }) {
   return (
@@ -104,12 +104,14 @@ export function FilterSelect({
                   active ? 'font-bold text-brand' : 'text-sub hover:text-ink'
                 }`}
               >
-                <span className="min-w-0 flex-1 truncate">
-                  {option.label}
-                  {typeof option.count === 'number' && option.count > 0 && (
-                    <span className="ms-1 text-[10px] font-semibold text-muted-ink tnum">{option.count}</span>
-                  )}
+                {/* أيقونة صغيرة خفيفة كإشارة، مش عمود تاني */}
+                <span className="grid h-4 w-4 shrink-0 place-items-center text-muted-ink/80">
+                  {option.icon ?? null}
                 </span>
+                <span className="min-w-0 flex-1 truncate">{option.label}</span>
+                {typeof option.count === 'number' && option.count > 0 && (
+                  <span className="shrink-0 text-[10px] font-semibold text-muted-ink tnum">{option.count}</span>
+                )}
                 {active && <Check className="h-3 w-3 shrink-0" />}
               </button>
             );

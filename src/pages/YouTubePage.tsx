@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FilterRow, FilterSelect } from '../components/Common/FilterSelect';
 import { motion } from 'framer-motion';
 import { enterTransition } from '../lib/motion';
-import { GraduationCap, Play, Users, Video } from 'lucide-react';
+import { GraduationCap, Play, Users, Video, Building2, BookOpen, Tag, Infinity as AllIcon } from 'lucide-react';
 import { SearchAndFilter } from '../components/Common/SearchAndFilter';
 import { UniversalViewerModal } from '../components/Common/UniversalViewerModal';
 import { youtubeCategories } from '../data/youtubeChannels';
@@ -88,7 +88,6 @@ function isArabicCourse(course: Course) {
 const nf = new Intl.NumberFormat('ar-EG');
 
 const DEPARTMENTS = [
-  { id: 'all', name: 'كل الأقسام' },
   { id: 'mechatronics', name: 'ميكاترونكس' },
   { id: 'hvac', name: 'تبريد وتكييف' },
   { id: 'autotronics', name: 'أوتوترونكس' },
@@ -477,8 +476,12 @@ export function YouTubePage() {
                     setVisibleCourses(PAGE_SIZE);
                   }}
                   options={[
-                    { value: 'all', label: 'كل الأقسام' },
-                    ...DEPARTMENTS.map((dept) => ({ value: dept.id, label: dept.name })),
+                    { value: 'all', label: 'كل الأقسام', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                    ...DEPARTMENTS.map((dept) => ({
+                      value: dept.id,
+                      label: dept.name,
+                      icon: <Building2 className="h-3.5 w-3.5" />,
+                    })),
                   ]}
                 />
                 <FilterSelect
@@ -490,8 +493,10 @@ export function YouTubePage() {
                     setVisibleCourses(PAGE_SIZE);
                   }}
                   options={[
-                    { value: 'all', label: 'كل المواد' },
-                    ...courseSubjects.filter((subject) => subject !== 'all').map((subject) => ({ value: subject, label: subject })),
+                    { value: 'all', label: 'كل المواد', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                    ...courseSubjects
+                      .filter((subject) => subject !== 'all')
+                      .map((subject) => ({ value: subject, label: subject, icon: <BookOpen className="h-3.5 w-3.5" /> })),
                   ]}
                 />
                 {subjectFilter === 'محتوى ديني' && (
@@ -503,14 +508,14 @@ export function YouTubePage() {
                       setVisibleCourses(PAGE_SIZE);
                     }}
                     options={[
-                      { value: 'all', label: 'كل المواضيع' },
+                      { value: 'all', label: 'كل المواضيع', icon: <AllIcon className="h-3.5 w-3.5" /> },
                       ...Array.from(
                         new Set(
                           SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? '')
                         )
                       )
                         .filter(Boolean)
-                        .map((topic) => ({ value: topic as string, label: topic as string })),
+                        .map((topic) => ({ value: topic as string, label: topic as string, icon: <Tag className="h-3.5 w-3.5" /> })),
                     ]}
                   />
                 )}
@@ -521,7 +526,10 @@ export function YouTubePage() {
             {section !== 'engineering' && (
               <FilterRow>
                 <FilterSelect
-                  label="المادة"
+                  /* في تطوير ذات والبودكاست القيم تصنيفات محتوى (ثقافة عامة،
+                     محتوى ديني، ملخصات كتب) مش مواد دراسية، فالاسم لازم يقول
+                     كده. */
+                  label="التصنيف"
                   value={subjectFilter}
                   onChange={(v) => {
                     setSubjectFilter(v);
@@ -529,8 +537,10 @@ export function YouTubePage() {
                     setVisibleCourses(PAGE_SIZE);
                   }}
                   options={[
-                    { value: 'all', label: 'كل المواد' },
-                    ...courseSubjects.filter((subject) => subject !== 'all').map((subject) => ({ value: subject, label: subject })),
+                    { value: 'all', label: 'كل التصنيفات', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                    ...courseSubjects
+                      .filter((subject) => subject !== 'all')
+                      .map((subject) => ({ value: subject, label: subject, icon: <BookOpen className="h-3.5 w-3.5" /> })),
                   ]}
                 />
                 {subjectFilter === 'محتوى ديني' && (
@@ -542,14 +552,14 @@ export function YouTubePage() {
                       setVisibleCourses(PAGE_SIZE);
                     }}
                     options={[
-                      { value: 'all', label: 'كل المواضيع' },
+                      { value: 'all', label: 'كل المواضيع', icon: <AllIcon className="h-3.5 w-3.5" /> },
                       ...Array.from(
                         new Set(
                           SELFDEV.filter((c) => c.subject === 'محتوى ديني').map((c) => (c as { topic?: string }).topic ?? '')
                         )
                       )
                         .filter(Boolean)
-                        .map((topic) => ({ value: topic as string, label: topic as string })),
+                        .map((topic) => ({ value: topic as string, label: topic as string, icon: <Tag className="h-3.5 w-3.5" /> })),
                     ]}
                   />
                 )}

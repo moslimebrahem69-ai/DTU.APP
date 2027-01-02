@@ -22,8 +22,7 @@ import {
   ChevronLeft,
   Clock,
   MapPin,
-  X,
-} from 'lucide-react';
+  X, Banknote, Briefcase, GraduationCap, HelpCircle, Infinity as AllIcon, MapPin, Monitor,} from 'lucide-react';
 import {
   arDigits,
   deadlineLabel,
@@ -504,10 +503,16 @@ export function TrainingsPage() {
               value={fee}
               onChange={(v) => setFee(v as FeeFilter)}
               options={[
-                { value: 'all', label: 'الكل' },
-                ...(facets.free > 0 ? [{ value: 'free', label: 'مجاني', count: facets.free }] : []),
-                ...(facets.paid > 0 ? [{ value: 'paid', label: 'مدفوع', count: facets.paid }] : []),
-                ...(facets.unknown > 0 ? [{ value: 'unknown', label: 'الرسوم مش معلقة', count: facets.unknown }] : []),
+                { value: 'all', label: 'كل الأسعار', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                ...(facets.free > 0
+                  ? [{ value: 'free', label: 'مجاني', count: facets.free, icon: <Banknote className="h-3.5 w-3.5" /> }]
+                  : []),
+                ...(facets.paid > 0
+                  ? [{ value: 'paid', label: 'مدفوع', count: facets.paid, icon: <Banknote className="h-3.5 w-3.5" /> }]
+                  : []),
+                ...(facets.unknown > 0
+                  ? [{ value: 'unknown', label: 'الرسوم مش معلقة', count: facets.unknown, icon: <HelpCircle className="h-3.5 w-3.5" /> }]
+                  : []),
               ]}
             />
             {(facets.students > 0 || facets.graduates > 0) && (
@@ -516,9 +521,13 @@ export function TrainingsPage() {
                 value={who}
                 onChange={(v) => setWho(v as WhoFilter)}
                 options={[
-                  { value: 'all', label: 'الكل' },
-                  ...(facets.students > 0 ? [{ value: 'students', label: 'للطلبة', count: facets.students }] : []),
-                  ...(facets.graduates > 0 ? [{ value: 'graduates', label: 'للخريجين', count: facets.graduates }] : []),
+                  { value: 'all', label: 'كل الجمهور', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                  ...(facets.students > 0
+                    ? [{ value: 'students', label: 'للطلبة', count: facets.students, icon: <GraduationCap className="h-3.5 w-3.5" /> }]
+                    : []),
+                  ...(facets.graduates > 0
+                    ? [{ value: 'graduates', label: 'للخريجين', count: facets.graduates, icon: <Briefcase className="h-3.5 w-3.5" /> }]
+                    : []),
                 ]}
               />
             )}
@@ -528,9 +537,13 @@ export function TrainingsPage() {
                 value={mode}
                 onChange={(v) => setMode(v as ModeFilter)}
                 options={[
-                  { value: 'all', label: 'الكل' },
-                  ...(facets.online > 0 ? [{ value: 'online', label: 'أونلاين', count: facets.online }] : []),
-                  ...(facets.onsite > 0 ? [{ value: 'onsite', label: 'حضوري', count: facets.onsite }] : []),
+                  { value: 'all', label: 'كل الأماكن', icon: <AllIcon className="h-3.5 w-3.5" /> },
+                  ...(facets.online > 0
+                    ? [{ value: 'online', label: 'أونلاين', count: facets.online, icon: <Monitor className="h-3.5 w-3.5" /> }]
+                    : []),
+                  ...(facets.onsite > 0
+                    ? [{ value: 'onsite', label: 'حضوري', count: facets.onsite, icon: <MapPin className="h-3.5 w-3.5" /> }]
+                    : []),
                 ]}
               />
             )}

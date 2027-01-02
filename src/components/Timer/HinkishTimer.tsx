@@ -37,7 +37,7 @@ function lateNight() {
 
 export function HinkishTimer() {
   const [state, setState] = useState<State>(() => (lateNight() ? 'sleep' : 'idle'));
-  const [x] = useState(12);
+  const [x, setX] = useState(12);
   const [moving, setMoving] = useState(false);
   const [peek, setPeek] = useState(false);
   const [frame, setFrame] = useState(1);
