@@ -26,9 +26,9 @@ export function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-3 pb-4 lg:max-w-5xl">
       <div>
-        <h1 className="text-head font-bold text-ink">عن اللي عمل المنصة</h1>
+        <h1 className="text-head font-bold text-ink">عن المنصة</h1>
         <p className="mt-0.5 text-label text-sub">
-          مسلم إبراهيم، طالب ميكاترونكس، وبنى المنصة دي لزمايله عشان المحاضرات والامتحانات متبقاش متفرقة.
+          مكان واحد بيجمع محاضرات الكلية وامتحاناتها وملفاتها، عشان متبقاش متفرقة بين جروبات ودرايفات.
         </p>
       </div>
 
@@ -38,17 +38,17 @@ export function AboutPage() {
           <img
             src="/moslim-portrait.png"
             alt="مسلم إبراهيم"
-            className="h-[132px] w-[132px] shrink-0 rounded-2xl object-cover object-top sm:h-[168px] sm:w-[168px]"
+            className="h-[132px] w-[132px] shrink-0 rounded-full object-cover object-top sm:h-[168px] sm:w-[168px]"
           />
           <div className="min-w-0 flex-1">
             <div className="text-title font-bold leading-snug text-ink">{t('aboutBuilder')}</div>
             <div className="mt-0.5 text-micro text-muted-ink">طالب ميكاترونكس</div>
-            <p className="mt-2 text-micro text-muted-ink sm:hidden">أي غلط أو اقتراح؟ كلمني على طول.</p>
+            <p className="mt-2 text-micro text-muted-ink sm:hidden">لو عجبتك أو استفدت منها، دعوة لأخوكم مسلم.</p>
           </div>
 
           {/* على الديسكتوب الكارت بيستخدم عرضه زي صفوف الإعدادات: الكلام في الأول والملاحظة في الآخر */}
           <p className="hidden shrink-0 self-end pb-1 text-micro text-muted-ink sm:block">
-            أي غلط أو اقتراح؟ كلمني على طول.
+            لو عجبتك أو استفدت منها، دعوة لأخوكم مسلم.
           </p>
         </div>
       </section>

@@ -435,9 +435,11 @@ export function TrainingsPage() {
     const up: Training[] = [];
     const old: Training[] = [];
     for (const item of visible) (isPast(item) ? old : up).push(item);
+    /* الترتيب: اللي آخر ميعاد تقديمه أقرب الأول. واللي مالوش آخر ميعاد
+       بيتحسب ببدايته — الحاجة اللي بتبدأ بكرة أهم من حاجة معادها بعد شهر. */
     const rank = (t: Training) => {
       if (t.deadline) return new Date(t.deadline).getTime();
-      if (t.starts_at) return 9e15 + new Date(t.starts_at).getTime();
+      if (t.starts_at) return new Date(t.starts_at).getTime();
       return 1.8e16;
     };
     up.sort((a, b) => rank(a) - rank(b));
