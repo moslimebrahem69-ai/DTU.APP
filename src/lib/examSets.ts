@@ -1,4 +1,4 @@
-import { QUIZZES, HIDDEN_QUIZZES } from '../data/quizzes';
+import { QUIZZES } from '../data/quizzes';
 import { MOCKS } from '../data/mocks';
 import { EXAM_FILES } from '../data/examFiles';
 import { getBest, formatPercent } from './quizProgress';
@@ -36,7 +36,9 @@ export interface CourseSet {
 
 const ar = (n: number) => n.toLocaleString('ar-EG');
 
-const allQuizzes = [...QUIZZES, ...HIDDEN_QUIZZES];
+/* الكويزات المخفية (زي كويز ١ اللي بقى نفس أسئلة الميد) مش بتتحسب هنا:
+   مش ظاهرة في القسم أصلاً، فما تظهرش في خطة ولا في كارت مادة. */
+const allQuizzes = [...QUIZZES];
 
 /* كل السيتات الإلكترونية اللي بتتصحح لوحدها، مع مادتها. */
 export interface SetSource {

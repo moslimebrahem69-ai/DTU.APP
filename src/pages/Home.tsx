@@ -6,6 +6,7 @@ import {
   Youtube,
   GraduationCap,
   BookOpen,
+  ListChecks,
   Timer,
   FileCheck2,
   ChevronLeft,
@@ -18,6 +19,7 @@ import {
   PlayCircle,
 } from 'lucide-react';
 import { readUserExams, daysLeft, EXAMS_CHANGED_EVENT } from '../components/Home/ExamCountdown';
+import { dailyPlanItems } from '../lib/autoPlan';
 import { LevelBadge } from '../components/Home/LevelBadge';
 import { computePoints, levelFor } from '../lib/points';
 import { titleFor } from '../lib/rewards';
@@ -232,6 +234,12 @@ export function Home() {
     // nowTick: الصفحة المفتوحة بتتحدّث كل دقيقة، فالامتحان اللي خلص بيخرج
     // واللي بعده بيطلع من غير ما الطالب يعمل ريفريش.
   }, [profile?.yearId, profile?.deptId, examsVersion, nowTick]);
+
+  /* خطة النهاردة: بتتحسب من المواعيد والنتايج، مش من قايمة محفوظة. */
+  const planItems = useMemo(
+    () => dailyPlanItems(profile?.yearId, profile?.deptId, new Date(), 3),
+    [profile?.yearId, profile?.deptId, nowTick, examsVersion]
+  );
 
   const nextExam = upcomingExams[0] ?? null;
   const laterExams = upcomingExams.slice(1, 5);
@@ -471,6 +479,44 @@ export function Home() {
           </ul>
         )}
       </section>
+
+      {/* ── خطة النهاردة: ٣ بنود بالكتير، من مواعيد الامتحانات والنتايج ── */}
+      {planItems.length > 0 && (
+        <section>
+          <div className="flex items-baseline justify-between gap-2 px-1">
+            <h2 className="text-micro font-semibold text-muted-ink">خطة النهاردة</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/exams')}
+              className="text-micro font-semibold text-brand cursor-pointer"
+            >
+              كل الاختبارات
+            </button>
+          </div>
+          <ul className="mt-1.5 space-y-1.5">
+            {planItems.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => navigate(item.route)}
+                  className="flex w-full items-center gap-2.5 rounded-xl border border-hair bg-card px-3 py-2.5 text-start transition-colors hover:border-brand/40 cursor-pointer"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand">
+                    {item.kind === 'test' ? <ListChecks className="h-4 w-4" /> : <BookOpen className="h-4 w-4" />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-body-sm font-semibold text-ink">{item.title}</span>
+                    <span className="mt-0.5 block truncate text-[11px] text-muted-ink">
+                      {item.courseName} · {item.why}
+                    </span>
+                  </span>
+                  <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-muted-ink/60" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ── بوست التحفيز: مدخل واضح من الرئيسية لصفحة القراية ────── */}
       <button
