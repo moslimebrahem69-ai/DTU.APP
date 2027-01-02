@@ -435,12 +435,21 @@ export function TrainingsPage() {
     const up: Training[] = [];
     const old: Training[] = [];
     for (const item of visible) (isPast(item) ? old : up).push(item);
-    /* الترتيب: اللي آخر ميعاد تقديمه أقرب الأول. واللي مالوش آخر ميعاد
-       بيتحسب ببدايته — الحاجة اللي بتبدأ بكرة أهم من حاجة معادها بعد شهر. */
+    /* الترتيب اللي الطالب محتاجه: اللي لسه مبداش وبيقدم عليه دلوقتي الأول،
+       وفيه أولوية لمحافظة الطالب (المنوفية) زي ما طلب، وبعديه اللي بدأ خلاص
+       ولسه شغال، وفي الآخر اللي معاده فات. جوه كل درجة، الأقرب ميعاد الأول. */
+    const NOW = Date.now();
     const rank = (t: Training) => {
-      if (t.deadline) return new Date(t.deadline).getTime();
-      if (t.starts_at) return new Date(t.starts_at).getTime();
-      return 1.8e16;
+      const start = t.starts_at ? new Date(t.starts_at).getTime() : null;
+      const deadline = t.deadline ? new Date(t.deadline).getTime() : null;
+      const end = t.ends_at ? new Date(t.ends_at).getTime() : start;
+      const pastDeadline = deadline !== null && deadline < NOW;
+      const pastEvent = deadline === null && end !== null && end < NOW;
+      if (pastDeadline || pastEvent) return 4e14 + (deadline ?? start ?? 0);
+      const home = /المنوفية/.test(`${t.location ?? ''} ${t.provider ?? ''}`) ? 1 : 0;
+      const started = start !== null && start <= NOW;
+      const bucket = home ? (started ? 1 : 0) : started ? 3 : 2;
+      return bucket * 1e14 + (start ?? deadline ?? 1e13);
     };
     up.sort((a, b) => rank(a) - rank(b));
     old.sort((a, b) => rank(b) - rank(a));
