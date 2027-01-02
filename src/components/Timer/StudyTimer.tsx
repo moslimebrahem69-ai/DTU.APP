@@ -482,7 +482,7 @@ export function StudyTimer() {
                     عشان الصفحة ماتنطش وهي بتفتح. */}
                 <div
                   ref={soundListRef}
-                  className={`grid gap-1 ${soundsOpen ? 'max-h-[288px] overflow-y-auto pe-1' : ''}`}
+                  className={`grid gap-1 ${soundsOpen ? 'max-h-[260px] overflow-y-auto overflow-x-hidden overscroll-contain pe-1' : ''}`}
                 >
                   {visibleSounds.map((sound) => {
                     const active = settings.soundType === sound.id;
@@ -511,6 +511,9 @@ export function StudyTimer() {
                         <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink">
                           {t(`sound_${sound.id}`)}
                         </span>
+                        <Volume2
+                          className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-brand' : 'text-muted-ink/50'}`}
+                        />
                       </button>
                     );
                   })}
