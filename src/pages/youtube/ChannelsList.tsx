@@ -49,16 +49,17 @@ export function ChannelsList({ search, category }: { search: string; category: s
   return (
     <div>
       <p className="mb-2 text-micro text-muted-ink">
-        {ar(list.length)} قناة من {ar(youtubeChannelsData.length)} قناة متحقق منها
+        {ar(list.length)} قناة
       </p>
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
         {list.map((c) => {
           const Icon = CATEGORY_ICONS[c.category] ?? BookOpen;
           const feed = feedFor(c.name);
-          /* الصورة والعدد: اللي في داتا القناة الأول، وبعده الفيد. */
+          /* العدد الحقيقي بس: اللي متخزّن ومتأكد منه. عدد الفيديوهات اللي
+             سحبناها للفيد مش عدد القناة، فمش بنكتبه على البلاطة. */
           const avatar = c.avatar ?? feed?.avatar;
-          const count = c.videoCount ?? (feed && feed.videos.length > 0 ? feed.videos.length : null);
+          const count = c.videoCount ?? null;
           const meta = count
             ? `${ar(count)} فيديو`
             : c.language === 'ar'
