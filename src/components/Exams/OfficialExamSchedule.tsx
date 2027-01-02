@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { CalendarDays, CheckCircle2, Clock3, Info } from 'lucide-react';
+import { dayUnit } from '../../lib/days';
 import {
   examDate,
   officialScheduleFor,
@@ -51,14 +52,8 @@ function buildRows(schedule: OfficialSchedule, now: Date): Row[] {
 
 function badgeText(row: Row): string {
   if (row.status === 'past') return 'خلص';
-  if (row.status === 'next') {
-    if (row.daysLeft === 0) return 'النهاردة';
-    if (row.daysLeft === 1) return 'بكرة';
-    return `فاضل ${ar(row.daysLeft)} أيام`;
-  }
   if (row.daysLeft === 0) return 'النهاردة';
-  if (row.daysLeft === 1) return 'بكرة';
-  return `فاضل ${ar(row.daysLeft)} أيام`;
+  return `فاضل ${row.daysLeft} ${dayUnit(row.daysLeft)}`;
 }
 
 /* جدول امتحانات نهاية الترم الرسمي — بيتعرض لوحده لكل طالب في القسم ده،

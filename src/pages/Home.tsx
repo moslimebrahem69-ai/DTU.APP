@@ -1,5 +1,6 @@
 const Hinkish = lazy(() => import('../components/Home/Hinkish').then((m) => ({ default: m.Hinkish })));
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { daysLeftLabel } from '../lib/days';
 import { useNavigate } from 'react-router-dom';
 import { HankashDock } from '../components/Home/HankashDock';
 import {
@@ -256,8 +257,7 @@ export function Home() {
   );
 
   /* التسمية من رقم محسوب من تاريخ الامتحان، مش من نص متخزن. */
-  const countdownLabel = (n: number) =>
-    n === 0 ? 'النهاردة' : n === 1 ? 'فاضل يوم' : n === 2 ? 'فاضل يومين' : `فاضل ${n.toLocaleString('ar-EG')} أيام`;
+  const countdownLabel = (n: number) => daysLeftLabel(n);
 
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 

@@ -142,7 +142,7 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
      تاني. الـid بيبدأ بـrem- عشان «مقروء» يبقى ليه مفتاح مستقل. */
   const fromReminders: AppNotification[] = dueReminders().map((r) => {
     const id = `rem-${r.trainingId}-${r.lead}`;
-    const when = r.lead === 'day' ? 'فاضل يوم' : 'فاضل ساعة';
+    const when = r.lead === 'day' ? 'فاضل 1 يوم' : 'فاضل 1 ساعة';
     const what = r.dueKind === 'deadline' ? 'على آخر ميعاد التقديم' : 'على البداية';
     return {
       id,

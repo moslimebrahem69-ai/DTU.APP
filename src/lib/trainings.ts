@@ -206,10 +206,8 @@ export function whenLabel(iso: string): string {
   const d = daysUntil(iso);
   if (d < 0) return `فات من ${Math.abs(d) === 1 ? 'يوم' : `${arDigits(Math.abs(d))} أيام`}`;
   if (d === 0) return 'النهاردة';
-  if (d === 1) return 'بكرة';
-  if (d === 2) return 'بعد يومين';
-  if (d <= 10) return `بعد ${arDigits(d)} أيام`;
-  return `بعد ${arDigits(d)} يوم`;
+  /* الرقم بيظهر دايماً: «بعد 1 يوم» مش «بكرة» — نفس قاعدة عدّاد الأيام. */
+  return `بعد ${d} ${d === 1 ? 'يوم' : 'أيام'}`;
 }
 
 /** انتهى ولا لسه؟ المقارنة بنهاية التدريب لو موجودة، وإلا ببدايته. */

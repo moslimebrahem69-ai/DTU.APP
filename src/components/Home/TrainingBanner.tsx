@@ -71,7 +71,6 @@ export function TrainingBanner() {
   };
 
   const startsAt = item.starts_at;
-  const tomorrow = startsAt ? whenLabel(startsAt) === 'بكرة' : false;
   // التدريبات المتخزنة بتاريخ من غير ساعة مش بنعرضلها وقت، بدل «12:00 ص».
   const when = startsAt ? timeRangeLabel(startsAt, item.ends_at) : null;
 
@@ -90,13 +89,8 @@ export function TrainingBanner() {
           <div className="flex items-center gap-1.5">
             <span className="text-micro font-semibold text-brand">
               {KIND_LABELS[item.kind]}
-              {startsAt && !tomorrow && ` · ${whenLabel(startsAt)}`}
+              {startsAt && ` · ${whenLabel(startsAt)}`}
             </span>
-            {tomorrow && (
-              <span className="rounded-full bg-brand px-1.5 py-px text-micro font-bold text-brand-ink">
-                بكرة
-              </span>
-            )}
           </div>
           {/* العنوان بيلف كامل: اسم التدريب بيتقطع لو اتقص، والبانر بياخد اللي يلزمه. */}
           <div className="mt-0.5 text-title font-bold leading-snug text-ink">{item.title}</div>

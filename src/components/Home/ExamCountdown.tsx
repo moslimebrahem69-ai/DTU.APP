@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
+import { dayUnit } from '../../lib/days';
 
 export interface ExamEntry { id: string; name: string; date: string; }
 export const EXAM_STORAGE_KEY = 'dtu-exam-countdown-v1';
@@ -27,10 +28,7 @@ export function daysLeft(date: string, now = new Date()): number {
 }
 function label(n: number) {
   if (n === 0) return 'النهاردة';
-  if (n === 1) return 'بكرة';
-  if (n === 2) return 'بعد يومين';
-  if (n <= 10) return `${n} أيام`;
-  return `${n} يوم`;
+  return `${n} ${dayUnit(n)}`;
 }
 
 /**

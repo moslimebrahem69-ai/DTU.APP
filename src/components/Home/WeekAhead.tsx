@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { daysLeftLabel } from '../../lib/days';
 import { Clock } from 'lucide-react';
 import { SCHEDULE_DATA, PERIODS, DAYS_MAP } from '../../data/scheduleData';
 import { slotKind, placeAddsInfo, type SlotKind } from '../../data/slotKind';
@@ -148,7 +149,7 @@ export function WeekAhead({ room = 0 }: { room?: number }) {
               className="flex w-full items-center gap-2.5 py-2 text-start cursor-pointer"
             >
               <span className="tnum w-[3.2rem] shrink-0 text-micro font-medium text-muted-ink">
-                {exam.n === 0 ? 'النهاردة' : exam.n === 1 ? 'بكرة' : `${exam.n} يوم`}
+                {daysLeftLabel(exam.n)}
               </span>
               <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{exam.name}</span>
               <Clock className="h-3 w-3 shrink-0 text-muted-ink" />

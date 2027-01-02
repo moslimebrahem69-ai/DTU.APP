@@ -1,3 +1,4 @@
+import { dayUnit } from './days';
 import { FINALS_PLAN } from '../data/finalsData';
 import { setsForCourse, type CourseSet } from './examSets';
 import { getAllBest } from './quizProgress';
@@ -38,9 +39,7 @@ function passed(date: string, end: string | undefined, now: Date): boolean {
 
 function daysText(n: number): string {
   if (n === 0) return 'امتحانها النهاردة';
-  if (n === 1) return 'امتحانها بكرة';
-  if (n === 2) return 'امتحانها بعد بكرة';
-  return `فاضل ${ar(n)} أيام على امتحانها`;
+  return `فاضل ${n} ${dayUnit(n)} على امتحانها`;
 }
 
 /** خطة النهاردة: 3 بنود بالكتير، من أقرب امتحان لحد ما يكمّل. */
