@@ -17,6 +17,7 @@ export class ChunkBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, _info: ErrorInfo) {
+    console.error('[boundary]', error?.message, error?.stack?.slice(0, 400));
     /* خطأ تحميل ملف: نحاول الريفريش مرة واحدة من هنا كمان. */
     if (isChunkError(error)) reloadForNewBuild();
   }

@@ -17,7 +17,7 @@ export interface FinalExam {
   /** الفرقة والقسم اللي الامتحان بتاعهم — الرئيسية بتعرض بس امتحانات الطالب. */
   yearId?: string;
   deptId?: string;
-  /** معرّف المادة في collegeData. الربط بالاسم بيتكسر (النيومانيك/النيوماتيك)،
+  /** معرّف المادة في collegeData. الربط بالاسم بيتكسر (النيوماتيك/النيوماتيك)،
       فالمعرّف هو اللي بيوصل كارت الامتحان بمواد المادة نفسها. */
   courseId?: string;
 }
@@ -38,7 +38,7 @@ export const FINALS_PLAN: FinalExam[] = [
   {
     id: 'pneumatics-final',
     courseId: 'pneumatics-hydraulics',
-    course: 'تطبيقات النيومانيك والهيدروليك',
+    course: 'تطبيقات النيوماتيك والهيدروليك',
     date: '2027-01-03',
     ...FINAL_TIME,
     route: '/exams',

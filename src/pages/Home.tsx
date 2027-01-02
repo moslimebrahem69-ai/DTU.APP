@@ -255,6 +255,10 @@ export function Home() {
     [upcomingExams.length, profile?.yearId, profile?.deptId]
   );
 
+  /* التسمية من رقم محسوب من تاريخ الامتحان، مش من نص متخزن. */
+  const countdownLabel = (n: number) =>
+    n === 0 ? 'النهاردة' : n === 1 ? 'فاضل يوم' : n === 2 ? 'فاضل يومين' : `فاضل ${n.toLocaleString('ar-EG')} أيام`;
+
   const plan = useMemo(() => todayPlan(profile?.section ?? 1), [profile?.section]);
 
   const heroTitle = useMemo(() => titleFor(levelFor(computePoints().total).index).title, []);
@@ -377,17 +381,17 @@ export function Home() {
       {/* ── الهيرو: أقرب امتحان. السطح الوحيد اللي بيرتفع في الصفحة ── */}
       <section className="rounded-2xl border border-brand-hair bg-card px-4 py-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="flex items-baseline gap-1.5 text-micro">
-            <span className="font-semibold text-brand">أقرب امتحان</span>
+          <span className="flex items-center gap-2">
+            <span className="text-micro font-semibold text-brand">أقرب امتحان</span>
             {nextExam && (
-              <span className="tnum font-bold text-ink">
-                {nextExam.n === 0
-                  ? 'النهاردة'
-                  : nextExam.n === 1
-                    ? 'فاضل يوم'
-                    : nextExam.n === 2
-                      ? 'فاضل يومين'
-                      : `فاضل ${nextExam.n.toLocaleString('ar-EG')} أيام`}
+              <span
+                className={`tnum rounded-full px-2.5 py-1 text-[12px] font-bold ${
+                  nextExam.n <= 1
+                    ? 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/30 dark:text-amber-200'
+                    : 'bg-brand text-brand-ink'
+                }`}
+              >
+                {countdownLabel(nextExam.n)}
               </span>
             )}
           </span>
@@ -418,7 +422,7 @@ export function Home() {
                 {examMaterials.map((label) => (
                   <span
                     key={label}
-                    className="rounded-full border border-hair bg-background px-2 py-0.5 text-[10px] font-semibold text-muted-ink"
+                    className="inline-flex min-h-[32px] items-center rounded-full border border-brand-hair bg-brand-tint px-3 text-[11px] font-semibold text-brand transition-colors hover:border-brand/50 active:scale-[0.98]"
                   >
                     {label}
                   </span>
@@ -444,17 +448,23 @@ export function Home() {
         {/* سطر لكل امتحان جاي: اسم المادة وفاضل كام يوم. مفيش جدول هنا —
             الجدول الكامل مكانه صفحة الجدول. */}
         {laterExams.length > 0 && (
-          <ul className="mt-2 border-t border-hair pt-1">
+          <ul className="mt-3 space-y-1">
             {laterExams.map((exam) => (
               <li key={exam.id}>
                 <button
                   type="button"
                   onClick={() => navigate(exam.route || '/exams')}
-                  className="flex w-full items-baseline justify-between gap-3 py-1.5 text-start cursor-pointer"
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-1.5 py-2 text-start transition-colors hover:bg-canvas active:bg-canvas cursor-pointer"
                 >
-                  <span className="min-w-0 flex-1 truncate text-body-sm text-sub">{exam.name}</span>
-                  <span className="shrink-0 text-micro font-semibold text-ink tnum">
-                    {exam.n === 0 ? 'النهاردة' : exam.n === 1 ? 'فاضل يوم' : exam.n === 2 ? 'فاضل يومين' : `فاضل ${exam.n.toLocaleString('ar-EG')} أيام`}
+                  <span className="min-w-0 flex-1 truncate text-body-sm font-semibold text-ink">{exam.name}</span>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold tnum ${
+                      exam.n <= 1
+                        ? 'bg-amber-500/15 text-amber-800 dark:text-amber-200'
+                        : 'bg-canvas text-sub'
+                    }`}
+                  >
+                    {countdownLabel(exam.n)}
                   </span>
                 </button>
               </li>
